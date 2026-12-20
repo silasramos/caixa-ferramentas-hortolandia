@@ -29,8 +29,8 @@
 ## Fase 5 — Publicação (somente quando o usuário pedir)
 - [x] Repositório no GitHub
 - [x] Criar `wrangler.jsonc` para deploy no Cloudflare
-- [ ] Deploy no Cloudflare Pages
-- [ ] Domínio + HTTPS e teste final em celular real
+- [x] Deploy no Cloudflare (`https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/`)
+- [ ] Domínio próprio (opcional) + teste final em celular real
 
 ## Pendências de conteúdo
 - [x] Criar `public/og-image.jpg` (1200x630)

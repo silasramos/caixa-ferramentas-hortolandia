@@ -9,7 +9,7 @@ export const site = {
   cidade: 'Hortolândia-SP',
   descricao:
     'Portal de utilidades gratuitas no navegador para moradores de Hortolândia-SP: currículo PDF, frete por bairro, churrasco e obra.',
-  url: '', /* TODO: dado real - domínio ainda não definido */
+  url: 'https://caixa-ferramentas-hortolandia.somarsalis.workers.dev',
   contato: {
     whatsapp: '5519981933984',
     whatsappMensagem:
