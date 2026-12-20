@@ -33,7 +33,7 @@
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
-- [x] Acessibilidade (teclado, contraste, alt), FAQs locais e revisão visual
+- [x] Acessibilidade (teclado, contraste, alt), FAQs locais e revisão final (zero `TODO` visível, links WhatsApp/e-mail/externos e layout 360px sem rolagem horizontal)
 
 ## Fase 5 — Publicação (somente quando o usuário pedir)
 - [x] Repositório no GitHub
