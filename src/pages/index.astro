@@ -34,8 +34,37 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
       </p>
     </section>
 
+    <!-- Busca instantânea na Home -->
+    <section aria-label="Buscar ferramenta ou cidade" class="space-y-3">
+      <div class="relative w-full">
+        <label for="busca-home" class="sr-only">
+          Buscar ferramenta ou cidade
+        </label>
+        <input
+          id="busca-home"
+          type="search"
+          autocomplete="off"
+          placeholder="Buscar ferramenta ou cidade... Ex.: currículo, frete, churrasco, obra, campinas"
+          class="w-full min-w-0 rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-text placeholder:text-muted/75 focus:border-brand focus:outline-none sm:text-base"
+        />
+      </div>
+
+      <div
+        id="busca-home-vazio"
+        role="status"
+        aria-live="polite"
+        class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
+      >
+        Nenhuma ferramenta ou cidade encontrada. Confira todas as opções na{' '}
+        <a href="/calculadoras" class="font-semibold text-brand hover:underline">
+          Central de Calculadoras
+        </a>
+        .
+      </div>
+    </section>
+
     <!-- Seletor visual de cidades -->
-    <section aria-labelledby="titulo-cidades" class="space-y-4">
+    <section id="secao-cidades" aria-labelledby="titulo-cidades" class="space-y-4">
       <div>
         <h2 id="titulo-cidades" class="font-heading text-2xl font-bold text-text">
           Escolha sua cidade
@@ -50,6 +79,8 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
           cidadesDestaque.map((cidade) => (
             <a
               href={`/${cidade.slug}`}
+              data-home-card="cidade"
+              data-search={`${cidade.nome} ${cidade.slug} ${cidade.bairros.join(' ')} portal local cidade rmc frete`}
               class="group flex flex-col justify-between gap-4 rounded-2xl border border-brand/40 bg-surface p-5 transition hover:border-brand hover:bg-surface-hover"
             >
               <div class="space-y-2">
@@ -80,7 +111,7 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
     </section>
 
     <!-- Grade principal de ferramentas -->
-    <section aria-labelledby="titulo-ferramentas" class="space-y-5">
+    <section id="secao-ferramentas" aria-labelledby="titulo-ferramentas" class="space-y-5">
       <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="titulo-ferramentas" class="font-heading text-2xl font-bold text-text">
@@ -91,106 +122,130 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-        <ToolCard
-          titulo="Gerador de Currículo Profissional PDF"
-          dor="Monte seu currículo em modelos prontos para RH/ATS, com carta de apresentação opcional, direto do celular."
-          href="/curriculo"
-          categoria="Emprego"
-          selo="Gratuito • Na hora"
-          cta="Criar currículo agora"
-          destaque
+        <div
+          data-home-card="ferramenta"
+          data-search="gerador curriculo profissional pdf emprego trabalho ats rh carta apresentacao"
         >
-          <span
-            slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-            aria-hidden="true"
+          <ToolCard
+            titulo="Gerador de Currículo Profissional PDF"
+            dor="Monte seu currículo em modelos prontos para RH/ATS, com carta de apresentação opcional, direto do celular."
+            href="/curriculo"
+            categoria="Emprego"
+            selo="Gratuito • Na hora"
+            cta="Criar currículo agora"
+            destaque
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-              <line x1="10" y1="9" x2="8" y2="9" />
-            </svg>
-          </span>
-        </ToolCard>
+            <span
+              slot="icone"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <line x1="10" y1="9" x2="8" y2="9" />
+              </svg>
+            </span>
+          </ToolCard>
+        </div>
 
-        <ToolCard
-          titulo="Calculadora de Churrasco"
-          dor="Calcule a quantidade certa de carne, linguiça, bebidas e carvão pela quantidade de adultos e crianças."
-          href="/churrasco"
-          categoria="Festa e Família"
-          selo="Gratuito • Na hora"
-          cta="Calcular churrasco"
-          destaque
+        <div
+          data-home-card="ferramenta"
+          data-search="calculadora churrasco carne linguica bebida cerveja carvao festa familia"
         >
-          <span
-            slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-            aria-hidden="true"
+          <ToolCard
+            titulo="Calculadora de Churrasco"
+            dor="Calcule a quantidade certa de carne, linguiça, bebidas e carvão pela quantidade de adultos e crianças."
+            href="/churrasco"
+            categoria="Festa e Família"
+            selo="Gratuito • Na hora"
+            cta="Calcular churrasco"
+            destaque
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2c.5 3.5-2 5-2 8a4 4 0 0 0 8 0c0-3-2.5-4.5-2-8" />
-              <path d="M5 14h14" />
-              <path d="M7 14v3a5 5 0 0 0 10 0v-3" />
-              <line x1="8" y1="21" x2="7" y2="22" />
-              <line x1="16" y1="21" x2="17" y2="22" />
-            </svg>
-          </span>
-        </ToolCard>
+            <span
+              slot="icone"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2c.5 3.5-2 5-2 8a4 4 0 0 0 8 0c0-3-2.5-4.5-2-8" />
+                <path d="M5 14h14" />
+                <path d="M7 14v3a5 5 0 0 0 10 0v-3" />
+                <line x1="8" y1="21" x2="7" y2="22" />
+                <line x1="16" y1="21" x2="17" y2="22" />
+              </svg>
+            </span>
+          </ToolCard>
+        </div>
 
-        <ToolCard
-          titulo="Calculadora de Obra Completa e Custos"
-          dor="Calcule a casa inteira (fundação, alvenaria, reboco, laje, telhado, piso, forro, pintura, elétrica/hidráulica) e monte o orçamento com mão de obra."
-          href="/obra"
-          categoria="Construção e Reforma"
-          selo="Gratuito • Obra completa"
-          cta="Calcular obra e custos"
-          destaque
+        <div
+          data-home-card="ferramenta"
+          data-search="calculadora obra completa custos construcao reforma casa fundacao alvenaria reboco laje telhado piso forro pintura eletrica hidraulica orcamento"
         >
-          <span
-            slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-            aria-hidden="true"
+          <ToolCard
+            titulo="Calculadora de Obra Completa e Custos"
+            dor="Calcule a casa inteira (fundação, alvenaria, reboco, laje, telhado, piso, forro, pintura, elétrica/hidráulica) e monte o orçamento com mão de obra."
+            href="/obra"
+            categoria="Construção e Reforma"
+            selo="Gratuito • Obra completa"
+            cta="Calcular obra e custos"
+            destaque
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 21h18" />
-              <path d="M5 21V7l7-4 7 4v14" />
-              <path d="M9 21v-6h6v6" />
-            </svg>
-          </span>
-        </ToolCard>
+            <span
+              slot="icone"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l7-4 7 4v14" />
+                <path d="M9 21v-6h6v6" />
+              </svg>
+            </span>
+          </ToolCard>
+        </div>
 
-        <ToolCard
-          titulo="Central de Calculadoras Úteis (14 em 1)"
-          dor="Hora extra e 13º, margem de lucro, financiamento, comparador de mercado, combustível, consumo km/L, conta de luz (kWh), dividir conta, datas, medidas e IMC."
-          href="/calculadoras"
-          categoria="Dia a dia e Finanças"
-          selo="Gratuito • 14 Calculadoras"
-          cta="Abrir central de calculadoras"
-          destaque
+        <div
+          data-home-card="ferramenta"
+          data-search="central calculadoras uteis 14 em 1 hora extra 13 decimo terceiro lucro financiamento mercado combustivel alcool gasolina consumo luz kwh energia dividir conta datas medidas porcentagem regra de 3 imc"
         >
-          <span
-            slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-            aria-hidden="true"
+          <ToolCard
+            titulo="Central de Calculadoras Úteis (14 em 1)"
+            dor="Hora extra e 13º, margem de lucro, financiamento, comparador de mercado, combustível, consumo km/L, conta de luz (kWh), dividir conta, datas, medidas e IMC."
+            href="/calculadoras"
+            categoria="Dia a dia e Finanças"
+            selo="Gratuito • 14 Calculadoras"
+            cta="Abrir central de calculadoras"
+            destaque
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="2" width="16" height="20" rx="2" />
-              <line x1="8" y1="6" x2="16" y2="6" />
-              <line x1="8" y1="10" x2="8" y2="10.01" />
-              <line x1="12" y1="10" x2="12" y2="10.01" />
-              <line x1="16" y1="10" x2="16" y2="10.01" />
-              <line x1="8" y1="14" x2="8" y2="14.01" />
-              <line x1="12" y1="14" x2="12" y2="14.01" />
-              <line x1="16" y1="14" x2="16" y2="14.01" />
-              <line x1="8" y1="18" x2="12" y2="18" />
-              <line x1="16" y1="18" x2="16" y2="18.01" />
-            </svg>
-          </span>
-        </ToolCard>
+            <span
+              slot="icone"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8" y2="10.01" />
+                <line x1="12" y1="10" x2="12" y2="10.01" />
+                <line x1="16" y1="10" x2="16" y2="10.01" />
+                <line x1="8" y1="14" x2="8" y2="14.01" />
+                <line x1="12" y1="14" x2="12" y2="14.01" />
+                <line x1="16" y1="14" x2="16" y2="14.01" />
+                <line x1="8" y1="18" x2="12" y2="18" />
+                <line x1="16" y1="18" x2="16" y2="18.01" />
+              </svg>
+            </span>
+          </ToolCard>
+        </div>
 
-        <div class="md:col-span-2">
+        <div
+          data-home-card="ferramenta"
+          data-search="calculadora frete mudanca carreto campinas hortolandia sumare regiao bairros 50 km whatsapp"
+          class="md:col-span-2"
+        >
           <ToolCard
             titulo="Calculadora de Frete — Campinas, Hortolândia, Sumaré e Região (50 km)"
             dor="Estime a distância entre bairros e cidades num raio de 50 km, simule tarifas e copie o pedido pronto para o WhatsApp."
@@ -262,3 +317,41 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
     </section>
   </div>
 </Layout>
+
+<script>
+  const buscaInput = document.getElementById('busca-home') as HTMLInputElement | null;
+  const avisoVazio = document.getElementById('busca-home-vazio');
+  const secaoCidades = document.getElementById('secao-cidades');
+  const secaoFerramentas = document.getElementById('secao-ferramentas');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-home-card]'));
+
+  const normalizar = (texto: string) =>
+    texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+  function filtrarHome() {
+    const termo = normalizar(buscaInput?.value ?? '');
+    let cidadesVisiveis = 0;
+    let ferramentasVisiveis = 0;
+
+    cards.forEach((card) => {
+      const fonte = normalizar(`${card.dataset.search ?? ''} ${card.textContent ?? ''}`);
+      const combina = !termo || fonte.includes(termo);
+      card.classList.toggle('hidden', !combina);
+
+      if (combina) {
+        if (card.dataset.homeCard === 'cidade') cidadesVisiveis += 1;
+        else ferramentasVisiveis += 1;
+      }
+    });
+
+    secaoCidades?.classList.toggle('hidden', cidadesVisiveis === 0);
+    secaoFerramentas?.classList.toggle('hidden', ferramentasVisiveis === 0);
+    avisoVazio?.classList.toggle('hidden', cidadesVisiveis + ferramentasVisiveis > 0);
+  }
+
+  buscaInput?.addEventListener('input', filtrarHome);
+</script>
