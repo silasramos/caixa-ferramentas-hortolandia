@@ -11,25 +11,27 @@ export const slug = 'sumare';
 export const descricaoCurta =
   'Utilidades gratuitas no navegador para moradores, trabalhadores e comércios de Sumaré-SP.';
 
-export const bairros: string[] = [
-  'Matão',
-  'Nova Veneza',
-  'Maria Antônia',
-  'Picerno',
-  'Centro',
-  'Bom Retiro',
-  "Jardim Dal'Orto",
+export const bairrosCoordenadas: BairroCoordenada[] = [
+  { nome: 'Centro', slug: 'centro', lat: -22.822, lng: -47.267 },
+  { nome: 'Matão', slug: 'matao', lat: -22.801, lng: -47.209 },
+  { nome: 'Nova Veneza', slug: 'nova-veneza', lat: -22.827, lng: -47.218 },
+  { nome: 'Maria Antônia', slug: 'maria-antonia', lat: -22.838, lng: -47.239 },
+  { nome: 'Picerno', slug: 'picerno', lat: -22.809, lng: -47.283 },
+  { nome: 'Bom Retiro', slug: 'bom-retiro', lat: -22.813, lng: -47.248 },
+  { nome: "Jardim Dal'Orto", slug: 'jardim-dal-orto', lat: -22.842, lng: -47.23 },
+  { nome: 'Jardim João Paulo II', slug: 'jardim-joao-paulo-ii', lat: -22.832, lng: -47.274 },
+  { nome: 'Parque Florenço', slug: 'parque-florenco', lat: -22.816, lng: -47.261 },
+  { nome: 'Jardim Carlos Botelho', slug: 'jardim-carlos-botelho', lat: -22.821, lng: -47.256 },
+  { nome: 'Vila Santana', slug: 'vila-santana', lat: -22.826, lng: -47.273 },
+  { nome: 'Jardim Alvorada', slug: 'jardim-alvorada', lat: -22.829, lng: -47.258 },
+  { nome: 'Parque Bandeirantes', slug: 'parque-bandeirantes', lat: -22.834, lng: -47.216 },
+  { nome: 'Jardim Residencial Bordon', slug: 'jardim-residencial-bordon', lat: -22.818, lng: -47.286 },
+  { nome: 'Jardim Minesota', slug: 'jardim-minesota', lat: -22.796, lng: -47.204 },
+  { nome: 'Jardim Primavera', slug: 'jardim-primavera', lat: -22.814, lng: -47.273 },
+  { nome: 'Área Cura', slug: 'area-cura', lat: -22.839, lng: -47.208 },
 ];
 
-export const bairrosCoordenadas: BairroCoordenada[] = [
-  { nome: 'Matão', lat: -22.801, lng: -47.209 },
-  { nome: 'Nova Veneza', lat: -22.827, lng: -47.218 },
-  { nome: 'Maria Antônia', lat: -22.838, lng: -47.239 },
-  { nome: 'Picerno', lat: -22.809, lng: -47.283 },
-  { nome: 'Centro', lat: -22.822, lng: -47.267 },
-  { nome: 'Bom Retiro', lat: -22.813, lng: -47.248 },
-  { nome: "Jardim Dal'Orto", lat: -22.842, lng: -47.23 },
-];
+export const bairros: string[] = bairrosCoordenadas.map((bairro) => bairro.nome);
 
 export const referenciasLocais: string[] = [
   'Anhanguera',

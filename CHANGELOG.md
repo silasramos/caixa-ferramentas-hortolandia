@@ -49,3 +49,4 @@
 - 2026-12-20 — Substituídos os caminhos técnicos por nomes legíveis para anunciantes nos cartões de `src/pages/anuncie.astro`.
 - 2026-12-20 — Padronizados tamanho de fonte e altura de linha (`text-sm leading-relaxed`) dos parágrafos e listas nos cartões de `src/pages/anuncie.astro` e removidos estilos de destaque/rotas técnicas restantes.
 - 2026-12-20 — Expandida a lista de bairros de `src/data/cidades/hortolandia.ts` para 20 eixos principais da cidade com `nome`, `slug`, `lat` e `lng` únicos.
+- 2026-12-20 — Expandida a lista de bairros de `src/data/cidades/sumare.ts` para 17 polos principais da cidade com `nome`, `slug`, `lat` e `lng` únicos.
