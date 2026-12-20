@@ -30,3 +30,4 @@
 - 2026-12-20 — Criada rota dinâmica `src/pages/[cidade]/index.astro` gerando `/campinas`, `/hortolandia` e `/sumare` com SEO exclusivo, atalho de frete local, Destaques da cidade e FAQ exclusivo; atualizado `public/sitemap.xml`.
 - 2026-12-20 — Criada rota dinâmica `src/pages/[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete`, `/sumare/frete`) usando apenas bairros reais de cada cidade, proteção contra origem=destino (`sem NaN/R$ 0`), aviso de estimativa, botão de compartilhar e destaques locais; atualizado `public/sitemap.xml`.
 - 2026-12-20 — Adicionados links das 3 cidades (`Campinas`, `Hortolândia` e `Sumaré` + links de frete) no rodapé de `Layout.astro`; auditados `robots.txt`, `sitemap.xml` e unicidade de `title`, `description` e `H1` em todas as 19 páginas.
+- 2026-12-20 — Nome do portal em `src/data/site.ts` atualizado para `Guia da RMC` (mantendo `silasramos@gmail.com`, `5519981933984` e arquivos de `src/data/cidades/`).

@@ -4,8 +4,8 @@ export interface NavItem {
 }
 
 export const site = {
-  nome: 'RMC Util',
-  nomeCurto: 'RMC Util',
+  nome: 'Guia da RMC',
+  nomeCurto: 'Guia da RMC',
   cidade: 'Hortolândia-SP',
   descricao:
     'Portal de utilidades gratuitas no navegador para moradores de Hortolândia-SP e Região Metropolitana de Campinas: currículo PDF, frete, churrasco e obra.',
@@ -13,7 +13,7 @@ export const site = {
   contato: {
     whatsapp: '5519981933984',
     whatsappMensagem:
-      'Olá, vi o portal RMC Util e quero saber sobre planos de anúncio.',
+      'Olá, vi o portal Guia da RMC e quero saber sobre planos de anúncio.',
     email: 'silasramos@gmail.com',
     endereco: 'Hortolândia-SP',
     instagram: '',

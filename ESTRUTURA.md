@@ -7,7 +7,7 @@
 - [x] Projeto criado (Astro, Git)
 - [x] Executar `SETUP.md` completo (pacotes, estrutura, layout, header, footer, `site.ts`, build e primeiro commit)
 - [x] Entrevista concluída e `BRIEFING.md` confirmado
-- [x] Identidade visual aplicada (cores, fontes, favicon e `site.ts` — marca `RMC Util`)
+- [x] Identidade visual aplicada (cores, fontes, favicon e `site.ts` — marca `Guia da RMC`)
 - [x] Base de dados regional criada em `src/data/cidades/` (`hortolandia.ts`, `campinas.ts`, `sumare.ts`)
 
 ## Fase 1 — Componentes-base (executar em bloco)
