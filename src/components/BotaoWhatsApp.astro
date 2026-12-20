@@ -1,0 +1,67 @@
+---
+import { getWhatsAppUrl } from '../data/site';
+
+interface Props {
+  label?: string;
+  mensagem?: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+}
+
+const {
+  label = 'Falar no WhatsApp',
+  mensagem,
+  variant = 'primary',
+  class: className = '',
+} = Astro.props;
+
+// TODO: dado real - preencher WhatsApp comercial em BRIEFING.md e src/data/site.ts
+const whatsappUrl = getWhatsAppUrl(mensagem);
+
+const styleClasses =
+  variant === 'primary'
+    ? 'bg-accent text-ink-on-brand hover:brightness-110'
+    : 'border border-border bg-bg text-text hover:border-brand/60 hover:bg-surface-hover';
+---
+
+{
+  whatsappUrl ? (
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition',
+        styleClasses,
+        className,
+      ]}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span>{label}</span>
+    </a>
+  ) : (
+    <span
+      role="status"
+      title="WhatsApp comercial ainda não configurado"
+      class:list={[
+        'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-bg/70 px-4 py-2.5 text-sm font-medium text-muted',
+        className,
+      ]}
+    >
+      WhatsApp em breve (TODO)
+    </span>
+  )
+}

@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={site.nome} description={site.descricao}>
+  <section class="space-y-4 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+      {site.cidade}
+    </span>
+    <h1 class="font-heading text-2xl font-bold text-text sm:text-4xl">
+      {site.nome}
+    </h1>
+    <p class="max-w-2xl text-base leading-relaxed text-muted">
+      {site.descricao}
+    </p>
+  </section>
+</Layout>

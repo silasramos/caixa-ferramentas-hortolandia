@@ -1,0 +1,37 @@
+---
+interface Props {
+  id?: string;
+  formato?: 'banner' | 'retangulo' | 'responsivo';
+  rotulo?: string;
+  class?: string;
+}
+
+const {
+  id,
+  formato = 'responsivo',
+  rotulo = 'Publicidade',
+  class: className = '',
+} = Astro.props;
+
+const alturaPorFormato: Record<'banner' | 'retangulo' | 'responsivo', string> = {
+  banner: 'min-h-[96px]',
+  retangulo: 'min-h-[250px]',
+  responsivo: 'min-h-[112px] sm:min-h-[100px]',
+};
+---
+
+<aside
+  id={id}
+  aria-label="Espaço publicitário"
+  class:list={[
+    'flex w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-surface/50 px-4 py-3 text-center',
+    alturaPorFormato[formato],
+    className,
+  ]}
+>
+  <span class="text-[11px] font-semibold tracking-wider text-muted uppercase">{rotulo}</span>
+  {/* TODO: dado real - inserir tag do AdSense ou banner de afiliado */}
+  <slot>
+    <p class="text-xs text-muted">Espaço reservado para anunciante ou rede de anúncios</p>
+  </slot>
+</aside>
