@@ -4,16 +4,16 @@ export interface NavItem {
 }
 
 export const site = {
-  nome: 'Caixa de Ferramentas de Hortolândia',
-  nomeCurto: 'Caixa de Ferramentas',
+  nome: 'RMC Util',
+  nomeCurto: 'RMC Util',
   cidade: 'Hortolândia-SP',
   descricao:
-    'Portal de utilidades gratuitas no navegador para moradores de Hortolândia-SP: currículo PDF, frete por bairro, churrasco e obra.',
+    'Portal de utilidades gratuitas no navegador para moradores de Hortolândia-SP e Região Metropolitana de Campinas: currículo PDF, frete, churrasco e obra.',
   url: 'https://caixa-ferramentas-hortolandia.somarsalis.workers.dev',
   contato: {
     whatsapp: '5519981933984',
     whatsappMensagem:
-      'Olá, vi o portal Caixa de Ferramentas de Hortolândia e quero saber sobre planos de anúncio.',
+      'Olá, vi o portal RMC Util e quero saber sobre planos de anúncio.',
     email: 'silasramos@gmail.com',
     endereco: 'Hortolândia-SP',
     instagram: '',

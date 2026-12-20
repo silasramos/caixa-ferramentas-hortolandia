@@ -25,3 +25,4 @@
 - 2026-12-20 — Removido segundo bloco de `AdSlot` de `index.astro`, mantendo apenas o slot discreto abaixo do cabeçalho para subir os cards no celular.
 - 2026-12-20 — `DestaquesLocais.astro` ajustado para espaços de Churrasco, Obra e Frete com modo horizontal/lateral, exibido na seção comercial da Home (`index.astro`) e também em `calculadoras.astro` via `ToolShell.astro`.
 - 2026-12-20 — Criadas rotas SEO `/combustivel` e `/porcentagem`, atualizado `public/sitemap.xml` com todas as 12 URLs públicas, confirmado `public/robots.txt` e adicionado botão `Compartilhar no WhatsApp` na Home (`index.astro`).
+- 2026-12-20 — Criada pasta `src/data/cidades/` (`hortolandia.ts`, `campinas.ts`, `sumare.ts`) e atualizado nome do portal em `src/data/site.ts` para `RMC Util`.
