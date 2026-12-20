@@ -30,6 +30,7 @@
 - [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`, incluindo bloco `Telefones e Serviços Úteis` com `tel:` e marca unificada `Guia da RMC`)
 - [x] `[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete` e `/sumare/frete` integrados com `FreteCalculadora.astro`, bairros locais + destinos da RMC)
 - [x] `sobre.astro`, `faq.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional, FAQ geral e AdSense)
+- [x] `recibo.astro` (Gerador de Recibo de Pagamento e Prestação de Serviço 100% client-side, 1 ou 2 vias, PDF/impressão, aviso não-fiscal, `/recibo` no `sitemap.xml`, card discreto na Home, link no rodapé e aviso de busca vazia oculto por padrão)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé

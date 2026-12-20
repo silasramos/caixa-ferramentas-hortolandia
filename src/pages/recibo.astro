@@ -1,0 +1,803 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
+
+const cidadesPrincipais = ['Hortolândia', 'Campinas', 'Sumaré'];
+const cidadesRmc = [
+  ...cidadesPrincipais,
+  ...outrasCidadesRmc.map((c) => c.nome),
+].map((nome) => `${nome} - SP`);
+
+const faqRecibo = [
+  {
+    pergunta: 'Este recibo substitui a Nota Fiscal?',
+    resposta:
+      'Não. Este gerador cria um recibo simples de pagamento e prestação de serviço entre as partes. Ele não tem valor fiscal e não substitui Nota Fiscal (NF-e ou NFS-e) quando a emissão for obrigatória por lei.',
+  },
+  {
+    pergunta: 'Como salvar o recibo em PDF pelo celular?',
+    resposta:
+      'Preencha os campos do formulário, toque no botão "Imprimir / Salvar PDF" e, na janela de impressão do aparelho, escolha a opção "Salvar como PDF". Se escolher 2 vias, ambas cabem na mesma folha A4.',
+  },
+  {
+    pergunta: 'É obrigatório colocar CPF ou CNPJ no recibo?',
+    resposta:
+      'O campo é opcional neste gerador, mas informar o CPF ou CNPJ do pagador e do recebedor ajuda a identificar corretamente quem pagou e quem recebeu em caso de conferência.',
+  },
+];
+---
+
+<Layout
+  title="Gerador de Recibo de Pagamento e Prestação de Serviço PDF"
+  description="Crie recibo de pagamento e prestação de serviço em 1 ou 2 vias grátis no navegador. Preencha valor, pagador, recebedor, cidade da RMC e imprima ou salve em PDF."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-recibo">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="no-print space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Voltar para início
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Gerador de Recibo de Pagamento e Prestação de Serviço
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Preencha os dados abaixo, escolha <strong class="text-text">1 ou 2 vias</strong> e imprima ou salve em PDF na hora. Tudo funciona direto no seu aparelho, sem envio de dados para servidores.
+        </p>
+      </section>
+
+      <!-- Aviso legal visível -->
+      <div
+        role="note"
+        class="no-print rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm"
+      >
+        <strong class="font-semibold text-amber-300">Aviso importante:</strong> este recibo simples serve apenas como comprovante particular de pagamento entre as partes e <strong class="text-white">não substitui Nota Fiscal (NF-e / NFS-e)</strong> ou recibo oficial exigido por lei.
+      </div>
+
+      <!-- Formulário -->
+      <form
+        id="form-recibo"
+        class="no-print space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+        onsubmit="return false;"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <h2 class="font-heading text-lg font-bold text-text">1. Dados do recibo</h2>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-recibo-exemplo"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Preencher exemplo
+            </button>
+            <button
+              type="button"
+              id="btn-recibo-limpar"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Limpar tudo
+            </button>
+          </div>
+        </div>
+
+        <!-- Valor, Forma de pagamento e Nº -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="valor" class="mb-1.5 block text-sm font-medium text-text">
+              Valor (R$)
+            </label>
+            <input
+              id="valor"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              min="0"
+              placeholder="Ex.: 250.00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="formaPagamento" class="mb-1.5 block text-sm font-medium text-text">
+              Forma de pagamento
+            </label>
+            <select
+              id="formaPagamento"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="Pix">Pix</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Transferência bancária (TED/DOC)">Transferência bancária (TED/DOC)</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Boleto bancário">Boleto bancário</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="numeroRecibo" class="mb-1.5 block text-sm font-medium text-text">
+              Número (opcional)
+            </label>
+            <input
+              id="numeroRecibo"
+              type="text"
+              placeholder="Ex.: 001/2026"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Pagador -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="pagadorNome" class="mb-1.5 block text-sm font-medium text-text">
+              Pagador (quem está pagando)
+            </label>
+            <input
+              id="pagadorNome"
+              type="text"
+              placeholder="Nome completo ou razão social"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="pagadorDoc" class="mb-1.5 block text-sm font-medium text-text">
+              CPF ou CNPJ do pagador (opcional)
+            </label>
+            <input
+              id="pagadorDoc"
+              type="text"
+              placeholder="000.000.000-00 ou 00.000.000/0001-00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Recebedor -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="recebedorNome" class="mb-1.5 block text-sm font-medium text-text">
+              Recebedor (quem está recebendo)
+            </label>
+            <input
+              id="recebedorNome"
+              type="text"
+              placeholder="Seu nome completo ou empresa"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="recebedorDoc" class="mb-1.5 block text-sm font-medium text-text">
+              CPF ou CNPJ do recebedor (opcional)
+            </label>
+            <input
+              id="recebedorDoc"
+              type="text"
+              placeholder="000.000.000-00 ou 00.000.000/0001-00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Referente a -->
+        <div>
+          <label for="referente" class="mb-1.5 block text-sm font-medium text-text">
+            Referente a (serviço prestado ou motivo do pagamento)
+          </label>
+          <textarea
+            id="referente"
+            rows="2"
+            placeholder="Ex.: Prestação de serviço de manutenção elétrica residencial e troca de disjuntor"
+            class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Cidade RMC, Data e Vias -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="cidadeRmc" class="mb-1.5 block text-sm font-medium text-text">
+              Cidade (RMC)
+            </label>
+            <select
+              id="cidadeRmc"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              {
+                cidadesRmc.map((cidade) => (
+                  <option value={cidade}>{cidade}</option>
+                ))
+              }
+              <option value="__outra__">Outra cidade</option>
+            </select>
+            <input
+              id="cidadeOutra"
+              type="text"
+              placeholder="Digite a cidade e UF"
+              class="mt-2 hidden w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="dataRecibo" class="mb-1.5 block text-sm font-medium text-text">
+              Data
+            </label>
+            <input
+              id="dataRecibo"
+              type="date"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <span class="mb-1.5 block text-sm font-medium text-text">Quantidade de vias</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-bg px-3 py-2 text-sm font-medium text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+                <input type="radio" name="vias" value="1" checked class="accent-brand" />
+                <span>1 via</span>
+              </label>
+              <label class="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-bg px-3 py-2 text-sm font-medium text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+                <input type="radio" name="vias" value="2" class="accent-brand" />
+                <span>2 vias</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões principais -->
+        <div class="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-muted">
+            No celular ou computador, escolha <strong class="text-text">"Salvar como PDF"</strong> ao imprimir.
+          </p>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              id="btn-copiar-recibo"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2.5 text-sm font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar texto
+            </button>
+            <button
+              type="button"
+              id="btn-imprimir-recibo"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Prévia do Recibo (Folha A4) -->
+      <section aria-label="Prévia do recibo" class="space-y-3">
+        <div class="no-print flex items-center justify-between gap-2">
+          <h2 class="font-heading text-lg font-bold text-text">2. Prévia para impressão / PDF</h2>
+          <span id="status-vias" class="text-xs text-muted">1 via selecionada</span>
+        </div>
+
+        <div
+          id="recibo-folha"
+          class="folha-recibo space-y-6 rounded-2xl border border-border bg-white p-5 text-neutral-900 shadow-lg sm:p-8"
+        >
+          <!-- Via 1 -->
+          <article id="via-1" class="recibo-via rounded-xl border border-neutral-300 p-5 sm:p-6">
+            <header class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-neutral-800 pb-3">
+              <div>
+                <p id="via-1-etiqueta" class="text-[11px] font-bold tracking-wider text-neutral-500 uppercase">
+                  Via única
+                </p>
+                <h3 class="mt-0.5 font-heading text-lg font-bold text-neutral-950 sm:text-xl">
+                  RECIBO DE PAGAMENTO
+                </h3>
+                <p id="via-1-numero" class="hidden text-xs font-medium text-neutral-600"></p>
+              </div>
+              <div class="rounded-lg border-2 border-neutral-900 bg-neutral-100 px-3.5 py-2 text-right">
+                <span class="block text-[10px] font-bold tracking-wider text-neutral-600 uppercase">Valor</span>
+                <span class="prev-valor font-heading text-lg font-bold text-neutral-950 sm:text-xl">R$ 0,00</span>
+              </div>
+            </header>
+
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-neutral-800">
+              <p class="prev-texto"></p>
+              <p class="text-xs text-neutral-600">
+                Para maior clareza, firmo(amos) o presente recibo dando plena quitação do valor acima descrito.
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <p class="prev-local-data text-sm font-medium text-neutral-800"></p>
+              <div class="w-full max-w-xs text-center sm:text-right">
+                <div class="border-t border-neutral-800 pt-1.5">
+                  <p class="prev-assinatura-nome text-sm font-bold text-neutral-950">Recebedor</p>
+                  <p class="prev-assinatura-doc hidden text-xs text-neutral-600"></p>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 border-t border-neutral-200 pt-2 text-[11px] text-neutral-500">
+              Recibo simples sem valor fiscal — não substitui Nota Fiscal (NF-e / NFS-e).
+            </p>
+          </article>
+
+          <!-- Linha de corte (apenas 2 vias) -->
+          <div id="divisor-vias" class="hidden items-center gap-3 text-neutral-400">
+            <div class="flex-1 border-t border-dashed border-neutral-400"></div>
+            <span class="text-[11px] font-medium tracking-wider uppercase">Corte aqui — 2ª Via</span>
+            <div class="flex-1 border-t border-dashed border-neutral-400"></div>
+          </div>
+
+          <!-- Via 2 -->
+          <article id="via-2" class="recibo-via hidden rounded-xl border border-neutral-300 p-5 sm:p-6">
+            <header class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-neutral-800 pb-3">
+              <div>
+                <p class="text-[11px] font-bold tracking-wider text-neutral-500 uppercase">
+                  2ª Via — Recebedor / Prestador
+                </p>
+                <h3 class="mt-0.5 font-heading text-lg font-bold text-neutral-950 sm:text-xl">
+                  RECIBO DE PAGAMENTO
+                </h3>
+                <p id="via-2-numero" class="hidden text-xs font-medium text-neutral-600"></p>
+              </div>
+              <div class="rounded-lg border-2 border-neutral-900 bg-neutral-100 px-3.5 py-2 text-right">
+                <span class="block text-[10px] font-bold tracking-wider text-neutral-600 uppercase">Valor</span>
+                <span class="prev-valor font-heading text-lg font-bold text-neutral-950 sm:text-xl">R$ 0,00</span>
+              </div>
+            </header>
+
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-neutral-800">
+              <p class="prev-texto"></p>
+              <p class="text-xs text-neutral-600">
+                Para maior clareza, firmo(amos) o presente recibo dando plena quitação do valor acima descrito.
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <p class="prev-local-data text-sm font-medium text-neutral-800"></p>
+              <div class="w-full max-w-xs text-center sm:text-right">
+                <div class="border-t border-neutral-800 pt-1.5">
+                  <p class="prev-assinatura-nome text-sm font-bold text-neutral-950">Recebedor</p>
+                  <p class="prev-assinatura-doc hidden text-xs text-neutral-600"></p>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 border-t border-neutral-200 pt-2 text-[11px] text-neutral-500">
+              Recibo simples sem valor fiscal — não substitui Nota Fiscal (NF-e / NFS-e).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Gerador de Recibo de Pagamento e Prestação de Serviço"
+        caminho="/recibo"
+        chamada="Achou útil? Compartilhe este gerador gratuito de recibo em PDF com autônomos, clientes e grupos da região."
+      />
+
+      <ToolFaq itens={faqRecibo} />
+
+      <div class="no-print">
+        <InboundBanner />
+      </div>
+    </div>
+  </ToolShell>
+</Layout>
+
+<style>
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    :global(body > header),
+    :global(body > footer),
+    .no-print {
+      display: none !important;
+    }
+
+    :global(main) {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .folha-recibo {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    .recibo-via {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      padding: 14px 16px !important;
+    }
+  }
+</style>
+
+<script>
+  interface ReciboState {
+    valor: string;
+    formaPagamento: string;
+    numeroRecibo: string;
+    pagadorNome: string;
+    pagadorDoc: string;
+    recebedorNome: string;
+    recebedorDoc: string;
+    referente: string;
+    cidadeRmc: string;
+    cidadeOutra: string;
+    dataRecibo: string;
+    vias: '1' | '2';
+  }
+
+  const STORAGE_KEY = 'cfh_recibo_v1';
+
+  const hojeIso = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const dia = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${dia}`;
+  };
+
+  const estadoPadrao = (): ReciboState => ({
+    valor: '',
+    formaPagamento: 'Pix',
+    numeroRecibo: '',
+    pagadorNome: '',
+    pagadorDoc: '',
+    recebedorNome: '',
+    recebedorDoc: '',
+    referente: '',
+    cidadeRmc: 'Hortolândia - SP',
+    cidadeOutra: '',
+    dataRecibo: hojeIso(),
+    vias: '1',
+  });
+
+  const estadoExemplo = (): ReciboState => ({
+    valor: '350.00',
+    formaPagamento: 'Pix',
+    numeroRecibo: '012/2026',
+    pagadorNome: 'Mariana Oliveira Santos',
+    pagadorDoc: '123.456.789-00',
+    recebedorNome: 'João Carlos Almeida — Serviços Elétricos',
+    recebedorDoc: '98.765.432/0001-10',
+    referente: 'Prestação de serviço de manutenção elétrica residencial e substituição de disjuntores',
+    cidadeRmc: 'Hortolândia - SP',
+    cidadeOutra: '',
+    dataRecibo: hojeIso(),
+    vias: '2',
+  });
+
+  function carregarEstado(): ReciboState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return estadoPadrao();
+      const parsed = JSON.parse(raw) as Partial<ReciboState>;
+      return {
+        ...estadoPadrao(),
+        ...parsed,
+        vias: parsed.vias === '2' ? '2' : '1',
+        dataRecibo: parsed.dataRecibo || hojeIso(),
+      };
+    } catch {
+      return estadoPadrao();
+    }
+  }
+
+  // Converte número inteiro (0..999_999_999) para português por extenso
+  function inteiroPorExtenso(n: number): string {
+    if (n === 0) return 'zero';
+    const unidades = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
+    const especiais = ['dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+    const dezenas = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+    const centenas = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+
+    const grupo = (v: number): string => {
+      if (v === 0) return '';
+      if (v === 100) return 'cem';
+      const c = Math.floor(v / 100);
+      const r = v % 100;
+      const partes: string[] = [];
+      if (c > 0) partes.push(centenas[c]);
+      if (r >= 10 && r <= 19) {
+        partes.push(especiais[r - 10]);
+      } else {
+        const d = Math.floor(r / 10);
+        const u = r % 10;
+        if (d > 0) partes.push(dezenas[d]);
+        if (u > 0) partes.push(unidades[u]);
+      }
+      return partes.join(' e ');
+    };
+
+    const milhoes = Math.floor(n / 1_000_000);
+    const milhares = Math.floor((n % 1_000_000) / 1000);
+    const resto = n % 1000;
+
+    const blocos: string[] = [];
+    if (milhoes > 0) {
+      blocos.push(milhoes === 1 ? 'um milhão' : `${grupo(milhoes)} milhões`);
+    }
+    if (milhares > 0) {
+      blocos.push(milhares === 1 ? 'mil' : `${grupo(milhares)} mil`);
+    }
+    if (resto > 0) {
+      blocos.push(grupo(resto));
+    }
+
+    if (blocos.length === 1) return blocos[0];
+    if (blocos.length === 2) {
+      if (milhoes > 0 && milhares === 0 && resto > 0) return `${blocos[0]} e ${blocos[1]}`;
+      if (milhares > 0 && resto > 0 && (resto < 100 || resto % 100 === 0)) {
+        return `${blocos[0]} e ${blocos[1]}`;
+      }
+      return `${blocos[0]}, ${blocos[1]}`;
+    }
+    const ultimo = blocos.pop()!;
+    return `${blocos.join(', ')} e ${ultimo}`;
+  }
+
+  function valorPorExtenso(valor: number): string {
+    if (!Number.isFinite(valor) || valor < 0 || valor > 999_999_999.99) return '';
+    const centavosTotal = Math.round(valor * 100);
+    const reais = Math.floor(centavosTotal / 100);
+    const centavos = centavosTotal % 100;
+
+    if (reais === 0 && centavos === 0) return 'zero reais';
+
+    const partes: string[] = [];
+    if (reais > 0) {
+      const textoReais = inteiroPorExtenso(reais);
+      const sufixoDe = reais >= 1_000_000 && reais % 1_000_000 === 0 ? ' de' : '';
+      partes.push(`${textoReais}${sufixoDe} ${reais === 1 ? 'real' : 'reais'}`);
+    }
+    if (centavos > 0) {
+      partes.push(`${inteiroPorExtenso(centavos)} ${centavos === 1 ? 'centavo' : 'centavos'}`);
+    }
+    return partes.join(' e ');
+  }
+
+  function formatarDataBr(iso: string): string {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      return new Date().toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      });
+    }
+    const [ano, mes, dia] = iso.split('-').map(Number);
+    const data = new Date(ano, mes - 1, dia);
+    return data.toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    });
+  }
+
+  let estado: ReciboState = carregarEstado();
+
+  const idsTexto = [
+    'valor',
+    'formaPagamento',
+    'numeroRecibo',
+    'pagadorNome',
+    'pagadorDoc',
+    'recebedorNome',
+    'recebedorDoc',
+    'referente',
+    'cidadeRmc',
+    'cidadeOutra',
+    'dataRecibo',
+  ] as const;
+
+  const cidadeRmcEl = document.getElementById('cidadeRmc') as HTMLSelectElement;
+  const cidadeOutraEl = document.getElementById('cidadeOutra') as HTMLInputElement;
+  const radiosVias = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="vias"]'));
+
+  function salvarLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    } catch {
+      // ignora em navegação privada
+    }
+  }
+
+  function preencherInputs() {
+    for (const id of idsTexto) {
+      const el = document.getElementById(id) as
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | HTMLSelectElement
+        | null;
+      if (el) el.value = estado[id];
+    }
+    cidadeOutraEl.classList.toggle('hidden', estado.cidadeRmc !== '__outra__');
+    radiosVias.forEach((radio) => {
+      radio.checked = radio.value === estado.vias;
+    });
+  }
+
+  function obterCidadeFinal(): string {
+    if (estado.cidadeRmc === '__outra__') {
+      return estado.cidadeOutra.trim() || 'Cidade - UF';
+    }
+    return estado.cidadeRmc || 'Hortolândia - SP';
+  }
+
+  function gerarTextoRecibo(): {
+    valorFormatado: string;
+    corpoTexto: string;
+    localData: string;
+    recebedor: string;
+    recebedorDoc: string;
+    numero: string;
+  } {
+    const valorNum = Number(String(estado.valor).replace(',', '.'));
+    const valorValido = Number.isFinite(valorNum) && valorNum > 0 ? valorNum : 0;
+    const valorFormatado = valorValido.toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+    });
+    const extenso = valorPorExtenso(valorValido);
+    const pagador = estado.pagadorNome.trim() || '[Nome do pagador]';
+    const pagadorDoc = estado.pagadorDoc.trim();
+    const pagadorTrecho = pagadorDoc ? `${pagador} (CPF/CNPJ: ${pagadorDoc})` : pagador;
+    const referente =
+      estado.referente.trim() || '[descrição do serviço prestado ou pagamento]';
+    const forma = estado.formaPagamento || 'Pix';
+
+    const valorTrecho = extenso ? `${valorFormatado} (${extenso})` : valorFormatado;
+    const corpoTexto = `Recebi(emos) de ${pagadorTrecho} a importância de ${valorTrecho}, referente a ${referente}, pago via ${forma}.`;
+    const localData = `${obterCidadeFinal()}, ${formatarDataBr(estado.dataRecibo)}.`;
+    const recebedor = estado.recebedorNome.trim() || '[Nome do recebedor]';
+    const recebedorDoc = estado.recebedorDoc.trim();
+    const numero = estado.numeroRecibo.trim();
+
+    return { valorFormatado, corpoTexto, localData, recebedor, recebedorDoc, numero };
+  }
+
+  function atualizarPrevia() {
+    const { valorFormatado, corpoTexto, localData, recebedor, recebedorDoc, numero } =
+      gerarTextoRecibo();
+
+    document.querySelectorAll<HTMLElement>('.prev-valor').forEach((el) => {
+      el.textContent = valorFormatado;
+    });
+    document.querySelectorAll<HTMLElement>('.prev-texto').forEach((el) => {
+      el.textContent = corpoTexto;
+    });
+    document.querySelectorAll<HTMLElement>('.prev-local-data').forEach((el) => {
+      el.textContent = localData;
+    });
+    document.querySelectorAll<HTMLElement>('.prev-assinatura-nome').forEach((el) => {
+      el.textContent = recebedor;
+    });
+    document.querySelectorAll<HTMLElement>('.prev-assinatura-doc').forEach((el) => {
+      el.textContent = recebedorDoc ? `CPF/CNPJ: ${recebedorDoc}` : '';
+      el.classList.toggle('hidden', !recebedorDoc);
+    });
+
+    const num1 = document.getElementById('via-1-numero')!;
+    const num2 = document.getElementById('via-2-numero')!;
+    [num1, num2].forEach((el) => {
+      el.textContent = numero ? `Nº ${numero}` : '';
+      el.classList.toggle('hidden', !numero);
+    });
+
+    const duasVias = estado.vias === '2';
+    document.getElementById('via-1-etiqueta')!.textContent = duasVias
+      ? '1ª Via — Pagador'
+      : 'Via única';
+    document.getElementById('divisor-vias')!.classList.toggle('hidden', !duasVias);
+    document.getElementById('divisor-vias')!.classList.toggle('flex', duasVias);
+    document.getElementById('via-2')!.classList.toggle('hidden', !duasVias);
+    document.getElementById('status-vias')!.textContent = duasVias
+      ? '2 vias na mesma folha A4'
+      : '1 via selecionada';
+  }
+
+  for (const id of idsTexto) {
+    const el = document.getElementById(id) as
+      | HTMLInputElement
+      | HTMLTextAreaElement
+      | HTMLSelectElement
+      | null;
+    if (!el) continue;
+    const evento = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
+    el.addEventListener(evento, () => {
+      estado[id] = el.value as never;
+      if (id === 'cidadeRmc') {
+        cidadeOutraEl.classList.toggle('hidden', cidadeRmcEl.value !== '__outra__');
+      }
+      salvarLocal();
+      atualizarPrevia();
+    });
+  }
+
+  radiosVias.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) {
+        estado.vias = radio.value === '2' ? '2' : '1';
+        salvarLocal();
+        atualizarPrevia();
+      }
+    });
+  });
+
+  document.getElementById('btn-recibo-exemplo')?.addEventListener('click', () => {
+    estado = estadoExemplo();
+    salvarLocal();
+    preencherInputs();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-recibo-limpar')?.addEventListener('click', () => {
+    estado = estadoPadrao();
+    salvarLocal();
+    preencherInputs();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-imprimir-recibo')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-recibo') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const { valorFormatado, corpoTexto, localData, recebedor, recebedorDoc, numero } =
+      gerarTextoRecibo();
+    const linhas = [
+      numero ? `RECIBO DE PAGAMENTO Nº ${numero}` : 'RECIBO DE PAGAMENTO',
+      `Valor: ${valorFormatado}`,
+      '',
+      corpoTexto,
+      localData,
+      `Recebedor: ${recebedor}${recebedorDoc ? ` (${recebedorDoc})` : ''}`,
+      '',
+      'Aviso: recibo simples sem valor fiscal — não substitui Nota Fiscal.',
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const original = btnCopiar.textContent;
+      btnCopiar.textContent = 'Texto copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = original || 'Copiar texto';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver indisponível
+    }
+  });
+
+  preencherInputs();
+  atualizarPrevia();
+</script>
