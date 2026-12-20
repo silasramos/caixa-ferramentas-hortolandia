@@ -15,3 +15,4 @@
 - 2026-12-20 — Central `/calculadoras` ampliada de 7 para 14 calculadoras (incluindo Preço de Venda/Lucro, Financiamento Price, Comparador de Mercado, Consumo km/L, Dividir Conta, Datas/Prazos e Conversor de Medidas) com campo de busca rápida.
 - 2026-12-20 — `obra.astro` expandida para calculadora completa da casa inteira (9 etapas: fundação/concreto, alvenaria, reboco, laje, telhado, piso, forro, pintura e elétrica/hidráulica) + Orçamento Geral editável em R$ com mão de obra e exportação para PDF/WhatsApp.
 - 2026-12-20 — Adicionado guia passo a passo ("Como usar esta calculadora") em `obra.astro`.
+- 2026-12-20 — Planilha profissional de orçamento em `obra.astro`: tabela editável (qtd, preço unit., total), itens avulsos, botão "Carregar casa completa", lista completa em texto e PDF A4 com a logo da página e espaços para cotação.

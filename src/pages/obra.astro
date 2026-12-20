@@ -393,70 +393,144 @@ import InboundBanner from '../components/InboundBanner.astro';
       </aside>
     </div>
 
-    <!-- 10. Painel Orçamento Geral da Casa (R$) -->
+    <!-- 10. Painel Orçamento Geral da Casa (Planilha + Lista Completa + PDF) -->
     <section id="painel-orcamento" class="hidden space-y-6">
-      <div class="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5">
+      <!-- Barra superior de ações (oculta na impressão) -->
+      <div class="no-print flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 class="font-heading text-xl font-bold text-text">Orçamento Geral da Casa (Materiais + Mão de Obra)</h2>
+          <h2 class="font-heading text-xl font-bold text-text">Planilha de Orçamento da Obra</h2>
           <p class="text-xs text-muted sm:text-sm">
-            Soma todas as etapas adicionadas. Informe abaixo os preços unitários (R$) do seu depósito para calcular o valor real da obra.
+            Edite quantidades e preços unitários na planilha abaixo — os totais somam automaticamente. O PDF sai pronto com a logo da página e espaços para cotação.
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-carregar-casa" class="rounded-xl border border-brand/50 bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25">
+            Carregar casa completa (9 etapas)
+          </button>
           <button type="button" id="btn-limpar-orcamento" class="rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
-            Zerar orçamento
+            Zerar planilha
           </button>
           <button type="button" id="btn-copiar-orcamento" class="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
-            Copiar orçamento completo
+            Copiar lista completa
           </button>
           <button type="button" id="btn-print-orcamento" class="rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
-            Salvar em PDF
+            Salvar Planilha em PDF
           </button>
         </div>
       </div>
 
       <p id="feedback-orcamento-geral" role="status" class="no-print min-h-[1rem] text-xs font-medium text-accent"></p>
 
-      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <!-- Lista consolidada de materiais + preços editáveis -->
-        <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-8">
-          <div class="flex items-center justify-between border-b border-border pb-3">
-            <h3 class="font-heading text-base font-bold text-text">Materiais acumulados das etapas</h3>
-            <span id="orc-qtd-etapas" class="text-xs text-muted">0 etapa(s)</span>
+      <!-- Dados do projeto + Etapas incluídas (tela) -->
+      <div class="no-print space-y-4 rounded-2xl border border-border bg-surface p-5">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="orc-nome-obra" class="mb-1 block text-xs font-medium text-muted">Nome da obra / cliente</label>
+            <input id="orc-nome-obra" type="text" placeholder="Ex.: Reforma Casa — Jardim Amanda" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
           </div>
-
-          <div id="orc-etapas-tags" class="no-print flex flex-wrap gap-2"></div>
-
-          <div id="orc-lista-materiais" class="space-y-3"></div>
+          <div>
+            <label for="orc-responsavel" class="mb-1 block text-xs font-medium text-muted">Responsável / Pedreiro (opcional)</label>
+            <input id="orc-responsavel" type="text" placeholder="Ex.: Seu João / Proprietário" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="orc-obs-obra" class="mb-1 block text-xs font-medium text-muted">Observação / Loja (opcional)</label>
+            <input id="orc-obs-obra" type="text" placeholder="Ex.: Cotação Depósito Hortolândia" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
         </div>
 
-        <!-- Mão de obra + Resumo final em R$ -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+          <div id="orc-etapas-tags" class="flex flex-wrap gap-2"></div>
+          <span id="orc-qtd-etapas" class="text-xs text-muted">0 etapa(s)</span>
+        </div>
+      </div>
+
+      <!-- Planilha Interativa na Tela (oculta na impressão) -->
+      <div class="no-print grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div class="space-y-4 rounded-2xl border border-border bg-surface p-4 sm:p-6 lg:col-span-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading text-base font-bold text-text">Planilha de Materiais (editável)</h3>
+            <button type="button" id="btn-toggle-manual" class="rounded-lg border border-brand/40 bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/20">
+              + Adicionar item extra
+            </button>
+          </div>
+
+          <!-- Form rápido para item manual na planilha -->
+          <div id="box-item-manual" class="hidden grid-cols-1 gap-3 rounded-xl border border-border bg-bg p-3.5 sm:grid-cols-12">
+            <div class="sm:col-span-5">
+              <label for="man-nome" class="mb-1 block text-[11px] text-muted">Nome do item / serviço</label>
+              <input id="man-nome" type="text" placeholder="Ex.: Caixa d'água 1000L / Caçamba" class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="man-qtd" class="mb-1 block text-[11px] text-muted">Qtd</label>
+              <input id="man-qtd" type="number" min="0.1" step="0.5" value="1" class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="man-un" class="mb-1 block text-[11px] text-muted">Unidade</label>
+              <input id="man-un" type="text" value="un" placeholder="un, m², kg" class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div class="sm:col-span-3 flex items-end gap-2">
+              <div class="flex-1">
+                <label for="man-preco" class="mb-1 block text-[11px] text-muted">Preço (R$, opc.)</label>
+                <input id="man-preco" type="number" min="0" step="1" placeholder="0,00" class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text focus:border-brand focus:outline-none" />
+              </div>
+              <button type="button" id="btn-salvar-manual" class="rounded-lg bg-accent px-3 py-2 text-xs font-bold text-ink-on-brand">
+                OK
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-border">
+            <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+              <thead class="border-b border-border bg-bg text-xs font-semibold text-muted uppercase">
+                <tr>
+                  <th class="px-3 py-2.5">#</th>
+                  <th class="px-3 py-2.5">Material / Descrição</th>
+                  <th class="w-24 px-3 py-2.5">Qtd</th>
+                  <th class="px-2 py-2.5">Unid.</th>
+                  <th class="w-32 px-3 py-2.5">Preço Unit. (R$)</th>
+                  <th class="w-28 px-3 py-2.5 text-right">Total (R$)</th>
+                  <th class="w-10 px-2 py-2.5"></th>
+                </tr>
+              </thead>
+              <tbody id="tabela-planilha-body" class="divide-y divide-border bg-surface/50"></tbody>
+            </table>
+          </div>
+          <p id="planilha-vazia-msg" class="hidden py-4 text-center text-sm text-muted">
+            Sua planilha está vazia. Clique em <strong class="text-brand">Carregar casa completa (9 etapas)</strong> acima ou adicione etapas nas abas 1 a 9.
+          </p>
+        </div>
+
+        <!-- Mão de obra + Extras + Total (tela) -->
         <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:sticky lg:top-6 lg:col-span-4">
-          <h3 class="font-heading text-lg font-bold text-text">Custos Extras e Total</h3>
+          <h3 class="font-heading text-lg font-bold text-text">Custos Extras e Resumo</h3>
 
           <div class="space-y-3">
             <div>
-              <label for="orc-mo-valor" class="mb-1 block text-xs font-medium text-muted">
-                Mão de obra combinada (R$)
-              </label>
+              <label for="orc-mo-valor" class="mb-1 block text-xs font-medium text-muted">Mão de obra combinada (R$)</label>
               <input id="orc-mo-valor" type="number" min="0" step="100" placeholder="Informe o valor do pedreiro" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
             </div>
             <div>
-              <label for="orc-imprevisto" class="mb-1 block text-xs font-medium text-muted">
-                Reserva para imprevistos (%)
-              </label>
+              <label for="orc-frete-valor" class="mb-1 block text-xs font-medium text-muted">Frete / Caçamba / Extras (R$)</label>
+              <input id="orc-frete-valor" type="number" min="0" step="50" placeholder="Opcional" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="orc-imprevisto" class="mb-1 block text-xs font-medium text-muted">Reserva para imprevistos (%)</label>
               <input id="orc-imprevisto" type="number" min="0" max="50" step="1" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
           </div>
 
           <div class="space-y-2.5 border-t border-border pt-4">
             <div class="flex justify-between text-sm">
-              <span class="text-muted">Materiais cotados:</span>
+              <span class="text-muted">Materiais somados:</span>
               <strong id="orc-sub-mat" class="text-text">R$ 0,00</strong>
             </div>
             <div class="flex justify-between text-sm">
               <span class="text-muted">Mão de obra:</span>
               <strong id="orc-sub-mo" class="text-text">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-muted">Frete / Caçamba:</span>
+              <strong id="orc-sub-frete" class="text-text">R$ 0,00</strong>
             </div>
             <div class="flex justify-between text-sm">
               <span class="text-muted">Imprevistos:</span>
@@ -469,6 +543,79 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </aside>
       </div>
+
+      <!-- Lista Completa Pronta em Texto (tela) -->
+      <div class="no-print space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-heading text-base font-bold text-text">Lista Completa da Obra (pronta para WhatsApp)</h3>
+            <p class="text-xs text-muted">Resumo com todos os materiais, quantidades, preços unitários e totais preenchidos.</p>
+          </div>
+          <button type="button" id="btn-copiar-lista-texto" class="rounded-lg bg-brand px-3.5 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
+            Copiar lista completa
+          </button>
+        </div>
+        <pre id="orc-lista-texto" class="overflow-x-auto rounded-xl border border-border bg-bg p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"></pre>
+      </div>
+
+      <!-- Folha A4 Profissional para Impressão / PDF (com logo da página e espaços para preços) -->
+      <article id="planilha-pdf-sheet" class="hidden rounded-2xl bg-white p-6 text-neutral-900">
+        <header class="flex items-center justify-between gap-4 border-b-2 border-neutral-900 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-neutral-900 bg-neutral-100">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading text-lg font-bold text-neutral-950">Caixa de Ferramentas de Hortolândia</p>
+              <p class="text-[11px] text-neutral-600">caixa-ferramentas-hortolandia.somarsalis.workers.dev • Planilha de Orçamento da Obra</p>
+            </div>
+          </div>
+          <div class="text-right text-xs text-neutral-700">
+            <p class="font-bold text-neutral-950">ORÇAMENTO DE OBRA</p>
+            <p id="pdf-data"></p>
+          </div>
+        </header>
+
+        <div class="mt-4 grid grid-cols-3 gap-3 rounded-lg border border-neutral-300 bg-neutral-50 p-3 text-xs">
+          <div><strong class="text-neutral-700">Obra / Cliente:</strong> <span id="pdf-nome-obra">________________________</span></div>
+          <div><strong class="text-neutral-700">Responsável:</strong> <span id="pdf-responsavel">____________________</span></div>
+          <div><strong class="text-neutral-700">Loja / Obs.:</strong> <span id="pdf-obs">____________________</span></div>
+        </div>
+
+        <table class="mt-4 w-full border-collapse text-xs">
+          <thead>
+            <tr class="border-y-2 border-neutral-900 bg-neutral-100 text-left font-bold text-neutral-900 uppercase">
+              <th class="w-8 px-2 py-2">#</th>
+              <th class="px-2 py-2">Material / Descrição</th>
+              <th class="w-20 px-2 py-2 text-right">Qtd</th>
+              <th class="w-20 px-2 py-2">Unid.</th>
+              <th class="w-28 px-2 py-2 text-right">Preço Unit.</th>
+              <th class="w-28 px-2 py-2 text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="pdf-tabela-body" class="divide-y divide-neutral-300"></tbody>
+        </table>
+
+        <div class="mt-5 grid grid-cols-2 gap-6 border-t-2 border-neutral-900 pt-4 text-xs">
+          <div class="space-y-2">
+            <p class="font-bold text-neutral-900 uppercase">Anotações e Condições do Depósito</p>
+            <div class="h-16 rounded border border-neutral-300 p-2 text-[11px] text-neutral-500">
+              Prazo de entrega / Forma de pagamento / Validade da cotação:
+            </div>
+          </div>
+          <div class="space-y-1.5 text-right">
+            <p>Subtotal Materiais: <strong id="pdf-sub-mat">R$ ____________</strong></p>
+            <p>Mão de Obra: <strong id="pdf-sub-mo">R$ ____________</strong></p>
+            <p>Frete / Caçamba / Extras: <strong id="pdf-sub-frete">R$ ____________</strong></p>
+            <p id="pdf-linha-imp">Imprevistos: <strong id="pdf-sub-imp">R$ ____________</strong></p>
+            <p class="border-t border-neutral-400 pt-1.5 text-sm font-bold text-neutral-950">
+              TOTAL GERAL: <span id="pdf-total-geral">R$ ________________</span>
+            </p>
+          </div>
+        </div>
+      </article>
     </section>
 
     <div class="no-print">
@@ -478,6 +625,11 @@ import InboundBanner from '../components/InboundBanner.astro';
 </Layout>
 
 <style>
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
   @media print {
     :global(html),
     :global(body) {
@@ -489,14 +641,18 @@ import InboundBanner from '../components/InboundBanner.astro';
     .no-print {
       display: none !important;
     }
+    :global(main) {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
     :global(#painel-orcamento) {
       display: block !important;
     }
-    #painel-orcamento input {
-      border: none !important;
-      background: transparent !important;
-      color: #111827 !important;
+    #planilha-pdf-sheet {
+      display: block !important;
       padding: 0 !important;
+      border-radius: 0 !important;
     }
   }
 </style>
@@ -531,12 +687,19 @@ import InboundBanner from '../components/InboundBanner.astro';
 
   interface OrcamentoSalvo {
     etapas: Record<string, EtapaResultado>;
+    manuais: MaterialItem[];
+    qtds: Record<string, number>;
     precos: Record<string, number>;
     maoObra: number;
+    freteExtras: number;
     imprevistoPct: number;
+    nomeObra: string;
+    responsavel: string;
+    obsObra: string;
   }
 
-  const STORAGE_KEY = 'cfh_obra_orcamento_v1';
+  const STORAGE_KEY = 'cfh_obra_orcamento_v2';
+  const LEGACY_KEY = 'cfh_obra_orcamento_v1';
   let abaAtiva: AbaObra = 'fundacao';
   let resultadoAtual: EtapaResultado | null = null;
 
@@ -549,22 +712,39 @@ import InboundBanner from '../components/InboundBanner.astro';
     return Number.isFinite(val) ? val : fallback;
   };
 
+  function estadoVazioOrcamento(): OrcamentoSalvo {
+    return {
+      etapas: {},
+      manuais: [],
+      qtds: {},
+      precos: {},
+      maoObra: 0,
+      freteExtras: 0,
+      imprevistoPct: 10,
+      nomeObra: '',
+      responsavel: '',
+      obsObra: '',
+    };
+  }
+
   function carregarOrcamento(): OrcamentoSalvo {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<OrcamentoSalvo>;
         return {
+          ...estadoVazioOrcamento(),
+          ...parsed,
           etapas: parsed.etapas ?? {},
+          manuais: Array.isArray(parsed.manuais) ? parsed.manuais : [],
+          qtds: parsed.qtds ?? {},
           precos: parsed.precos ?? {},
-          maoObra: Number(parsed.maoObra) || 0,
-          imprevistoPct: parsed.imprevistoPct !== undefined ? Number(parsed.imprevistoPct) : 10,
         };
       }
     } catch {
       // ignora
     }
-    return { etapas: {}, precos: {}, maoObra: 0, imprevistoPct: 10 };
+    return estadoVazioOrcamento();
   }
 
   let orcamento: OrcamentoSalvo = carregarOrcamento();
@@ -579,9 +759,9 @@ import InboundBanner from '../components/InboundBanner.astro';
   }
 
   function atualizarBadgeEtapas() {
-    const total = Object.keys(orcamento.etapas).length;
+    const total = Object.keys(orcamento.etapas).length + (orcamento.manuais.length > 0 ? 1 : 0);
     document.getElementById('badge-etapas-salvas')!.textContent =
-      `${total} ${total === 1 ? 'etapa' : 'etapas'} no orçamento`;
+      `${Object.keys(orcamento.etapas).length} etapa(s) • ${consolidarMateriais().length} itens`;
   }
 
   function calcularEtapa(id: Exclude<AbaObra, 'orcamento'>): EtapaResultado {
@@ -874,37 +1054,129 @@ import InboundBanner from '../components/InboundBanner.astro';
     ].join('\n');
   }
 
-  function consolidarMateriais(): MaterialItem[] {
-    const mapa = new Map<string, MaterialItem>();
+  function consolidarMateriais(): Array<MaterialItem & { origem: 'etapa' | 'manual' }> {
+    const mapa = new Map<string, MaterialItem & { origem: 'etapa' | 'manual' }>();
     for (const etapa of Object.values(orcamento.etapas)) {
       for (const m of etapa.materiais) {
         const atual = mapa.get(m.chave);
         if (atual) {
           atual.qtd = Math.round((atual.qtd + m.qtd) * 100) / 100;
         } else {
-          mapa.set(m.chave, { ...m });
+          mapa.set(m.chave, { ...m, origem: 'etapa' });
         }
       }
     }
-    return Array.from(mapa.values());
+
+    const lista = Array.from(mapa.values()).map((item) => ({
+      ...item,
+      qtd: orcamento.qtds[item.chave] !== undefined ? orcamento.qtds[item.chave] : item.qtd,
+    }));
+
+    for (const man of orcamento.manuais) {
+      lista.push({
+        ...man,
+        qtd: orcamento.qtds[man.chave] !== undefined ? orcamento.qtds[man.chave] : man.qtd,
+        origem: 'manual',
+      });
+    }
+
+    return lista;
   }
 
-  function atualizarTotaisOrcamento() {
+  function atualizarTotaisListaEPdf() {
     const itens = consolidarMateriais();
     let totalMat = 0;
+    let algumPreco = false;
+
     for (const item of itens) {
       const unit = orcamento.precos[item.chave] || 0;
-      totalMat += item.qtd * unit;
+      if (unit > 0) {
+        algumPreco = true;
+        totalMat += item.qtd * unit;
+      }
     }
+
     const mo = Math.max(0, orcamento.maoObra || 0);
+    const frete = Math.max(0, orcamento.freteExtras || 0);
     const impPct = Math.max(0, orcamento.imprevistoPct || 0);
-    const imprevisto = (totalMat + mo) * (impPct / 100);
-    const totalGeral = totalMat + mo + imprevisto;
+    const base = totalMat + mo + frete;
+    const imprevisto = base * (impPct / 100);
+    const totalGeral = base + imprevisto;
 
     document.getElementById('orc-sub-mat')!.textContent = brl(totalMat);
     document.getElementById('orc-sub-mo')!.textContent = brl(mo);
+    document.getElementById('orc-sub-frete')!.textContent = brl(frete);
     document.getElementById('orc-sub-imp')!.textContent = brl(imprevisto);
     document.getElementById('orc-total-geral')!.textContent = brl(totalGeral);
+
+    // Atualiza folha PDF
+    document.getElementById('pdf-data')!.textContent = new Date().toLocaleDateString('pt-BR');
+    document.getElementById('pdf-nome-obra')!.textContent =
+      orcamento.nomeObra.trim() || '________________________';
+    document.getElementById('pdf-responsavel')!.textContent =
+      orcamento.responsavel.trim() || '____________________';
+    document.getElementById('pdf-obs')!.textContent =
+      orcamento.obsObra.trim() || '____________________';
+
+    document.getElementById('pdf-sub-mat')!.textContent = algumPreco ? brl(totalMat) : 'R$ ____________';
+    document.getElementById('pdf-sub-mo')!.textContent = mo > 0 ? brl(mo) : 'R$ ____________';
+    document.getElementById('pdf-sub-frete')!.textContent = frete > 0 ? brl(frete) : 'R$ ____________';
+    document.getElementById('pdf-sub-imp')!.textContent = totalGeral > 0 ? `${brl(imprevisto)} (${impPct}%)` : `R$ ____________ (${impPct}%)`;
+    document.getElementById('pdf-total-geral')!.textContent =
+      totalGeral > 0 ? brl(totalGeral) : 'R$ ________________';
+
+    // Atualiza linhas da tabela PDF
+    const pdfBody = document.getElementById('pdf-tabela-body')!;
+    pdfBody.textContent = '';
+    itens.forEach((item, idx) => {
+      const tr = document.createElement('tr');
+      const unit = orcamento.precos[item.chave] || 0;
+
+      const tdIdx = document.createElement('td');
+      tdIdx.className = 'px-2 py-2 text-neutral-500';
+      tdIdx.textContent = String(idx + 1);
+
+      const tdNome = document.createElement('td');
+      tdNome.className = 'px-2 py-2 font-medium text-neutral-900';
+      tdNome.textContent = item.nome;
+
+      const tdQtd = document.createElement('td');
+      tdQtd.className = 'px-2 py-2 text-right font-semibold';
+      tdQtd.textContent = String(item.qtd).replace('.', ',');
+
+      const tdUn = document.createElement('td');
+      tdUn.className = 'px-2 py-2 text-neutral-700';
+      tdUn.textContent = item.unidade;
+
+      const tdUnit = document.createElement('td');
+      tdUnit.className = 'px-2 py-2 text-right';
+      tdUnit.textContent = unit > 0 ? brl(unit) : 'R$ _________';
+
+      const tdTot = document.createElement('td');
+      tdTot.className = 'px-2 py-2 text-right font-semibold';
+      tdTot.textContent = unit > 0 ? brl(item.qtd * unit) : 'R$ _________';
+
+      tr.append(tdIdx, tdNome, tdQtd, tdUn, tdUnit, tdTot);
+      pdfBody.appendChild(tr);
+    });
+
+    // Atualiza lista pronta completa em texto
+    const linhasTexto = [
+      `LISTA COMPLETA DA OBRA${orcamento.nomeObra.trim() ? ` — ${orcamento.nomeObra.trim()}` : ''}:`,
+      ...itens.map((i, idx) => {
+        const unit = orcamento.precos[i.chave] || 0;
+        const qtdStr = `${String(i.qtd).replace('.', ',')} ${i.unidade}`;
+        const precoStr = unit > 0 ? ` | Unit: ${brl(unit)} | Total: ${brl(i.qtd * unit)}` : ' | Preço: ______';
+        return `${idx + 1}. ${i.nome}: ${qtdStr}${precoStr}`;
+      }),
+      '',
+      `• Subtotal Materiais: ${algumPreco ? brl(totalMat) : 'a cotar'}`,
+      `• Mão de obra: ${mo > 0 ? brl(mo) : 'a combinar'}`,
+      ...(frete > 0 ? [`• Frete / Caçamba: ${brl(frete)}`] : []),
+      `• Total Geral (c/ ${impPct}% imprevistos): ${totalGeral > 0 ? brl(totalGeral) : 'a calcular'}`,
+    ];
+    document.getElementById('orc-lista-texto')!.textContent =
+      itens.length > 0 ? linhasTexto.join('\n') : 'Adicione etapas (ou clique em "Carregar casa completa") para gerar sua lista completa.';
   }
 
   function renderOrcamentoGeral() {
@@ -932,77 +1204,98 @@ import InboundBanner from '../components/InboundBanner.astro';
       tagsEl.appendChild(chip);
     }
 
-    const listaEl = document.getElementById('orc-lista-materiais')!;
-    listaEl.textContent = '';
+    const tbody = document.getElementById('tabela-planilha-body')!;
+    tbody.textContent = '';
     const itens = consolidarMateriais();
+    document.getElementById('planilha-vazia-msg')!.classList.toggle('hidden', itens.length > 0);
 
-    if (itens.length === 0) {
-      const vazio = document.createElement('p');
-      vazio.className = 'rounded-xl border border-dashed border-border bg-bg p-6 text-center text-sm text-muted';
-      vazio.textContent = 'Nenhuma etapa adicionada ainda. Escolha uma etapa acima (1 a 9) e clique em "+ Somar no Orçamento Geral".';
-      listaEl.appendChild(vazio);
-    } else {
-      for (const item of itens) {
-        const row = document.createElement('div');
-        row.className = 'grid grid-cols-1 items-center gap-3 rounded-xl border border-border bg-bg p-3.5 sm:grid-cols-12';
+    itens.forEach((item, index) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-surface-hover/50';
 
-        const info = document.createElement('div');
-        info.className = 'sm:col-span-5';
-        const nome = document.createElement('p');
-        nome.className = 'text-sm font-semibold text-text';
-        nome.textContent = item.nome;
-        const qtd = document.createElement('p');
-        qtd.className = 'text-xs text-brand';
-        qtd.textContent = `Quantidade: ${String(item.qtd).replace('.', ',')} ${item.unidade}`;
-        info.appendChild(nome);
-        info.appendChild(qtd);
-        row.appendChild(info);
+      const tdIdx = document.createElement('td');
+      tdIdx.className = 'px-3 py-2.5 text-xs text-muted';
+      tdIdx.textContent = String(index + 1);
 
-        const precoWrap = document.createElement('div');
-        precoWrap.className = 'sm:col-span-4';
-        const lbl = document.createElement('label');
-        lbl.className = 'mb-1 block text-[11px] text-muted';
-        lbl.textContent = `Preço unit. (R$ / ${item.unidade})`;
-        const input = document.createElement('input');
-        input.type = 'number';
-        input.min = '0';
-        input.step = '0.5';
-        input.placeholder = 'Informe R$';
-        input.value = orcamento.precos[item.chave] ? String(orcamento.precos[item.chave]) : '';
-        input.className = 'w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none';
-        precoWrap.appendChild(lbl);
-        precoWrap.appendChild(input);
-        row.appendChild(precoWrap);
+      const tdNome = document.createElement('td');
+      tdNome.className = 'px-3 py-2.5 font-medium text-text';
+      tdNome.textContent = item.nome;
 
-        const subEl = document.createElement('div');
-        subEl.className = 'sm:col-span-3 sm:text-right';
-        const subLbl = document.createElement('p');
-        subLbl.className = 'text-[11px] text-muted';
-        subLbl.textContent = 'Subtotal';
-        const subVal = document.createElement('p');
-        subVal.className = 'font-heading text-sm font-bold text-text';
-        const inicialUnit = orcamento.precos[item.chave] || 0;
-        subVal.textContent = inicialUnit > 0 ? brl(item.qtd * inicialUnit) : '—';
-        subEl.appendChild(subLbl);
-        subEl.appendChild(subVal);
-        row.appendChild(subEl);
+      const tdQtd = document.createElement('td');
+      tdQtd.className = 'px-3 py-2';
+      const inpQtd = document.createElement('input');
+      inpQtd.type = 'number';
+      inpQtd.min = '0';
+      inpQtd.step = '0.5';
+      inpQtd.value = String(item.qtd);
+      inpQtd.ariaLabel = `Quantidade de ${item.nome}`;
+      inpQtd.className = 'w-20 rounded-lg border border-border bg-bg px-2 py-1 text-sm text-text focus:border-brand focus:outline-none';
+      tdQtd.appendChild(inpQtd);
 
-        input.addEventListener('input', () => {
-          const val = Math.max(0, Number(input.value) || 0);
-          orcamento.precos[item.chave] = val;
-          subVal.textContent = val > 0 ? brl(item.qtd * val) : '—';
+      const tdUn = document.createElement('td');
+      tdUn.className = 'px-2 py-2.5 text-xs text-muted';
+      tdUn.textContent = item.unidade;
+
+      const tdUnit = document.createElement('td');
+      tdUnit.className = 'px-3 py-2';
+      const inpPreco = document.createElement('input');
+      inpPreco.type = 'number';
+      inpPreco.min = '0';
+      inpPreco.step = '0.5';
+      inpPreco.placeholder = '0,00';
+      inpPreco.value = orcamento.precos[item.chave] ? String(orcamento.precos[item.chave]) : '';
+      inpPreco.ariaLabel = `Preço unitário de ${item.nome}`;
+      inpPreco.className = 'w-28 rounded-lg border border-border bg-bg px-2.5 py-1 text-sm text-text placeholder:text-muted/50 focus:border-brand focus:outline-none';
+      tdUnit.appendChild(inpPreco);
+
+      const tdTot = document.createElement('td');
+      tdTot.className = 'px-3 py-2.5 text-right font-heading text-sm font-bold text-text';
+      const unitInicial = orcamento.precos[item.chave] || 0;
+      tdTot.textContent = unitInicial > 0 ? brl(item.qtd * unitInicial) : '—';
+
+      const tdDel = document.createElement('td');
+      tdDel.className = 'px-2 py-2.5 text-center';
+      if (item.origem === 'manual') {
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'text-sm font-bold text-muted hover:text-red-400';
+        btnDel.textContent = '×';
+        btnDel.setAttribute('aria-label', `Excluir ${item.nome}`);
+        btnDel.addEventListener('click', () => {
+          orcamento.manuais = orcamento.manuais.filter((m) => m.chave !== item.chave);
           salvarOrcamento();
-          atualizarTotaisOrcamento();
+          renderOrcamentoGeral();
         });
-
-        listaEl.appendChild(row);
+        tdDel.appendChild(btnDel);
       }
-    }
 
+      const atualizarLinha = () => {
+        const q = Math.max(0, Number(inpQtd.value) || 0);
+        const p = Math.max(0, Number(inpPreco.value) || 0);
+        orcamento.qtds[item.chave] = q;
+        orcamento.precos[item.chave] = p;
+        tdTot.textContent = p > 0 ? brl(q * p) : '—';
+        salvarOrcamento();
+        atualizarTotaisListaEPdf();
+      };
+
+      inpQtd.addEventListener('input', atualizarLinha);
+      inpPreco.addEventListener('input', atualizarLinha);
+
+      tr.append(tdIdx, tdNome, tdQtd, tdUn, tdUnit, tdTot, tdDel);
+      tbody.appendChild(tr);
+    });
+
+    (document.getElementById('orc-nome-obra') as HTMLInputElement).value = orcamento.nomeObra;
+    (document.getElementById('orc-responsavel') as HTMLInputElement).value = orcamento.responsavel;
+    (document.getElementById('orc-obs-obra') as HTMLInputElement).value = orcamento.obsObra;
     (document.getElementById('orc-mo-valor') as HTMLInputElement).value =
       orcamento.maoObra > 0 ? String(orcamento.maoObra) : '';
+    (document.getElementById('orc-frete-valor') as HTMLInputElement).value =
+      orcamento.freteExtras > 0 ? String(orcamento.freteExtras) : '';
     (document.getElementById('orc-imprevisto') as HTMLInputElement).value = String(orcamento.imprevistoPct);
-    atualizarTotaisOrcamento();
+
+    atualizarTotaisListaEPdf();
   }
 
   // Troca de abas
@@ -1053,8 +1346,59 @@ import InboundBanner from '../components/InboundBanner.astro';
     orcamento.etapas[resultadoAtual.id] = resultadoAtual;
     salvarOrcamento();
     const fb = document.getElementById('feedback-add-orcamento')!;
-    fb.textContent = `“${resultadoAtual.titulo}” somada ao Orçamento Geral! Clique na aba verde para cotar os preços.`;
+    fb.textContent = `“${resultadoAtual.titulo}” somada à planilha! Clique na aba verde para preencher preços ou salvar em PDF.`;
     fb.classList.remove('hidden');
+  });
+
+  document.getElementById('btn-carregar-casa')?.addEventListener('click', () => {
+    const todas: Array<Exclude<AbaObra, 'orcamento'>> = [
+      'fundacao',
+      'alvenaria',
+      'reboco',
+      'laje',
+      'telhado',
+      'piso',
+      'forro',
+      'pintura',
+      'instalacoes',
+    ];
+    for (const id of todas) {
+      orcamento.etapas[id] = calcularEtapa(id);
+    }
+    salvarOrcamento();
+    renderOrcamentoGeral();
+    document.getElementById('feedback-orcamento-geral')!.textContent =
+      'Todas as 9 etapas carregadas na planilha! Ajuste as quantidades e preencha os preços da sua loja.';
+  });
+
+  document.getElementById('btn-toggle-manual')?.addEventListener('click', () => {
+    const box = document.getElementById('box-item-manual')!;
+    const aberto = !box.classList.contains('hidden');
+    box.classList.toggle('hidden', aberto);
+    box.classList.toggle('grid', !aberto);
+  });
+
+  document.getElementById('btn-salvar-manual')?.addEventListener('click', () => {
+    const nomeEl = document.getElementById('man-nome') as HTMLInputElement;
+    const qtdEl = document.getElementById('man-qtd') as HTMLInputElement;
+    const unEl = document.getElementById('man-un') as HTMLInputElement;
+    const precoEl = document.getElementById('man-preco') as HTMLInputElement;
+
+    const nome = nomeEl.value.trim();
+    if (!nome) return;
+    const qtd = Math.max(0.1, Number(qtdEl.value) || 1);
+    const unidade = unEl.value.trim() || 'un';
+    const preco = Math.max(0, Number(precoEl.value) || 0);
+    const chave = `manual_${Date.now()}`;
+
+    orcamento.manuais.push({ chave, nome, qtd, unidade });
+    if (preco > 0) orcamento.precos[chave] = preco;
+
+    nomeEl.value = '';
+    qtdEl.value = '1';
+    precoEl.value = '';
+    salvarOrcamento();
+    renderOrcamentoGeral();
   });
 
   document.getElementById('btn-copiar-obra')?.addEventListener('click', async () => {
@@ -1067,45 +1411,55 @@ import InboundBanner from '../components/InboundBanner.astro';
     }
   });
 
+  const camposOrcInfo: Array<[string, 'nomeObra' | 'responsavel' | 'obsObra']> = [
+    ['orc-nome-obra', 'nomeObra'],
+    ['orc-responsavel', 'responsavel'],
+    ['orc-obs-obra', 'obsObra'],
+  ];
+  for (const [elId, prop] of camposOrcInfo) {
+    document.getElementById(elId)?.addEventListener('input', (e) => {
+      orcamento[prop] = (e.target as HTMLInputElement).value;
+      salvarOrcamento();
+      atualizarTotaisListaEPdf();
+    });
+  }
+
   document.getElementById('orc-mo-valor')?.addEventListener('input', (e) => {
     orcamento.maoObra = Math.max(0, Number((e.target as HTMLInputElement).value) || 0);
     salvarOrcamento();
-    atualizarTotaisOrcamento();
+    atualizarTotaisListaEPdf();
+  });
+
+  document.getElementById('orc-frete-valor')?.addEventListener('input', (e) => {
+    orcamento.freteExtras = Math.max(0, Number((e.target as HTMLInputElement).value) || 0);
+    salvarOrcamento();
+    atualizarTotaisListaEPdf();
   });
 
   document.getElementById('orc-imprevisto')?.addEventListener('input', (e) => {
     orcamento.imprevistoPct = Math.max(0, Number((e.target as HTMLInputElement).value) || 0);
     salvarOrcamento();
-    atualizarTotaisOrcamento();
+    atualizarTotaisListaEPdf();
   });
 
   document.getElementById('btn-limpar-orcamento')?.addEventListener('click', () => {
-    orcamento = { etapas: {}, precos: {}, maoObra: 0, imprevistoPct: 10 };
+    orcamento = estadoVazioOrcamento();
     salvarOrcamento();
     renderOrcamentoGeral();
   });
 
-  document.getElementById('btn-copiar-orcamento')?.addEventListener('click', async () => {
-    const itens = consolidarMateriais();
-    const linhas = [
-      'Orçamento da Obra (Caixa de Ferramentas de Hortolândia):',
-      ...itens.map((i) => {
-        const unit = orcamento.precos[i.chave] || 0;
-        const sub = unit > 0 ? ` = ${brl(i.qtd * unit)}` : '';
-        return `• ${i.nome}: ${String(i.qtd).replace('.', ',')} ${i.unidade}${sub}`;
-      }),
-      `• Mão de obra: ${brl(orcamento.maoObra)}`,
-      `• Total Geral (c/ ${orcamento.imprevistoPct}% imprevistos): ${document.getElementById('orc-total-geral')!.textContent}`,
-    ];
+  async function copiarListaCompleta() {
     const fb = document.getElementById('feedback-orcamento-geral')!;
     try {
-      await navigator.clipboard.writeText(linhas.join('\n'));
-      fb.textContent = 'Orçamento completo copiado para o WhatsApp!';
+      await navigator.clipboard.writeText(document.getElementById('orc-lista-texto')!.textContent ?? '');
+      fb.textContent = 'Lista completa da obra copiada para o WhatsApp!';
     } catch {
-      fb.textContent = 'Não foi possível copiar automaticamente.';
+      fb.textContent = 'Selecione o texto da lista abaixo e copie manualmente.';
     }
-  });
+  }
 
+  document.getElementById('btn-copiar-orcamento')?.addEventListener('click', copiarListaCompleta);
+  document.getElementById('btn-copiar-lista-texto')?.addEventListener('click', copiarListaCompleta);
   document.getElementById('btn-print-orcamento')?.addEventListener('click', () => window.print());
 
   atualizarBadgeEtapas();
