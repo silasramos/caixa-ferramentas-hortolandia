@@ -1,0 +1,555 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqEnergia = [
+  {
+    pergunta: 'Como saber a potência em Watts (W) de cada aparelho?',
+    resposta:
+      'A potência aparece na etiqueta atrás do equipamento ou no manual (ex.: chuveiro 5.500 W, micro-ondas 1.200 W, TV LED 100 W). Para aparelhos com motor intermitente, como geladeira e freezer, considere cerca de 8 a 10 horas equivalentes de compressor ativo por dia.',
+  },
+  {
+    pergunta: 'Qual tarifa de kWh devo usar em Campinas, Hortolândia e Sumaré?',
+    resposta:
+      'Olhe na sua última conta de luz (ex.: CPFL Paulista) o valor aproximado do kWh já com impostos (costuma ficar entre R$ 0,75 e R$ 1,05 dependendo da bandeira e impostos). Você pode editar esse valor livremente acima.',
+  },
+  {
+    pergunta: 'Por que o valor total pode ser um pouco menor que o da conta impressa?',
+    resposta:
+      'A conta oficial inclui taxa de iluminação pública (CIP), eventual bandeira tarifária extra e taxa mínima de disponibilidade. Esta calculadora serve como referência do gasto direto de cada aparelho.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Consumo e Conta de Luz por Aparelho (kWh)"
+  description="Monte a lista de aparelhos da sua casa (chuveiro, ar-condicionado, freezer, geladeira, TV), informe potência (W), horas e tarifa R$/kWh para ver o gasto mensal por item."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-energia">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Lista dinâmica
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Consumo e Conta de Luz por Aparelho
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Adicione os aparelhos da casa ou comércio, ajuste potência (W), tempo de uso e tarifa do kWh para descobrir quanto cada equipamento pesa na conta do mês.
+        </p>
+      </section>
+
+      <!-- Tarifa e atalhos rápidos -->
+      <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-4 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="w-full sm:max-w-xs">
+            <label for="tarifa-kwh" class="mb-1.5 block text-sm font-medium text-text">
+              Tarifa de energia (R$ por kWh)
+            </label>
+            <input
+              id="tarifa-kwh"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.01"
+              value="0.88"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-restaurar-energia"
+              class="rounded-lg border border-border bg-bg px-3 py-2 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Carregar exemplo da casa
+            </button>
+            <button
+              type="button"
+              id="btn-limpar-energia"
+              class="rounded-lg border border-border bg-bg px-3 py-2 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Limpar lista
+            </button>
+          </div>
+        </div>
+
+        <!-- Botões rápidos de aparelhos comuns -->
+        <div class="space-y-2">
+          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
+            Adicionar aparelho comum com 1 clique
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-add-preset="Chuveiro elétrico|5500|0.5|30" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Chuveiro (5500W)
+            </button>
+            <button type="button" data-add-preset="Ar-condicionado 9000 BTU|900|6|25" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Ar-condicionado (900W)
+            </button>
+            <button type="button" data-add-preset="Freezer horizontal|180|10|30" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Freezer (180W)
+            </button>
+            <button type="button" data-add-preset="Geladeira duplex|150|10|30" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Geladeira (150W)
+            </button>
+            <button type="button" data-add-preset="TV LED|110|4|30" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + TV (110W)
+            </button>
+            <button type="button" data-add-preset="Micro-ondas|1200|0.3|30" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Micro-ondas (1200W)
+            </button>
+            <button type="button" data-add-preset="Máquina de lavar|500|1|12" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Máquina de lavar (500W)
+            </button>
+            <button type="button" data-add-preset="Computador + Monitor|300|6|25" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Computador (300W)
+            </button>
+          </div>
+        </div>
+
+        <!-- Adicionar personalizado -->
+        <form
+          id="form-add-aparelho"
+          class="grid grid-cols-1 gap-3 rounded-xl border border-border bg-bg p-4 sm:grid-cols-5"
+          onsubmit="return false;"
+        >
+          <div class="sm:col-span-2">
+            <label for="novo-nome" class="mb-1 block text-xs font-medium text-muted">Aparelho</label>
+            <input
+              id="novo-nome"
+              type="text"
+              placeholder="Ex.: Air Fryer / Ventilador"
+              class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="novo-watts" class="mb-1 block text-xs font-medium text-muted">Potência (W)</label>
+            <input
+              id="novo-watts"
+              type="number"
+              min="1"
+              step="10"
+              value="1500"
+              class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="novo-horas" class="mb-1 block text-xs font-medium text-muted">Horas/dia</label>
+            <input
+              id="novo-horas"
+              type="number"
+              min="0.1"
+              max="24"
+              step="0.1"
+              value="0.5"
+              class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div class="flex items-end gap-2">
+            <div class="flex-1">
+              <label for="novo-dias" class="mb-1 block text-xs font-medium text-muted">Dias/mês</label>
+              <input
+                id="novo-dias"
+                type="number"
+                min="1"
+                max="31"
+                step="1"
+                value="30"
+                class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              class="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg bg-brand px-3.5 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              + Incluir
+            </button>
+          </div>
+        </form>
+
+        <!-- Lista dinâmica de aparelhos -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-base font-bold text-text">Aparelhos na conta</h2>
+            <span id="qtd-aparelhos" class="text-xs text-muted">0 aparelhos</span>
+          </div>
+
+          <div id="lista-aparelhos" class="space-y-3"></div>
+
+          <p id="lista-vazia-energia" class="hidden rounded-xl border border-dashed border-border bg-bg p-5 text-center text-xs text-muted">
+            Nenhum aparelho na lista. Use os botões rápidos acima ou adicione um aparelho personalizado.
+          </p>
+        </div>
+
+        <!-- Totais -->
+        <div class="space-y-4 rounded-2xl border border-brand/35 bg-bg p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+              Total mensal estimado
+            </span>
+            <button
+              type="button"
+              id="btn-copiar-energia"
+              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Custo total mensal</p>
+              <p id="res-energia-reais" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+              <p id="res-energia-dia" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Consumo total</p>
+              <p id="res-energia-kwh" class="mt-1 font-heading text-2xl font-bold text-brand">—</p>
+              <p class="mt-0.5 text-[11px] text-muted">Quilowatt-hora no mês</p>
+            </div>
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Maior gasto da lista</p>
+              <p id="res-energia-vilao" class="mt-1 truncate font-heading text-base font-bold text-text">—</p>
+              <p id="res-energia-vilao-valor" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+          </div>
+
+          <p class="text-xs leading-relaxed text-muted">
+            <strong class="text-text">Aviso de estimativa:</strong> cálculo baseado na fórmula <code class="text-text">(W × horas × dias) ÷ 1000 × tarifa</code>. Não inclui taxa de iluminação pública (CIP) nem variações de bandeira tarifária.
+          </p>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Consumo e Conta de Luz por Aparelho"
+        caminho="/energia"
+        chamada="Achou útil? Compartilhe com quem quer descobrir o que mais pesa na conta de luz."
+      />
+
+      <ToolFaq itens={faqEnergia} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  interface Aparelho {
+    id: string;
+    nome: string;
+    watts: number;
+    horas: number;
+    dias: number;
+  }
+
+  const STORAGE_KEY = 'cfh_energia_v1';
+
+  const listaPadrao = (): Aparelho[] => [
+    { id: 'a1', nome: 'Chuveiro elétrico', watts: 5500, horas: 0.5, dias: 30 },
+    { id: 'a2', nome: 'Geladeira duplex', watts: 150, horas: 10, dias: 30 },
+    { id: 'a3', nome: 'Ar-condicionado 9000 BTU', watts: 900, horas: 4, dias: 20 },
+    { id: 'a4', nome: 'TV LED', watts: 110, horas: 4, dias: 30 },
+  ];
+
+  interface EnergiaState {
+    tarifa: number;
+    aparelhos: Aparelho[];
+  }
+
+  function carregarEstado(): EnergiaState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { tarifa: 0.88, aparelhos: listaPadrao() };
+      const parsed = JSON.parse(raw) as Partial<EnergiaState>;
+      return {
+        tarifa: typeof parsed.tarifa === 'number' && parsed.tarifa >= 0 ? parsed.tarifa : 0.88,
+        aparelhos: Array.isArray(parsed.aparelhos) ? parsed.aparelhos : listaPadrao(),
+      };
+    } catch {
+      return { tarifa: 0.88, aparelhos: listaPadrao() };
+    }
+  }
+
+  let estado: EnergiaState = carregarEstado();
+  const tarifaEl = document.getElementById('tarifa-kwh') as HTMLInputElement;
+  const listaEl = document.getElementById('lista-aparelhos')!;
+  const vaziaEl = document.getElementById('lista-vazia-energia')!;
+
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    } catch {
+      // ignora em navegação privada
+    }
+  }
+
+  function consumoKwh(a: Aparelho): number {
+    return (Math.max(0, a.watts) * Math.max(0, a.horas) * Math.max(0, a.dias)) / 1000;
+  }
+
+  function atualizarTotais() {
+    let totalKwh = 0;
+    let totalReais = 0;
+    let maior: { nome: string; reais: number; kwh: number } | null = null;
+
+    for (const a of estado.aparelhos) {
+      const kwh = consumoKwh(a);
+      const reais = kwh * estado.tarifa;
+      totalKwh += kwh;
+      totalReais += reais;
+      if (!maior || reais > maior.reais) {
+        maior = { nome: a.nome || 'Aparelho', reais, kwh };
+      }
+
+      const kwhEl = document.getElementById(`item-kwh-${a.id}`);
+      const reaisEl = document.getElementById(`item-reais-${a.id}`);
+      if (kwhEl) kwhEl.textContent = `${kwh.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kWh/mês`;
+      if (reaisEl) reaisEl.textContent = brl(reais);
+    }
+
+    document.getElementById('qtd-aparelhos')!.textContent =
+      `${estado.aparelhos.length} ${estado.aparelhos.length === 1 ? 'aparelho' : 'aparelhos'}`;
+    document.getElementById('res-energia-reais')!.textContent = brl(totalReais);
+    document.getElementById('res-energia-dia')!.textContent = `Média de ${brl(totalReais / 30)} por dia`;
+    document.getElementById('res-energia-kwh')!.textContent =
+      `${totalKwh.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kWh`;
+
+    if (maior && totalReais > 0) {
+      const pct = Math.round((maior.reais / totalReais) * 100);
+      document.getElementById('res-energia-vilao')!.textContent = maior.nome;
+      document.getElementById('res-energia-vilao-valor')!.textContent =
+        `${brl(maior.reais)} (${pct}% do total)`;
+    } else {
+      document.getElementById('res-energia-vilao')!.textContent = '—';
+      document.getElementById('res-energia-vilao-valor')!.textContent = 'Adicione um aparelho';
+    }
+  }
+
+  function renderLista() {
+    listaEl.textContent = '';
+    vaziaEl.classList.toggle('hidden', estado.aparelhos.length > 0);
+
+    estado.aparelhos.forEach((ap) => {
+      const card = document.createElement('div');
+      card.className = 'space-y-3 rounded-xl border border-border bg-bg p-3.5 sm:p-4';
+
+      const topo = document.createElement('div');
+      topo.className = 'flex flex-wrap items-center justify-between gap-2';
+
+      const nomeInput = document.createElement('input');
+      nomeInput.type = 'text';
+      nomeInput.value = ap.nome;
+      nomeInput.ariaLabel = 'Nome do aparelho';
+      nomeInput.className =
+        'min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-text focus:border-brand focus:outline-none';
+      nomeInput.addEventListener('input', () => {
+        ap.nome = nomeInput.value;
+        salvar();
+        atualizarTotais();
+      });
+
+      const resumoItem = document.createElement('div');
+      resumoItem.className = 'flex items-center gap-3';
+
+      const valoresWrap = document.createElement('div');
+      valoresWrap.className = 'text-right';
+
+      const reaisSpan = document.createElement('p');
+      reaisSpan.id = `item-reais-${ap.id}`;
+      reaisSpan.className = 'font-heading text-base font-bold text-accent';
+
+      const kwhSpan = document.createElement('p');
+      kwhSpan.id = `item-kwh-${ap.id}`;
+      kwhSpan.className = 'text-[11px] text-muted';
+
+      valoresWrap.appendChild(reaisSpan);
+      valoresWrap.appendChild(kwhSpan);
+
+      const btnRem = document.createElement('button');
+      btnRem.type = 'button';
+      btnRem.className =
+        'rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition hover:text-red-400';
+      btnRem.textContent = 'Remover';
+      btnRem.addEventListener('click', () => {
+        estado.aparelhos = estado.aparelhos.filter((x) => x.id !== ap.id);
+        salvar();
+        renderLista();
+      });
+
+      resumoItem.appendChild(valoresWrap);
+      resumoItem.appendChild(btnRem);
+
+      topo.appendChild(nomeInput);
+      topo.appendChild(resumoItem);
+      card.appendChild(topo);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-3 gap-2.5';
+
+      const criarCampoNum = (
+        labelTxt: string,
+        val: number,
+        step: string,
+        min: string,
+        max: string | null,
+        onChange: (n: number) => void,
+      ) => {
+        const wrap = document.createElement('div');
+        const lbl = document.createElement('label');
+        lbl.className = 'mb-1 block text-[11px] font-medium text-muted';
+        lbl.textContent = labelTxt;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = step;
+        inp.min = min;
+        if (max) inp.max = max;
+        inp.value = String(val);
+        inp.className =
+          'w-full min-w-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-sm text-text focus:border-brand focus:outline-none';
+        inp.addEventListener('input', () => {
+          onChange(Math.max(0, Number(inp.value) || 0));
+          salvar();
+          atualizarTotais();
+        });
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        return wrap;
+      };
+
+      grid.appendChild(
+        criarCampoNum('Potência (W)', ap.watts, '10', '0', null, (n) => {
+          ap.watts = n;
+        }),
+      );
+      grid.appendChild(
+        criarCampoNum('Horas/dia', ap.horas, '0.1', '0', '24', (n) => {
+          ap.horas = Math.min(24, n);
+        }),
+      );
+      grid.appendChild(
+        criarCampoNum('Dias/mês', ap.dias, '1', '0', '31', (n) => {
+          ap.dias = Math.min(31, n);
+        }),
+      );
+
+      card.appendChild(grid);
+      listaEl.appendChild(card);
+    });
+
+    atualizarTotais();
+  }
+
+  tarifaEl.value = String(estado.tarifa);
+  tarifaEl.addEventListener('input', () => {
+    estado.tarifa = Math.max(0, Number(tarifaEl.value) || 0);
+    salvar();
+    atualizarTotais();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-add-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [nome, w, h, d] = (btn.dataset.addPreset || '').split('|');
+      estado.aparelhos.push({
+        id: `ap-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        nome,
+        watts: Number(w) || 100,
+        horas: Number(h) || 1,
+        dias: Number(d) || 30,
+      });
+      salvar();
+      renderLista();
+    });
+  });
+
+  document.getElementById('form-add-aparelho')?.addEventListener('submit', () => {
+    const nomeInp = document.getElementById('novo-nome') as HTMLInputElement;
+    const wattsInp = document.getElementById('novo-watts') as HTMLInputElement;
+    const horasInp = document.getElementById('novo-horas') as HTMLInputElement;
+    const diasInp = document.getElementById('novo-dias') as HTMLInputElement;
+
+    const nome = nomeInp.value.trim() || 'Novo aparelho';
+    const watts = Math.max(1, Number(wattsInp.value) || 100);
+    const horas = Math.max(0.1, Math.min(24, Number(horasInp.value) || 1));
+    const dias = Math.max(1, Math.min(31, Math.floor(Number(diasInp.value) || 30)));
+
+    estado.aparelhos.push({
+      id: `ap-${Date.now()}`,
+      nome,
+      watts,
+      horas,
+      dias,
+    });
+    nomeInp.value = '';
+    salvar();
+    renderLista();
+  });
+
+  document.getElementById('btn-restaurar-energia')?.addEventListener('click', () => {
+    estado.aparelhos = listaPadrao();
+    salvar();
+    renderLista();
+  });
+
+  document.getElementById('btn-limpar-energia')?.addEventListener('click', () => {
+    estado.aparelhos = [];
+    salvar();
+    renderLista();
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-energia') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    let totalKwh = 0;
+    let totalReais = 0;
+    const linhas = estado.aparelhos.map((a) => {
+      const kwh = consumoKwh(a);
+      const reais = kwh * estado.tarifa;
+      totalKwh += kwh;
+      totalReais += reais;
+      return `- ${a.nome || 'Aparelho'} (${a.watts}W × ${a.horas}h × ${a.dias}d): ${kwh.toFixed(1)} kWh = ${brl(reais)}`;
+    });
+
+    const texto = [
+      `CONTA DE LUZ ESTIMADA (Tarifa ${brl(estado.tarifa)}/kWh):`,
+      ...linhas,
+      '',
+      `Total mensal: ${totalKwh.toFixed(1)} kWh = ${brl(totalReais)}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  renderLista();
+</script>

@@ -1,0 +1,469 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqRescisao = [
+  {
+    pergunta: 'Esta calculadora já desconta INSS, Imposto de Renda ou vale-transporte?',
+    resposta:
+      'Não. O cálculo mostra uma estimativa bruta de referência das verbas principais. Descontos oficiais de INSS, IRRF, adiantamentos, faltas ou benefícios variam conforme o seu holerite e convenção coletiva.',
+  },
+  {
+    pergunta: 'Como funciona a multa de 40% do FGTS na simulação?',
+    resposta:
+      'Na dispensa sem justa causa, a empresa deposita 40% sobre o total de FGTS recolhido durante o contrato. Como o site não acessa seu extrato real da Caixa, estimamos 8% do salário bruto multiplicado pelos meses trabalhados apenas como referência.',
+  },
+  {
+    pergunta: 'Qual a diferença entre aviso prévio trabalhado e indenizado?',
+    resposta:
+      'No aviso trabalhado, você cumpre os dias finais trabalhando normalmente e recebe no salário do período. No aviso indenizado (dispensa sem justa causa), a empresa dispensa você de imediato e paga esses dias na rescisão (30 dias + 3 dias por ano completo, até 90 dias).',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Rescisão CLT Estimada (Saldo, 13º, Férias e FGTS)"
+  description="Simule sua rescisão CLT gratuitamente no navegador: saldo de salário, 13º proporcional, férias + 1/3, aviso prévio e multa de 40% do FGTS estimada. Sem cadastro."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-rescisao">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Rescisão CLT Estimada
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Simule rapidamente as verbas brutas de referência da rescisão trabalhista conforme o motivo da saída, salário e tempo de empresa.
+        </p>
+      </section>
+
+      <!-- Aviso obrigatório de referência -->
+      <div
+        role="note"
+        class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm"
+      >
+        <strong class="font-semibold text-amber-300">Aviso importante (apenas referência):</strong> os valores abaixo são uma <strong class="text-white">estimativa bruta simplificada</strong> e não substituem o cálculo oficial do TRCT. Não inclui descontos de INSS/IRRF, médias de horas extras, adicionais, faltas ou regras de sindicato.
+      </div>
+
+      <!-- Formulário + Resultados -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-rescisao"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Dados do contrato</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="resc-motivo" class="mb-1.5 block text-sm font-medium text-text">
+                Motivo da rescisão
+              </label>
+              <select
+                id="resc-motivo"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                <option value="sem_justa_causa">Demissão sem justa causa</option>
+                <option value="pedido_demissao">Pedido de demissão</option>
+                <option value="justa_causa">Demissão por justa causa</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="resc-salario" class="mb-1.5 block text-sm font-medium text-text">
+                Salário bruto mensal (R$)
+              </label>
+              <input
+                id="resc-salario"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="2500"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="resc-anos" class="mb-1.5 block text-sm font-medium text-text">
+                Tempo de casa (anos completos)
+              </label>
+              <input
+                id="resc-anos"
+                type="number"
+                min="0"
+                max="50"
+                step="1"
+                value="1"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="resc-meses" class="mb-1.5 block text-sm font-medium text-text">
+                Meses adicionais (0 a 11)
+              </label>
+              <input
+                id="resc-meses"
+                type="number"
+                min="0"
+                max="11"
+                step="1"
+                value="6"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="resc-dias" class="mb-1.5 block text-sm font-medium text-text">
+                Dias trabalhados no último mês
+              </label>
+              <input
+                id="resc-dias"
+                type="number"
+                min="0"
+                max="31"
+                step="1"
+                value="15"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="resc-ferias-vencidas" class="mb-1.5 block text-sm font-medium text-text">
+                Possui férias vencidas?
+              </label>
+              <select
+                id="resc-ferias-vencidas"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                <option value="0">Não possui férias vencidas</option>
+                <option value="1">Sim — 1 período vencido</option>
+                <option value="2">Sim — 2 períodos vencidos</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="resc-aviso" class="mb-1.5 block text-sm font-medium text-text">
+                Aviso prévio
+              </label>
+              <select
+                id="resc-aviso"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                <option value="indenizado">Indenizado (não cumprido trabalhando)</option>
+                <option value="trabalhado">Trabalhado (cumprido nos últimos dias)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <!-- Painel de resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Estimativa bruta de referência
+              </span>
+              <p id="res-subtitulo" class="mt-0.5 text-xs text-muted">
+                Demissão sem justa causa
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-rescisao"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Saldo de salário</p>
+              <p id="res-saldo" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              <p id="res-saldo-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">13º salário proporcional</p>
+              <p id="res-13" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              <p id="res-13-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Férias proporcionais + 1/3</p>
+              <p id="res-ferias-prop" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              <p id="res-ferias-prop-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Férias vencidas + 1/3</p>
+              <p id="res-ferias-venc" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              <p id="res-ferias-venc-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Aviso prévio</p>
+              <p id="res-aviso" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              <p id="res-aviso-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Multa FGTS estimada (40%)</p>
+              <p id="res-fgts-multa" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+              <p id="res-fgts-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-border bg-bg p-4">
+              <p class="text-xs text-muted">Total bruto estimado das verbas rescisórias</p>
+              <p id="res-total-verbas" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+            </div>
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Total geral (verbas + multa FGTS 40%)</p>
+              <p id="res-total-geral" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-muted">
+              Vai buscar uma nova oportunidade na RMC? Atualize seu currículo em PDF grátis.
+            </p>
+            <a
+              href="/curriculo"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Criar currículo PDF &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Rescisão CLT Estimada"
+        caminho="/rescisao"
+        chamada="Achou útil? Mande esta calculadora gratuita para colegas de trabalho, amigos ou grupos da região."
+      />
+
+      <ToolFaq itens={faqRescisao} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const motivoEl = document.getElementById('resc-motivo') as HTMLSelectElement;
+  const salarioEl = document.getElementById('resc-salario') as HTMLInputElement;
+  const anosEl = document.getElementById('resc-anos') as HTMLInputElement;
+  const mesesEl = document.getElementById('resc-meses') as HTMLInputElement;
+  const diasEl = document.getElementById('resc-dias') as HTMLInputElement;
+  const feriasVencEl = document.getElementById('resc-ferias-vencidas') as HTMLSelectElement;
+  const avisoEl = document.getElementById('resc-aviso') as HTMLSelectElement;
+
+  interface ResultadoRescisao {
+    motivoLabel: string;
+    saldo: number;
+    saldoDet: string;
+    decimoTerceiro: number;
+    decimoDet: string;
+    feriasProp: number;
+    feriasPropDet: string;
+    feriasVenc: number;
+    feriasVencDet: string;
+    avisoValor: number;
+    avisoDet: string;
+    fgtsSaldoEst: number;
+    fgtsMulta: number;
+    fgtsDet: string;
+    totalVerbas: number;
+    totalGeral: number;
+  }
+
+  function calcularRescisao(): ResultadoRescisao {
+    const motivo = motivoEl.value;
+    const salario = Math.max(0, Number(salarioEl.value) || 0);
+    const anos = Math.max(0, Math.min(50, Math.floor(Number(anosEl.value) || 0)));
+    const meses = Math.max(0, Math.min(11, Math.floor(Number(mesesEl.value) || 0)));
+    const dias = Math.max(0, Math.min(31, Math.floor(Number(diasEl.value) || 0)));
+    const periodosVencidos = Math.max(0, Math.min(2, Number(feriasVencEl.value) || 0));
+    const avisoTipo = avisoEl.value;
+
+    const motivoMap: Record<string, string> = {
+      sem_justa_causa: 'Demissão sem justa causa',
+      pedido_demissao: 'Pedido de demissão',
+      justa_causa: 'Demissão por justa causa',
+    };
+    const motivoLabel = motivoMap[motivo] ?? 'Rescisão CLT';
+
+    const saldo = (salario / 30) * Math.min(30, dias);
+    const saldoDet = `${Math.min(30, dias)} dias trabalhados no mês`;
+
+    const feriasVenc = periodosVencidos * salario * (4 / 3);
+    const feriasVencDet =
+      periodosVencidos === 0
+        ? 'Nenhum período vencido'
+        : `${periodosVencidos} ${periodosVencidos === 1 ? 'período' : 'períodos'} + 1/3`;
+
+    let avisoValor = 0;
+    let avisoDet = 'Não se aplica';
+    let projecaoAvisoMes = 0;
+
+    if (motivo === 'sem_justa_causa') {
+      const diasAviso = Math.min(90, 30 + anos * 3);
+      if (avisoTipo === 'indenizado') {
+        avisoValor = (salario / 30) * diasAviso;
+        avisoDet = `${diasAviso} dias indenizados (Lei 12.506)`;
+        projecaoAvisoMes = 1;
+      } else {
+        avisoValor = 0;
+        avisoDet = `Cumprido trabalhando (${diasAviso} dias)`;
+      }
+    } else if (motivo === 'pedido_demissao') {
+      if (avisoTipo === 'indenizado') {
+        avisoValor = -salario;
+        avisoDet = 'Desconto estimado de 30 dias não cumpridos';
+      } else {
+        avisoValor = 0;
+        avisoDet = 'Cumprido trabalhando (30 dias)';
+      }
+    } else {
+      avisoValor = 0;
+      avisoDet = 'Sem aviso prévio na justa causa';
+    }
+
+    const avosBase = Math.min(12, meses + (dias >= 15 ? 1 : 0));
+
+    let decimoTerceiro = 0;
+    let decimoDet = 'Sem direito na justa causa';
+    let feriasProp = 0;
+    let feriasPropDet = 'Sem direito na justa causa';
+
+    if (motivo !== 'justa_causa') {
+      const avos13 = Math.min(12, avosBase + projecaoAvisoMes);
+      decimoTerceiro = (salario / 12) * avos13;
+      decimoDet = `${avos13}/12 avos estimados`;
+
+      const avosFerias = Math.min(12, avosBase + projecaoAvisoMes);
+      feriasProp = (salario / 12) * avosFerias * (4 / 3);
+      feriasPropDet = `${avosFerias}/12 avos + 1/3 constitucional`;
+    }
+
+    const totalMesesContrato = anos * 12 + meses + (dias >= 15 ? 1 : 0) + projecaoAvisoMes;
+    const fgtsSaldoEst = salario * 0.08 * totalMesesContrato;
+    const fgtsMulta = motivo === 'sem_justa_causa' ? fgtsSaldoEst * 0.4 : 0;
+    const fgtsDet =
+      motivo === 'sem_justa_causa'
+        ? `Base estimada de FGTS: ${brl(fgtsSaldoEst)}`
+        : 'Não há multa de 40% neste motivo';
+
+    const totalVerbas = Math.max(
+      0,
+      saldo + decimoTerceiro + feriasProp + feriasVenc + avisoValor,
+    );
+    const totalGeral = totalVerbas + fgtsMulta;
+
+    return {
+      motivoLabel,
+      saldo,
+      saldoDet,
+      decimoTerceiro,
+      decimoDet,
+      feriasProp,
+      feriasPropDet,
+      feriasVenc,
+      feriasVencDet,
+      avisoValor,
+      avisoDet,
+      fgtsSaldoEst,
+      fgtsMulta,
+      fgtsDet,
+      totalVerbas,
+      totalGeral,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcularRescisao();
+    document.getElementById('res-subtitulo')!.textContent = r.motivoLabel;
+    document.getElementById('res-saldo')!.textContent = brl(r.saldo);
+    document.getElementById('res-saldo-det')!.textContent = r.saldoDet;
+    document.getElementById('res-13')!.textContent = brl(r.decimoTerceiro);
+    document.getElementById('res-13-det')!.textContent = r.decimoDet;
+    document.getElementById('res-ferias-prop')!.textContent = brl(r.feriasProp);
+    document.getElementById('res-ferias-prop-det')!.textContent = r.feriasPropDet;
+    document.getElementById('res-ferias-venc')!.textContent = brl(r.feriasVenc);
+    document.getElementById('res-ferias-venc-det')!.textContent = r.feriasVencDet;
+    document.getElementById('res-aviso')!.textContent = brl(r.avisoValor);
+    document.getElementById('res-aviso-det')!.textContent = r.avisoDet;
+    document.getElementById('res-fgts-multa')!.textContent = brl(r.fgtsMulta);
+    document.getElementById('res-fgts-det')!.textContent = r.fgtsDet;
+    document.getElementById('res-total-verbas')!.textContent = brl(r.totalVerbas);
+    document.getElementById('res-total-geral')!.textContent = brl(r.totalGeral);
+  }
+
+  [motivoEl, salarioEl, anosEl, mesesEl, diasEl, feriasVencEl, avisoEl].forEach((el) => {
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-rescisao') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcularRescisao();
+    const linhas = [
+      `RESCISÃO CLT ESTIMADA (${r.motivoLabel})`,
+      `- Saldo de salário (${r.saldoDet}): ${brl(r.saldo)}`,
+      `- 13º proporcional (${r.decimoDet}): ${brl(r.decimoTerceiro)}`,
+      `- Férias proporcionais + 1/3 (${r.feriasPropDet}): ${brl(r.feriasProp)}`,
+      `- Férias vencidas + 1/3 (${r.feriasVencDet}): ${brl(r.feriasVenc)}`,
+      `- Aviso prévio (${r.avisoDet}): ${brl(r.avisoValor)}`,
+      `- Multa FGTS estimada 40%: ${brl(r.fgtsMulta)}`,
+      `- Total bruto das verbas: ${brl(r.totalVerbas)}`,
+      `- Total geral com multa FGTS: ${brl(r.totalGeral)}`,
+      '',
+      'Aviso: estimativa bruta apenas de referência, sem descontos legais (INSS/IRRF).',
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

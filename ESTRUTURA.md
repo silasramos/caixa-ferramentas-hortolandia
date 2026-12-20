@@ -32,6 +32,7 @@
 - [x] `sobre.astro`, `faq.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional, FAQ geral e AdSense)
 - [x] `recibo.astro` (Gerador de Recibo de Pagamento e Prestação de Serviço 100% client-side, 1 ou 2 vias, PDF/impressão, aviso não-fiscal, `/recibo` no `sitemap.xml`, card discreto na Home, link no rodapé e aviso de busca vazia oculto por padrão)
 - [x] `mudanca.astro` (Checklist de Mudança salvo no `localStorage` + Estimador de caixas, fita e plástico bolha por cômodo, botão para `/frete`, `/mudanca` no `sitemap.xml`, cards na Home e em `/calculadoras`)
+- [x] `rescisao.astro` e `energia.astro` (Calculadoras de Rescisão CLT estimada e Consumo/Conta de Luz por Aparelho, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
