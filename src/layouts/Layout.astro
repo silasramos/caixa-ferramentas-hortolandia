@@ -5,7 +5,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { getWhatsAppUrl, site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -188,8 +188,23 @@ const jsonLd = {
           }
         </div>
 
-        <div class="text-xs text-muted">
-          {/* TODO: dado real - adicionar link de contato/e-mail quando informado */}
+        <div class="flex flex-col gap-1 text-xs text-muted sm:text-right">
+          <div class="flex flex-wrap items-center gap-3 sm:justify-end">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-muted transition hover:text-accent"
+            >
+              WhatsApp comercial
+            </a>
+            <a
+              href={`mailto:${site.contato.email}`}
+              class="text-muted transition hover:text-brand"
+            >
+              {site.contato.email}
+            </a>
+          </div>
           <p>&copy; {new Date().getFullYear()} {site.nomeCurto}.</p>
         </div>
       </div>

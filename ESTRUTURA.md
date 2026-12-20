@@ -33,4 +33,4 @@
 
 ## Pendências de conteúdo
 - [x] Criar `public/og-image.jpg` (1200x630)
-- [ ] Preencher WhatsApp comercial e e-mail em `BRIEFING.md` (e `src/data/site.ts`)
+- [x] Preencher WhatsApp comercial e e-mail em `BRIEFING.md` (e `src/data/site.ts`)

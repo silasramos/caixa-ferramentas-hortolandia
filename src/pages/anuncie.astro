@@ -118,21 +118,12 @@ import { site } from '../data/site';
 
         <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
           <BotaoWhatsApp label="Solicitar disponibilidade no WhatsApp" />
-          {
-            site.contato.email ? (
-              <a
-                href={`mailto:${site.contato.email}`}
-                class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-bg px-5 py-2.5 text-sm font-semibold text-text transition hover:border-brand/60"
-              >
-                {site.contato.email}
-              </a>
-            ) : (
-              /* TODO: dado real - preencher e-mail comercial em BRIEFING.md e src/data/site.ts */
-              <span class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-dashed border-border bg-bg/70 px-4 py-2.5 text-sm font-medium text-muted">
-                E-mail comercial em breve (TODO)
-              </span>
-            )
-          }
+          <a
+            href={`mailto:${site.contato.email}`}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-bg px-5 py-2.5 text-sm font-semibold text-text transition hover:border-brand/60"
+          >
+            {site.contato.email}
+          </a>
         </div>
       </div>
     </section>

@@ -11,10 +11,10 @@ export const site = {
     'Portal de utilidades gratuitas no navegador para moradores de Hortolândia-SP: currículo PDF, frete por bairro, churrasco e obra.',
   url: '', /* TODO: dado real - domínio ainda não definido */
   contato: {
-    whatsapp: '', /* TODO: dado real - preencher WhatsApp comercial */
+    whatsapp: '5519981933984',
     whatsappMensagem:
       'Olá, vi o portal Caixa de Ferramentas de Hortolândia e quero saber sobre planos de anúncio.',
-    email: '', /* TODO: dado real - preencher e-mail comercial */
+    email: 'silasramos@gmail.com',
     endereco: 'Hortolândia-SP',
     instagram: '',
   },
@@ -32,9 +32,8 @@ export const site = {
   ] satisfies NavItem[],
 } as const;
 
-export function getWhatsAppUrl(customMessage?: string): string | null {
+export function getWhatsAppUrl(customMessage?: string): string {
   const digits = site.contato.whatsapp.replace(/\D/g, '');
-  if (!digits) return null;
   const text = encodeURIComponent(customMessage ?? site.contato.whatsappMensagem);
   return `https://wa.me/${digits}?text=${text}`;
 }

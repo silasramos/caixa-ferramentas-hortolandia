@@ -4,3 +4,4 @@
 - 2026-12-20 — Fase 1 concluída: componentes-base criados (`ToolCard.astro`, `AdSlot.astro`, `InboundBanner.astro` e `BotaoWhatsApp.astro`).
 - 2026-12-20 — Fase 2 (parte 1) concluída: páginas `index.astro`, `curriculo.astro` e `frete.astro` criadas e navegação atualizada em `site.ts`.
 - 2026-12-20 — Fases 2, 3 e 4 concluídas: páginas `churrasco.astro`, `obra.astro`, `anuncie.astro` e `404.astro` criadas; SEO, JSON-LD, `robots.txt`, `og-image.jpg` (1200x630) e menu mobile acessível aplicados.
+- 2026-12-20 — Contatos reais (`5519981933984` e `silasramos@gmail.com`) aplicados em `BRIEFING.md`, `site.ts`, `BotaoWhatsApp.astro`, `Layout.astro` e `anuncie.astro`; revisão completa de rotas, links e build concluída.

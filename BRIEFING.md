@@ -12,9 +12,9 @@
 - Ação principal (CTA): "Anunciar no portal" (`/anuncie` / WhatsApp comercial)
 
 ## Contatos (únicos, espelhados em `src/data/site.ts`)
-- WhatsApp (só números com DDI, ex.: 5511999999999): TODO
+- WhatsApp (só números com DDI, ex.: 5511999999999): 5519981933984
 - Mensagem padrão do WhatsApp: Olá, vi o portal Caixa de Ferramentas de Hortolândia e quero saber sobre planos de anúncio.
-- E-mail: TODO
+- E-mail: silasramos@gmail.com
 - Endereço / horário: Hortolândia-SP
 - Instagram / outras redes (URL completa): não informado
 - Domínio (ou "ainda não tem"): ainda não tem
