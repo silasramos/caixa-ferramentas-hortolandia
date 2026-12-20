@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolCard from '../components/ToolCard.astro';
+import DestaquesLocais from '../components/DestaquesLocais.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
 ---
@@ -192,7 +193,10 @@ import { site } from '../data/site';
       </div>
     </section>
 
-    <!-- Captação receptiva de anunciantes -->
-    <InboundBanner />
+    <!-- Seção comercial e captação receptiva -->
+    <section aria-label="Espaços comerciais e divulgação" class="space-y-5">
+      <DestaquesLocais layout="horizontal" />
+      <InboundBanner />
+    </section>
   </div>
 </Layout>

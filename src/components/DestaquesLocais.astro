@@ -7,52 +7,76 @@ interface EspacoParceiro {
 
 interface Props {
   titulo?: string;
+  layout?: 'sidebar' | 'horizontal';
   class?: string;
 }
 
-const { titulo = 'Destaques de Hortolândia', class: className = '' } = Astro.props;
+const {
+  titulo = 'Destaques de Hortolândia',
+  layout = 'sidebar',
+  class: className = '',
+} = Astro.props;
+
+const headingId = `destaques-${Math.random().toString(36).slice(2, 8)}`;
 
 const espacos: EspacoParceiro[] = [
   {
-    titulo: 'Espaço Parceiro 1',
-    categoria: 'Serviços Locais',
-    descricao: 'Destaque para freteiros, mudanças, oficinas ou prestadores da cidade.',
+    titulo: 'Churrasco e Eventos',
+    categoria: 'Churrasco',
+    descricao: 'Espaço para açougues, adegas, bebidas e entregas de fim de semana.',
   },
   {
-    titulo: 'Espaço Parceiro 2',
-    categoria: 'Construção e Casa',
-    descricao: 'Ideal para depósitos de materiais, ferragens, elétrica e reformas.',
+    titulo: 'Obra e Materiais',
+    categoria: 'Obra',
+    descricao: 'Destaque para depósitos, ferragens, elétricas, pedreiros e reformas.',
   },
   {
-    titulo: 'Espaço Parceiro 3',
-    categoria: 'Comércio e Cursos',
-    descricao: 'Visibilidade para lojas, açougues, autoescolas e cursos locais.',
+    titulo: 'Frete e Mudanças',
+    categoria: 'Frete',
+    descricao: 'Visibilidade direta para carretos, vans, utilitários e mudanças locais.',
   },
 ];
+
+const gridClasses =
+  layout === 'horizontal'
+    ? 'grid grid-cols-1 gap-3 md:grid-cols-3'
+    : 'grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1';
 ---
 
 <aside
-  aria-labelledby="titulo-destaques-locais"
+  aria-labelledby={headingId}
   class:list={[
-    'flex w-full flex-col gap-3 rounded-2xl border border-border bg-surface p-4',
+    'flex w-full min-w-0 flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:p-5',
     className,
   ]}
 >
-  <div class="space-y-1 border-b border-border pb-3">
-    <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
-      Parceiros locais
-    </span>
-    <h2 id="titulo-destaques-locais" class="font-heading text-base font-bold text-text">
-      {titulo}
-    </h2>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+    <div class="space-y-1">
+      <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+        Parceiros locais
+      </span>
+      <h2 id={headingId} class="font-heading text-base font-bold text-text sm:text-lg">
+        {titulo}
+      </h2>
+    </div>
+    {
+      layout === 'horizontal' && (
+        <a
+          href="/anuncie"
+          class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:text-sm"
+        >
+          Anunciar aqui
+        </a>
+      )
+    }
   </div>
 
-  <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+  <div class={gridClasses}>
     {
       espacos.map((espaco) => (
-        <article class="flex flex-col gap-1.5 rounded-xl border border-dashed border-border bg-bg/70 p-3">
+        <article class="flex min-w-0 flex-col gap-1.5 rounded-xl border border-dashed border-brand/35 bg-bg/80 p-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold tracking-wide text-muted uppercase">
+            <span class="text-[11px] font-semibold tracking-wide text-brand uppercase">
               {espaco.categoria}
             </span>
             <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
@@ -66,10 +90,14 @@ const espacos: EspacoParceiro[] = [
     }
   </div>
 
-  <a
-    href="/anuncie"
-    class="mt-1 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
-  >
-    Anunciar aqui
-  </a>
+  {
+    layout === 'sidebar' && (
+      <a
+        href="/anuncie"
+        class="mt-1 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+      >
+        Anunciar aqui
+      </a>
+    )
+  }
 </aside>

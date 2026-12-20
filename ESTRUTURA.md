@@ -13,16 +13,16 @@
 - [x] `ToolCard.astro` (cards grandes com dor resolvida e selo gratuito)
 - [x] `AdSlot.astro` (espaço reservado para AdSense/afiliados, com variante `topo`)
 - [x] `InboundBanner.astro` e `BotaoWhatsApp.astro` (captação receptiva para `/anuncie`)
-- [x] `DestaquesLocais.astro`, `ToolShell.astro`, `CompartilharWhatsApp.astro` e `ToolFaq.astro`
+- [x] `DestaquesLocais.astro` (Churrasco, Obra, Frete + CTA `/anuncie`), `ToolShell.astro`, `CompartilharWhatsApp.astro` e `ToolFaq.astro`
 
 ## Fase 2 — Home e ferramentas principais
-- [x] `index.astro` (Home limpa com apenas 1 slot discreto no topo e cards altos no celular)
+- [x] `index.astro` (Home limpa com 1 slot discreto no topo, cards altos no celular e `DestaquesLocais`)
 - [x] `curriculo.astro` e `frete.astro`
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
-- [x] `calculadoras.astro` (Central de Calculadoras Úteis em menu próprio)
+- [x] `calculadoras.astro` (Central de Calculadoras Úteis envolvida por `ToolShell.astro`)
 - [x] `sobre.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)

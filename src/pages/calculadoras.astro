@@ -1,13 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
 import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+
+const faqCalculadoras = [
+  {
+    pergunta: 'Posso usar estas calculadoras no celular em qualquer bairro de Hortolândia?',
+    resposta:
+      'Sim. Todas as 14 calculadoras funcionam direto no navegador do celular (no Jardim Amanda, Jardim Rosolen, Remanso Campineiro, Jardim Novo Ângulo e região), mesmo com internet móvel limitada.',
+  },
+  {
+    pergunta: 'A calculadora de Álcool ou Gasolina e Consumo Real serve para qualquer carro?',
+    resposta:
+      'Sim. Você pode usar a regra rápida dos 70% apenas com o preço da bomba ou informar quantos km/L seu carro ou moto faz na cidade e na rodovia.',
+  },
+  {
+    pergunta: 'Preciso cadastrar e-mail ou criar conta para usar?',
+    resposta:
+      'Não. Todo o conteúdo é 100% gratuito, sem cadastro, e os números informados ficam apenas no seu aparelho.',
+  },
+];
 ---
 
 <Layout
   title="Central de Calculadoras Úteis Gratuita (14 em 1)"
   description="14 calculadoras gratuitas no navegador: hora extra e 13º, margem de lucro, financiamento, comparador de mercado, combustível, consumo real km/L, energia (kWh), dividir conta, datas, medidas, porcentagem e IMC."
+  largura="larga"
 >
+  <ToolShell adId="ad-lateral-calculadoras">
   <div class="space-y-8">
     <section class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
@@ -91,8 +114,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </div>
 
     <!-- 1. Trabalhista -->
-    <section id="calc-trabalhista" class="calc-panel grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-trabalhista" class="calc-panel grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Hora Extra, 13º e Férias (Bruto)</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -123,7 +146,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Resultado bruto estimado</span>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-border bg-bg p-3.5">
@@ -149,8 +172,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 2. Preço de Venda e Lucro -->
-    <section id="calc-lucro" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-lucro" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Preço de Venda e Lucro (MEI / Comércio)</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -171,7 +194,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Precificação sugerida</span>
         <div class="rounded-xl border border-border bg-bg p-4">
           <p class="text-xs text-muted">Preço ideal de venda</p>
@@ -192,8 +215,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 3. Financiamento -->
-    <section id="calc-financiamento" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-financiamento" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Simulador de Financiamento / Empréstimo</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -210,7 +233,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Tabela Price (parcela fixa)</span>
         <div class="rounded-xl border border-border bg-bg p-4">
           <p class="text-xs text-muted">Parcela mensal estimada</p>
@@ -230,8 +253,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 4. À Vista x Parcelado -->
-    <section id="calc-avista" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-avista" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Vale mais à vista ou parcelado?</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -252,7 +275,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Comparativo de compra</span>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-border bg-bg p-3.5">
@@ -272,8 +295,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 5. Juros Compostos -->
-    <section id="calc-juros" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-juros" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Simulador de Reserva e Juros Compostos</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -294,7 +317,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Projeção simulada</span>
         <div class="rounded-xl border border-border bg-bg p-4">
           <p class="text-xs text-muted">Total acumulado no final</p>
@@ -314,8 +337,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 6. Comparador de Mercado -->
-    <section id="calc-mercado" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-mercado" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Comparador de Embalagens no Mercado</h2>
         <div class="grid grid-cols-1 gap-4 rounded-xl border border-border bg-bg p-4 sm:grid-cols-2">
           <div>
@@ -338,7 +361,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Qual sai mais barato</span>
         <div class="rounded-xl border border-border bg-bg p-4">
           <p class="text-xs text-muted">Melhor custo-benefício</p>
@@ -359,8 +382,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 7. Álcool ou Gasolina -->
-    <section id="calc-combustivel" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-combustivel" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Álcool ou Gasolina + Custo do Trajeto</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -387,7 +410,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Comparativo no posto</span>
         <div class="rounded-xl border border-border bg-bg p-4">
           <p class="text-xs text-muted">Melhor opção</p>
@@ -408,8 +431,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 8. Consumo real do carro (km/L) -->
-    <section id="calc-autonomia" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-autonomia" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Consumo Real do Carro / Moto (km/L)</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -426,7 +449,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Média real do tanque</span>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-border bg-bg p-4">
@@ -442,8 +465,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 9. Energia -->
-    <section id="calc-energia" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-energia" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-heading text-lg font-bold text-text">Consumo de Aparelho (kWh)</h2>
           <select id="ene-preset" aria-label="Escolher aparelho comum" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-brand focus:border-brand focus:outline-none">
@@ -474,7 +497,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Consumo mensal</span>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-border bg-bg p-4">
@@ -490,8 +513,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 10. Dividir Conta -->
-    <section id="calc-racha" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-racha" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Dividir Conta ou Despesa em Grupo</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -508,7 +531,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Valor para cada um</span>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-border bg-bg p-4">
@@ -524,8 +547,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 11. Porcentagem e Regra de 3 -->
-    <section id="calc-porcentagem" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6">
+    <section id="calc-porcentagem" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 class="font-heading text-lg font-bold text-text">Porcentagem Rápida</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -553,7 +576,7 @@ import InboundBanner from '../components/InboundBanner.astro';
         </div>
       </div>
 
-      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <h2 class="font-heading text-lg font-bold text-text">Regra de 3 Simples</h2>
         <p class="text-xs text-muted">Se <strong class="text-text">A</strong> equivale a <strong class="text-text">B</strong>, então <strong class="text-text">C</strong> equivale a <strong class="text-text">X</strong>:</p>
         <div class="grid grid-cols-2 gap-3">
@@ -578,8 +601,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 12. Datas e Prazos -->
-    <section id="calc-datas" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6">
+    <section id="calc-datas" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 class="font-heading text-lg font-bold text-text">Dias Entre Datas</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -597,7 +620,7 @@ import InboundBanner from '../components/InboundBanner.astro';
         </div>
       </div>
 
-      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <h2 class="font-heading text-lg font-bold text-text">Somar Dias a uma Data</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -617,8 +640,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 13. Conversor de Medidas -->
-    <section id="calc-medidas" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-medidas" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">Conversor de Medidas Rápido</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -639,7 +662,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Resultado convertido</span>
         <div class="rounded-xl border border-border bg-bg p-5">
           <p class="text-xs text-muted">Equivalência</p>
@@ -649,8 +672,8 @@ import InboundBanner from '../components/InboundBanner.astro';
     </section>
 
     <!-- 14. IMC e Hidratação -->
-    <section id="calc-imc" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+    <section id="calc-imc" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
         <h2 class="font-heading text-lg font-bold text-text">IMC e Água Diária</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -663,7 +686,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
         <span class="text-xs font-semibold tracking-wider text-brand uppercase">Referência informativa</span>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-border bg-bg p-4">
@@ -680,8 +703,16 @@ import InboundBanner from '../components/InboundBanner.astro';
       </aside>
     </section>
 
+    <CompartilharWhatsApp
+      tituloFerramenta="Central de Calculadoras Úteis (14 em 1)"
+      caminho="/calculadoras"
+    />
+
+    <ToolFaq itens={faqCalculadoras} />
+
     <InboundBanner />
   </div>
+  </ToolShell>
 </Layout>
 
 <script>

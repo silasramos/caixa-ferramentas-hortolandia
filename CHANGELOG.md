@@ -23,3 +23,4 @@
 - 2026-12-20 — `AdSlot.astro` atualizado para maior visibilidade no modo escuro e inclusão do botão "Anuncie aqui" (`/anuncie`) em todos os espaços reservados.
 - 2026-12-20 — Rodapé em `Layout.astro` reorganizado em 4 colunas alinhadas (`Ferramentas`, `Institucional`, `Contato`) com atualização automática do ano no navegador.
 - 2026-12-20 — Removido segundo bloco de `AdSlot` de `index.astro`, mantendo apenas o slot discreto abaixo do cabeçalho para subir os cards no celular.
+- 2026-12-20 — `DestaquesLocais.astro` ajustado para espaços de Churrasco, Obra e Frete com modo horizontal/lateral, exibido na seção comercial da Home (`index.astro`) e também em `calculadoras.astro` via `ToolShell.astro`.
