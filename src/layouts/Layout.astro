@@ -13,6 +13,7 @@ interface Props {
   description?: string;
   noIndex?: boolean;
   largura?: 'padrao' | 'larga';
+  hideTopAd?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   description = site.descricao,
   noIndex = false,
   largura = 'padrao',
+  hideTopAd = false,
 } = Astro.props;
 
 const maxMainWidth = largura === 'larga' ? 'max-w-[1320px]' : 'max-w-5xl';
@@ -189,9 +191,13 @@ const jsonLd = {
       </nav>
     </header>
 
-    <div class="no-print mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-      <AdSlot id="ad-topo-global" formato="topo" />
-    </div>
+    {
+      !hideTopAd && (
+        <div class="no-print mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
+          <AdSlot id="ad-topo-global" formato="topo" />
+        </div>
+      )
+    }
 
     <main id="conteudo-principal" class:list={['mx-auto w-full flex-1 px-4 py-6 sm:px-6 sm:py-10', maxMainWidth]}>
       <slot />
