@@ -1,0 +1,623 @@
+---
+interface Props {
+  cidadeOrigemInicial?: string;
+  cidadeDestinoInicial?: string;
+  tituloResumo?: string;
+  idPrefix?: string;
+}
+
+const {
+  cidadeOrigemInicial = 'hortolandia',
+  cidadeDestinoInicial = 'campinas',
+  tituloResumo = 'Resumo do trajeto',
+  idPrefix = 'frete',
+} = Astro.props;
+---
+
+<div
+  data-frete-calc
+  data-origem-inicial={cidadeOrigemInicial}
+  data-destino-inicial={cidadeDestinoInicial}
+  class="space-y-6"
+>
+  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <!-- Painel de configuração -->
+    <form
+      class="min-w-0 space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-7"
+      onsubmit="return false;"
+    >
+      <div class="space-y-4">
+        <h2 class="font-heading text-lg font-bold text-text">
+          1. Trajeto na Região Metropolitana de Campinas
+        </h2>
+
+        <!-- Origem -->
+        <div class="space-y-3 rounded-xl border border-border/80 bg-bg/60 p-4">
+          <p class="text-xs font-semibold tracking-wider text-brand uppercase">
+            Origem (retirada)
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for={`${idPrefix}-origem-cidade`} class="mb-1.5 block text-sm font-medium text-text">
+                Cidade de origem
+              </label>
+              <select
+                id={`${idPrefix}-origem-cidade`}
+                data-campo="origem-cidade"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              ></select>
+            </div>
+
+            <div class="min-w-0">
+              <label for={`${idPrefix}-origem-bairro`} class="mb-1.5 block text-sm font-medium text-text">
+                Bairro de origem
+              </label>
+              <select
+                id={`${idPrefix}-origem-bairro`}
+                data-campo="origem-bairro"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              ></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino -->
+        <div class="space-y-3 rounded-xl border border-border/80 bg-bg/60 p-4">
+          <p class="text-xs font-semibold tracking-wider text-accent uppercase">
+            Destino (entrega)
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for={`${idPrefix}-destino-cidade`} class="mb-1.5 block text-sm font-medium text-text">
+                Cidade de destino
+              </label>
+              <select
+                id={`${idPrefix}-destino-cidade`}
+                data-campo="destino-cidade"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              ></select>
+            </div>
+
+            <div class="min-w-0">
+              <label for={`${idPrefix}-destino-bairro`} class="mb-1.5 block text-sm font-medium text-text">
+                Bairro de destino
+              </label>
+              <select
+                id={`${idPrefix}-destino-bairro`}
+                data-campo="destino-bairro"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              ></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Distância -->
+        <div>
+          <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+            <label for={`${idPrefix}-distancia`} class="text-sm font-medium text-text">
+              Distância estimada (km)
+            </label>
+            <button
+              type="button"
+              data-acao="recalcular"
+              class="text-xs font-medium text-brand hover:underline"
+            >
+              Usar cálculo automático
+            </button>
+          </div>
+          <input
+            id={`${idPrefix}-distancia`}
+            data-campo="distancia"
+            type="number"
+            min="2"
+            max="200"
+            step="0.1"
+            class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+          />
+          <p class="mt-1 text-xs text-muted">
+            Calculada automaticamente entre bairros e cidades da RMC (mínimo de 2,0 km); ajuste se já mediu no GPS.
+          </p>
+        </div>
+      </div>
+
+      <!-- Detalhes da carga -->
+      <div class="space-y-4 border-t border-border pt-5">
+        <h2 class="font-heading text-lg font-bold text-text">2. Detalhes da carga</h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="min-w-0">
+            <label for={`${idPrefix}-veiculo`} class="mb-1.5 block text-sm font-medium text-text">
+              Tamanho do veículo
+            </label>
+            <select
+              id={`${idPrefix}-veiculo`}
+              data-campo="veiculo"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="Carro / Picape pequena">Carro / Picape pequena</option>
+              <option value="Utilitário / Fiorino" selected>Utilitário / Fiorino</option>
+              <option value="Van / Caminhão pequeno">Van / Caminhão pequeno</option>
+              <option value="Caminhão baú (mudança)">Caminhão baú (mudança)</option>
+            </select>
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-ajudantes`} class="mb-1.5 block text-sm font-medium text-text">
+              Ajudantes necessários
+            </label>
+            <select
+              id={`${idPrefix}-ajudantes`}
+              data-campo="ajudantes"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="0">0 (apenas motorista)</option>
+              <option value="1" selected>1 ajudante</option>
+              <option value="2">2 ajudantes</option>
+              <option value="3">3 ajudantes</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3.5">
+          <input
+            data-campo="escada"
+            type="checkbox"
+            class="h-4 w-4 shrink-0 rounded border-border accent-brand"
+          />
+          <span class="text-sm text-text">
+            Há escada sem elevador na retirada ou na entrega
+          </span>
+        </label>
+      </div>
+
+      <!-- Simulação opcional de valores -->
+      <div class="space-y-4 border-t border-border pt-5">
+        <div>
+          <h2 class="font-heading text-lg font-bold text-text">3. Simulador de valor (opcional)</h2>
+          <p class="mt-1 text-xs text-muted">
+            Informe os valores combinados com o motorista para somar o total estimado.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="min-w-0">
+            <label for={`${idPrefix}-saida`} class="mb-1.5 block text-xs font-medium text-muted">
+              Taxa fixa de saída (R$)
+            </label>
+            <input
+              id={`${idPrefix}-saida`}
+              data-campo="saida"
+              type="number"
+              min="0"
+              step="5"
+              placeholder="Ex.: informe o valor"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-km-valor`} class="mb-1.5 block text-xs font-medium text-muted">
+              Valor por km rodado (R$)
+            </label>
+            <input
+              id={`${idPrefix}-km-valor`}
+              data-campo="km-valor"
+              type="number"
+              min="0"
+              step="0.5"
+              placeholder="Ex.: informe o valor"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-ajudante-valor`} class="mb-1.5 block text-xs font-medium text-muted">
+              Valor por ajudante (R$)
+            </label>
+            <input
+              id={`${idPrefix}-ajudante-valor`}
+              data-campo="ajudante-valor"
+              type="number"
+              min="0"
+              step="5"
+              placeholder="Ex.: informe o valor"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-escada-valor`} class="mb-1.5 block text-xs font-medium text-muted">
+              Adicional por escada (R$)
+            </label>
+            <input
+              id={`${idPrefix}-escada-valor`}
+              data-campo="escada-valor"
+              type="number"
+              min="0"
+              step="5"
+              placeholder="Ex.: informe o valor"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Resultado e Mensagem Pronta -->
+    <aside class="min-w-0 space-y-4 lg:sticky lg:top-6 lg:col-span-5">
+      <div class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+            {tituloResumo}
+          </span>
+          <p data-res="rota" class="mt-1 font-heading text-lg font-bold break-words text-text">
+            —
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="min-w-0 rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Distância aprox.</p>
+            <p data-res="km" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+          <div class="min-w-0 rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Tempo est.</p>
+            <p data-res="tempo" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-border bg-bg p-4">
+          <p class="text-xs text-muted">Total simulado (com suas tarifas)</p>
+          <p data-res="total" class="mt-1 font-heading text-2xl font-bold text-accent">
+            Preencha as tarifas
+          </p>
+          <p data-res="detalhe" class="mt-1 text-xs leading-relaxed text-muted">
+            Os valores em R$ só aparecem quando você informa suas tarifas na etapa 3.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 border-t border-border pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading text-sm font-bold text-text">
+              Texto pronto para pedir orçamento
+            </h3>
+            <button
+              type="button"
+              data-acao="copiar"
+              class="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              Copiar texto
+            </button>
+          </div>
+
+          <pre
+            data-res="mensagem"
+            class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"
+          ></pre>
+          <p data-res="feedback" role="status" class="min-h-[1rem] text-xs font-medium text-accent"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Aviso de estimativa -->
+  <aside
+    role="note"
+    class="rounded-2xl border border-border bg-surface p-4 text-xs leading-relaxed text-muted sm:p-5 sm:text-sm"
+  >
+    <strong class="text-text">Aviso de estimativa:</strong> as distâncias entre bairros e cidades da RMC, o tempo estimado e eventuais simulações de tarifa servem apenas como referência inicial. Confirme o trajeto exato e combine o valor final diretamente com o motorista ou transportadora.
+  </aside>
+</div>
+
+<script>
+  import { campinas } from '../data/cidades/campinas';
+  import { hortolandia } from '../data/cidades/hortolandia';
+  import { sumare } from '../data/cidades/sumare';
+  import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
+  import { estimarDistanciaViariaKm, type Coordenada } from '../utils/distancia';
+
+  interface BairroItem {
+    nome: string;
+    lat: number;
+    lng: number;
+  }
+
+  interface CidadeOpcao {
+    slug: string;
+    nome: string;
+    temBairros: boolean;
+    bairros: BairroItem[];
+  }
+
+  const slugify = (texto: string) =>
+    texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+  const CIDADES_COM_BAIRROS: CidadeOpcao[] = [
+    {
+      slug: campinas.slug,
+      nome: 'Campinas',
+      temBairros: true,
+      bairros: campinas.bairrosCoordenadas,
+    },
+    {
+      slug: hortolandia.slug,
+      nome: 'Hortolândia',
+      temBairros: true,
+      bairros: hortolandia.bairrosCoordenadas,
+    },
+    {
+      slug: sumare.slug,
+      nome: 'Sumaré',
+      temBairros: true,
+      bairros: sumare.bairrosCoordenadas,
+    },
+  ];
+
+  const OUTRAS_CIDADES: CidadeOpcao[] = outrasCidadesRmc.map((c) => ({
+    slug: slugify(c.nome),
+    nome: c.nome,
+    temBairros: false,
+    bairros: [{ nome: 'Centro / Cidade toda', lat: c.lat, lng: c.lng }],
+  }));
+
+  const TODAS_CIDADES: CidadeOpcao[] = [...CIDADES_COM_BAIRROS, ...OUTRAS_CIDADES];
+  const MAPA_CIDADES = new Map(TODAS_CIDADES.map((c) => [c.slug, c]));
+
+  function parseNumeroSeguro(input: HTMLInputElement | null): number | null {
+    if (!input) return null;
+    const raw = input.value.trim();
+    if (!raw) return null;
+    const num = Number(raw);
+    return Number.isFinite(num) && num >= 0 ? num : null;
+  }
+
+  function formatarReais(valor: number): string {
+    const seguro = Number.isFinite(valor) ? valor : 0;
+    return seguro.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function popularSelectCidades(selectEl: HTMLSelectElement, slugPadrao: string) {
+    selectEl.innerHTML = '';
+
+    const grpPrincipais = document.createElement('optgroup');
+    grpPrincipais.label = 'Cidades com bairros detalhados';
+    CIDADES_COM_BAIRROS.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c.slug;
+      opt.textContent = c.nome;
+      if (c.slug === slugPadrao) opt.selected = true;
+      grpPrincipais.appendChild(opt);
+    });
+
+    const grpOutras = document.createElement('optgroup');
+    grpOutras.label = 'Demais cidades da RMC';
+    OUTRAS_CIDADES.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c.slug;
+      opt.textContent = c.nome;
+      if (c.slug === slugPadrao) opt.selected = true;
+      grpOutras.appendChild(opt);
+    });
+
+    selectEl.appendChild(grpPrincipais);
+    selectEl.appendChild(grpOutras);
+  }
+
+  function popularSelectBairros(
+    cidade: CidadeOpcao,
+    selectBairro: HTMLSelectElement,
+    indiceInicial = 0,
+  ) {
+    selectBairro.innerHTML = '';
+    if (cidade.temBairros) {
+      cidade.bairros.forEach((b, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = b.nome;
+        if (idx === indiceInicial) opt.selected = true;
+        selectBairro.appendChild(opt);
+      });
+      selectBairro.disabled = false;
+    } else {
+      const opt = document.createElement('option');
+      opt.value = '0';
+      opt.textContent = 'Centro / Cidade toda';
+      opt.selected = true;
+      selectBairro.appendChild(opt);
+      selectBairro.disabled = true;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-frete-calc]').forEach((root) => {
+    const origemCidadeEl = root.querySelector<HTMLSelectElement>('[data-campo="origem-cidade"]')!;
+    const origemBairroEl = root.querySelector<HTMLSelectElement>('[data-campo="origem-bairro"]')!;
+    const destinoCidadeEl = root.querySelector<HTMLSelectElement>('[data-campo="destino-cidade"]')!;
+    const destinoBairroEl = root.querySelector<HTMLSelectElement>('[data-campo="destino-bairro"]')!;
+    const distanciaEl = root.querySelector<HTMLInputElement>('[data-campo="distancia"]')!;
+    const veiculoEl = root.querySelector<HTMLSelectElement>('[data-campo="veiculo"]')!;
+    const ajudantesEl = root.querySelector<HTMLSelectElement>('[data-campo="ajudantes"]')!;
+    const escadaEl = root.querySelector<HTMLInputElement>('[data-campo="escada"]')!;
+
+    const saidaEl = root.querySelector<HTMLInputElement>('[data-campo="saida"]')!;
+    const kmValorEl = root.querySelector<HTMLInputElement>('[data-campo="km-valor"]')!;
+    const ajudanteValorEl = root.querySelector<HTMLInputElement>('[data-campo="ajudante-valor"]')!;
+    const escadaValorEl = root.querySelector<HTMLInputElement>('[data-campo="escada-valor"]')!;
+
+    const resRotaEl = root.querySelector<HTMLElement>('[data-res="rota"]')!;
+    const resKmEl = root.querySelector<HTMLElement>('[data-res="km"]')!;
+    const resTempoEl = root.querySelector<HTMLElement>('[data-res="tempo"]')!;
+    const resTotalEl = root.querySelector<HTMLElement>('[data-res="total"]')!;
+    const resDetalheEl = root.querySelector<HTMLElement>('[data-res="detalhe"]')!;
+    const resMensagemEl = root.querySelector<HTMLElement>('[data-res="mensagem"]')!;
+    const feedbackEl = root.querySelector<HTMLElement>('[data-res="feedback"]')!;
+
+    const origemInicial = root.dataset.origemInicial ?? 'hortolandia';
+    const destinoInicial = root.dataset.destinoInicial ?? 'campinas';
+
+    popularSelectCidades(origemCidadeEl, origemInicial);
+    popularSelectCidades(destinoCidadeEl, destinoInicial);
+
+    const cidadeOrigemInit = MAPA_CIDADES.get(origemCidadeEl.value) ?? TODAS_CIDADES[0];
+    const cidadeDestinoInit = MAPA_CIDADES.get(destinoCidadeEl.value) ?? TODAS_CIDADES[0];
+    const mesmoSlugInicial = cidadeOrigemInit.slug === cidadeDestinoInit.slug;
+
+    popularSelectBairros(cidadeOrigemInit, origemBairroEl, 0);
+    popularSelectBairros(
+      cidadeDestinoInit,
+      destinoBairroEl,
+      mesmoSlugInicial && cidadeDestinoInit.bairros.length > 1 ? 1 : 0,
+    );
+
+    let distanciaManual = false;
+
+    function obterPonto(
+      selectCidade: HTMLSelectElement,
+      selectBairro: HTMLSelectElement,
+    ): { cidade: CidadeOpcao; bairro: BairroItem; coord: Coordenada } {
+      const cidade = MAPA_CIDADES.get(selectCidade.value) ?? TODAS_CIDADES[0];
+      const idx = Number(selectBairro.value);
+      const bairro = cidade.bairros[Number.isFinite(idx) ? idx : 0] ?? cidade.bairros[0];
+      return {
+        cidade,
+        bairro,
+        coord: { lat: bairro.lat, lng: bairro.lng },
+      };
+    }
+
+    function atualizarDistanciaAuto() {
+      const origem = obterPonto(origemCidadeEl, origemBairroEl);
+      const destino = obterPonto(destinoCidadeEl, destinoBairroEl);
+      const km = estimarDistanciaViariaKm(origem.coord, destino.coord);
+      distanciaEl.value = km.toFixed(1);
+      distanciaManual = false;
+    }
+
+    function formatarPonto(cidade: CidadeOpcao, bairro: BairroItem): string {
+      return cidade.temBairros ? `${bairro.nome} (${cidade.nome})` : `${cidade.nome} (${bairro.nome})`;
+    }
+
+    function atualizarResultado() {
+      const origem = obterPonto(origemCidadeEl, origemBairroEl);
+      const destino = obterPonto(destinoCidadeEl, destinoBairroEl);
+
+      const kmAuto = estimarDistanciaViariaKm(origem.coord, destino.coord);
+      const kmDigitado = Number(distanciaEl.value);
+      const km = Number.isFinite(kmDigitado) && kmDigitado >= 1 ? kmDigitado : kmAuto;
+
+      const mesmaCidade = origem.cidade.slug === destino.cidade.slug;
+      const mesmoBairro = mesmaCidade && origem.bairro.nome === destino.bairro.nome;
+
+      const minutos = mesmaCidade
+        ? Math.max(10, Math.round(km * 2.5 + 6))
+        : Math.max(14, Math.round(km * 1.5 + 10));
+
+      const qtdAjudantes = Math.max(0, Number(ajudantesEl.value) || 0);
+      const temEscada = escadaEl.checked;
+      const veiculo = veiculoEl.value;
+
+      const textoOrigem = formatarPonto(origem.cidade, origem.bairro);
+      const textoDestino = formatarPonto(destino.cidade, destino.bairro);
+
+      resRotaEl.textContent = mesmoBairro
+        ? `${textoOrigem} (trajeto local)`
+        : `${textoOrigem} → ${textoDestino}`;
+      resKmEl.textContent = `${km.toFixed(1).replace('.', ',')} km`;
+      resTempoEl.textContent = `~${minutos} min`;
+
+      const saida = parseNumeroSeguro(saidaEl);
+      const porKm = parseNumeroSeguro(kmValorEl);
+      const porAjudante = parseNumeroSeguro(ajudanteValorEl);
+      const escada = parseNumeroSeguro(escadaValorEl);
+
+      const algumInformado =
+        saida !== null || porKm !== null || porAjudante !== null || escada !== null;
+
+      if (algumInformado) {
+        const totalSaida = saida ?? 0;
+        const totalKm = (porKm ?? 0) * km;
+        const totalAjudantes = (porAjudante ?? 0) * qtdAjudantes;
+        const totalEscada = temEscada ? (escada ?? 0) : 0;
+        const total = totalSaida + totalKm + totalAjudantes + totalEscada;
+
+        if (Number.isFinite(total) && total > 0) {
+          resTotalEl.textContent = formatarReais(total);
+          resDetalheEl.textContent = `Saída ${formatarReais(totalSaida)} + Distância ${formatarReais(totalKm)} + Ajudantes ${formatarReais(totalAjudantes)}${temEscada ? ` + Escada ${formatarReais(totalEscada)}` : ''}`;
+        } else {
+          resTotalEl.textContent = 'Informe valor acima de R$ 0';
+          resDetalheEl.textContent =
+            'Digite ao menos a taxa de saída ou o valor por km para simular o total.';
+        }
+      } else {
+        resTotalEl.textContent = 'Preencha as tarifas';
+        resDetalheEl.textContent =
+          'Os valores em R$ só aparecem quando você informa suas tarifas na etapa 3.';
+      }
+
+      const escopo = mesmaCidade ? `em ${origem.cidade.nome}` : 'na Região de Campinas';
+      resMensagemEl.textContent = [
+        `Olá! Gostaria de um orçamento de frete ${escopo}:`,
+        `• Saída: ${textoOrigem}`,
+        `• Entrega: ${textoDestino}${mesmoBairro ? ' (mesmo bairro)' : ''}`,
+        `• Distância aproximada: ${km.toFixed(1).replace('.', ',')} km`,
+        `• Veículo sugerido: ${veiculo}`,
+        `• Ajudantes: ${qtdAjudantes}`,
+        `• Escada sem elevador: ${temEscada ? 'Sim' : 'Não'}`,
+      ].join('\n');
+    }
+
+    origemCidadeEl.addEventListener('change', () => {
+      const cidade = MAPA_CIDADES.get(origemCidadeEl.value) ?? TODAS_CIDADES[0];
+      popularSelectBairros(cidade, origemBairroEl, 0);
+      if (!distanciaManual) atualizarDistanciaAuto();
+      atualizarResultado();
+    });
+
+    destinoCidadeEl.addEventListener('change', () => {
+      const cidade = MAPA_CIDADES.get(destinoCidadeEl.value) ?? TODAS_CIDADES[0];
+      popularSelectBairros(cidade, destinoBairroEl, 0);
+      if (!distanciaManual) atualizarDistanciaAuto();
+      atualizarResultado();
+    });
+
+    [origemBairroEl, destinoBairroEl].forEach((el) => {
+      el.addEventListener('change', () => {
+        if (!distanciaManual) atualizarDistanciaAuto();
+        atualizarResultado();
+      });
+    });
+
+    distanciaEl.addEventListener('input', () => {
+      distanciaManual = true;
+      atualizarResultado();
+    });
+
+    root.querySelector('[data-acao="recalcular"]')?.addEventListener('click', () => {
+      atualizarDistanciaAuto();
+      atualizarResultado();
+    });
+
+    [veiculoEl, ajudantesEl, escadaEl, saidaEl, kmValorEl, ajudanteValorEl, escadaValorEl].forEach(
+      (el) => {
+        el.addEventListener('input', atualizarResultado);
+        el.addEventListener('change', atualizarResultado);
+      },
+    );
+
+    root.querySelector('[data-acao="copiar"]')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(resMensagemEl.textContent ?? '');
+        feedbackEl.textContent = 'Texto copiado! Agora é só colar no WhatsApp.';
+      } catch {
+        feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
+      }
+    });
+
+    atualizarDistanciaAuto();
+    atualizarResultado();
+  });
+</script>

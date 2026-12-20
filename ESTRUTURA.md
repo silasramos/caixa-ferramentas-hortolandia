@@ -14,13 +14,13 @@
 - [x] `ToolCard.astro` (cards grandes com dor resolvida e selo gratuito)
 - [x] `AdSlot.astro` (espaço reservado para AdSense/afiliados, com variante `topo`)
 - [x] `InboundBanner.astro` e `BotaoWhatsApp.astro` (captação receptiva para `/anuncie`)
-- [x] `DestaquesLocais.astro` (Churrasco, Obra, Frete + CTA `/anuncie`), `ToolShell.astro`, `CompartilharWhatsApp.astro` e `ToolFaq.astro`
+- [x] `DestaquesLocais.astro` (Churrasco, Obra, Frete + CTA `/anuncie`), `ToolShell.astro`, `CompartilharWhatsApp.astro`, `ToolFaq.astro` e `FreteCalculadora.astro`
 
 ## Fase 2 — Home e ferramentas principais
 - [x] `index.astro` (Home do `Guia da RMC` com seletor de cidades Campinas/Hortolândia/Sumaré, ferramentas e 1 slot discreto no topo)
 - [x] Textos regionais do cabeçalho/rodapé (`Layout.astro`) e da Home (`index.astro`) atualizados para RMC (Campinas, Hortolândia e Sumaré)
 - [x] Busca instantânea em JS puro na Home (`index.astro`) filtrando cidades e ferramentas em tempo real, com aviso e link para `/calculadoras`
-- [x] `curriculo.astro` e `frete.astro`
+- [x] `curriculo.astro` e `frete.astro` (integrado com `FreteCalculadora.astro`, seleção Cidade + Bairro na RMC e `src/utils/distancia.ts`)
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 - [x] `anuncie.astro` atualizado com duas opções de anúncio passivo (`Destaque por Cidade` e `Destaque Regional`)
 
@@ -28,7 +28,7 @@
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
 - [x] `calculadoras.astro`, `combustivel.astro` e `porcentagem.astro` (Central de Calculadoras + rotas SEO dedicadas com aviso de estimativa, atalhos RMC e link para `/anuncie`)
 - [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`, incluindo bloco `Telefones e Serviços Úteis` com `tel:` nos números confirmados)
-- [x] `[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete` e `/sumare/frete` com bairros reais de cada cidade)
+- [x] `[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete` e `/sumare/frete` integrados com `FreteCalculadora.astro`, bairros locais + destinos da RMC)
 - [x] `sobre.astro`, `faq.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional, FAQ geral e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
