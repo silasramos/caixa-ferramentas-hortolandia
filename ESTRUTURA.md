@@ -37,6 +37,7 @@
 - [x] `orcamento.astro` e `contrato.astro` (Gerador de Orçamento Simples PDF/WhatsApp e Gerador de Contrato Simples com aviso jurídico, adicionados em `public/sitemap.xml` e com links em `/calculadoras`)
 - [x] `mei.astro` e `ferias.astro` (Calculadora MEI/Limite Anual editável e Calculadora de Férias/Abono 10 dias + 13º, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 - [x] `piso.astro` e `cubagem.astro` (Calculadora de Piso/Azulejo/Argamassa e Calculadora de Peso Cubado/Volume m³ com link para `/frete`, adicionadas em `public/sitemap.xml` e com links em `/obra` e `/calculadoras`)
+- [x] `caixa-dagua.astro` e `medidas-obra.astro` (Calculadora de Caixa d'Água e Conversor/Estimador de Tinta e Rodapé, adicionadas em `public/sitemap.xml` e com links em `/obra` e `/calculadoras`)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé

@@ -1,0 +1,450 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqMedidas = [
+  {
+    pergunta: 'Como calcular a área líquida de parede descontando portas e janelas?',
+    resposta:
+      'Multiplique a soma das larguras das paredes pela altura até o teto (pé-direito) e subtraia a área das aberturas: cada porta interna tem cerca de 1,7 m² (0,80 × 2,10 m) e uma janela padrão cerca de 1,5 m².',
+  },
+  {
+    pergunta: 'Qual é o rendimento médio da lata de tinta de 18 litros?',
+    resposta:
+      'Depende da superfície e da linha da tinta, mas em média uma tinta acrílica rende cerca de 10 m² por litro por demão (aprox. 180 m²/demão na lata de 18 L ou 36 m²/demão no galão de 3,6 L). Você pode ajustar o rendimento exato informado no rótulo.',
+  },
+  {
+    pergunta: 'Como converter rápido metros cúbicos (m³) para litros ou cm?',
+    resposta:
+      'Use o conversor rápido na parte inferior da página: 1 metro equivale a 100 cm, 1 m² equivale a 10.000 cm², e 1 m³ equivale a 1.000 litros (muito útil para caixa d’água e concreto).',
+  },
+];
+---
+
+<Layout
+  title="Conversor e Estimador de Tinta, Rodapé e Medidas (cm, m, m², m³)"
+  description="Calcule tinta descontando portas e janelas (demãos e rendimento da lata), metros lineares de rodapé e converta medidas de obra entre cm, m, m² e m³."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-medidas-obra">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/obra"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Calculadora de Obra Completa &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Acabamento e Medidas
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Conversor e Estimador de Tinta e Rodapé
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Calcule a tinta descontando portas e janelas, os metros lineares de rodapé com margem de corte e converta medidas entre <strong class="text-text">cm, m, m² e m³</strong>.
+        </p>
+      </section>
+
+      <!-- Bloco 1: Estimador de Tinta -->
+      <section aria-labelledby="titulo-tinta" class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <h2 id="titulo-tinta" class="font-heading text-lg font-bold text-text">
+            1. Estimador de Tinta (descontando portas e janelas)
+          </h2>
+          <button
+            type="button"
+            id="btn-copiar-tinta"
+            class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-semibold text-text transition hover:border-brand/60"
+          >
+            Copiar resumo de tinta
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="tinta-area-bruta" class="mb-1.5 block text-sm font-medium text-text">
+              Área bruta das paredes (m²)
+            </label>
+            <input
+              id="tinta-area-bruta"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              value="65"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="tinta-portas" class="mb-1.5 block text-sm font-medium text-text">
+              Qtd. portas (~1,7 m² cada)
+            </label>
+            <input
+              id="tinta-portas"
+              type="number"
+              min="0"
+              step="1"
+              value="2"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="tinta-janelas" class="mb-1.5 block text-sm font-medium text-text">
+              Qtd. janelas (~1,5 m² cada)
+            </label>
+            <input
+              id="tinta-janelas"
+              type="number"
+              min="0"
+              step="1"
+              value="2"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="tinta-desconto-extra" class="mb-1.5 block text-sm font-medium text-text">
+              Outro desconto (m² opc.)
+            </label>
+            <input
+              id="tinta-desconto-extra"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.5"
+              value="0"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="tinta-demaos" class="mb-1.5 block text-sm font-medium text-text">
+              Número de demãos
+            </label>
+            <select
+              id="tinta-demaos"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="1">1 demão (retoque)</option>
+              <option value="2" selected>2 demãos (padrão)</option>
+              <option value="3">3 demãos (troca de cor / parede nova)</option>
+              <option value="4">4 demãos</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="tinta-rendimento" class="mb-1.5 block text-sm font-medium text-text">
+              Rendimento da tinta (m²/litro por demão)
+            </label>
+            <input
+              id="tinta-rendimento"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              step="0.5"
+              value="10"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 rounded-2xl border border-brand/35 bg-bg p-4 sm:grid-cols-4">
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Área líquida a pintar</p>
+            <p id="res-tinta-area" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            <p id="res-tinta-total-demaos" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-3.5">
+            <p class="text-xs text-muted">Litros necessários</p>
+            <p id="res-tinta-litros" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+            <p class="mt-0.5 text-[11px] text-muted">Total estimado</p>
+          </div>
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Latas de 18 L</p>
+            <p id="res-tinta-latas18" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+            <p class="mt-0.5 text-[11px] text-muted">Embalagem grande</p>
+          </div>
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Galões de 3,6 L</p>
+            <p id="res-tinta-galoes" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            <p class="mt-0.5 text-[11px] text-muted">Embalagem média</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloco 2: Estimador de Rodapé -->
+      <section aria-labelledby="titulo-rodape" class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 id="titulo-rodape" class="border-b border-border pb-4 font-heading text-lg font-bold text-text">
+          2. Estimador de Rodapé (metros lineares e barras)
+        </h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="rod-perimetro" class="mb-1.5 block text-sm font-medium text-text">
+              Perímetro das paredes (m)
+            </label>
+            <input
+              id="rod-perimetro"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.5"
+              value="24"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="rod-portas-m" class="mb-1.5 block text-sm font-medium text-text">
+              Desconto de portas/vãos (m)
+            </label>
+            <input
+              id="rod-portas-m"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.1"
+              value="1.7"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="rod-perda" class="mb-1.5 block text-sm font-medium text-text">
+              Perda de corte (%)
+            </label>
+            <input
+              id="rod-perda"
+              type="number"
+              min="0"
+              max="40"
+              step="1"
+              value="10"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="rod-barra" class="mb-1.5 block text-sm font-medium text-text">
+              Tamanho da barra/peça (m)
+            </label>
+            <input
+              id="rod-barra"
+              type="number"
+              inputmode="decimal"
+              min="0.2"
+              step="0.1"
+              value="2.4"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 rounded-2xl border border-brand/35 bg-bg p-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Metros lineares líquidos</p>
+            <p id="res-rod-liquido" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-3.5">
+            <p class="text-xs text-muted">Total com perda de corte</p>
+            <p id="res-rod-total" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Barras / peças estimadas</p>
+            <p id="res-rod-barras" class="mt-1 font-heading text-2xl font-bold text-brand">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloco 3: Conversor rápido cm, m, m2 e m3 -->
+      <section aria-labelledby="titulo-conversor" class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 id="titulo-conversor" class="border-b border-border pb-4 font-heading text-lg font-bold text-text">
+          3. Conversor rápido de obra (cm, m, m² e m³)
+        </h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="conv-tipo" class="mb-1.5 block text-sm font-medium text-text">
+              O que deseja converter?
+            </label>
+            <select
+              id="conv-tipo"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="cm_m">Centímetros (cm) &rarr; Metros (m)</option>
+              <option value="m_cm">Metros (m) &rarr; Centímetros (cm)</option>
+              <option value="cm2_m2">Centímetros² (cm²) &rarr; Metros² (m²)</option>
+              <option value="m2_cm2">Metros² (m²) &rarr; Centímetros² (cm²)</option>
+              <option value="m3_l">Metros³ (m³) &rarr; Litros (L)</option>
+              <option value="l_m3">Litros (L) &rarr; Metros³ (m³)</option>
+              <option value="cm3_m3">Centímetros³ (cm³) &rarr; Metros³ (m³)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="conv-valor" class="mb-1.5 block text-sm font-medium text-text">
+              Valor de entrada
+            </label>
+            <input
+              id="conv-valor"
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              value="250"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 rounded-2xl border border-brand/35 bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs text-muted">Resultado convertido</p>
+            <p id="res-conv-saida" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+          </div>
+          <a
+            href="/piso"
+            class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+          >
+            Calculadora de Piso &rarr;
+          </a>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Conversor e Estimador de Tinta e Rodapé"
+        caminho="/medidas-obra"
+        chamada="Achou útil? Mande este estimador de tinta, rodapé e conversor de medidas para quem está reformando."
+      />
+
+      <ToolFaq itens={faqMedidas} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const num = (id: string) => {
+    const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+    return Math.max(0, Number(el?.value) || 0);
+  };
+
+  function atualizarTinta() {
+    const bruta = num('tinta-area-bruta');
+    const portas = num('tinta-portas');
+    const janelas = num('tinta-janelas');
+    const extra = num('tinta-desconto-extra');
+    const demaos = Math.max(1, num('tinta-demaos'));
+    const rend = Math.max(0.5, num('tinta-rendimento'));
+
+    const desconto = portas * 1.7 + janelas * 1.5 + extra;
+    const liquida = Math.max(0, bruta - desconto);
+    const areaTotalDemaos = liquida * demaos;
+    const litros = areaTotalDemaos / rend;
+    const latas18 = litros > 0 ? Math.ceil(litros / 18) : 0;
+    const galoes = litros > 0 ? Math.ceil(litros / 3.6) : 0;
+
+    document.getElementById('res-tinta-area')!.textContent =
+      `${liquida.toFixed(1).replace('.', ',')} m²`;
+    document.getElementById('res-tinta-total-demaos')!.textContent =
+      `${areaTotalDemaos.toFixed(1).replace('.', ',')} m² (${demaos} ${demaos === 1 ? 'demão' : 'demãos'})`;
+    document.getElementById('res-tinta-litros')!.textContent =
+      `${litros.toFixed(1).replace('.', ',')} L`;
+    document.getElementById('res-tinta-latas18')!.textContent =
+      `${latas18} ${latas18 === 1 ? 'lata' : 'latas'}`;
+    document.getElementById('res-tinta-galoes')!.textContent =
+      `${galoes} ${galoes === 1 ? 'galão' : 'galões'}`;
+
+    return { liquida, demaos, litros, latas18, galoes };
+  }
+
+  function atualizarRodape() {
+    const perimetro = num('rod-perimetro');
+    const descPortas = num('rod-portas-m');
+    const perda = num('rod-perda');
+    const barra = Math.max(0.1, num('rod-barra'));
+
+    const liquido = Math.max(0, perimetro - descPortas);
+    const total = liquido * (1 + perda / 100);
+    const barras = total > 0 ? Math.ceil(total / barra) : 0;
+
+    document.getElementById('res-rod-liquido')!.textContent =
+      `${liquido.toFixed(2).replace('.', ',')} m`;
+    document.getElementById('res-rod-total')!.textContent =
+      `${total.toFixed(2).replace('.', ',')} m`;
+    document.getElementById('res-rod-barras')!.textContent =
+      `${barras} ${barras === 1 ? 'barra' : 'barras'} (${barra.toFixed(2).replace('.', ',')}m)`;
+  }
+
+  function atualizarConversor() {
+    const tipo = (document.getElementById('conv-tipo') as HTMLSelectElement).value;
+    const val = Number((document.getElementById('conv-valor') as HTMLInputElement).value) || 0;
+    let res = 0;
+    let unid = '';
+
+    if (tipo === 'cm_m') { res = val / 100; unid = 'm'; }
+    else if (tipo === 'm_cm') { res = val * 100; unid = 'cm'; }
+    else if (tipo === 'cm2_m2') { res = val / 10_000; unid = 'm²'; }
+    else if (tipo === 'm2_cm2') { res = val * 10_000; unid = 'cm²'; }
+    else if (tipo === 'm3_l') { res = val * 1000; unid = 'litros'; }
+    else if (tipo === 'l_m3') { res = val / 1000; unid = 'm³'; }
+    else if (tipo === 'cm3_m3') { res = val / 1_000_000; unid = 'm³'; }
+
+    document.getElementById('res-conv-saida')!.textContent =
+      `${res.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} ${unid}`;
+  }
+
+  ['tinta-area-bruta', 'tinta-portas', 'tinta-janelas', 'tinta-desconto-extra', 'tinta-rendimento'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', atualizarTinta);
+  });
+  document.getElementById('tinta-demaos')?.addEventListener('change', atualizarTinta);
+
+  ['rod-perimetro', 'rod-portas-m', 'rod-perda', 'rod-barra'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', atualizarRodape);
+  });
+
+  document.getElementById('conv-tipo')?.addEventListener('change', atualizarConversor);
+  document.getElementById('conv-valor')?.addEventListener('input', atualizarConversor);
+
+  const btnCopiar = document.getElementById('btn-copiar-tinta') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = atualizarTinta();
+    const texto = [
+      `ESTIMATIVA DE TINTA (${r.liquida.toFixed(1).replace('.', ',')} m² líquidos × ${r.demaos} demãos):`,
+      `- Litros necessários: ${r.litros.toFixed(1).replace('.', ',')} L`,
+      `- Ou ${r.latas18} lata(s) de 18 L / ${r.galoes} galão(ões) de 3,6 L`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(texto);
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo de tinta';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTinta();
+  atualizarRodape();
+  atualizarConversor();
+</script>

@@ -1,0 +1,289 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqCaixa = [
+  {
+    pergunta: 'Por que a referência padrão de consumo é 150 litros por pessoa por dia?',
+    resposta:
+      'Para residências brasileiras, o consumo médio costuma ficar entre 120 L e 200 L por morador ao dia (banho, descarga, cozinha, lavanderia). Usar 150 L/dia é uma referência prática equilibrada, mas você pode aumentar se houver jardim, piscina ou lavagem frequente de quintal.',
+  },
+  {
+    pergunta: 'Quantos dias de reserva devo escolher para minha casa na RMC?',
+    resposta:
+      'O mais recomendado é dimensionar para 2 dias de reserva (48 horas). Assim, se houver manutenção programada na rede de água ou falta temporária no bairro, a casa não fica sem abastecimento.',
+  },
+  {
+    pergunta: 'Posso usar duas caixas interligadas em vez de uma grande?',
+    resposta:
+      'Sim. Por exemplo, se a conta indicar 2.000 L e não houver espaço na laje para uma única caixa de 2.000 L, muitos pedreiros interligam duas caixas de 1.000 L para distribuir melhor o peso sobre as vigas.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Caixa d'Água (Capacidade Ideal em Litros)"
+  description="Descubra o tamanho ideal de caixa d'água para sua casa: informe número de moradores, consumo médio diário por pessoa (padrão 150 L) e dias de reserva."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-caixa-dagua">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/obra"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Calculadora de Obra Completa &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Caixa d'Água
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Calcule o volume ideal de reservatório para a sua casa ou comércio e veja a capacidade comercial recomendada (500 L, 1.000 L, 1.500 L, 2.000 L e maiores).
+        </p>
+      </section>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-caixa"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Moradores e reserva</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="cx-moradores" class="mb-1.5 block text-sm font-medium text-text">
+                Número de moradores
+              </label>
+              <input
+                id="cx-moradores"
+                type="number"
+                min="1"
+                max="50"
+                step="1"
+                value="4"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="cx-consumo" class="mb-1.5 block text-sm font-medium text-text">
+                Consumo por pessoa/dia (L)
+              </label>
+              <input
+                id="cx-consumo"
+                type="number"
+                min="20"
+                max="500"
+                step="10"
+                value="150"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="cx-dias" class="mb-1.5 block text-sm font-medium text-text">
+                Dias de reserva (autonomia)
+              </label>
+              <input
+                id="cx-dias"
+                type="number"
+                min="1"
+                max="10"
+                step="0.5"
+                value="2"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-t border-border pt-4">
+            <span class="self-center text-xs text-muted">Atalhos rápidos:</span>
+            <button type="button" data-cx-preset="2|150|2" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              Casal (2 pessoas)
+            </button>
+            <button type="button" data-cx-preset="4|150|2" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60">
+              Família (4 pessoas)
+            </button>
+            <button type="button" data-cx-preset="6|150|2" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              Casa grande (6 pessoas)
+            </button>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Capacidade recomendada
+              </span>
+              <p id="res-cx-formula" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-caixa"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Caixa comercial recomendada</p>
+              <p id="res-cx-comercial" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-cx-alternativa" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Volume mínimo necessário</p>
+              <p id="res-cx-necessario" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-cx-dias-lbl" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-4">
+              <p class="text-xs text-muted">Consumo diário da casa</p>
+              <p id="res-cx-diario" class="mt-1 font-heading text-3xl font-bold text-text">—</p>
+              <p id="res-cx-peso" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">
+              <strong class="text-text">Atenção estrutural:</strong> cada 1.000 litros de água pesa aproximadamente 1 tonelada. Confirme com seu pedreiro ou engenheiro se a laje ou suporte aguenta o peso total.
+            </p>
+            <a
+              href="/medidas-obra"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Tinta, Rodapé e Medidas &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Caixa d'Água"
+        caminho="/caixa-dagua"
+        chamada="Achou útil? Mande esta calculadora gratuita para quem está construindo ou trocando a caixa d'água."
+      />
+
+      <ToolFaq itens={faqCaixa} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const moradoresEl = document.getElementById('cx-moradores') as HTMLInputElement;
+  const consumoEl = document.getElementById('cx-consumo') as HTMLInputElement;
+  const diasEl = document.getElementById('cx-dias') as HTMLInputElement;
+
+  const CAPACIDADES = [310, 500, 750, 1000, 1500, 2000, 2500, 3000, 5000, 10000];
+
+  function escolherComercial(litros: number): { principal: string; alternativa: string } {
+    const achada = CAPACIDADES.find((c) => c >= litros);
+    if (achada) {
+      let alt = `Modelo padrão disponível em lojas de construção`;
+      if (achada === 2000) alt = 'Ou 2 caixas de 1.000 L interligadas';
+      else if (achada === 3000) alt = 'Ou 2 caixas de 1.500 L interligadas';
+      else if (achada === 5000) alt = 'Ou 2 caixas de 2.500 L interligadas';
+      return {
+        principal: `${achada.toLocaleString('pt-BR')} L`,
+        alternativa: alt,
+      };
+    }
+
+    const qtd2000 = Math.ceil(litros / 2000);
+    return {
+      principal: `${(qtd2000 * 2000).toLocaleString('pt-BR')} L`,
+      alternativa: `Sugestão: ${qtd2000} caixas de 2.000 L interligadas`,
+    };
+  }
+
+  function calcular() {
+    const moradores = Math.max(1, Math.floor(Number(moradoresEl.value) || 1));
+    const consumoPessoa = Math.max(10, Number(consumoEl.value) || 150);
+    const dias = Math.max(0.5, Number(diasEl.value) || 2);
+
+    const diario = moradores * consumoPessoa;
+    const necessario = Math.ceil(diario * dias);
+    const comercial = escolherComercial(necessario);
+
+    return { moradores, consumoPessoa, dias, diario, necessario, comercial };
+  }
+
+  function atualizarTela() {
+    const r = calcular();
+    document.getElementById('res-cx-formula')!.textContent =
+      `${r.moradores} ${r.moradores === 1 ? 'morador' : 'moradores'} × ${r.consumoPessoa} L/dia × ${r.dias} ${r.dias === 1 ? 'dia' : 'dias'}`;
+    document.getElementById('res-cx-comercial')!.textContent = r.comercial.principal;
+    document.getElementById('res-cx-alternativa')!.textContent = r.comercial.alternativa;
+    document.getElementById('res-cx-necessario')!.textContent =
+      `${r.necessario.toLocaleString('pt-BR')} L`;
+    document.getElementById('res-cx-dias-lbl')!.textContent =
+      `Reserva para ${r.dias} ${r.dias === 1 ? 'dia' : 'dias'} sem abastecimento`;
+    document.getElementById('res-cx-diario')!.textContent =
+      `${r.diario.toLocaleString('pt-BR')} L/dia`;
+    document.getElementById('res-cx-peso')!.textContent =
+      `Peso da água na capacidade mínima: ~${(r.necessario / 1000).toFixed(2).replace('.', ',')} t`;
+  }
+
+  [moradoresEl, consumoEl, diasEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cx-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [m, c, d] = (btn.dataset.cxPreset || '').split('|');
+      moradoresEl.value = m;
+      consumoEl.value = c;
+      diasEl.value = d;
+      atualizarTela();
+    });
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-caixa') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcular();
+    const linhas = [
+      `DIMENSIONAMENTO DE CAIXA D'ÁGUA:`,
+      `- Moradores: ${r.moradores} (${r.consumoPessoa} L/pessoa/dia)`,
+      `- Consumo diário total: ${r.diario.toLocaleString('pt-BR')} L/dia`,
+      `- Reserva para ${r.dias} dias: ${r.necessario.toLocaleString('pt-BR')} L`,
+      `- Caixa comercial recomendada: ${r.comercial.principal} (${r.comercial.alternativa})`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>
