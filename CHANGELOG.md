@@ -18,3 +18,4 @@
 - 2026-12-20 — Planilha profissional de orçamento em `obra.astro`: tabela editável (qtd, preço unit., total), itens avulsos, botão "Carregar casa completa", lista completa em texto e PDF A4 com a logo da página e espaços para cotação.
 - 2026-12-20 — Manual de `obra.astro` expandido em linguagem simples para leigos: 2 formas de começar, explicação detalhada das 9 etapas, glossário básico e 5 dicas antes da compra.
 - 2026-12-20 — Manual da calculadora de obras movido para a parte inferior da página, abaixo das calculadoras e da planilha.
+- 2026-12-20 — Corrigido layout de impressão A4 em `obra.astro`: preservado o cabeçalho com a logo da página, tabela com largura fixa e bordas alinhadas, espaços pontilhados para preços/totais em branco e botão "Ver prévia A4".

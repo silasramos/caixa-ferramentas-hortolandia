@@ -368,6 +368,9 @@ import InboundBanner from '../components/InboundBanner.astro';
           <button type="button" id="btn-copiar-orcamento" class="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
             Copiar lista completa
           </button>
+          <button type="button" id="btn-preview-pdf" class="rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+            Ver prévia A4
+          </button>
           <button type="button" id="btn-print-orcamento" class="rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
             Salvar Planilha em PDF
           </button>
@@ -513,62 +516,99 @@ import InboundBanner from '../components/InboundBanner.astro';
         <pre id="orc-lista-texto" class="overflow-x-auto rounded-xl border border-border bg-bg p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"></pre>
       </div>
 
-      <!-- Folha A4 Profissional para Impressão / PDF (com logo da página e espaços para preços) -->
-      <article id="planilha-pdf-sheet" class="hidden rounded-2xl bg-white p-6 text-neutral-900">
-        <header class="flex items-center justify-between gap-4 border-b-2 border-neutral-900 pb-4">
-          <div class="flex items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-neutral-900 bg-neutral-100">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Folha A4 Profissional para Impressão / PDF (com logo da página e espaços alinhados) -->
+      <article id="planilha-pdf-sheet" class="pdf-sheet hidden">
+        <div class="pdf-doc-header">
+          <div class="pdf-brand">
+            <div class="pdf-logo" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
               </svg>
             </div>
             <div>
-              <p class="font-heading text-lg font-bold text-neutral-950">Caixa de Ferramentas de Hortolândia</p>
-              <p class="text-[11px] text-neutral-600">caixa-ferramentas-hortolandia.somarsalis.workers.dev • Planilha de Orçamento da Obra</p>
+              <p class="pdf-title">Caixa de Ferramentas de Hortolândia</p>
+              <p class="pdf-subtitle">caixa-ferramentas-hortolandia.somarsalis.workers.dev • Lista de Materiais e Orçamento</p>
             </div>
           </div>
-          <div class="text-right text-xs text-neutral-700">
-            <p class="font-bold text-neutral-950">ORÇAMENTO DE OBRA</p>
-            <p id="pdf-data"></p>
+          <div class="pdf-doc-meta">
+            <p class="pdf-doc-badge">PLANILHA DE OBRA</p>
+            <p id="pdf-data" class="pdf-doc-date"></p>
           </div>
-        </header>
-
-        <div class="mt-4 grid grid-cols-3 gap-3 rounded-lg border border-neutral-300 bg-neutral-50 p-3 text-xs">
-          <div><strong class="text-neutral-700">Obra / Cliente:</strong> <span id="pdf-nome-obra">________________________</span></div>
-          <div><strong class="text-neutral-700">Responsável:</strong> <span id="pdf-responsavel">____________________</span></div>
-          <div><strong class="text-neutral-700">Loja / Obs.:</strong> <span id="pdf-obs">____________________</span></div>
         </div>
 
-        <table class="mt-4 w-full border-collapse text-xs">
+        <div class="pdf-info-grid">
+          <div class="pdf-info-cell">
+            <span class="pdf-info-label">Obra / Cliente:</span>
+            <span id="pdf-nome-obra" class="pdf-info-value"></span>
+          </div>
+          <div class="pdf-info-cell">
+            <span class="pdf-info-label">Responsável / Pedreiro:</span>
+            <span id="pdf-responsavel" class="pdf-info-value"></span>
+          </div>
+          <div class="pdf-info-cell">
+            <span class="pdf-info-label">Depósito / Observação:</span>
+            <span id="pdf-obs" class="pdf-info-value"></span>
+          </div>
+          <div class="pdf-info-cell">
+            <span class="pdf-info-label">Etapas incluídas:</span>
+            <span id="pdf-etapas" class="pdf-info-value"></span>
+          </div>
+        </div>
+
+        <table class="pdf-table">
+          <colgroup>
+            <col style="width: 34px;" />
+            <col />
+            <col style="width: 68px;" />
+            <col style="width: 72px;" />
+            <col style="width: 105px;" />
+            <col style="width: 112px;" />
+          </colgroup>
           <thead>
-            <tr class="border-y-2 border-neutral-900 bg-neutral-100 text-left font-bold text-neutral-900 uppercase">
-              <th class="w-8 px-2 py-2">#</th>
-              <th class="px-2 py-2">Material / Descrição</th>
-              <th class="w-20 px-2 py-2 text-right">Qtd</th>
-              <th class="w-20 px-2 py-2">Unid.</th>
-              <th class="w-28 px-2 py-2 text-right">Preço Unit.</th>
-              <th class="w-28 px-2 py-2 text-right">Total</th>
+            <tr>
+              <th class="pdf-col-center">#</th>
+              <th>Material / Descrição</th>
+              <th class="pdf-col-right">Qtd</th>
+              <th>Unid.</th>
+              <th class="pdf-col-right">Preço Unit.</th>
+              <th class="pdf-col-right">Total</th>
             </tr>
           </thead>
-          <tbody id="pdf-tabela-body" class="divide-y divide-neutral-300"></tbody>
+          <tbody id="pdf-tabela-body"></tbody>
         </table>
 
-        <div class="mt-5 grid grid-cols-2 gap-6 border-t-2 border-neutral-900 pt-4 text-xs">
-          <div class="space-y-2">
-            <p class="font-bold text-neutral-900 uppercase">Anotações e Condições do Depósito</p>
-            <div class="h-16 rounded border border-neutral-300 p-2 text-[11px] text-neutral-500">
-              Prazo de entrega / Forma de pagamento / Validade da cotação:
-            </div>
+        <div class="pdf-footer-grid">
+          <div class="pdf-notes-box">
+            <p class="pdf-notes-title">Condições do Depósito / Anotações</p>
+            <div class="pdf-ruled-line"><span>Prazo de entrega:</span></div>
+            <div class="pdf-ruled-line"><span>Forma de pagamento:</span></div>
+            <div class="pdf-ruled-line"><span>Validade da cotação:</span></div>
           </div>
-          <div class="space-y-1.5 text-right">
-            <p>Subtotal Materiais: <strong id="pdf-sub-mat">R$ ____________</strong></p>
-            <p>Mão de Obra: <strong id="pdf-sub-mo">R$ ____________</strong></p>
-            <p>Frete / Caçamba / Extras: <strong id="pdf-sub-frete">R$ ____________</strong></p>
-            <p id="pdf-linha-imp">Imprevistos: <strong id="pdf-sub-imp">R$ ____________</strong></p>
-            <p class="border-t border-neutral-400 pt-1.5 text-sm font-bold text-neutral-950">
-              TOTAL GERAL: <span id="pdf-total-geral">R$ ________________</span>
-            </p>
-          </div>
+
+          <table class="pdf-summary-table">
+            <tbody>
+              <tr>
+                <td>Subtotal Materiais</td>
+                <td id="pdf-sub-mat" class="pdf-col-right"></td>
+              </tr>
+              <tr>
+                <td>Mão de Obra</td>
+                <td id="pdf-sub-mo" class="pdf-col-right"></td>
+              </tr>
+              <tr>
+                <td>Frete / Caçamba / Extras</td>
+                <td id="pdf-sub-frete" class="pdf-col-right"></td>
+              </tr>
+              <tr>
+                <td id="pdf-label-imp">Imprevistos</td>
+                <td id="pdf-sub-imp" class="pdf-col-right"></td>
+              </tr>
+              <tr class="pdf-summary-total">
+                <td>TOTAL GERAL DA OBRA</td>
+                <td id="pdf-total-geral" class="pdf-col-right"></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </article>
     </section>
@@ -697,14 +737,264 @@ import InboundBanner from '../components/InboundBanner.astro';
     margin: 12mm;
   }
 
+  .pdf-sheet {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pdf-doc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid #0f4c81;
+    padding-bottom: 12px;
+  }
+
+  .pdf-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pdf-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #0f4c81;
+    flex-shrink: 0;
+  }
+
+  .pdf-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .pdf-subtitle {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: #475569;
+  }
+
+  .pdf-doc-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .pdf-doc-badge {
+    margin: 0;
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0f4c81;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .pdf-doc-date {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #334155;
+    font-weight: 600;
+  }
+
+  .pdf-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+
+  .pdf-info-cell {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pdf-info-label {
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .pdf-info-value {
+    flex: 1;
+    min-height: 14px;
+    border-bottom: 1px solid #94a3b8;
+    color: #0f172a;
+    padding-bottom: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pdf-table {
+    width: 100%;
+    margin-top: 14px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+  }
+
+  .pdf-table thead {
+    display: table-header-group;
+  }
+
+  .pdf-table th {
+    background: #0f4c81;
+    color: #ffffff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    padding: 7px 8px;
+    border: 1px solid #0f4c81;
+    text-align: left;
+  }
+
+  .pdf-table :global(td) {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+
+  .pdf-table :global(tbody tr:nth-child(even)) {
+    background: #f8fafc;
+  }
+
+  .pdf-table :global(tr) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pdf-col-center {
+    text-align: center !important;
+  }
+
+  .pdf-col-right {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pdf-table :global(.pdf-blank-price) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 10px;
+  }
+
+  .pdf-table :global(.pdf-blank-line) {
+    flex: 1;
+    margin-left: 4px;
+    border-bottom: 1px dotted #94a3b8;
+    height: 11px;
+  }
+
+  .pdf-footer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 16px;
+    margin-top: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pdf-notes-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    font-size: 11px;
+  }
+
+  .pdf-notes-title {
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #334155;
+  }
+
+  .pdf-ruled-line {
+    border-bottom: 1px solid #cbd5e1;
+    padding: 6px 0 3px;
+    color: #475569;
+    font-size: 10px;
+  }
+
+  .pdf-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .pdf-summary-table td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+  }
+
+  .pdf-summary-table :global(.pdf-blank-price) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 10px;
+  }
+
+  .pdf-summary-table :global(.pdf-blank-line) {
+    flex: 1;
+    margin-left: 4px;
+    border-bottom: 1px dotted #94a3b8;
+    height: 11px;
+  }
+
+  .pdf-summary-total td {
+    background: #0f4c81;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12px;
+    border-color: #0f4c81;
+  }
+
+  .pdf-summary-total :global(.pdf-blank-price) {
+    color: #ffffff;
+  }
+
+  .pdf-summary-total :global(.pdf-blank-line) {
+    border-bottom-color: #ffffff;
+  }
+
   @media print {
     :global(html),
     :global(body) {
       background: #ffffff !important;
       color: #111827 !important;
     }
-    :global(header),
-    :global(footer),
+    :global(body > header),
+    :global(body > footer),
     .no-print {
       display: none !important;
     }
@@ -718,8 +1008,9 @@ import InboundBanner from '../components/InboundBanner.astro';
     }
     #planilha-pdf-sheet {
       display: block !important;
-      padding: 0 !important;
+      border: none !important;
       border-radius: 0 !important;
+      padding: 0 !important;
     }
   }
 </style>
@@ -1177,51 +1468,90 @@ import InboundBanner from '../components/InboundBanner.astro';
     document.getElementById('orc-total-geral')!.textContent = brl(totalGeral);
 
     // Atualiza folha PDF
-    document.getElementById('pdf-data')!.textContent = new Date().toLocaleDateString('pt-BR');
-    document.getElementById('pdf-nome-obra')!.textContent =
-      orcamento.nomeObra.trim() || '________________________';
-    document.getElementById('pdf-responsavel')!.textContent =
-      orcamento.responsavel.trim() || '____________________';
-    document.getElementById('pdf-obs')!.textContent =
-      orcamento.obsObra.trim() || '____________________';
+    document.getElementById('pdf-data')!.textContent = `Emissão: ${new Date().toLocaleDateString('pt-BR')}`;
+    document.getElementById('pdf-nome-obra')!.textContent = orcamento.nomeObra.trim();
+    document.getElementById('pdf-responsavel')!.textContent = orcamento.responsavel.trim();
+    document.getElementById('pdf-obs')!.textContent = orcamento.obsObra.trim();
 
-    document.getElementById('pdf-sub-mat')!.textContent = algumPreco ? brl(totalMat) : 'R$ ____________';
-    document.getElementById('pdf-sub-mo')!.textContent = mo > 0 ? brl(mo) : 'R$ ____________';
-    document.getElementById('pdf-sub-frete')!.textContent = frete > 0 ? brl(frete) : 'R$ ____________';
-    document.getElementById('pdf-sub-imp')!.textContent = totalGeral > 0 ? `${brl(imprevisto)} (${impPct}%)` : `R$ ____________ (${impPct}%)`;
-    document.getElementById('pdf-total-geral')!.textContent =
-      totalGeral > 0 ? brl(totalGeral) : 'R$ ________________';
+    const nomesEtapas = Object.values(orcamento.etapas).map((e) => e.titulo.replace(/^\d+\.\s*/, ''));
+    if (orcamento.manuais.length > 0) nomesEtapas.push('Itens extras');
+    document.getElementById('pdf-etapas')!.textContent =
+      nomesEtapas.length > 0 ? nomesEtapas.join(', ') : 'Nenhum item';
+
+    const preencherCelulaResumo = (id: string, valor: number, ativo: boolean) => {
+      const td = document.getElementById(id)!;
+      td.textContent = '';
+      if (ativo) {
+        td.textContent = brl(valor);
+      } else {
+        const box = document.createElement('span');
+        box.className = 'pdf-blank-price';
+        const rs = document.createElement('span');
+        rs.textContent = 'R$';
+        const line = document.createElement('span');
+        line.className = 'pdf-blank-line';
+        box.append(rs, line);
+        td.appendChild(box);
+      }
+    };
+
+    preencherCelulaResumo('pdf-sub-mat', totalMat, algumPreco);
+    preencherCelulaResumo('pdf-sub-mo', mo, mo > 0);
+    preencherCelulaResumo('pdf-sub-frete', frete, frete > 0);
+    document.getElementById('pdf-label-imp')!.textContent = `Imprevistos (${impPct}%)`;
+    preencherCelulaResumo('pdf-sub-imp', imprevisto, totalGeral > 0);
+    preencherCelulaResumo('pdf-total-geral', totalGeral, totalGeral > 0);
 
     // Atualiza linhas da tabela PDF
     const pdfBody = document.getElementById('pdf-tabela-body')!;
     pdfBody.textContent = '';
+
+    const criarCelulaVaziaReais = () => {
+      const td = document.createElement('td');
+      const box = document.createElement('span');
+      box.className = 'pdf-blank-price';
+      const rs = document.createElement('span');
+      rs.textContent = 'R$';
+      const line = document.createElement('span');
+      line.className = 'pdf-blank-line';
+      box.append(rs, line);
+      td.appendChild(box);
+      return td;
+    };
+
     itens.forEach((item, idx) => {
       const tr = document.createElement('tr');
       const unit = orcamento.precos[item.chave] || 0;
 
       const tdIdx = document.createElement('td');
-      tdIdx.className = 'px-2 py-2 text-neutral-500';
+      tdIdx.className = 'pdf-col-center';
       tdIdx.textContent = String(idx + 1);
 
       const tdNome = document.createElement('td');
-      tdNome.className = 'px-2 py-2 font-medium text-neutral-900';
       tdNome.textContent = item.nome;
 
       const tdQtd = document.createElement('td');
-      tdQtd.className = 'px-2 py-2 text-right font-semibold';
+      tdQtd.className = 'pdf-col-right';
       tdQtd.textContent = String(item.qtd).replace('.', ',');
 
       const tdUn = document.createElement('td');
-      tdUn.className = 'px-2 py-2 text-neutral-700';
       tdUn.textContent = item.unidade;
 
-      const tdUnit = document.createElement('td');
-      tdUnit.className = 'px-2 py-2 text-right';
-      tdUnit.textContent = unit > 0 ? brl(unit) : 'R$ _________';
+      let tdUnit: HTMLTableCellElement;
+      let tdTot: HTMLTableCellElement;
+      if (unit > 0) {
+        tdUnit = document.createElement('td');
+        tdUnit.className = 'pdf-col-right';
+        tdUnit.textContent = brl(unit);
 
-      const tdTot = document.createElement('td');
-      tdTot.className = 'px-2 py-2 text-right font-semibold';
-      tdTot.textContent = unit > 0 ? brl(item.qtd * unit) : 'R$ _________';
+        tdTot = document.createElement('td');
+        tdTot.className = 'pdf-col-right';
+        tdTot.style.fontWeight = '700';
+        tdTot.textContent = brl(item.qtd * unit);
+      } else {
+        tdUnit = criarCelulaVaziaReais();
+        tdTot = criarCelulaVaziaReais();
+      }
 
       tr.append(tdIdx, tdNome, tdQtd, tdUn, tdUnit, tdTot);
       pdfBody.appendChild(tr);
@@ -1527,6 +1857,14 @@ import InboundBanner from '../components/InboundBanner.astro';
 
   document.getElementById('btn-copiar-orcamento')?.addEventListener('click', copiarListaCompleta);
   document.getElementById('btn-copiar-lista-texto')?.addEventListener('click', copiarListaCompleta);
+  document.getElementById('btn-preview-pdf')?.addEventListener('click', (e) => {
+    const sheet = document.getElementById('planilha-pdf-sheet')!;
+    const visivel = !sheet.classList.contains('hidden');
+    sheet.classList.toggle('hidden', visivel);
+    (e.currentTarget as HTMLButtonElement).textContent = visivel
+      ? 'Ver prévia A4'
+      : 'Ocultar prévia A4';
+  });
   document.getElementById('btn-print-orcamento')?.addEventListener('click', () => window.print());
 
   atualizarBadgeEtapas();
