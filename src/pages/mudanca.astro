@@ -1,0 +1,757 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqMudanca = [
+  {
+    pergunta: 'Quantas caixas de papelão são necessárias para uma mudança de 2 quartos?',
+    resposta:
+      'Em média, uma casa ou apartamento de 2 quartos consome entre 28 e 40 caixas variadas (pequenas para livros/louças, médias para utensílios e grandes para roupas de cama), além de 3 a 4 rolos de fita adesiva larga.',
+  },
+  {
+    pergunta: 'Como evitar que copos, pratos e TVs quebrem no carreto?',
+    resposta:
+      'Use caixas menores e mais firmes para objetos pesados como pratos e livros, preencha espaços vazios com plástico bolha ou papel amassado e proteja cantos de TVs e espelhos antes de colocar no caminhão ou utilitário.',
+  },
+  {
+    pergunta: 'O meu checklist fica salvo se eu fechar a página?',
+    resposta:
+      'Sim. Todas as marcações, cômodos selecionados e tarefas personalizadas ficam salvos automaticamente no navegador do seu aparelho (localStorage), sem precisar de cadastro.',
+  },
+];
+---
+
+<Layout
+  title="Checklist de Mudança e Estimador de Caixas, Fita e Plástico Bolha"
+  description="Planeje sua mudança em Campinas, Hortolândia, Sumaré e região: estime quantas caixas, rolos de fita e plástico bolha vai precisar, salve seu checklist no navegador e calcule o frete."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-mudanca">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Voltar para início
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Salvo no aparelho
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Checklist de Mudança e Estimador de Caixas
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Selecione os cômodos e itens da sua casa para estimar caixas, fita adesiva e plástico bolha. Acompanhe o checklist etapa por etapa — tudo fica salvo no seu navegador.
+        </p>
+      </section>
+
+      <!-- Parte 1: Estimador de Caixas e Materiais -->
+      <section aria-labelledby="titulo-estimador" class="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="titulo-estimador" class="font-heading text-lg font-bold text-text">
+              1. Estimador de caixas, fita e plástico bolha
+            </h2>
+            <p class="text-xs text-muted">
+              Use um modelo rápido ou ajuste a quantidade de cada cômodo abaixo.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-preset="kitnet"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:border-brand/60 hover:text-text"
+            >
+              Kitnet / 1 Quarto
+            </button>
+            <button
+              type="button"
+              data-preset="apto2"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Casa/Apto 2 Quartos
+            </button>
+            <button
+              type="button"
+              data-preset="casa3"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:border-brand/60 hover:text-text"
+            >
+              Casa 3+ Quartos
+            </button>
+          </div>
+        </div>
+
+        <!-- Seleção de cômodos -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <label for="comodo-quartos" class="block text-sm font-semibold text-text">Quartos</label>
+            <p class="text-xs text-muted">Roupas, calçados, roupas de cama</p>
+            <input
+              id="comodo-quartos"
+              type="number"
+              min="0"
+              max="10"
+              step="1"
+              value="2"
+              class="mt-2.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <label for="comodo-salas" class="block text-sm font-semibold text-text">Salas</label>
+            <p class="text-xs text-muted">Decoração, quadros, aparelhos</p>
+            <input
+              id="comodo-salas"
+              type="number"
+              min="0"
+              max="5"
+              step="1"
+              value="1"
+              class="mt-2.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <label for="comodo-cozinhas" class="block text-sm font-semibold text-text">Cozinha / Copa</label>
+            <p class="text-xs text-muted">Panelas, potes, mantimentos</p>
+            <input
+              id="comodo-cozinhas"
+              type="number"
+              min="0"
+              max="4"
+              step="1"
+              value="1"
+              class="mt-2.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <label for="comodo-banheiros" class="block text-sm font-semibold text-text">Banheiros</label>
+            <p class="text-xs text-muted">Toalhas, higiene e organização</p>
+            <input
+              id="comodo-banheiros"
+              type="number"
+              min="0"
+              max="6"
+              step="1"
+              value="1"
+              class="mt-2.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <label for="comodo-lavanderia" class="block text-sm font-semibold text-text">Lavanderia / Quintal</label>
+            <p class="text-xs text-muted">Produtos de limpeza e ferramentas</p>
+            <input
+              id="comodo-lavanderia"
+              type="number"
+              min="0"
+              max="4"
+              step="1"
+              value="1"
+              class="mt-2.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <label for="comodo-escritorio" class="block text-sm font-semibold text-text">Escritório / Estudo</label>
+            <p class="text-xs text-muted">Documentos, cabos, computador</p>
+            <input
+              id="comodo-escritorio"
+              type="number"
+              min="0"
+              max="4"
+              step="1"
+              value="0"
+              class="mt-2.5 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Itens frágeis e extras -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
+            Itens que pedem caixas ou proteção extra
+          </p>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3 text-sm text-text has-[:checked]:border-brand/60">
+              <input id="extra-loucas" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span>Muitas louças, copos e taças frágeis</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3 text-sm text-text has-[:checked]:border-brand/60">
+              <input id="extra-eletronicos" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span>TVs, monitores ou espelhos grandes</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3 text-sm text-text has-[:checked]:border-brand/60">
+              <input id="extra-livros" type="checkbox" class="h-4 w-4 accent-brand" />
+              <span>Livros, pastas ou coleções pesadas</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3 text-sm text-text has-[:checked]:border-brand/60">
+              <input id="extra-moveis" type="checkbox" class="h-4 w-4 accent-brand" />
+              <span>Móveis desmontados (proteger quinas)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Resultado da estimativa -->
+        <div class="space-y-4 rounded-2xl border border-brand/35 bg-bg p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+              Material estimado para embalar
+            </span>
+            <button
+              type="button"
+              id="btn-copiar-materiais"
+              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar lista de materiais
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Total de caixas</p>
+              <p id="res-caixas-total" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+              <p id="res-caixas-detalhe" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Rolos de fita larga</p>
+              <p id="res-fitas" class="mt-1 font-heading text-2xl font-bold text-brand">—</p>
+              <p class="mt-0.5 text-[11px] text-muted">45mm × 50m</p>
+            </div>
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Plástico bolha</p>
+              <p id="res-bolha-metros" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+              <p id="res-bolha-rolos" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-surface p-3.5">
+              <p class="text-xs text-muted">Sacos / Marcadores</p>
+              <p id="res-extras-apoio" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+              <p class="mt-0.5 text-[11px] text-muted">Para roupas e identificação</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 border-t border-border/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">
+              Estimativa prática para planejamento. Já sabe o volume? Calcule o trajeto entre bairros e cidades da RMC.
+            </p>
+            <a
+              href="/frete"
+              class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              <span>Calcular frete agora</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parte 2: Checklist de Mudança salvo no localStorage -->
+      <section aria-labelledby="titulo-checklist" class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="titulo-checklist" class="font-heading text-lg font-bold text-text">
+              2. Checklist de mudança (salvo automaticamente)
+            </h2>
+            <p id="checklist-progresso-texto" class="mt-0.5 text-xs text-muted">
+              0 de 0 tarefas concluídas
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-resetar-checklist"
+            class="self-start rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text sm:self-auto"
+          >
+            Desmarcar tudo
+          </button>
+        </div>
+
+        <!-- Barra de progresso -->
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-bg">
+          <div id="checklist-barra" class="h-full w-0 rounded-full bg-accent transition-all duration-300"></div>
+        </div>
+
+        <!-- Lista por etapas -->
+        <div id="checklist-container" class="space-y-5"></div>
+
+        <!-- Adicionar tarefa personalizada -->
+        <form id="form-nova-tarefa" class="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row" onsubmit="return false;">
+          <label for="nova-tarefa-input" class="sr-only">Adicionar tarefa personalizada</label>
+          <input
+            id="nova-tarefa-input"
+            type="text"
+            placeholder="Adicionar lembrete próprio (ex.: buscar chaves na imobiliária)..."
+            class="w-full min-w-0 flex-1 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+          />
+          <button
+            type="submit"
+            id="btn-add-tarefa"
+            class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brand/25"
+          >
+            + Adicionar tarefa
+          </button>
+        </form>
+
+        <!-- CTA direto para /frete -->
+        <div class="flex flex-col gap-3 rounded-xl border border-accent/30 bg-accent/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-0.5">
+            <p class="font-heading text-sm font-bold text-text">Pronto para orçar o transporte?</p>
+            <p class="text-xs text-muted">
+              Veja a distância estimada entre bairros de Campinas, Hortolândia, Sumaré e região e envie o pedido no WhatsApp.
+            </p>
+          </div>
+          <a
+            href="/frete"
+            class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+          >
+            <span>Ir para Calculadora de Frete</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Checklist de Mudança e Estimador de Caixas"
+        caminho="/mudanca"
+        chamada="Vai se mudar ou conhece alguém de mudança? Mande este checklist e estimador de caixas gratuito."
+      />
+
+      <ToolFaq itens={faqMudanca} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  interface TarefaChecklist {
+    id: string;
+    etapa: string;
+    texto: string;
+    concluida: boolean;
+    personalizada?: boolean;
+  }
+
+  interface MudancaState {
+    quartos: number;
+    salas: number;
+    cozinhas: number;
+    banheiros: number;
+    lavanderia: number;
+    escritorio: number;
+    extraLoucas: boolean;
+    extraEletronicos: boolean;
+    extraLivros: boolean;
+    extraMoveis: boolean;
+    tarefas: TarefaChecklist[];
+  }
+
+  const STORAGE_KEY = 'cfh_mudanca_v1';
+
+  const tarefasPadrao = (): TarefaChecklist[] => [
+    {
+      id: 't1',
+      etapa: '2 a 4 semanas antes',
+      texto: 'Separar roupas, móveis e objetos para doar, vender ou descartar antes de embalar',
+      concluida: false,
+    },
+    {
+      id: 't2',
+      etapa: '2 a 4 semanas antes',
+      texto: 'Simular frete/carreto e reservar data com motorista ou transportadora',
+      concluida: false,
+    },
+    {
+      id: 't3',
+      etapa: '2 a 4 semanas antes',
+      texto: 'Verificar regras e agendar elevador/horário de mudança no condomínio',
+      concluida: false,
+    },
+    {
+      id: 't4',
+      etapa: '2 a 4 semanas antes',
+      texto: 'Providenciar caixas, fita adesiva larga, plástico bolha e pincel marcador',
+      concluida: false,
+    },
+    {
+      id: 't5',
+      etapa: '1 semana antes',
+      texto: 'Solicitar transferência ou desligamento de internet, energia (CPFL) e água',
+      concluida: false,
+    },
+    {
+      id: 't6',
+      etapa: '1 semana antes',
+      texto: 'Encaixotar itens de menor uso e etiquetar cada caixa com cômodo e "Frágil"',
+      concluida: false,
+    },
+    {
+      id: 't7',
+      etapa: '1 semana antes',
+      texto: 'Separar documentos pessoais, contratos e chaves em uma pasta à mão',
+      concluida: false,
+    },
+    {
+      id: 't8',
+      etapa: '1 a 2 dias antes',
+      texto: 'Descongelar e limpar geladeira e freezer com pelo menos 24h de antecedência',
+      concluida: false,
+    },
+    {
+      id: 't9',
+      etapa: '1 a 2 dias antes',
+      texto: 'Esvaziar mangueiras da máquina de lavar e fotografar cabos da TV/roteador',
+      concluida: false,
+    },
+    {
+      id: 't10',
+      etapa: '1 a 2 dias antes',
+      texto: 'Montar a mala das primeiras 24h (roupas, remédios, carregador, água, higiene)',
+      concluida: false,
+    },
+    {
+      id: 't11',
+      etapa: 'No dia da mudança',
+      texto: 'Conferir todos os armários, gavetas e tomadas antes de entregar as chaves',
+      concluida: false,
+    },
+    {
+      id: 't12',
+      etapa: 'No dia da mudança',
+      texto: 'Fotografar medidores de água e luz na saída e na chegada ao imóvel novo',
+      concluida: false,
+    },
+  ];
+
+  const estadoInicial = (): MudancaState => ({
+    quartos: 2,
+    salas: 1,
+    cozinhas: 1,
+    banheiros: 1,
+    lavanderia: 1,
+    escritorio: 0,
+    extraLoucas: true,
+    extraEletronicos: true,
+    extraLivros: false,
+    extraMoveis: false,
+    tarefas: tarefasPadrao(),
+  });
+
+  function carregarEstado(): MudancaState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return estadoInicial();
+      const parsed = JSON.parse(raw) as Partial<MudancaState>;
+      const base = estadoInicial();
+      return {
+        ...base,
+        ...parsed,
+        tarefas:
+          Array.isArray(parsed.tarefas) && parsed.tarefas.length > 0
+            ? parsed.tarefas
+            : base.tarefas,
+      };
+    } catch {
+      return estadoInicial();
+    }
+  }
+
+  let estado: MudancaState = carregarEstado();
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    } catch {
+      // ignora em aba anônima
+    }
+  }
+
+  const camposNumero: Array<[keyof MudancaState, string]> = [
+    ['quartos', 'comodo-quartos'],
+    ['salas', 'comodo-salas'],
+    ['cozinhas', 'comodo-cozinhas'],
+    ['banheiros', 'comodo-banheiros'],
+    ['lavanderia', 'comodo-lavanderia'],
+    ['escritorio', 'comodo-escritorio'],
+  ];
+
+  const camposCheck: Array<[keyof MudancaState, string]> = [
+    ['extraLoucas', 'extra-loucas'],
+    ['extraEletronicos', 'extra-eletronicos'],
+    ['extraLivros', 'extra-livros'],
+    ['extraMoveis', 'extra-moveis'],
+  ];
+
+  function sincronizarInputs() {
+    for (const [chave, id] of camposNumero) {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el) el.value = String(estado[chave]);
+    }
+    for (const [chave, id] of camposCheck) {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el) el.checked = Boolean(estado[chave]);
+    }
+  }
+
+  function calcularMateriais() {
+    let pequenas =
+      estado.cozinhas * 4 +
+      estado.banheiros * 1 +
+      estado.escritorio * 3 +
+      (estado.extraLoucas ? 3 : 0) +
+      (estado.extraLivros ? 5 : 0);
+
+    let medias =
+      estado.quartos * 4 +
+      estado.salas * 4 +
+      estado.cozinhas * 4 +
+      estado.banheiros * 1 +
+      estado.lavanderia * 2 +
+      estado.escritorio * 2;
+
+    let grandes =
+      estado.quartos * 4 +
+      estado.salas * 2 +
+      estado.lavanderia * 1 +
+      (estado.extraEletronicos ? 1 : 0);
+
+    const totalCaixas = pequenas + medias + grandes;
+    const fitas = totalCaixas === 0 ? 0 : Math.max(1, Math.ceil(totalCaixas / 10) + (estado.extraMoveis ? 1 : 0));
+
+    let bolhaMetros =
+      estado.cozinhas * 8 +
+      estado.salas * 5 +
+      (estado.extraLoucas ? 10 : 0) +
+      (estado.extraEletronicos ? 10 : 0) +
+      (estado.extraMoveis ? 12 : 0);
+
+    if (totalCaixas > 0 && bolhaMetros === 0) {
+      bolhaMetros = 5;
+    }
+    const rolosBolha = bolhaMetros === 0 ? 0 : Math.max(1, Math.ceil(bolhaMetros / 25));
+    const sacosGrandes = Math.max(0, estado.quartos * 3 + estado.lavanderia * 1);
+    const marcadores = totalCaixas > 0 ? Math.max(2, Math.ceil(totalCaixas / 20)) : 0;
+
+    return {
+      pequenas,
+      medias,
+      grandes,
+      totalCaixas,
+      fitas,
+      bolhaMetros,
+      rolosBolha,
+      sacosGrandes,
+      marcadores,
+    };
+  }
+
+  function atualizarEstimador() {
+    const m = calcularMateriais();
+    document.getElementById('res-caixas-total')!.textContent = `${m.totalCaixas} caixas`;
+    document.getElementById('res-caixas-detalhe')!.textContent =
+      `${m.pequenas} P • ${m.medias} M • ${m.grandes} G`;
+    document.getElementById('res-fitas')!.textContent =
+      `${m.fitas} ${m.fitas === 1 ? 'rolo' : 'rolos'}`;
+    document.getElementById('res-bolha-metros')!.textContent = `${m.bolhaMetros} m`;
+    document.getElementById('res-bolha-rolos')!.textContent =
+      m.rolosBolha === 0 ? 'Nenhum rolo' : `~${m.rolosBolha} ${m.rolosBolha === 1 ? 'rolo' : 'rolos'} de 25m`;
+    document.getElementById('res-extras-apoio')!.textContent =
+      `${m.sacosGrandes} sacos • ${m.marcadores} pincéis`;
+  }
+
+  function renderChecklist() {
+    const container = document.getElementById('checklist-container')!;
+    container.textContent = '';
+
+    const etapasOrdem = [
+      '2 a 4 semanas antes',
+      '1 semana antes',
+      '1 a 2 dias antes',
+      'No dia da mudança',
+      'Lembretes personalizados',
+    ];
+
+    const grupos = new Map<string, TarefaChecklist[]>();
+    for (const etapa of etapasOrdem) grupos.set(etapa, []);
+
+    for (const tarefa of estado.tarefas) {
+      const chave = grupos.has(tarefa.etapa) ? tarefa.etapa : 'Lembretes personalizados';
+      grupos.get(chave)!.push(tarefa);
+    }
+
+    for (const [etapa, lista] of grupos.entries()) {
+      if (lista.length === 0) continue;
+
+      const bloco = document.createElement('div');
+      bloco.className = 'space-y-2.5';
+
+      const titulo = document.createElement('h3');
+      titulo.className = 'text-xs font-bold tracking-wider text-brand uppercase';
+      titulo.textContent = etapa;
+      bloco.appendChild(titulo);
+
+      const ul = document.createElement('div');
+      ul.className = 'space-y-2';
+
+      lista.forEach((tarefa) => {
+        const row = document.createElement('div');
+        row.className =
+          'flex items-start justify-between gap-3 rounded-xl border border-border bg-bg p-3 transition hover:border-brand/40';
+
+        const label = document.createElement('label');
+        label.className = 'flex flex-1 cursor-pointer items-start gap-3 text-sm';
+
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.checked = tarefa.concluida;
+        check.className = 'mt-0.5 h-4 w-4 shrink-0 accent-accent';
+        check.addEventListener('change', () => {
+          tarefa.concluida = check.checked;
+          salvar();
+          renderChecklist();
+        });
+
+        const span = document.createElement('span');
+        span.textContent = tarefa.texto;
+        span.className = tarefa.concluida
+          ? 'text-muted line-through'
+          : 'text-text';
+
+        label.appendChild(check);
+        label.appendChild(span);
+        row.appendChild(label);
+
+        if (tarefa.personalizada) {
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'shrink-0 text-xs font-medium text-muted transition hover:text-red-400';
+          btnDel.textContent = 'Remover';
+          btnDel.addEventListener('click', () => {
+            estado.tarefas = estado.tarefas.filter((t) => t.id !== tarefa.id);
+            salvar();
+            renderChecklist();
+          });
+          row.appendChild(btnDel);
+        }
+
+        ul.appendChild(row);
+      });
+
+      bloco.appendChild(ul);
+      container.appendChild(bloco);
+    }
+
+    const total = estado.tarefas.length;
+    const feitas = estado.tarefas.filter((t) => t.concluida).length;
+    const pct = total === 0 ? 0 : Math.round((feitas / total) * 100);
+    document.getElementById('checklist-progresso-texto')!.textContent =
+      `${feitas} de ${total} tarefas concluídas (${pct}%)`;
+    (document.getElementById('checklist-barra') as HTMLDivElement).style.width = `${pct}%`;
+  }
+
+  for (const [chave, id] of camposNumero) {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    el?.addEventListener('input', () => {
+      const val = Math.max(0, Math.min(10, Math.floor(Number(el.value) || 0)));
+      (estado[chave] as number) = val;
+      salvar();
+      atualizarEstimador();
+    });
+  }
+
+  for (const [chave, id] of camposCheck) {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    el?.addEventListener('change', () => {
+      (estado[chave] as boolean) = el.checked;
+      salvar();
+      atualizarEstimador();
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.preset;
+      if (preset === 'kitnet') {
+        estado.quartos = 1;
+        estado.salas = 1;
+        estado.cozinhas = 1;
+        estado.banheiros = 1;
+        estado.lavanderia = 0;
+        estado.escritorio = 0;
+      } else if (preset === 'apto2') {
+        estado.quartos = 2;
+        estado.salas = 1;
+        estado.cozinhas = 1;
+        estado.banheiros = 1;
+        estado.lavanderia = 1;
+        estado.escritorio = 0;
+      } else if (preset === 'casa3') {
+        estado.quartos = 3;
+        estado.salas = 2;
+        estado.cozinhas = 1;
+        estado.banheiros = 2;
+        estado.lavanderia = 1;
+        estado.escritorio = 1;
+      }
+      salvar();
+      sincronizarInputs();
+      atualizarEstimador();
+    });
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-materiais') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const m = calcularMateriais();
+    const texto = [
+      'LISTA ESTIMADA PARA MUDANÇA:',
+      `- Total de caixas: ${m.totalCaixas} (${m.pequenas} pequenas, ${m.medias} médias, ${m.grandes} grandes)`,
+      `- Fita adesiva larga (45mm x 50m): ${m.fitas} ${m.fitas === 1 ? 'rolo' : 'rolos'}`,
+      `- Plástico bolha: cerca de ${m.bolhaMetros} m (~${m.rolosBolha} ${m.rolosBolha === 1 ? 'rolo' : 'rolos'} de 25m)`,
+      `- Apoio: ${m.sacosGrandes} sacos grandes e ${m.marcadores} pincéis marcadores`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(texto);
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Lista copiada!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar lista de materiais';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  document.getElementById('btn-resetar-checklist')?.addEventListener('click', () => {
+    estado.tarefas = estado.tarefas.map((t) => ({ ...t, concluida: false }));
+    salvar();
+    renderChecklist();
+  });
+
+  const novaTarefaInput = document.getElementById('nova-tarefa-input') as HTMLInputElement;
+  document.getElementById('form-nova-tarefa')?.addEventListener('submit', () => {
+    const texto = novaTarefaInput.value.trim();
+    if (!texto) return;
+    estado.tarefas.push({
+      id: `custom-${Date.now()}`,
+      etapa: 'Lembretes personalizados',
+      texto,
+      concluida: false,
+      personalizada: true,
+    });
+    novaTarefaInput.value = '';
+    salvar();
+    renderChecklist();
+  });
+
+  sincronizarInputs();
+  atualizarEstimador();
+  renderChecklist();
+</script>

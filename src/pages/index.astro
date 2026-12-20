@@ -272,45 +272,85 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
         </div>
       </div>
 
-      <!-- Card discreto para utilidade adicional -->
-      <a
-        href="/recibo"
-        data-home-card="ferramenta"
-        data-search="gerador recibo pagamento prestacao servico pdf imprimir vias comprovante cpf cnpj pix"
-        class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover sm:flex-row sm:items-center sm:p-5"
-      >
-        <div class="flex items-start gap-3">
-          <span
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-brand"
-            aria-hidden="true"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
-              <path d="M8 7h8" />
-              <path d="M8 11h8" />
-              <path d="M8 15h5" />
-            </svg>
-          </span>
-          <div class="min-w-0 space-y-0.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-                Gerador de Recibo de Pagamento e Prestação de Serviço
-              </h3>
-              <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
-                Gratuito
-              </span>
+      <!-- Cards discretos para utilidades adicionais -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <a
+          href="/recibo"
+          data-home-card="ferramenta"
+          data-search="gerador recibo pagamento prestacao servico pdf imprimir vias comprovante cpf cnpj pix"
+          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover sm:p-5"
+        >
+          <div class="flex items-start gap-3">
+            <span
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
+                <path d="M8 7h8" />
+                <path d="M8 11h8" />
+                <path d="M8 15h5" />
+              </svg>
+            </span>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-base font-bold text-text transition group-hover:text-brand">
+                  Gerador de Recibo PDF
+                </h3>
+                <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
+                  Gratuito
+                </span>
+              </div>
+              <p class="text-xs leading-relaxed text-muted">
+                Recibo de pagamento ou prestação de serviço em 1 ou 2 vias, pronto para imprimir ou salvar em PDF.
+              </p>
             </div>
-            <p class="text-xs leading-relaxed text-muted sm:text-sm">
-              Preencha valor, pagador e recebedor, escolha 1 ou 2 vias e imprima ou salve em PDF no navegador.
-            </p>
           </div>
-        </div>
 
-        <span class="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand">
-          <span>Gerar recibo</span>
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-        </span>
-      </a>
+          <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand">
+            <span>Gerar recibo</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+
+        <a
+          href="/mudanca"
+          data-home-card="ferramenta"
+          data-search="checklist mudanca caixas fita plastico bolha carreto frete comodos organizar"
+          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover sm:p-5"
+        >
+          <div class="flex items-start gap-3">
+            <span
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+              </svg>
+            </span>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-base font-bold text-text transition group-hover:text-brand">
+                  Checklist de Mudança e Caixas
+                </h3>
+                <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
+                  Gratuito
+                </span>
+              </div>
+              <p class="text-xs leading-relaxed text-muted">
+                Estime caixas, fita e plástico bolha por cômodo, salve sua lista no aparelho e calcule o frete.
+              </p>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand">
+            <span>Planejar mudança</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- Como funciona -->
@@ -339,45 +379,85 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
         </div>
       </div>
 
-      <!-- Card discreto para utilidade adicional -->
-      <a
-        href="/recibo"
-        data-home-card="ferramenta"
-        data-search="gerador recibo pagamento prestacao servico pdf imprimir vias comprovante cpf cnpj pix"
-        class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover sm:flex-row sm:items-center sm:p-5"
-      >
-        <div class="flex items-start gap-3">
-          <span
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-brand"
-            aria-hidden="true"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
-              <path d="M8 7h8" />
-              <path d="M8 11h8" />
-              <path d="M8 15h5" />
-            </svg>
-          </span>
-          <div class="min-w-0 space-y-0.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-                Gerador de Recibo de Pagamento e Prestação de Serviço
-              </h3>
-              <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
-                Gratuito
-              </span>
+      <!-- Cards discretos para utilidades adicionais -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <a
+          href="/recibo"
+          data-home-card="ferramenta"
+          data-search="gerador recibo pagamento prestacao servico pdf imprimir vias comprovante cpf cnpj pix"
+          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover sm:p-5"
+        >
+          <div class="flex items-start gap-3">
+            <span
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
+                <path d="M8 7h8" />
+                <path d="M8 11h8" />
+                <path d="M8 15h5" />
+              </svg>
+            </span>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-base font-bold text-text transition group-hover:text-brand">
+                  Gerador de Recibo PDF
+                </h3>
+                <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
+                  Gratuito
+                </span>
+              </div>
+              <p class="text-xs leading-relaxed text-muted">
+                Recibo de pagamento ou prestação de serviço em 1 ou 2 vias, pronto para imprimir ou salvar em PDF.
+              </p>
             </div>
-            <p class="text-xs leading-relaxed text-muted sm:text-sm">
-              Preencha valor, pagador e recebedor, escolha 1 ou 2 vias e imprima ou salve em PDF no navegador.
-            </p>
           </div>
-        </div>
 
-        <span class="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand">
-          <span>Gerar recibo</span>
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-        </span>
-      </a>
+          <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand">
+            <span>Gerar recibo</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+
+        <a
+          href="/mudanca"
+          data-home-card="ferramenta"
+          data-search="checklist mudanca caixas fita plastico bolha carreto frete comodos organizar"
+          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover sm:p-5"
+        >
+          <div class="flex items-start gap-3">
+            <span
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-brand"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+              </svg>
+            </span>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-heading text-base font-bold text-text transition group-hover:text-brand">
+                  Checklist de Mudança e Caixas
+                </h3>
+                <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
+                  Gratuito
+                </span>
+              </div>
+              <p class="text-xs leading-relaxed text-muted">
+                Estime caixas, fita e plástico bolha por cômodo, salve sua lista no aparelho e calcule o frete.
+              </p>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-1 text-sm font-semibold text-brand">
+            <span>Planejar mudança</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- Compartilhar portal no WhatsApp -->
