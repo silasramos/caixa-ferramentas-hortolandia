@@ -5,6 +5,7 @@ interface Props {
   tituloFerramenta: string;
   caminho: string;
   mensagem?: string;
+  chamada?: string;
   class?: string;
 }
 
@@ -12,6 +13,7 @@ const {
   tituloFerramenta,
   caminho,
   mensagem,
+  chamada = 'Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos de Hortolândia.',
   class: className = '',
 } = Astro.props;
 
@@ -30,7 +32,7 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(textoFinal)}`;
   ]}
 >
   <p class="text-xs leading-relaxed text-muted sm:text-sm">
-    Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos de Hortolândia.
+    {chamada}
   </p>
   <a
     href={shareUrl}

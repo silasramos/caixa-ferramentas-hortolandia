@@ -18,6 +18,7 @@
 
 ## Fase 2 — Home e ferramentas principais
 - [x] `index.astro` (Home do `Guia da RMC` com seletor de cidades Campinas/Hortolândia/Sumaré, ferramentas e 1 slot discreto no topo)
+- [x] Textos regionais do cabeçalho/rodapé (`Layout.astro`) e da Home (`index.astro`) atualizados para RMC (Campinas, Hortolândia e Sumaré)
 - [x] `curriculo.astro` e `frete.astro`
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 
