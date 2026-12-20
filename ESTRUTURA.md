@@ -27,7 +27,7 @@
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
 - [x] `calculadoras.astro`, `combustivel.astro` e `porcentagem.astro` (Central de Calculadoras + rotas SEO dedicadas com aviso de estimativa, atalhos RMC e link para `/anuncie`)
-- [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`)
+- [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`, incluindo bloco `Telefones e Serviços Úteis` com `tel:` nos números confirmados)
 - [x] `[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete` e `/sumare/frete` com bairros reais de cada cidade)
 - [x] `sobre.astro`, `faq.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional, FAQ geral e AdSense)
 
@@ -44,3 +44,4 @@
 ## Pendências de conteúdo
 - [x] Criar `public/og-image.jpg` (1200x630)
 - [x] Preencher WhatsApp comercial e e-mail em `BRIEFING.md` (e `src/data/site.ts`)
+- [ ] Confirmar números locais oficiais (Guarda Municipal, Defesa Civil, UPA/Pronto-Socorro e PAT/Poupatempo) em `src/data/cidades/`

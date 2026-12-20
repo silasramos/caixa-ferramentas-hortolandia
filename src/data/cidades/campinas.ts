@@ -1,4 +1,4 @@
-import type { CidadeDados, CidadeDestaque, CidadeFaq } from './hortolandia';
+import type { CidadeDados, CidadeDestaque, CidadeFaq, CidadeServicoUtil } from './hortolandia';
 
 export const nome = 'Campinas-SP';
 export const slug = 'campinas';
@@ -21,6 +21,47 @@ export const referenciasLocais: string[] = [
   'D. Pedro I',
   'Santos Dumont',
   'Viracopos',
+];
+
+export const servicosUteis: CidadeServicoUtil[] = [
+  {
+    nome: 'SAMU — Urgência Médica',
+    tipo: 'Emergência',
+    telefone: '192',
+    observacao: 'Atendimento médico de urgência 24h (ligação gratuita).',
+  },
+  {
+    nome: 'Corpo de Bombeiros',
+    tipo: 'Emergência',
+    telefone: '193',
+    observacao: 'Incêndios, resgates e salvamentos 24h (ligação gratuita).',
+  },
+  {
+    nome: 'Polícia Militar',
+    tipo: 'Segurança',
+    telefone: '190',
+    observacao: 'Emergências policiais 24h (ligação gratuita).',
+  },
+  {
+    nome: 'Guarda Municipal de Campinas',
+    tipo: 'Segurança',
+    observacao: 'TODO: confirmar telefone local oficial da Guarda Municipal de Campinas.',
+  },
+  {
+    nome: 'Defesa Civil de Campinas',
+    tipo: 'Emergência',
+    observacao: 'TODO: confirmar telefone local oficial da Defesa Civil de Campinas.',
+  },
+  {
+    nome: 'UPA / Pronto-Socorro em Campinas',
+    tipo: 'Saúde',
+    observacao: 'TODO: confirmar telefones e endereços oficiais das UPAs/Prontos-Socorros regionais (Ouro Verde, Campo Grande, Centro).',
+  },
+  {
+    nome: 'PAT / Poupatempo Campinas',
+    tipo: 'Cidadania e Emprego',
+    observacao: 'TODO: confirmar endereço e canal oficial de agendamento do PAT/Poupatempo em Campinas.',
+  },
 ];
 
 export const faq: CidadeFaq[] = [
@@ -68,6 +109,7 @@ export const campinas: CidadeDados = {
   descricaoCurta,
   bairros,
   referenciasLocais,
+  servicosUteis,
   faq,
   destaquesLocais,
 };

@@ -1,4 +1,4 @@
-import type { CidadeDados, CidadeDestaque, CidadeFaq } from './hortolandia';
+import type { CidadeDados, CidadeDestaque, CidadeFaq, CidadeServicoUtil } from './hortolandia';
 
 export const nome = 'Sumaré-SP';
 export const slug = 'sumare';
@@ -19,6 +19,47 @@ export const referenciasLocais: string[] = [
   'Anhanguera',
   'Bandeirantes',
   'Divisa com Hortolândia e Nova Odessa',
+];
+
+export const servicosUteis: CidadeServicoUtil[] = [
+  {
+    nome: 'SAMU — Urgência Médica',
+    tipo: 'Emergência',
+    telefone: '192',
+    observacao: 'Atendimento médico de urgência 24h (ligação gratuita).',
+  },
+  {
+    nome: 'Corpo de Bombeiros',
+    tipo: 'Emergência',
+    telefone: '193',
+    observacao: 'Incêndios, resgates e salvamentos 24h (ligação gratuita).',
+  },
+  {
+    nome: 'Polícia Militar',
+    tipo: 'Segurança',
+    telefone: '190',
+    observacao: 'Emergências policiais 24h (ligação gratuita).',
+  },
+  {
+    nome: 'Guarda Municipal de Sumaré',
+    tipo: 'Segurança',
+    observacao: 'TODO: confirmar telefone local oficial da Guarda Municipal de Sumaré.',
+  },
+  {
+    nome: 'Defesa Civil de Sumaré',
+    tipo: 'Emergência',
+    observacao: 'TODO: confirmar telefone local oficial da Defesa Civil de Sumaré.',
+  },
+  {
+    nome: 'UPA / Pronto-Socorro de Sumaré',
+    tipo: 'Saúde',
+    observacao: 'TODO: confirmar endereço e telefone oficial da UPA/Pronto-Socorro (Centro / Nova Veneza).',
+  },
+  {
+    nome: 'PAT / Poupatempo Sumaré',
+    tipo: 'Cidadania e Emprego',
+    observacao: 'TODO: confirmar endereço e horário oficial de atendimento do PAT/Poupatempo.',
+  },
 ];
 
 export const faq: CidadeFaq[] = [
@@ -66,6 +107,7 @@ export const sumare: CidadeDados = {
   descricaoCurta,
   bairros,
   referenciasLocais,
+  servicosUteis,
   faq,
   destaquesLocais,
 };
