@@ -21,3 +21,4 @@
 - 2026-12-20 — Corrigido layout de impressão A4 em `obra.astro`: preservado o cabeçalho com a logo da página, tabela com largura fixa e bordas alinhadas, espaços pontilhados para preços/totais em branco e botão "Ver prévia A4".
 - 2026-12-20 — Adicionado `AdSlot` variante `topo` no `Layout.astro`, páginas institucionais (`sobre.astro`, `privacidade.astro`, `termos.astro`), layout 3 colunas (`ToolShell.astro` + `DestaquesLocais.astro`), botão `Compartilhar no WhatsApp` e FAQ local nas ferramentas, além de `public/sitemap.xml` e atualização do `public/robots.txt`.
 - 2026-12-20 — `AdSlot.astro` atualizado para maior visibilidade no modo escuro e inclusão do botão "Anuncie aqui" (`/anuncie`) em todos os espaços reservados.
+- 2026-12-20 — Rodapé em `Layout.astro` reorganizado em 4 colunas alinhadas (`Ferramentas`, `Institucional`, `Contato`) com atualização automática do ano no navegador.

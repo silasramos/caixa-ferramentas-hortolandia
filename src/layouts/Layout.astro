@@ -180,54 +180,83 @@ const jsonLd = {
       <slot />
     </main>
 
-    <footer class="border-t border-border bg-surface/60">
-      <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div>
-          <p class="font-medium text-text">{site.nome}</p>
-          <p class="text-xs text-muted">{site.contato.endereco} — Utilidades gratuitas no navegador</p>
-        </div>
+    <footer class="mt-12 border-t border-border bg-surface/70">
+      <div class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-2">
+            <p class="font-heading text-base font-bold text-text">{site.nome}</p>
+            <p class="text-xs leading-relaxed text-muted">
+              {site.contato.endereco} — Utilidades gratuitas que rodam direto no navegador, sem cadastro.
+            </p>
+          </div>
 
-        <div class="flex flex-col gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            {
-              site.navegacao.map((item) => (
-                <a href={item.href} class="text-muted transition hover:text-brand">
-                  {item.label}
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold tracking-wider text-text uppercase">Ferramentas</p>
+            <ul class="space-y-1.5 text-xs">
+              {
+                site.navegacao
+                  .filter((item) => item.href !== '/anuncie')
+                  .map((item) => (
+                    <li>
+                      <a href={item.href} class="text-muted transition hover:text-brand">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+              }
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold tracking-wider text-text uppercase">Institucional</p>
+            <ul class="space-y-1.5 text-xs">
+              <li><a href="/sobre" class="text-muted transition hover:text-brand">Sobre</a></li>
+              <li><a href="/anuncie" class="text-muted transition hover:text-brand">Anuncie</a></li>
+              <li><a href="/privacidade" class="text-muted transition hover:text-brand">Privacidade</a></li>
+              <li><a href="/termos" class="text-muted transition hover:text-brand">Termos de Uso</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold tracking-wider text-text uppercase">Contato comercial</p>
+            <ul class="space-y-1.5 text-xs">
+              <li>
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent transition hover:underline"
+                >
+                  WhatsApp comercial
                 </a>
-              ))
-            }
-          </div>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            <a href="/sobre" class="text-muted transition hover:text-brand">Sobre</a>
-            <a href="/privacidade" class="text-muted transition hover:text-brand">Privacidade</a>
-            <a href="/termos" class="text-muted transition hover:text-brand">Termos</a>
-            <a href="/anuncie" class="text-muted transition hover:text-brand">Anuncie</a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${site.contato.email}`}
+                  class="break-all text-muted transition hover:text-brand"
+                >
+                  {site.contato.email}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div class="flex flex-col gap-1 text-xs text-muted sm:text-right">
-          <div class="flex flex-wrap items-center gap-3 sm:justify-end">
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted transition hover:text-accent"
-            >
-              WhatsApp comercial
-            </a>
-            <a
-              href={`mailto:${site.contato.email}`}
-              class="text-muted transition hover:text-brand"
-            >
-              {site.contato.email}
-            </a>
-          </div>
-          <p>&copy; {new Date().getFullYear()} {site.nomeCurto}.</p>
+        <div class="mt-8 flex flex-col gap-2 border-t border-border/80 pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; <span id="ano-atual">{new Date().getFullYear()}</span> {site.nome}.
+          </p>
+          <p>{site.cidade} e região</p>
         </div>
       </div>
     </footer>
 
     <script>
+      const anoAtualEl = document.getElementById('ano-atual');
+      if (anoAtualEl) {
+        anoAtualEl.textContent = String(new Date().getFullYear());
+      }
+
       const btnMenu = document.getElementById('btn-menu-mobile');
       const menuMobile = document.getElementById('menu-mobile');
 
