@@ -49,7 +49,8 @@ export const descricaoCurta =
 
 export const bairrosCoordenadas: BairroCoordenada[] = [
   { nome: 'Centro', slug: 'centro', lat: -22.8583, lng: -47.22 },
-  { nome: 'Jardim Amanda', slug: 'jardim-amanda', lat: -22.893, lng: -47.228 },
+  { nome: 'Jardim Amanda I', slug: 'jardim-amanda-i', lat: -22.893, lng: -47.228 },
+  { nome: 'Jardim Amanda II', slug: 'jardim-amanda-ii', lat: -22.899, lng: -47.218 },
   { nome: 'Jardim Novo Ângulo', slug: 'jardim-novo-angulo', lat: -22.864, lng: -47.191 },
   { nome: 'Remanso Campineiro', slug: 'remanso-campineiro', lat: -22.858, lng: -47.209 },
   { nome: 'Rosolem', slug: 'rosolem', lat: -22.878, lng: -47.202 },
