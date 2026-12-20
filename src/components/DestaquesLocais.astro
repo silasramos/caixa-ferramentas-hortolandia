@@ -7,19 +7,21 @@ interface EspacoParceiro {
 
 interface Props {
   titulo?: string;
+  itens?: EspacoParceiro[];
   layout?: 'sidebar' | 'horizontal';
   class?: string;
 }
 
 const {
-  titulo = 'Destaques de Hortolândia',
+  titulo = 'Destaques da Região',
+  itens,
   layout = 'sidebar',
   class: className = '',
 } = Astro.props;
 
 const headingId = `destaques-${Math.random().toString(36).slice(2, 8)}`;
 
-const espacos: EspacoParceiro[] = [
+const espacosPadrao: EspacoParceiro[] = [
   {
     titulo: 'Churrasco e Eventos',
     categoria: 'Churrasco',
@@ -36,6 +38,8 @@ const espacos: EspacoParceiro[] = [
     descricao: 'Visibilidade direta para carretos, vans, utilitários e mudanças locais.',
   },
 ];
+
+const espacos = itens && itens.length > 0 ? itens : espacosPadrao;
 
 const gridClasses =
   layout === 'horizontal'

@@ -24,6 +24,7 @@
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
 - [x] `calculadoras.astro`, `combustivel.astro` e `porcentagem.astro` (Central de Calculadoras + rotas SEO dedicadas)
+- [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`)
 - [x] `sobre.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
