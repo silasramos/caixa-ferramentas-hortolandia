@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+interface RodoviaInfo {
+  sigla: string;
+  nome: string;
+  ligacao: string;
+  resumo: string;
+  usoComum: string;
+}
+
+const rodovias: RodoviaInfo[] = [
+  {
+    sigla: 'SP-330',
+    nome: 'Rodovia Anhanguera',
+    ligacao: 'Campinas • Sumaré • Nova Odessa • Americana • Capital/Interior',
+    resumo:
+      'Principal corredor comercial e de cargas da região, cortando polos industriais, centros logísticos e bairros entre Campinas e Sumaré.',
+    usoComum: 'Entregas regionais, acesso a distritos industriais e deslocamentos entre Sumaré, Campinas e São Paulo.',
+  },
+  {
+    sigla: 'SP-348',
+    nome: 'Rodovia dos Bandeirantes',
+    ligacao: 'Campinas • Hortolândia • Sumaré • Capital/Interior',
+    resumo:
+      'Via expressa de pista larga paralela à Anhanguera, oferecendo trajeto rápido para viagens médias/longas e acesso aos trevos de Hortolândia e Campinas.',
+    usoComum: 'Viagens expressas para a capital, entregas intermunicipais e conexão rápida com o anel viário da RMC.',
+  },
+  {
+    sigla: 'SP-101',
+    nome: 'Rodovia Jornalista Francisco Aguirre Proença (Campinas–Monte Mor)',
+    ligacao: 'Campinas • Hortolândia • Monte Mor • Capivari',
+    resumo:
+      'Principal eixo urbano-rodoviário de Hortolândia, ligando o Jardim Amanda, Rosolem, Remanso Campineiro e o Polo EMS/IBM diretamente a Campinas e Monte Mor.',
+    usoComum: 'Trânsito diário de trabalhadores, fretes locais e ligação direta com a Anhanguera e Bandeirantes.',
+  },
+  {
+    sigla: 'SP-065',
+    nome: 'Rodovia Dom Pedro I',
+    ligacao: 'Campinas (Norte/Leste) • Paulínia • Valinhos • Jacareí',
+    resumo:
+      'Funciona como anel rodoviário de Campinas ligando a Anhanguera/Bandeirantes a bairros como Barão Geraldo, Mansões Santo Antônio, Taquaral e Sousas.',
+    usoComum: 'Acesso a universidades, shoppings, empresas de tecnologia e saídas para o Circuito das Águas e Vale do Paraíba.',
+  },
+  {
+    sigla: 'SP-075',
+    nome: 'Rodovia Santos Dumont',
+    ligacao: 'Campinas (Sul/Ouro Verde) • Aeroporto de Viracopos • Indaiatuba • Itu/Sorocaba',
+    resumo:
+      'Conecta a região Sul e Sudoeste de Campinas (Ouro Verde, DICs, Campo Grande) ao Aeroporto Internacional de Viracopos e às cidades do eixo Indaiatuba–Sorocaba.',
+    usoComum: 'Deslocamentos para o aeroporto, fretes de cargas aéreas e viagens entre Campinas e Indaiatuba.',
+  },
+];
+
+const faqRodovias = [
+  {
+    pergunta: 'Como estimar o gasto de combustível ou frete usando essas rodovias na RMC?',
+    resposta:
+      'Você pode usar os atalhos desta página para ir direto à Calculadora de Frete (distância estimada entre bairros de Campinas, Hortolândia e Sumaré) ou à Calculadora de Álcool ou Gasolina.',
+  },
+  {
+    pergunta: 'Qual rodovia liga diretamente Hortolândia a Campinas e Monte Mor?',
+    resposta:
+      'A ligação direta é feita pela SP-101 (Rodovia Jornalista Francisco Aguirre Proença), que também dá acesso rápido à Bandeirantes (SP-348) e à Anhanguera (SP-330).',
+  },
+  {
+    pergunta: 'Os valores de pedágio aparecem nesta página?',
+    resposta:
+      'Não informamos tarifas fixas de pedágio porque elas variam por praça, categoria do veículo, eixo e reajustes anuais. Confira sempre o valor vigente nos canais oficiais da concessionária do trecho.',
+  },
+];
+---
+
+<Layout
+  title="Guia de Rodovias da RMC (SP-330, SP-348, SP-101, SP-065 e SP-075)"
+  description="Resumo prático das principais rodovias da Região Metropolitana de Campinas (Anhanguera, Bandeirantes, SP-101, Dom Pedro I e Santos Dumont) com atalhos para frete e combustível."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-rodovias">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/servicos"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Telefones e Serviços Úteis &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            Mobilidade Regional • RMC
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Guia de Rodovias da RMC
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Conheça os 5 principais eixos rodoviários que conectam <strong class="text-text">Campinas, Hortolândia, Sumaré</strong> e cidades vizinhas para planejar entregas, mudanças e viagens.
+        </p>
+      </section>
+
+      <!-- Atalhos principais -->
+      <section aria-label="Atalhos de frete e combustível" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <a
+          href="/frete"
+          class="group flex flex-col justify-between gap-2 rounded-2xl border border-brand/40 bg-surface p-5 transition hover:border-brand hover:bg-surface-hover"
+        >
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold tracking-wider text-brand uppercase">Transporte e Mudança</span>
+            <h2 class="font-heading text-lg font-bold text-text group-hover:text-brand">
+              Calculadora de Frete na RMC
+            </h2>
+            <p class="text-xs leading-relaxed text-muted">
+              Estime distância entre bairros e cidades num raio de 50 km e simule o valor do frete.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-brand">Abrir calculadora de frete &rarr;</span>
+        </a>
+
+        <a
+          href="/combustivel"
+          class="group flex flex-col justify-between gap-2 rounded-2xl border border-accent/40 bg-surface p-5 transition hover:border-accent hover:bg-surface-hover"
+        >
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold tracking-wider text-accent uppercase">Economia no trajeto</span>
+            <h2 class="font-heading text-lg font-bold text-text group-hover:text-accent">
+              Álcool ou Gasolina + Custo da Viagem
+            </h2>
+            <p class="text-xs leading-relaxed text-muted">
+              Descubra qual combustível compensa mais e quanto vai gastar ida e volta pelas rodovias da região.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-accent">Calcular combustível &rarr;</span>
+        </a>
+      </section>
+
+      <!-- Lista das 5 rodovias -->
+      <section aria-labelledby="titulo-eixos" class="space-y-4">
+        <h2 id="titulo-eixos" class="font-heading text-xl font-bold text-text">
+          Principais eixos rodoviários
+        </h2>
+
+        <div class="space-y-4">
+          {
+            rodovias.map((rod) => (
+              <article class="space-y-3 rounded-2xl border border-border bg-surface p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-3">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="rounded-lg border border-brand/35 bg-brand/15 px-2.5 py-1 font-heading text-xs font-bold text-brand">
+                      {rod.sigla}
+                    </span>
+                    <h3 class="font-heading text-lg font-bold text-text">{rod.nome}</h3>
+                  </div>
+                </div>
+
+                <p class="text-xs font-semibold text-accent">{rod.ligacao}</p>
+                <p class="text-sm leading-relaxed text-muted">{rod.resumo}</p>
+                <p class="rounded-xl border border-border bg-bg p-3 text-xs leading-relaxed text-muted">
+                  <strong class="text-text">Uso prático:</strong> {rod.usoComum}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Atalhos rápidos por cidade -->
+      <section class="rounded-2xl border border-border bg-surface p-5">
+        <h2 class="font-heading text-base font-bold text-text">
+          Calculadoras de frete por cidade
+        </h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a href="/campinas/frete" class="rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60 hover:text-brand">
+            Frete Campinas &rarr;
+          </a>
+          <a href="/hortolandia/frete" class="rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60 hover:text-brand">
+            Frete Hortolândia &rarr;
+          </a>
+          <a href="/sumare/frete" class="rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60 hover:text-brand">
+            Frete Sumaré &rarr;
+          </a>
+          <a href="/custo-carro" class="rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60 hover:text-brand">
+            Custo do Carro por Km &rarr;
+          </a>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Guia de Rodovias da RMC"
+        caminho="/rodovias"
+        chamada="Achou útil? Mande este guia das rodovias da Região de Campinas para motoristas e amigos."
+      />
+
+      <ToolFaq itens={faqRodovias} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>

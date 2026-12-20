@@ -1,0 +1,285 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+import { campinas } from '../data/cidades/campinas';
+import { hortolandia } from '../data/cidades/hortolandia';
+import { sumare } from '../data/cidades/sumare';
+
+const emergenciasNacionais = [
+  {
+    numero: '190',
+    nome: 'Polícia Militar (PM)',
+    tipo: 'Segurança',
+    descricao: 'Emergências policiais 24 horas (ligação gratuita de fixo ou celular).',
+  },
+  {
+    numero: '192',
+    nome: 'SAMU — Atendimento Móvel de Urgência',
+    tipo: 'Emergência médica',
+    descricao: 'Socorro médico de urgência e emergência 24 horas.',
+  },
+  {
+    numero: '193',
+    nome: 'Corpo de Bombeiros',
+    tipo: 'Emergência',
+    descricao: 'Incêndios, resgates, salvamentos e vazamentos de risco.',
+  },
+  {
+    numero: '199',
+    nome: 'Defesa Civil (atendimento nacional)',
+    tipo: 'Emergência',
+    descricao: 'Quando aplicável na cidade, acione em casos de alagamentos, quedas de árvore e risco estrutural.',
+  },
+];
+
+const cidades = [campinas, hortolandia, sumare];
+
+const faqServicos = [
+  {
+    pergunta: 'Os números 190, 192, 193 e 199 funcionam em Campinas, Hortolândia e Sumaré?',
+    resposta:
+      'Os telefones 190 (PM), 192 (SAMU) e 193 (Bombeiros) são números nacionais gratuitos em toda a RMC. O 199 da Defesa Civil funciona na maioria dos municípios quando integrado localmente.',
+  },
+  {
+    pergunta: 'Por que alguns órgãos municipais aparecem sem telefone direto?',
+    resposta:
+      'Este portal não inventa nem chuta telefones. Onde o número local oficial ainda não foi confirmado pela equipe, exibimos o aviso "Consulte o número local atualizado" para você verificar no site oficial da prefeitura.',
+  },
+  {
+    pergunta: 'Posso ligar diretamente clicando nos botões desta página pelo celular?',
+    resposta:
+      'Sim. Os botões de emergência usam links telefônicos diretos (tel:) para abrir o discador do celular em um toque.',
+  },
+];
+---
+
+<Layout
+  title="Guia de Telefones e Serviços Úteis da RMC (Campinas, Hortolândia e Sumaré)"
+  description="Emergências nacionais com discagem rápida (190 PM, 192 SAMU, 193 Bombeiros, 199 Defesa Civil) e guia de serviços locais com filtro para Campinas, Hortolândia e Sumaré."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-servicos">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/rodovias"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Guia de Rodovias da RMC &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            Utilidade Pública • RMC
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Guia de Telefones e Serviços Úteis da RMC
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Acesso rápido às emergências nacionais e filtro por cidade para consultar referências de segurança, saúde e cidadania em Campinas, Hortolândia e Sumaré.
+        </p>
+      </section>
+
+      <!-- Bloco 1: Emergências Nacionais -->
+      <section aria-labelledby="titulo-emergencias" class="space-y-4">
+        <div>
+          <h2 id="titulo-emergencias" class="font-heading text-xl font-bold text-text">
+            Emergências nacionais (ligação rápida)
+          </h2>
+          <p class="text-xs text-muted sm:text-sm">
+            Toque no número para abrir o discador do seu celular.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            emergenciasNacionais.map((item) => (
+              <article class="flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-accent/35 bg-surface p-4">
+                <div class="space-y-1.5">
+                  <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
+                    {item.tipo}
+                  </span>
+                  <h3 class="font-heading text-base font-bold text-text">{item.nome}</h3>
+                  <p class="text-xs leading-relaxed text-muted">{item.descricao}</p>
+                </div>
+
+                <a
+                  href={`tel:${item.numero}`}
+                  class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+                >
+                  <span>Ligar {item.numero}</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Bloco 2: Serviços por cidade com filtro -->
+      <section aria-labelledby="titulo-servicos-cidades" class="space-y-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="titulo-servicos-cidades" class="font-heading text-xl font-bold text-text">
+              Serviços e referências por cidade
+            </h2>
+            <p class="text-xs text-muted sm:text-sm">
+              Filtre por município para ver os atendimentos locais e pontos de referência.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar serviços por cidade">
+            <button
+              type="button"
+              data-cidade-filtro="todas"
+              aria-pressed="true"
+              class="btn-filtro-cidade rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition"
+            >
+              Todas (3)
+            </button>
+            <button
+              type="button"
+              data-cidade-filtro="campinas"
+              aria-pressed="false"
+              class="btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
+            >
+              Campinas
+            </button>
+            <button
+              type="button"
+              data-cidade-filtro="hortolandia"
+              aria-pressed="false"
+              class="btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
+            >
+              Hortolândia
+            </button>
+            <button
+              type="button"
+              data-cidade-filtro="sumare"
+              aria-pressed="false"
+              class="btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
+            >
+              Sumaré
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          {
+            cidades.map((cidade) => {
+              const nomeLimpo = cidade.nome.replace('-SP', '');
+              return (
+                <div
+                  data-bloco-cidade={cidade.slug}
+                  class="space-y-3 rounded-2xl border border-border bg-surface p-5"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                    <h3 class="font-heading text-lg font-bold text-text">{nomeLimpo}</h3>
+                    <a
+                      href={`/${cidade.slug}`}
+                      class="text-xs font-semibold text-brand hover:underline"
+                    >
+                      Abrir guia completo de {nomeLimpo} &rarr;
+                    </a>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {
+                      cidade.servicosUteis.map((servico) => {
+                        const telefoneLimpo = servico.telefone
+                          ? servico.telefone.replace(/\D/g, '')
+                          : '';
+                        const temTelefone = Boolean(telefoneLimpo);
+                        const observacao = servico.observacao.startsWith('TODO:')
+                          ? 'Consulte o número local atualizado nos canais oficiais da prefeitura ou órgão responsável.'
+                          : servico.observacao;
+
+                        return (
+                          <article class="flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-border bg-bg p-4">
+                            <div class="space-y-1">
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
+                                  {servico.tipo}
+                                </span>
+                                <span class="rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-muted">
+                                  {temTelefone ? servico.telefone : 'Consulte local'}
+                                </span>
+                              </div>
+                              <h4 class="font-heading text-sm font-bold text-text">
+                                {servico.nome}
+                              </h4>
+                              <p class="text-xs leading-relaxed text-muted">{observacao}</p>
+                            </div>
+
+                            {temTelefone ? (
+                              <a
+                                href={`tel:${telefoneLimpo}`}
+                                class="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-accent px-3 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+                              >
+                                Ligar {servico.telefone}
+                              </a>
+                            ) : (
+                              <p class="rounded-lg border border-dashed border-border bg-surface/60 px-3 py-2 text-center text-[11px] font-medium text-muted">
+                                Consulte o número local atualizado
+                              </p>
+                            )}
+                          </article>
+                        );
+                      })
+                    }
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Guia de Telefones e Serviços Úteis da RMC"
+        caminho="/servicos"
+        chamada="Achou útil? Compartilhe este guia de emergências e serviços de Campinas, Hortolândia e Sumaré."
+      />
+
+      <ToolFaq itens={faqServicos} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-filtro-cidade'));
+  const blocos = Array.from(document.querySelectorAll<HTMLElement>('[data-bloco-cidade]'));
+
+  function aplicarFiltro(cidade: string) {
+    botoes.forEach((btn) => {
+      const ativo = btn.dataset.cidadeFiltro === cidade;
+      btn.setAttribute('aria-pressed', String(ativo));
+      btn.className = ativo
+        ? 'btn-filtro-cidade rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition'
+        : 'btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text';
+    });
+
+    blocos.forEach((bloco) => {
+      const mostrar = cidade === 'todas' || bloco.dataset.blocoCidade === cidade;
+      bloco.classList.toggle('hidden', !mostrar);
+    });
+  }
+
+  botoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      aplicarFiltro(btn.dataset.cidadeFiltro || 'todas');
+    });
+  });
+</script>
