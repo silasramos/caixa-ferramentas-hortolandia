@@ -5,11 +5,257 @@ import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 
+interface FerramentaItem {
+  titulo: string;
+  descricao: string;
+  href: string;
+  keywords: string;
+}
+
+interface CategoriaFerramentas {
+  id: string;
+  nome: string;
+  subtitulo: string;
+  itens: FerramentaItem[];
+}
+
+const categoriasFerramentas: CategoriaFerramentas[] = [
+  {
+    id: 'trabalho',
+    nome: 'Trabalho e Documentos',
+    subtitulo: 'Currículo, recibos, orçamentos, contratos e direitos trabalhistas',
+    itens: [
+      {
+        titulo: 'Gerador de Currículo Profissional PDF',
+        descricao: 'Modelos prontos para RH/ATS com carta de apresentação opcional direto no celular.',
+        href: '/curriculo',
+        keywords: 'curriculo pdf emprego vaga rh ats carta apresentacao',
+      },
+      {
+        titulo: 'Gerador de Recibo PDF',
+        descricao: 'Recibo de pagamento ou prestação de serviço em 1 ou 2 vias na mesma folha A4.',
+        href: '/recibo',
+        keywords: 'recibo pagamento servico pdf vias cpf cnpj pix',
+      },
+      {
+        titulo: 'Gerador de Orçamento Simples PDF',
+        descricao: 'Monte lista de itens, desconto, validade, salve em PDF ou envie no WhatsApp.',
+        href: '/orcamento',
+        keywords: 'orcamento pdf cliente servico loja whatsapp',
+      },
+      {
+        titulo: 'Gerador de Contrato Simples',
+        descricao: 'Modelo básico de Prestação de Serviço ou Aluguel Residencial Simples.',
+        href: '/contrato',
+        keywords: 'contrato prestacao servico aluguel residencial simples pdf',
+      },
+      {
+        titulo: 'Calculadora de Rescisão CLT',
+        descricao: 'Estimativa de saldo de salário, 13º, férias + 1/3, aviso prévio e multa FGTS.',
+        href: '/rescisao',
+        keywords: 'rescisao clt demissao justa causa fgts aviso previo',
+      },
+      {
+        titulo: 'Calculadora de Férias e Abono',
+        descricao: 'Simule 20 ou 30 dias + 1/3, venda de 10 dias (abono) e adiantamento de 13º.',
+        href: '/ferias',
+        keywords: 'ferias abono pecuniario 10 dias 13 salario clt',
+      },
+    ],
+  },
+  {
+    id: 'obra',
+    nome: 'Obra e Casa',
+    subtitulo: 'Construção, reforma, materiais, consumo de energia e mudança',
+    itens: [
+      {
+        titulo: 'Calculadora de Obra Completa e Custos',
+        descricao: '9 etapas da fundação ao acabamento + planilha editável de orçamento em PDF.',
+        href: '/obra',
+        keywords: 'obra construcao reforma fundacao alvenaria reboco laje telhado orcamento',
+      },
+      {
+        titulo: 'Calculadora de Piso, Azulejo e Argamassa',
+        descricao: 'Caixas necessárias com % de perda, sacos de argamassa e kg de rejunte.',
+        href: '/piso',
+        keywords: 'piso azulejo porcelanato argamassa rejunte perda caixas',
+      },
+      {
+        titulo: "Calculadora de Caixa d'Água",
+        descricao: 'Capacidade comercial ideal por moradores, consumo diário e dias de reserva.',
+        href: '/caixa-dagua',
+        keywords: 'caixa dagua reservatorio litros moradores reserva',
+      },
+      {
+        titulo: 'Estimador de Tinta, Rodapé e Medidas',
+        descricao: 'Tinta descontando portas/janelas, metros de rodapé e conversor cm/m/m²/m³.',
+        href: '/medidas-obra',
+        keywords: 'tinta pintura demao rodape conversor medidas cm m m2 m3',
+      },
+      {
+        titulo: 'Conta de Luz por Aparelho (kWh)',
+        descricao: 'Lista dinâmica (chuveiro, ar, geladeira, TV) com tarifa R$/kWh editável.',
+        href: '/energia',
+        keywords: 'energia luz kwh chuveiro ar condicionado geladeira conta',
+      },
+      {
+        titulo: 'Checklist de Mudança + Caixas',
+        descricao: 'Estime caixas, fita e plástico bolha, salve no navegador e calcule o frete.',
+        href: '/mudanca',
+        keywords: 'mudanca checklist caixas fita plastico bolha frete',
+      },
+    ],
+  },
+  {
+    id: 'comercio',
+    nome: 'Comércio e Vendas',
+    subtitulo: 'Ferramentas para MEI, lojistas, prestadores e cobrança rápida',
+    itens: [
+      {
+        titulo: 'Calculadora MEI e Limite Anual',
+        descricao: 'Alerta visual do teto anual editável, reserva mensal do DAS e lucro líquido.',
+        href: '/mei',
+        keywords: 'mei limite teto anual das imposto faturamento lucro',
+      },
+      {
+        titulo: 'Preço de Venda e Taxa de Maquininha',
+        descricao: 'Formação de preço com custos extras, taxa de cartão/marketplace e margem.',
+        href: '/preco',
+        keywords: 'preco venda markup maquininha taxa marketplace lucro',
+      },
+      {
+        titulo: 'Simulador de Promoção ("Leve X, Pague Y")',
+        descricao: 'Veja o desconto real ao cliente e a margem restante em promoções e kits.',
+        href: '/promocao',
+        keywords: 'promocao leve pague desconto progressivo margem kit',
+      },
+      {
+        titulo: 'Calculadora de Ponto de Equilíbrio',
+        descricao: 'Quantas vendas ou atendimentos precisa por mês para empatar os custos.',
+        href: '/equilibrio',
+        keywords: 'ponto equilibrio custos fixos variaveis vendas meta empatar',
+      },
+      {
+        titulo: 'Comparador de Embalagens e Atacado',
+        descricao: 'Compare até 3 opções e descubra o menor custo por kg, litro ou unidade.',
+        href: '/atacado',
+        keywords: 'atacado embalagem comparador mercado mais barato kg litro',
+      },
+      {
+        titulo: 'Gerador de Pix Copia e Cola',
+        descricao: 'Payload Pix BR Code válido (CRC16) com valor opcional e identificador.',
+        href: '/pix',
+        keywords: 'pix copia e cola qr br code crc16 chave pagamento',
+      },
+    ],
+  },
+  {
+    id: 'financas',
+    nome: 'Finanças e Carro',
+    subtitulo: 'Decisões financeiras, dívidas, moradia, combustível e veículo',
+    itens: [
+      {
+        titulo: 'À Vista com Desconto vs. Parcelado',
+        descricao: 'Descubra se compensa o desconto à vista ou parcelar deixando aplicado.',
+        href: '/avista',
+        keywords: 'a vista desconto parcelado pix rendimento aplicacao',
+      },
+      {
+        titulo: 'Planejador de Quitação de Dívidas',
+        descricao: 'Compare Bola de Neve vs. Avalanche com até 5 dívidas e valor extra mensal.',
+        href: '/dividas',
+        keywords: 'dividas quitacao bola de neve avalanche juros cartao',
+      },
+      {
+        titulo: 'Aluguel vs. Financiamento',
+        descricao: 'Compare aluguel mensal com parcela estimada de imóvel e rendimento da entrada.',
+        href: '/moradia',
+        keywords: 'aluguel financiamento imovel casa apartamento entrada',
+      },
+      {
+        titulo: 'Calculadora de Custo do Carro por Km',
+        descricao: 'Custo real mensal e por km somando combustível, IPVA, seguro, manutenção e pneus.',
+        href: '/custo-carro',
+        keywords: 'carro custo km ipva seguro manutencao pneus uber motorista',
+      },
+      {
+        titulo: 'Álcool ou Gasolina + Custo do Trajeto',
+        descricao: 'Compare etanol e gasolina na bomba e calcule o gasto de viagem na RMC.',
+        href: '/combustivel',
+        keywords: 'combustivel alcool etanol gasolina posto viagem km',
+      },
+      {
+        titulo: 'Calculadora de Porcentagem e Regra de 3',
+        descricao: 'Descontos, acréscimos, variação percentual e regra de 3 simples.',
+        href: '/porcentagem',
+        keywords: 'porcentagem desconto aumento variacao regra de 3',
+      },
+    ],
+  },
+  {
+    id: 'rmc',
+    nome: 'Dia a Dia e RMC',
+    subtitulo: 'Transporte regional, compras, lazer, prazos e utilidade pública',
+    itens: [
+      {
+        titulo: 'Calculadora de Frete Regional (RMC)',
+        descricao: 'Distância por bairro entre Campinas, Hortolândia, Sumaré e raio de 50 km.',
+        href: '/frete',
+        keywords: 'frete carreto mudanca campinas hortolandia sumare bairros km',
+      },
+      {
+        titulo: 'Peso Cubado e Volume de Carga (m³)',
+        descricao: 'Some caixas e móveis em cm e veja o veículo indicado antes do frete.',
+        href: '/cubagem',
+        keywords: 'cubagem peso cubado m3 volume carga caminhao van utilitario',
+      },
+      {
+        titulo: 'Calculadora de Churrasco',
+        descricao: 'Carnes, linguiça, bebidas e carvão por adultos e crianças com resumo WhatsApp.',
+        href: '/churrasco',
+        keywords: 'churrasco carne linguica cerveja refrigerante carvao festa',
+      },
+      {
+        titulo: 'Divisor de Conta com Gorjeta',
+        descricao: 'Divida a conta do restaurante/bar com 0%, 10%, 12% ou gorjeta customizada.',
+        href: '/divisor',
+        keywords: 'divisor conta gorjeta restaurante bar amigos racha',
+      },
+      {
+        titulo: 'Lista de Compras de Mercado',
+        descricao: 'Adicione itens com preço estimado, marque como pego e some o carrinho.',
+        href: '/lista-mercado',
+        keywords: 'lista mercado compras supermercado carrinho preco',
+      },
+      {
+        titulo: 'Contador de Dias e Prazos',
+        descricao: 'Diferença entre datas, somar/subtrair dias corridos e dias até o fim do ano.',
+        href: '/dias',
+        keywords: 'dias datas prazo vencimento fim do ano calendario',
+      },
+      {
+        titulo: 'Telefones e Serviços Úteis da RMC',
+        descricao: 'Emergências nacionais (190/192/193/199) e filtro para Campinas, Hortolândia e Sumaré.',
+        href: '/servicos',
+        keywords: 'telefones servicos uteis emergencia samu bombeiros pm defesa civil rmc',
+      },
+      {
+        titulo: 'Guia de Rodovias da RMC',
+        descricao: 'Anhanguera, Bandeirantes, SP-101, Dom Pedro I e Santos Dumont com atalhos.',
+        href: '/rodovias',
+        keywords: 'rodovias estradas sp-330 sp-348 sp-101 sp-065 sp-075 anhanguera bandeirantes',
+      },
+    ],
+  },
+];
+
+const totalFerramentas = categoriasFerramentas.reduce((acc, cat) => acc + cat.itens.length, 0);
+
 const faqCalculadoras = [
   {
-    pergunta: 'Posso usar estas calculadoras no celular em qualquer bairro de Hortolândia?',
+    pergunta: 'Posso usar estas ferramentas e calculadoras no celular sem instalar aplicativo?',
     resposta:
-      'Sim. Todas as 14 calculadoras funcionam direto no navegador do celular (no Jardim Amanda, Jardim Rosolen, Remanso Campineiro, Jardim Novo Ângulo e região), mesmo com internet móvel limitada.',
+      'Sim. Todas as ferramentas e calculadoras funcionam direto no navegador do celular em Campinas, Hortolândia, Sumaré e região, mesmo com internet móvel limitada.',
   },
   {
     pergunta: 'A calculadora de Álcool ou Gasolina e Consumo Real serve para qualquer carro?',
@@ -19,14 +265,14 @@ const faqCalculadoras = [
   {
     pergunta: 'Preciso cadastrar e-mail ou criar conta para usar?',
     resposta:
-      'Não. Todo o conteúdo é 100% gratuito, sem cadastro, e os números informados ficam apenas no seu aparelho.',
+      'Não. Todo o conteúdo é 100% gratuito, sem cadastro, e os dados informados ficam apenas no seu aparelho.',
   },
 ];
 ---
 
 <Layout
-  title="Central de Calculadoras Úteis Gratuita (14 em 1)"
-  description="14 calculadoras gratuitas no navegador: hora extra e 13º, margem de lucro, financiamento, comparador de mercado, combustível, consumo real km/L, energia (kWh), dividir conta, datas, medidas, porcentagem e IMC."
+  title="Todas as Ferramentas e Central de Calculadoras (RMC)"
+  description="Catálogo completo por categoria (Trabalho, Obra, Comércio, Finanças e Dia a Dia na RMC) mais 14 calculadoras rápidas na mesma tela. 100% gratuito no navegador."
   largura="larga"
 >
   <ToolShell adId="ad-lateral-calculadoras">
@@ -40,26 +286,132 @@ const faqCalculadoras = [
           &larr; Voltar para início
         </a>
         <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-          100% Gratuito • 14 Calculadoras
+          100% Gratuito • {totalFerramentas} Ferramentas + 14 Calculadoras rápidas
         </span>
       </div>
 
       <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-        Central de Calculadoras Úteis
+        Todas as Ferramentas e Calculadoras
       </h1>
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Escolha abaixo entre <strong class="text-text">14 calculadoras</strong> para trabalho, finanças, carro, compras no mercado, casa e saúde. Tudo roda na hora no seu aparelho.
+        Encontre rápido todas as utilidades organizadas por categoria ou use abaixo as <strong class="text-text">14 calculadoras rápidas</strong> na mesma tela.
       </p>
     </section>
+
+    <!-- Catálogo completo por categoria com busca instantânea -->
+    <section aria-labelledby="titulo-catalogo-completo" class="space-y-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id="titulo-catalogo-completo" class="font-heading text-xl font-bold text-text">
+            Catálogo por categoria ({totalFerramentas} ferramentas)
+          </h2>
+          <p class="text-xs text-muted sm:text-sm">
+            Filtre por nome, assunto ou clique em uma categoria.
+          </p>
+        </div>
+
+        <div class="w-full sm:max-w-sm">
+          <label for="busca-catalogo" class="sr-only">Buscar ferramenta por nome ou assunto</label>
+          <input
+            id="busca-catalogo"
+            type="search"
+            autocomplete="off"
+            placeholder="Buscar ferramenta (ex.: pix, recibo, piso, mei, ferias)..."
+            class="w-full min-w-0 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Botões de filtro de categoria -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+        <button
+          type="button"
+          data-cat-filtro="todas"
+          aria-pressed="true"
+          class="btn-cat-filtro rounded-xl border border-brand bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition"
+        >
+          Todas ({totalFerramentas})
+        </button>
+        {
+          categoriasFerramentas.map((cat) => (
+            <button
+              type="button"
+              data-cat-filtro={cat.id}
+              aria-pressed="false"
+              class="btn-cat-filtro rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-text"
+            >
+              {cat.nome} ({cat.itens.length})
+            </button>
+          ))
+        }
+      </div>
+
+      <div
+        id="busca-catalogo-vazio"
+        role="status"
+        aria-live="polite"
+        hidden
+        class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
+      >
+        Nenhuma ferramenta encontrada com esse termo. Limpe a busca ou confira as 14 calculadoras rápidas abaixo.
+      </div>
+
+      <div class="space-y-6">
+        {
+          categoriasFerramentas.map((cat) => (
+            <section data-cat-bloco={cat.id} aria-labelledby={`cat-h-${cat.id}`} class="space-y-3">
+              <div class="border-b border-border pb-2">
+                <h3 id={`cat-h-${cat.id}`} class="font-heading text-lg font-bold text-text">
+                  {cat.nome}
+                </h3>
+                <p class="text-xs text-muted">{cat.subtitulo}</p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {
+                  cat.itens.map((item) => (
+                    <a
+                      href={item.href}
+                      data-cat-card={cat.id}
+                      data-search={`${item.titulo} ${item.descricao} ${item.keywords} ${cat.nome}`}
+                      class="group flex flex-col justify-between gap-2.5 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
+                    >
+                      <div class="space-y-1">
+                        <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
+                          {item.titulo}
+                        </p>
+                        <p class="text-xs leading-relaxed text-muted">{item.descricao}</p>
+                      </div>
+                      <span class="text-xs font-semibold text-brand">Abrir ferramenta &rarr;</span>
+                    </a>
+                  ))
+                }
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Bloco 14 Calculadoras Rápidas na mesma tela -->
+    <section id="secao-14-em-1" aria-labelledby="titulo-14-em-1" class="space-y-4 border-t border-border pt-8">
+      <div>
+        <h2 id="titulo-14-em-1" class="font-heading text-xl font-bold text-text">
+          14 Calculadoras Rápidas na Mesma Tela
+        </h2>
+        <p class="text-xs text-muted sm:text-sm">
+          Use as abas abaixo para contas rápidas sem sair desta página.
+        </p>
+      </div>
 
     <!-- Busca rápida + Seletor de calculadoras -->
     <div class="space-y-3">
       <div class="max-w-md">
-        <label for="filtro-calc" class="sr-only">Buscar calculadora</label>
+        <label for="filtro-calc" class="sr-only">Buscar nas 14 calculadoras rápidas</label>
         <input
           id="filtro-calc"
           type="search"
-          placeholder="Buscar calculadora (ex.: lucro, mercado, parcela, carro, data)..."
+          placeholder="Filtrar abas (ex.: hora extra, lucro, mercado, parcela, data)..."
           class="w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
         />
       </div>
@@ -700,376 +1052,10 @@ const faqCalculadoras = [
       </aside>
     </section>
 
-    <!-- Outras utilidades complementares -->
-    <section aria-labelledby="titulo-outras-utilidades" class="space-y-3">
-      <h2 id="titulo-outras-utilidades" class="font-heading text-lg font-bold text-text">
-        Outras utilidades gratuitas
-      </h2>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <a
-          href="/recibo"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Gerador de Recibo PDF
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Emita recibo de pagamento ou prestação de serviço em 1 ou 2 vias, com impressão direta no navegador.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Abrir gerador de recibo &rarr;</span>
-        </a>
-
-        <a
-          href="/mudanca"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Checklist de Mudança + Caixas
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Estime caixas, fita e plástico bolha por cômodo, salve suas tarefas no aparelho e calcule o frete.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Abrir planejamento de mudança &rarr;</span>
-        </a>
-
-        <a
-          href="/rescisao"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Calculadora de Rescisão CLT
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Estime saldo de salário, 13º proporcional, férias + 1/3, aviso prévio e multa de 40% do FGTS.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Simular rescisão CLT &rarr;</span>
-        </a>
-
-        <a
-          href="/energia"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Conta de Luz por Aparelho (kWh)
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Monte uma lista com chuveiro, ar-condicionado, geladeira, freezer e TV para ver o gasto mensal.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular consumo por aparelho &rarr;</span>
-        </a>
-
-        <a
-          href="/preco"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Preço de Venda e Markup
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Calcule o preço ideal com custo, embalagem, taxa de maquininha/marketplace, imposto e lucro líquido.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular preço de venda &rarr;</span>
-        </a>
-
-        <a
-          href="/custo-carro"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Custo do Carro por Km
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Descubra o gasto mensal e real por km somando combustível, IPVA, seguro, manutenção e pneus.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular custo do carro &rarr;</span>
-        </a>
-
-        <a
-          href="/orcamento"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Gerador de Orçamento PDF
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Monte lista de itens e serviços com desconto, validade, impressão em PDF e envio direto no WhatsApp.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Criar orçamento &rarr;</span>
-        </a>
-
-        <a
-          href="/contrato"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Gerador de Contrato Simples
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Modelo básico de Prestação de Serviço ou Aluguel Residencial Simples para copiar ou salvar em PDF.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Gerar contrato &rarr;</span>
-        </a>
-
-        <a
-          href="/mei"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Calculadora MEI e Limite Anual
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Acompanhe faturamento, alerta visual do teto anual editável, reserva do DAS e lucro líquido.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Simular limite MEI &rarr;</span>
-        </a>
-
-        <a
-          href="/ferias"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Calculadora de Férias e Abono
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Simule 20 ou 30 dias de férias + 1/3, venda de 10 dias (abono pecuniário) e adiantamento do 13º.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular férias &rarr;</span>
-        </a>
-
-        <a
-          href="/piso"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Calculadora de Piso e Argamassa
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Calcule caixas de piso ou azulejo com margem de perda, sacos de argamassa e kg de rejunte.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular piso e argamassa &rarr;</span>
-        </a>
-
-        <a
-          href="/cubagem"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Peso Cubado e Volume de Carga
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Some o volume em m³ de caixas e móveis, veja o peso cubado e o veículo ideal antes do frete.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular cubagem &rarr;</span>
-        </a>
-
-        <a
-          href="/caixa-dagua"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Calculadora de Caixa d'Água
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Calcule o reservatório ideal pelo número de moradores, consumo diário e dias de reserva.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Dimensionar caixa d'água &rarr;</span>
-        </a>
-
-        <a
-          href="/medidas-obra"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Tinta, Rodapé e Conversor de Obra
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Estime tinta descontando portas e janelas, metros lineares de rodapé e converta cm, m, m² e m³.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular tinta e medidas &rarr;</span>
-        </a>
-
-        <a
-          href="/atacado"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Comparador de Embalagens e Atacado
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Compare até 3 tamanhos ou preços e destaque automaticamente o menor custo por kg, litro ou unidade.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Comparar preços &rarr;</span>
-        </a>
-
-        <a
-          href="/promocao"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Simulador de Desconto e "Leve X Pague Y"
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Veja o desconto real para o cliente e a margem líquida restante em promoções e kits progressivos.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Simular promoção &rarr;</span>
-        </a>
-
-        <a
-          href="/equilibrio"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Calculadora de Ponto de Equilíbrio
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Calcule quantas vendas ou atendimentos precisa fazer por mês para empatar custos fixos e variáveis.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Calcular ponto de equilíbrio &rarr;</span>
-        </a>
-
-        <a
-          href="/avista"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              À Vista com Desconto vs. Parcelado
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Compare o desconto no Pix/dinheiro com o rendimento do dinheiro aplicado ao parcelar sem juros.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Comparar à vista vs. parcelado &rarr;</span>
-        </a>
-
-        <a
-          href="/dividas"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Planejador de Quitação de Dívidas
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Cadastre até 5 dívidas e compare as estratégias Bola de Neve e Avalanche para pagar menos juros.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Planejar quitação &rarr;</span>
-        </a>
-
-        <a
-          href="/moradia"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Aluguel vs. Financiamento
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Compare o aluguel mensal com a parcela estimada de financiamento e o rendimento da entrada.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Comparar aluguel vs. compra &rarr;</span>
-        </a>
-
-        <a
-          href="/pix"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Gerador de Pix Copia e Cola
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Gere payload Pix BR Code válido (CRC16) com valor livre ou fixo e identificador direto no navegador.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Gerar código Pix &rarr;</span>
-        </a>
-
-        <a
-          href="/divisor"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Divisor de Conta com Gorjeta
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Divida o total entre amigos com 0%, 10%, 12% ou gorjeta personalizada e envie no WhatsApp.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Dividir conta &rarr;</span>
-        </a>
-
-        <a
-          href="/lista-mercado"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Lista de Compras de Mercado
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Anote itens com preço estimado, marque como pego, salve no celular e acompanhe a soma do carrinho.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Abrir lista de mercado &rarr;</span>
-        </a>
-
-        <a
-          href="/dias"
-          class="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
-        >
-          <div class="space-y-1">
-            <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-              Contador de Dias e Prazos
-            </p>
-            <p class="text-xs leading-relaxed text-muted">
-              Calcule diferença entre datas, some ou subtraia dias corridos e veja quantos dias faltam para o fim do ano.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-brand">Contar dias e prazos &rarr;</span>
-        </a>
-      </div>
     </section>
 
     <CompartilharWhatsApp
-      tituloFerramenta="Central de Calculadoras Úteis (14 em 1)"
+      tituloFerramenta="Todas as Ferramentas e Central de Calculadoras"
       caminho="/calculadoras"
     />
 
@@ -1481,4 +1467,67 @@ const faqCalculadoras = [
   });
 
   atualizarTodas();
+
+  // Busca instantânea e filtro do catálogo por categorias
+  const buscaCatalogo = document.getElementById('busca-catalogo') as HTMLInputElement | null;
+  const vazioCatalogo = document.getElementById('busca-catalogo-vazio');
+  const catBotoes = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-cat-filtro'));
+  const catBlocos = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-bloco]'));
+  const catCards = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-card]'));
+  let catSelecionada = 'todas';
+
+  const normCat = (t: string) =>
+    t
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+  function filtrarCatalogo() {
+    const termo = normCat(buscaCatalogo?.value ?? '');
+    let totalVisivel = 0;
+
+    catBlocos.forEach((bloco) => {
+      const catId = bloco.dataset.catBloco ?? '';
+      const catAtiva = catSelecionada === 'todas' || catSelecionada === catId;
+      let visiveisNoBloco = 0;
+
+      catCards
+        .filter((card) => card.dataset.catCard === catId)
+        .forEach((card) => {
+          const fonte = normCat(card.dataset.search ?? '');
+          const combina = catAtiva && (!termo || fonte.includes(termo));
+          card.classList.toggle('hidden', !combina);
+          if (combina) {
+            visiveisNoBloco += 1;
+            totalVisivel += 1;
+          }
+        });
+
+      bloco.classList.toggle('hidden', visiveisNoBloco === 0);
+    });
+
+    const mostrarVazio = totalVisivel === 0 && (Boolean(termo) || catSelecionada !== 'todas');
+    if (vazioCatalogo) {
+      vazioCatalogo.hidden = !mostrarVazio;
+      vazioCatalogo.classList.toggle('hidden', !mostrarVazio);
+    }
+  }
+
+  catBotoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      catSelecionada = btn.dataset.catFiltro || 'todas';
+      catBotoes.forEach((b) => {
+        const ativo = b.dataset.catFiltro === catSelecionada;
+        b.setAttribute('aria-pressed', String(ativo));
+        b.className = ativo
+          ? 'btn-cat-filtro rounded-xl border border-brand bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition'
+          : 'btn-cat-filtro rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-text';
+      });
+      filtrarCatalogo();
+    });
+  });
+
+  buscaCatalogo?.addEventListener('input', filtrarCatalogo);
+  buscaCatalogo?.addEventListener('search', filtrarCatalogo);
 </script>
