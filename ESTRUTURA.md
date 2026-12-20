@@ -12,7 +12,7 @@
 
 ## Fase 1 — Componentes-base (executar em bloco)
 - [x] `ToolCard.astro` (cards grandes com dor resolvida e selo gratuito)
-- [x] `AdSlot.astro` (espaço reservado para AdSense/afiliados, com variante `topo`)
+- [x] `AdSlot.astro` (espaço reservado para AdSense/afiliados, com variante `topo`; removido o 2º banner entre subtítulo e ferramenta em `/obra`, `/curriculo`, `/churrasco`, `/frete` e `/calculadoras`)
 - [x] `InboundBanner.astro` e `BotaoWhatsApp.astro` (captação receptiva para `/anuncie`)
 - [x] `DestaquesLocais.astro` (Churrasco, Obra, Frete + CTA `/anuncie`), `ToolShell.astro`, `CompartilharWhatsApp.astro`, `ToolFaq.astro` e `FreteCalculadora.astro`
 

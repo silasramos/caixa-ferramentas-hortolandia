@@ -44,3 +44,4 @@
 - 2026-12-20 — Criado componente compartilhado `FreteCalculadora.astro` e atualizadas `frete.astro` e `[cidade]/frete.astro` para seleção de Cidade + Bairro de origem e destino na RMC com cálculo automático via `src/utils/distancia.ts`, aviso de estimativa, compartilhamento no WhatsApp e resumo para copiar.
 - 2026-12-20 — Hero de `index.astro` compactado no mobile (H1 `text-2xl sm:text-3xl lg:text-4xl` e badges menores) e refinado filtro da busca instantânea para ocultar seções sem resultados (ex.: `"frete"`).
 - 2026-12-20 — Substituídas as ocorrências restantes do nome antigo `"RMC Util"` por `"Guia da RMC"` em `src/pages/[cidade]/index.astro` (botão voltar e compartilhamento no WhatsApp).
+- 2026-12-20 — Removido o segundo bloco de publicidade entre o subtítulo e a ferramenta em `obra.astro`, `curriculo.astro`, `churrasco.astro`, `frete.astro` e `calculadoras.astro`, mantendo apenas o banner discreto do topo global e o espaço lateral/abaixo.
