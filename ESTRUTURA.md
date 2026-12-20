@@ -44,6 +44,7 @@
 - [x] `pix.astro`, `divisor.astro`, `lista-mercado.astro` e `dias.astro` (Gerador Pix BR Code CRC16, Divisor de Conta com Gorjeta, Lista de Mercado no `localStorage` e Contador de Dias/Prazos, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 - [x] Organização final: catálogo completo por 5 categorias + busca instantânea em `calculadoras.astro`, Home limpa com 3 cidades + 6 cards principais + CTA `"Ver todas as ferramentas"` (`/calculadoras`), e auditoria de 45 URLs no `sitemap.xml`, zero links quebrados e zero `TODO` visível
 - [x] Limpeza final da Home (`index.astro`): removidos os cards duplicados de Recibo e Mudança de `#secao-como-funciona` e reforçado `hidden` + `display: none` no aviso de busca vazia até o usuário digitar
+- [x] Refatoração de layout: menu/header agrupado (`Cidades`, `Ferramentas` por categoria, `Institucional`) em `Layout.astro`, Home em 4 grupos temáticos com até 3 cards por grupo e link para categoria em `index.astro`, chips com contagem por grupo em `calculadoras.astro` e padronização de anúncios (`ToolShell.astro`: 1 topo + 1 bloco no rodapé da ferramenta)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé

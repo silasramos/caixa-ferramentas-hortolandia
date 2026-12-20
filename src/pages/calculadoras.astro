@@ -299,14 +299,14 @@ const faqCalculadoras = [
     </section>
 
     <!-- Catálogo completo por categoria com busca instantânea -->
-    <section aria-labelledby="titulo-catalogo-completo" class="space-y-5">
+    <section id="catalogo" aria-labelledby="titulo-catalogo-completo" class="space-y-5">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="titulo-catalogo-completo" class="font-heading text-xl font-bold text-text">
             Catálogo por categoria ({totalFerramentas} ferramentas)
           </h2>
           <p class="text-xs text-muted sm:text-sm">
-            Filtre por nome, assunto ou clique em uma categoria.
+            Filtre por nome, assunto ou clique nos chips de categoria.
           </p>
         </div>
 
@@ -322,13 +322,13 @@ const faqCalculadoras = [
         </div>
       </div>
 
-      <!-- Botões de filtro de categoria -->
+      <!-- Chips de filtro de categoria -->
       <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
         <button
           type="button"
           data-cat-filtro="todas"
           aria-pressed="true"
-          class="btn-cat-filtro rounded-xl border border-brand bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition"
+          class="btn-cat-filtro rounded-full border border-brand bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition"
         >
           Todas ({totalFerramentas})
         </button>
@@ -338,7 +338,7 @@ const faqCalculadoras = [
               type="button"
               data-cat-filtro={cat.id}
               aria-pressed="false"
-              class="btn-cat-filtro rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-text"
+              class="btn-cat-filtro rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-muted transition hover:text-text"
             >
               {cat.nome} ({cat.itens.length})
             </button>
@@ -351,6 +351,7 @@ const faqCalculadoras = [
         role="status"
         aria-live="polite"
         hidden
+        style="display: none;"
         class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
       >
         Nenhuma ferramenta encontrada com esse termo. Limpe a busca ou confira as 14 calculadoras rápidas abaixo.
@@ -360,11 +361,20 @@ const faqCalculadoras = [
         {
           categoriasFerramentas.map((cat) => (
             <section data-cat-bloco={cat.id} aria-labelledby={`cat-h-${cat.id}`} class="space-y-3">
-              <div class="border-b border-border pb-2">
-                <h3 id={`cat-h-${cat.id}`} class="font-heading text-lg font-bold text-text">
-                  {cat.nome}
-                </h3>
-                <p class="text-xs text-muted">{cat.subtitulo}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+                <div>
+                  <h3 id={`cat-h-${cat.id}`} class="font-heading text-lg font-bold text-text">
+                    {cat.nome}
+                  </h3>
+                  <p class="text-xs text-muted">{cat.subtitulo}</p>
+                </div>
+                <span
+                  data-cat-contagem={cat.id}
+                  data-total={cat.itens.length}
+                  class="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-semibold text-muted"
+                >
+                  {cat.itens.length} ferramentas
+                </span>
               </div>
 
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -1483,6 +1493,16 @@ const faqCalculadoras = [
       .toLowerCase()
       .trim();
 
+  function atualizarBotoesChip() {
+    catBotoes.forEach((b) => {
+      const ativo = b.dataset.catFiltro === catSelecionada;
+      b.setAttribute('aria-pressed', String(ativo));
+      b.className = ativo
+        ? 'btn-cat-filtro rounded-full border border-brand bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition'
+        : 'btn-cat-filtro rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-muted transition hover:text-text';
+    });
+  }
+
   function filtrarCatalogo() {
     const termo = normCat(buscaCatalogo?.value ?? '');
     let totalVisivel = 0;
@@ -1504,6 +1524,14 @@ const faqCalculadoras = [
           }
         });
 
+      const contEl = bloco.querySelector<HTMLElement>(`[data-cat-contagem="${catId}"]`);
+      if (contEl) {
+        const totalGrupo = Number(contEl.dataset.total || visiveisNoBloco);
+        contEl.textContent = termo
+          ? `${visiveisNoBloco} de ${totalGrupo}`
+          : `${totalGrupo} ${totalGrupo === 1 ? 'ferramenta' : 'ferramentas'}`;
+      }
+
       bloco.classList.toggle('hidden', visiveisNoBloco === 0);
     });
 
@@ -1511,22 +1539,24 @@ const faqCalculadoras = [
     if (vazioCatalogo) {
       vazioCatalogo.hidden = !mostrarVazio;
       vazioCatalogo.classList.toggle('hidden', !mostrarVazio);
+      vazioCatalogo.style.display = mostrarVazio ? 'block' : 'none';
     }
   }
 
   catBotoes.forEach((btn) => {
     btn.addEventListener('click', () => {
       catSelecionada = btn.dataset.catFiltro || 'todas';
-      catBotoes.forEach((b) => {
-        const ativo = b.dataset.catFiltro === catSelecionada;
-        b.setAttribute('aria-pressed', String(ativo));
-        b.className = ativo
-          ? 'btn-cat-filtro rounded-xl border border-brand bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition'
-          : 'btn-cat-filtro rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-text';
-      });
+      atualizarBotoesChip();
       filtrarCatalogo();
     });
   });
+
+  const catUrl = new URLSearchParams(window.location.search).get('cat');
+  if (catUrl && catBotoes.some((b) => b.dataset.catFiltro === catUrl)) {
+    catSelecionada = catUrl;
+    atualizarBotoesChip();
+    filtrarCatalogo();
+  }
 
   buscaCatalogo?.addEventListener('input', filtrarCatalogo);
   buscaCatalogo?.addEventListener('search', filtrarCatalogo);

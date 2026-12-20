@@ -112,189 +112,252 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
       </div>
     </section>
 
-    <!-- Grade principal de ferramentas (6 cards principais) -->
-    <section id="secao-ferramentas" aria-labelledby="titulo-ferramentas" class="space-y-5">
+    <!-- Ferramentas principais organizadas em 4 grupos temáticos (máx. 3 cards/grupo, sem duplicação) -->
+    <section id="secao-ferramentas" aria-labelledby="titulo-ferramentas" class="space-y-8">
       <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="titulo-ferramentas" class="font-heading text-2xl font-bold text-text">
-            Ferramentas principais
+            Ferramentas por categoria
           </h2>
-          <p class="text-sm text-muted">Calculadoras e geradores gratuitos mais usados na região</p>
+          <p class="text-sm text-muted">
+            Os utilitários mais acessados da região, separados por necessidade
+          </p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-        <div
-          data-home-card="ferramenta"
-          data-search="gerador curriculo profissional pdf emprego trabalho ats rh carta apresentacao"
-        >
-          <ToolCard
-            titulo="Gerador de Currículo Profissional PDF"
-            dor="Monte seu currículo em modelos prontos para RH/ATS, com carta de apresentação opcional, direto do celular."
-            href="/curriculo"
-            categoria="Emprego"
-            selo="Gratuito • Na hora"
-            cta="Criar currículo agora"
-            destaque
-          >
-            <span
-              slot="icone"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-              aria-hidden="true"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <line x1="10" y1="9" x2="8" y2="9" />
-              </svg>
-            </span>
-          </ToolCard>
+      <!-- Grupo 1: Trabalho e Documentos -->
+      <div data-home-grupo class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-text">Trabalho e Documentos</h3>
+            <p class="text-xs text-muted">Currículo, recibo e orçamento em PDF direto no celular</p>
+          </div>
+          <a href="/calculadoras?cat=trabalho#catalogo" class="text-xs font-semibold text-brand hover:underline">
+            Ver categoria completa &rarr;
+          </a>
         </div>
 
-        <div
-          data-home-card="ferramenta"
-          data-search="calculadora frete mudanca carreto campinas hortolandia sumare regiao bairros 50 km whatsapp"
-        >
-          <ToolCard
-            titulo="Calculadora de Frete na RMC"
-            dor="Estime a distância entre bairros e cidades num raio de 50 km, simule tarifas e copie o pedido para o WhatsApp."
-            href="/frete"
-            categoria="Mudança e Carreto"
-            selo="Gratuito • Na hora"
-            cta="Calcular frete regional"
-            destaque
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div
+            data-home-card="ferramenta"
+            data-search="gerador curriculo profissional pdf emprego trabalho ats rh carta apresentacao"
           >
-            <span
-              slot="icone"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-              aria-hidden="true"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13" />
-                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                <circle cx="5.5" cy="18.5" r="2.5" />
-                <circle cx="18.5" cy="18.5" r="2.5" />
-              </svg>
-            </span>
-          </ToolCard>
+            <ToolCard
+              titulo="Currículo Profissional PDF"
+              dor="Modelos prontos para RH/ATS com carta de apresentação opcional."
+              href="/curriculo"
+              categoria="Trabalho"
+              selo="Gratuito • Na hora"
+              cta="Criar currículo"
+              destaque
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="gerador recibo pagamento prestacao servico pdf imprimir vias comprovante cpf cnpj pix"
+          >
+            <ToolCard
+              titulo="Gerador de Recibo PDF"
+              dor="Recibo de pagamento ou serviço em 1 ou 2 vias na mesma folha."
+              href="/recibo"
+              categoria="Documentos"
+              selo="1 ou 2 vias"
+              cta="Gerar recibo"
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="gerador orcamento simples pdf cliente servico loja whatsapp"
+          >
+            <ToolCard
+              titulo="Orçamento Simples PDF"
+              dor="Lista de itens com desconto, validade e envio direto no WhatsApp."
+              href="/orcamento"
+              categoria="Documentos"
+              selo="PDF + WhatsApp"
+              cta="Criar orçamento"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 2: Casa, Obra e Frete -->
+      <div data-home-grupo class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-text">Casa, Obra e Frete</h3>
+            <p class="text-xs text-muted">Planejamento de reforma, materiais, caixas e carreto na RMC</p>
+          </div>
+          <a href="/calculadoras?cat=obra#catalogo" class="text-xs font-semibold text-brand hover:underline">
+            Ver categoria completa &rarr;
+          </a>
         </div>
 
-        <div
-          data-home-card="ferramenta"
-          data-search="calculadora obra completa custos construcao reforma casa fundacao alvenaria reboco laje telhado piso forro pintura eletrica hidraulica orcamento"
-        >
-          <ToolCard
-            titulo="Calculadora de Obra Completa e Custos"
-            dor="Calcule a casa inteira (fundação, alvenaria, reboco, laje, telhado, piso, forro e pintura) com orçamento em PDF."
-            href="/obra"
-            categoria="Construção e Reforma"
-            selo="Gratuito • Obra completa"
-            cta="Calcular obra e custos"
-            destaque
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div
+            data-home-card="ferramenta"
+            data-search="calculadora frete mudanca carreto campinas hortolandia sumare regiao bairros 50 km whatsapp"
           >
-            <span
-              slot="icone"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-              aria-hidden="true"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18" />
-                <path d="M5 21V7l7-4 7 4v14" />
-                <path d="M9 21v-6h6v6" />
-              </svg>
-            </span>
-          </ToolCard>
+            <ToolCard
+              titulo="Calculadora de Frete RMC"
+              dor="Distância entre bairros de Campinas, Hortolândia e Sumaré + tarifas."
+              href="/frete"
+              categoria="Transporte"
+              selo="Raio 50 km"
+              cta="Calcular frete"
+              destaque
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="calculadora obra completa custos construcao reforma casa fundacao alvenaria reboco laje telhado piso forro pintura"
+          >
+            <ToolCard
+              titulo="Obra Completa e Custos"
+              dor="9 etapas da fundação ao acabamento com planilha editável em PDF."
+              href="/obra"
+              categoria="Construção"
+              selo="9 etapas"
+              cta="Calcular obra"
+              destaque
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="checklist mudanca caixas fita plastico bolha carreto frete comodos organizar"
+          >
+            <ToolCard
+              titulo="Checklist de Mudança"
+              dor="Estime caixas, fita e plástico bolha e salve sua lista no aparelho."
+              href="/mudanca"
+              categoria="Mudança"
+              selo="Salvo no celular"
+              cta="Planejar mudança"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 3: Comércio e Finanças -->
+      <div data-home-grupo class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-text">Comércio e Finanças</h3>
+            <p class="text-xs text-muted">Controle de MEI, formação de preço e organização financeira</p>
+          </div>
+          <a href="/calculadoras?cat=comercio#catalogo" class="text-xs font-semibold text-brand hover:underline">
+            Ver categoria completa &rarr;
+          </a>
         </div>
 
-        <div
-          data-home-card="ferramenta"
-          data-search="calculadora churrasco carne linguica bebida cerveja carvao festa familia"
-        >
-          <ToolCard
-            titulo="Calculadora de Churrasco"
-            dor="Calcule a quantidade certa de carne, linguiça, bebidas e carvão pela quantidade de adultos e crianças."
-            href="/churrasco"
-            categoria="Festa e Família"
-            selo="Gratuito • Na hora"
-            cta="Calcular churrasco"
-            destaque
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div
+            data-home-card="ferramenta"
+            data-search="mei limite teto anual das imposto faturamento lucro"
           >
-            <span
-              slot="icone"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-              aria-hidden="true"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2c.5 3.5-2 5-2 8a4 4 0 0 0 8 0c0-3-2.5-4.5-2-8" />
-                <path d="M5 14h14" />
-                <path d="M7 14v3a5 5 0 0 0 10 0v-3" />
-                <line x1="8" y1="21" x2="7" y2="22" />
-                <line x1="16" y1="21" x2="17" y2="22" />
-              </svg>
-            </span>
-          </ToolCard>
+            <ToolCard
+              titulo="Calculadora MEI e Teto"
+              dor="Alerta de proximidade do limite anual editável, DAS e lucro líquido."
+              href="/mei"
+              categoria="Comércio / MEI"
+              selo="Atualizável"
+              cta="Simular MEI"
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="preco venda markup maquininha taxa marketplace lucro"
+          >
+            <ToolCard
+              titulo="Preço de Venda e Taxas"
+              dor="Calcule o preço ideal cobrindo taxa de maquininha, frete e lucro."
+              href="/preco"
+              categoria="Vendas"
+              selo="Markup real"
+              cta="Calcular preço"
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="dividas quitacao bola de neve avalanche juros cartao emprestimo"
+          >
+            <ToolCard
+              titulo="Quitação de Dívidas"
+              dor="Compare Bola de Neve e Avalanche para sair das dívidas pagando menos."
+              href="/dividas"
+              categoria="Finanças"
+              selo="Privado"
+              cta="Planejar quitação"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Grupo 4: Dia a Dia -->
+      <div data-home-grupo class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-text">Dia a Dia</h3>
+            <p class="text-xs text-muted">Churrasco, Pix rápido e telefones úteis da região</p>
+          </div>
+          <a href="/calculadoras?cat=rmc#catalogo" class="text-xs font-semibold text-brand hover:underline">
+            Ver categoria completa &rarr;
+          </a>
         </div>
 
-        <div
-          data-home-card="ferramenta"
-          data-search="gerador recibo pagamento prestacao servico pdf imprimir vias comprovante cpf cnpj pix"
-        >
-          <ToolCard
-            titulo="Gerador de Recibo PDF"
-            dor="Emita recibo de pagamento ou prestação de serviço em 1 ou 2 vias na mesma folha e salve em PDF."
-            href="/recibo"
-            categoria="Documentos"
-            selo="Gratuito • 1 ou 2 vias"
-            cta="Gerar recibo agora"
-            destaque
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div
+            data-home-card="ferramenta"
+            data-search="calculadora churrasco carne linguica bebida cerveja carvao festa familia"
           >
-            <span
-              slot="icone"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-              aria-hidden="true"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z" />
-                <path d="M8 7h8" />
-                <path d="M8 11h8" />
-                <path d="M8 15h5" />
-              </svg>
-            </span>
-          </ToolCard>
-        </div>
+            <ToolCard
+              titulo="Calculadora de Churrasco"
+              dor="Carne, linguiça, bebidas e carvão por quantidade de adultos e crianças."
+              href="/churrasco"
+              categoria="Festa e Família"
+              selo="Gratuito • Na hora"
+              cta="Calcular churrasco"
+            />
+          </div>
 
-        <div
-          data-home-card="ferramenta"
-          data-search="checklist mudanca caixas fita plastico bolha carreto frete comodos organizar"
-        >
-          <ToolCard
-            titulo="Checklist de Mudança e Caixas"
-            dor="Estime caixas, fita e plástico bolha por cômodo, salve sua lista no aparelho e simule o frete."
-            href="/mudanca"
-            categoria="Casa e Mudança"
-            selo="Gratuito • Salvo no aparelho"
-            cta="Planejar mudança"
-            destaque
+          <div
+            data-home-card="ferramenta"
+            data-search="pix copia e cola br code crc16 chave pagamento celular cpf"
           >
-            <span
-              slot="icone"
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-              aria-hidden="true"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-                <path d="m3.3 7 8.7 5 8.7-5" />
-                <path d="M12 22V12" />
-              </svg>
-            </span>
-          </ToolCard>
+            <ToolCard
+              titulo="Gerador de Pix Copia e Cola"
+              dor="Código Pix BR Code válido com valor aberto ou fixo direto no navegador."
+              href="/pix"
+              categoria="Dia a dia"
+              selo="100% Client-side"
+              cta="Gerar Pix"
+            />
+          </div>
+
+          <div
+            data-home-card="ferramenta"
+            data-search="telefones servicos uteis emergencia samu bombeiros pm defesa civil rmc campinas hortolandia sumare"
+          >
+            <ToolCard
+              titulo="Serviços Úteis da RMC"
+              dor="Emergências (190, 192, 193, 199) e filtro para Campinas, Hortolândia e Sumaré."
+              href="/servicos"
+              categoria="Utilidade pública"
+              selo="Discagem rápida"
+              cta="Consultar serviços"
+            />
+          </div>
         </div>
       </div>
 
       <!-- Botão destacado para o catálogo completo -->
-      <div class="pt-1">
+      <div class="pt-2">
         <a
           href="/calculadoras"
           class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-6 py-3 text-sm font-bold text-ink-on-brand transition hover:brightness-110 sm:w-auto sm:text-base"
@@ -357,6 +420,7 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
   const secaoCidades = document.getElementById('secao-cidades');
   const secaoFerramentas = document.getElementById('secao-ferramentas');
   const secaoComoFunciona = document.getElementById('secao-como-funciona');
+  const grupos = Array.from(document.querySelectorAll<HTMLElement>('[data-home-grupo]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-home-card]'));
 
   const normalizar = (texto: string) =>
@@ -380,6 +444,11 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
         if (card.dataset.homeCard === 'cidade') cidadesVisiveis += 1;
         else ferramentasVisiveis += 1;
       }
+    });
+
+    grupos.forEach((grupo) => {
+      const visiveisNoGrupo = grupo.querySelectorAll('[data-home-card="ferramenta"]:not(.hidden)').length;
+      grupo.classList.toggle('hidden', visiveisNoGrupo === 0);
     });
 
     secaoCidades?.classList.toggle('hidden', cidadesVisiveis === 0);

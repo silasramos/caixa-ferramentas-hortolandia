@@ -138,55 +138,197 @@ const jsonLd = {
         </button>
 
         <nav aria-label="Navegação principal" class="hidden items-center gap-1 lg:flex">
-          {
-            site.navegacao.map((item) => {
-              const itemPath = item.href.replace(/\/+$/, '') || '/';
-              const ativo = currentPath === itemPath;
-              return (
+          <a
+            href="/"
+            aria-current={currentPath === '/' ? 'page' : undefined}
+            class:list={[
+              'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition',
+              currentPath === '/'
+                ? 'bg-brand/15 text-brand'
+                : 'text-muted hover:bg-surface-hover hover:text-text',
+            ]}
+          >
+            Início
+          </a>
+
+          <!-- Dropdown Cidades -->
+          <details class="relative" data-nav-dropdown>
+            <summary class="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-text">
+              <span>Cidades</span>
+              <span aria-hidden="true" class="text-[10px]">&#9662;</span>
+            </summary>
+            <div class="absolute top-full left-0 z-50 mt-2 w-64 rounded-2xl border border-border bg-surface p-3 shadow-xl">
+              <p class="px-2 pb-1 text-[11px] font-bold tracking-wider text-brand uppercase">
+                Portais da RMC
+              </p>
+              <div class="grid grid-cols-1 gap-0.5 text-sm">
+                <a href="/campinas" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Campinas</a>
+                <a href="/hortolandia" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Hortolândia</a>
+                <a href="/sumare" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Sumaré</a>
+              </div>
+              <p class="mt-2.5 border-t border-border px-2 pt-2 pb-1 text-[11px] font-bold tracking-wider text-muted uppercase">
+                Fretes e Utilidade Local
+              </p>
+              <div class="grid grid-cols-1 gap-0.5 text-xs">
+                <a href="/campinas/frete" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Frete Campinas</a>
+                <a href="/hortolandia/frete" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Frete Hortolândia</a>
+                <a href="/sumare/frete" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Frete Sumaré</a>
+                <a href="/servicos" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Telefones e Serviços Úteis</a>
+                <a href="/rodovias" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Guia de Rodovias da RMC</a>
+              </div>
+            </div>
+          </details>
+
+          <!-- Dropdown Ferramentas por categoria -->
+          <details class="relative" data-nav-dropdown>
+            <summary class="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-text">
+              <span>Ferramentas</span>
+              <span aria-hidden="true" class="text-[10px]">&#9662;</span>
+            </summary>
+            <div class="absolute top-full right-0 z-50 mt-2 w-[640px] max-w-[90vw] rounded-2xl border border-border bg-surface p-4 shadow-xl">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <p class="px-2 pb-1 text-[11px] font-bold tracking-wider text-brand uppercase">
+                    Trabalho e Documentos
+                  </p>
+                  <div class="grid grid-cols-1 gap-0.5 text-xs">
+                    <a href="/curriculo" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Currículo PDF</a>
+                    <a href="/recibo" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Recibo PDF</a>
+                    <a href="/orcamento" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Orçamento PDF</a>
+                    <a href="/contrato" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Contrato Simples</a>
+                    <a href="/rescisao" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Rescisão CLT</a>
+                    <a href="/ferias" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Férias e Abono</a>
+                  </div>
+
+                  <p class="mt-3 px-2 pb-1 text-[11px] font-bold tracking-wider text-brand uppercase">
+                    Obra e Casa
+                  </p>
+                  <div class="grid grid-cols-1 gap-0.5 text-xs">
+                    <a href="/obra" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Obra Completa</a>
+                    <a href="/piso" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Piso e Argamassa</a>
+                    <a href="/caixa-dagua" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Caixa d'Água</a>
+                    <a href="/medidas-obra" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Tinta, Rodapé e Medidas</a>
+                    <a href="/energia" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Conta de Luz (kWh)</a>
+                    <a href="/mudanca" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Checklist de Mudança</a>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="px-2 pb-1 text-[11px] font-bold tracking-wider text-brand uppercase">
+                    Comércio e Finanças
+                  </p>
+                  <div class="grid grid-cols-1 gap-0.5 text-xs">
+                    <a href="/mei" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">MEI e Limite Anual</a>
+                    <a href="/preco" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Preço de Venda</a>
+                    <a href="/promocao" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Promoção e Leve X Pague Y</a>
+                    <a href="/equilibrio" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Ponto de Equilíbrio</a>
+                    <a href="/atacado" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Atacado e Embalagens</a>
+                    <a href="/pix" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Gerador Pix</a>
+                    <a href="/avista" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">À Vista vs. Parcelado</a>
+                    <a href="/dividas" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Quitação de Dívidas</a>
+                    <a href="/moradia" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Aluguel vs. Financiamento</a>
+                    <a href="/custo-carro" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Custo do Carro por Km</a>
+                  </div>
+
+                  <p class="mt-3 px-2 pb-1 text-[11px] font-bold tracking-wider text-brand uppercase">
+                    Dia a Dia
+                  </p>
+                  <div class="grid grid-cols-2 gap-0.5 text-xs">
+                    <a href="/frete" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Frete RMC</a>
+                    <a href="/cubagem" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Cubagem m³</a>
+                    <a href="/churrasco" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Churrasco</a>
+                    <a href="/divisor" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Dividir Conta</a>
+                    <a href="/lista-mercado" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Lista Mercado</a>
+                    <a href="/dias" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Dias e Prazos</a>
+                    <a href="/combustivel" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Combustível</a>
+                    <a href="/porcentagem" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Porcentagem</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 border-t border-border pt-3">
                 <a
-                  href={item.href}
-                  aria-current={ativo ? 'page' : undefined}
-                  class:list={[
-                    'whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition',
-                    ativo
-                      ? 'bg-brand/15 text-brand'
-                      : 'text-muted hover:bg-surface-hover hover:text-text',
-                  ]}
+                  href="/calculadoras"
+                  class="flex items-center justify-between rounded-xl bg-brand/15 px-3.5 py-2 text-xs font-bold text-brand transition hover:bg-brand/25"
                 >
-                  {item.label}
+                  <span>Ver todas as ferramentas e calculadoras por categoria</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
-              );
-            })
-          }
+              </div>
+            </div>
+          </details>
+
+          <!-- Dropdown Institucional -->
+          <details class="relative" data-nav-dropdown>
+            <summary class="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-text">
+              <span>Institucional</span>
+              <span aria-hidden="true" class="text-[10px]">&#9662;</span>
+            </summary>
+            <div class="absolute top-full right-0 z-50 mt-2 w-52 rounded-2xl border border-border bg-surface p-2.5 shadow-xl">
+              <div class="grid grid-cols-1 gap-0.5 text-sm">
+                <a href="/sobre" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Sobre o portal</a>
+                <a href="/faq" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Perguntas frequentes</a>
+                <a href="/anuncie" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Anuncie aqui</a>
+                <a href="/privacidade" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Privacidade</a>
+                <a href="/termos" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Termos de uso</a>
+              </div>
+            </div>
+          </details>
+
+          <a
+            href="/anuncie"
+            aria-current={currentPath === '/anuncie' ? 'page' : undefined}
+            class="ml-1 whitespace-nowrap rounded-xl border border-brand/40 bg-brand/15 px-3 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+          >
+            Anuncie
+          </a>
         </nav>
       </div>
 
       <nav
         id="menu-mobile"
         aria-label="Navegação mobile"
-        class="hidden border-t border-border bg-surface px-4 py-3 lg:hidden"
+        class="hidden border-t border-border bg-surface px-4 py-4 lg:hidden"
       >
-        <div class="flex flex-col gap-1">
-          {
-            site.navegacao.map((item) => {
-              const itemPath = item.href.replace(/\/+$/, '') || '/';
-              const ativo = currentPath === itemPath;
-              return (
-                <a
-                  href={item.href}
-                  aria-current={ativo ? 'page' : undefined}
-                  class:list={[
-                    'rounded-xl px-3.5 py-2.5 text-sm font-medium transition',
-                    ativo
-                      ? 'bg-brand/15 text-brand'
-                      : 'text-muted hover:bg-surface-hover hover:text-text',
-                  ]}
-                >
-                  {item.label}
-                </a>
-              );
-            })
-          }
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <a href="/" class="rounded-xl border border-border bg-bg px-3 py-2 text-xs font-semibold text-text">Início</a>
+            <a href="/calculadoras" class="rounded-xl bg-brand px-3 py-2 text-xs font-bold text-ink-on-brand">Todas as ferramentas &rarr;</a>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold tracking-wider text-brand uppercase">Cidades</p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <a href="/campinas" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-text">Campinas</a>
+              <a href="/hortolandia" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-text">Hortolândia</a>
+              <a href="/sumare" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-text">Sumaré</a>
+              <a href="/servicos" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Serviços Úteis</a>
+              <a href="/rodovias" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Rodovias</a>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold tracking-wider text-brand uppercase">Ferramentas por categoria</p>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <a href="/calculadoras?cat=trabalho#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Trabalho e Docs</a>
+              <a href="/calculadoras?cat=obra#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Obra e Casa</a>
+              <a href="/calculadoras?cat=comercio#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Comércio e Vendas</a>
+              <a href="/calculadoras?cat=financas#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Finanças e Carro</a>
+              <a href="/calculadoras?cat=rmc#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Dia a Dia e RMC</a>
+              <a href="/frete" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-brand">Frete RMC</a>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold tracking-wider text-muted uppercase">Institucional</p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <a href="/sobre" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Sobre</a>
+              <a href="/faq" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">FAQ</a>
+              <a href="/anuncie" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-brand">Anuncie</a>
+              <a href="/privacidade" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Privacidade</a>
+              <a href="/termos" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Termos</a>
+            </div>
+          </div>
         </div>
       </nav>
     </header>
@@ -313,6 +455,33 @@ const jsonLd = {
         btnMenu.setAttribute('aria-expanded', String(!aberto));
         btnMenu.textContent = aberto ? 'Menu' : 'Fechar';
         menuMobile?.classList.toggle('hidden', aberto);
+      });
+
+      const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-dropdown]'));
+      dropdowns.forEach((dd) => {
+        dd.addEventListener('toggle', () => {
+          if (dd.open) {
+            dropdowns.forEach((outro) => {
+              if (outro !== dd) outro.open = false;
+            });
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target as Node | null;
+        if (target && dropdowns.some((dd) => dd.contains(target))) return;
+        dropdowns.forEach((dd) => {
+          dd.open = false;
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dropdowns.forEach((dd) => {
+            dd.open = false;
+          });
+        }
       });
     </script>
   </body>

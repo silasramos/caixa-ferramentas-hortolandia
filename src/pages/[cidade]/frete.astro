@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import AdSlot from '../../components/AdSlot.astro';
 import FreteCalculadora from '../../components/FreteCalculadora.astro';
 import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
 import DestaquesLocais from '../../components/DestaquesLocais.astro';
@@ -54,8 +53,6 @@ const pageDescription = `Calcule a distância aproximada entre bairros de ${cida
         Comece pelos bairros de <strong class="text-text">{nomeLimpo}</strong> ou escolha outra cidade da região no destino para estimar a distância, simular valores e copiar o resumo pronto para o WhatsApp.
       </p>
     </section>
-
-    <AdSlot id={`ad-frete-${cidadeDados.slug}`} formato="banner" />
 
     <FreteCalculadora
       cidadeOrigemInicial={cidadeDados.slug}
