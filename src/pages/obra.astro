@@ -34,118 +34,6 @@ import InboundBanner from '../components/InboundBanner.astro';
       <AdSlot id="ad-obra-topo" formato="banner" />
     </div>
 
-    <!-- Manual completo para leigos -->
-    <section aria-labelledby="titulo-como-usar-obra" class="no-print space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="titulo-como-usar-obra" class="font-heading text-lg font-bold text-text">
-            Manual rápido: como calcular sua obra sem complicação
-          </h2>
-          <p class="mt-0.5 text-xs text-muted sm:text-sm">
-            Você não precisa entender de engenharia. Só vai precisar das medidas em metros (comprimento, largura e altura).
-          </p>
-        </div>
-      </div>
-
-      <!-- Os 2 jeitos de começar -->
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="rounded-xl border border-brand/30 bg-bg p-4">
-          <p class="text-xs font-bold text-brand uppercase">Jeito 1 — Mais rápido (ver a casa inteira logo)</p>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
-            Clique direto na aba verde <strong class="text-text">Orçamento Geral da Casa (R$)</strong> e aperte o botão <strong class="text-text">Carregar casa completa (9 etapas)</strong>. A planilha inteira aparece pronta para você só alterar quantidades e colocar os preços.
-          </p>
-        </div>
-        <div class="rounded-xl border border-accent/30 bg-bg p-4">
-          <p class="text-xs font-bold text-accent uppercase">Jeito 2 — Sob medida (com as suas medidas)</p>
-          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
-            Passe pelas abas <strong class="text-text">1 a 9</strong> colocando as medidas do seu terreno/cômodos e clique em <strong class="text-text">+ Somar no Orçamento Geral</strong> em cada serviço que você realmente vai fazer.
-          </p>
-        </div>
-      </div>
-
-      <!-- 4 passos visuais -->
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
-          <p class="text-xs font-bold text-brand uppercase">Passo 1 — Meça em metros</p>
-          <p class="mt-1 text-xs leading-relaxed text-muted">
-            Use uma trena ou a planta da casa. Exemplo: uma sala de 4 metros por 5 metros. Se tiver dúvida, arredonde um pouco para cima.
-          </p>
-        </div>
-        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
-          <p class="text-xs font-bold text-brand uppercase">Passo 2 — Some as etapas</p>
-          <p class="mt-1 text-xs leading-relaxed text-muted">
-            Em cada aba que calcular, clique em <strong class="text-text">+ Somar no Orçamento Geral</strong>. Materiais repetidos (como cimento e areia) são somados automaticamente.
-          </p>
-        </div>
-        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
-          <p class="text-xs font-bold text-brand uppercase">Passo 3 — Preencha a planilha</p>
-          <p class="mt-1 text-xs leading-relaxed text-muted">
-            Na aba verde, digite os preços unitários da loja, adicione itens extras (como caixa d'água ou caçamba), coloque a mão de obra e veja o total em R$.
-          </p>
-        </div>
-        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
-          <p class="text-xs font-bold text-brand uppercase">Passo 4 — Peça cotação em PDF</p>
-          <p class="mt-1 text-xs leading-relaxed text-muted">
-            Se deixar os preços em branco e clicar em <strong class="text-text">Salvar Planilha em PDF</strong>, sai uma folha com espaços vazios para o depósito preencher os preços no balcão.
-          </p>
-        </div>
-      </div>
-
-      <!-- Guia detalhado expansível para leigos -->
-      <details class="rounded-xl border border-border bg-bg p-4">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-brand">
-          <span>Abrir manual completo: explicação de cada etapa, termos simples e dicas de economia</span>
-          <span class="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs text-text">Ler guia</span>
-        </summary>
-
-        <div class="mt-4 space-y-5 border-t border-border pt-4 text-xs leading-relaxed text-muted sm:text-sm">
-          <div>
-            <h3 class="font-heading text-sm font-bold text-text sm:text-base">O que calcular em cada uma das 9 etapas:</h3>
-            <ul class="mt-2 grid grid-cols-1 gap-2.5 md:grid-cols-2">
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">1. Fundação e Concreto:</strong> É a base da casa no chão (sapatas, vigas baldrame ou contrapiso/calçada). Meça o comprimento, a largura e a espessura (altura do concreto, geralmente de 5 cm a 10 cm para piso/calçada).
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">2. Paredes e Tijolos:</strong> Some o comprimento de todas as paredes que vão subir (ex.: 4 paredes de 4 m = 16 m). A altura até o teto se chama <em>pé-direito</em> (normalmente 2,70 m a 3,00 m). Desconte o tamanho aproximado de portas e janelas.
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">3. Chapisco e Reboco:</strong> <em>Chapisco</em> é a camada grossa que faz a massa grudar no tijolo; <em>reboco</em> é a camada lisa por cima antes da pintura. Se for rebocar por dentro e por fora da parede, escolha <strong class="text-text">2 lados</strong>.
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">4. Laje e Ferragem:</strong> Informe largura e comprimento da cobertura. <em>Vigota</em> é o trilho de concreto que segura a laje; no meio vai lajota de barro ou placa de isopor (EPS), com malha de ferro e camada fina de concreto (<em>capa</em> de ~5 cm).
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">5. Telhado:</strong> Coloque a área da planta da casa. Como o telhado é inclinado e passa um pouco para fora da parede (<em>beiral</em>), a calculadora já aumenta entre 15% e 35% na quantidade de telhas.
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">6. Piso e Azulejo:</strong> Na etiqueta da caixa na loja sempre vem escrito quantos m² cabem em cada caixa (ex.: 2,00 m²). Escolha 10% de sobra se o piso for reto, ou 15% se for colocado na diagonal (losango) ou tiver muitos recortes.
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">7. Forro (PVC ou Gesso):</strong> Ideal para quem não vai fazer laje ou quer esconder fios por baixo dela. Informe largura e comprimento do teto para saber quantas placas ou réguas e metros de acabamento comprar.
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
-                <strong class="text-text">8. Pintura Completa:</strong> Cada passada de rolo na parede é uma <em>demão</em> (o comum são 2 ou 3). <em>Selador</em> é o produto passado antes da tinta em parede nova para a tinta render mais e não descascar.
-              </li>
-              <li class="rounded-lg border border-border/70 bg-surface/60 p-3 md:col-span-2">
-                <strong class="text-text">9. Elétrica e Hidráulica:</strong> Basta informar quantos quartos/salas, banheiros e cozinhas/lavanderias a casa tem para gerar uma lista inicial de rolos de fio e varas de cano (6 metros cada) para cotar no depósito.
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="font-heading text-sm font-bold text-text sm:text-base">5 dicas de ouro antes de comprar os materiais:</h3>
-            <ol class="mt-2 list-decimal space-y-1.5 pl-5">
-              <li><strong class="text-text">Faça 3 orçamentos iguais:</strong> Gere o PDF com os preços em branco (ou copie a lista completa) e mande para 2 ou 3 depósitos de Hortolândia e região para comparar preço e frete.</li>
-              <li><strong class="text-text">Valide com o seu pedreiro:</strong> Cada profissional trabalha com um traço de massa ou tipo de material preferido. Mostre a lista gerada para ele ajustar antes de fechar o pedido.</li>
-              <li><strong class="text-text">Compre piso do mesmo lote:</strong> Caixas de piso ou azulejo de lotes diferentes podem dar diferença de cor. Compre tudo junto já com os 10% de reserva.</li>
-              <li><strong class="text-text">Não esqueça os custos invisíveis:</strong> Caçamba de entulho, frete de entrega, pregos, arame recozido e ferramentas pequenas podem ser adicionados pelo botão <strong class="text-text">+ Adicionar item extra</strong> na planilha.</li>
-              <li><strong class="text-text">Mantenha a reserva de 10% para imprevistos:</strong> Em toda obra aparecem ajustes no caminho; deixar essa margem no orçamento evita parar a construção no meio.</li>
-            </ol>
-          </div>
-        </div>
-      </details>
-    </section>
-
     <!-- Barra de etapas -->
     <div class="no-print space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -683,6 +571,118 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
       </article>
+    </section>
+
+    <!-- Manual completo para leigos (abaixo das calculadoras) -->
+    <section aria-labelledby="titulo-como-usar-obra" class="no-print space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="titulo-como-usar-obra" class="font-heading text-lg font-bold text-text">
+            Manual completo: como calcular sua obra sem complicação
+          </h2>
+          <p class="mt-0.5 text-xs text-muted sm:text-sm">
+            Você não precisa entender de engenharia. Só vai precisar das medidas em metros (comprimento, largura e altura).
+          </p>
+        </div>
+      </div>
+
+      <!-- Os 2 jeitos de começar -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-brand/30 bg-bg p-4">
+          <p class="text-xs font-bold text-brand uppercase">Jeito 1 — Mais rápido (ver a casa inteira logo)</p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+            Clique direto na aba verde <strong class="text-text">Orçamento Geral da Casa (R$)</strong> e aperte o botão <strong class="text-text">Carregar casa completa (9 etapas)</strong>. A planilha inteira aparece pronta para você só alterar quantidades e colocar os preços.
+          </p>
+        </div>
+        <div class="rounded-xl border border-accent/30 bg-bg p-4">
+          <p class="text-xs font-bold text-accent uppercase">Jeito 2 — Sob medida (com as suas medidas)</p>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+            Passe pelas abas <strong class="text-text">1 a 9</strong> colocando as medidas do seu terreno/cômodos e clique em <strong class="text-text">+ Somar no Orçamento Geral</strong> em cada serviço que você realmente vai fazer.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 passos visuais -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+          <p class="text-xs font-bold text-brand uppercase">Passo 1 — Meça em metros</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">
+            Use uma trena ou a planta da casa. Exemplo: uma sala de 4 metros por 5 metros. Se tiver dúvida, arredonde um pouco para cima.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+          <p class="text-xs font-bold text-brand uppercase">Passo 2 — Some as etapas</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">
+            Em cada aba que calcular, clique em <strong class="text-text">+ Somar no Orçamento Geral</strong>. Materiais repetidos (como cimento e areia) são somados automaticamente.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+          <p class="text-xs font-bold text-brand uppercase">Passo 3 — Preencha a planilha</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">
+            Na aba verde, digite os preços unitários da loja, adicione itens extras (como caixa d'água ou caçamba), coloque a mão de obra e veja o total em R$.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+          <p class="text-xs font-bold text-brand uppercase">Passo 4 — Peça cotação em PDF</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">
+            Se deixar os preços em branco e clicar em <strong class="text-text">Salvar Planilha em PDF</strong>, sai uma folha com espaços vazios para o depósito preencher os preços no balcão.
+          </p>
+        </div>
+      </div>
+
+      <!-- Guia detalhado expansível para leigos -->
+      <details open class="rounded-xl border border-border bg-bg p-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-brand">
+          <span>Explicação de cada etapa, termos simples e dicas de economia</span>
+          <span class="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs text-text">Mostrar / Ocultar</span>
+        </summary>
+
+        <div class="mt-4 space-y-5 border-t border-border pt-4 text-xs leading-relaxed text-muted sm:text-sm">
+          <div>
+            <h3 class="font-heading text-sm font-bold text-text sm:text-base">O que calcular em cada uma das 9 etapas:</h3>
+            <ul class="mt-2 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">1. Fundação e Concreto:</strong> É a base da casa no chão (sapatas, vigas baldrame ou contrapiso/calçada). Meça o comprimento, a largura e a espessura (altura do concreto, geralmente de 5 cm a 10 cm para piso/calçada).
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">2. Paredes e Tijolos:</strong> Some o comprimento de todas as paredes que vão subir (ex.: 4 paredes de 4 m = 16 m). A altura até o teto se chama <em>pé-direito</em> (normalmente 2,70 m a 3,00 m). Desconte o tamanho aproximado de portas e janelas.
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">3. Chapisco e Reboco:</strong> <em>Chapisco</em> é a camada grossa que faz a massa grudar no tijolo; <em>reboco</em> é a camada lisa por cima antes da pintura. Se for rebocar por dentro e por fora da parede, escolha <strong class="text-text">2 lados</strong>.
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">4. Laje e Ferragem:</strong> Informe largura e comprimento da cobertura. <em>Vigota</em> é o trilho de concreto que segura a laje; no meio vai lajota de barro ou placa de isopor (EPS), com malha de ferro e camada fina de concreto (<em>capa</em> de ~5 cm).
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">5. Telhado:</strong> Coloque a área da planta da casa. Como o telhado é inclinado e passa um pouco para fora da parede (<em>beiral</em>), a calculadora já aumenta entre 15% e 35% na quantidade de telhas.
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">6. Piso e Azulejo:</strong> Na etiqueta da caixa na loja sempre vem escrito quantos m² cabem em cada caixa (ex.: 2,00 m²). Escolha 10% de sobra se o piso for reto, ou 15% se for colocado na diagonal (losango) ou tiver muitos recortes.
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">7. Forro (PVC ou Gesso):</strong> Ideal para quem não vai fazer laje ou quer esconder fios por baixo dela. Informe largura e comprimento do teto para saber quantas placas ou réguas e metros de acabamento comprar.
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3">
+                <strong class="text-text">8. Pintura Completa:</strong> Cada passada de rolo na parede é uma <em>demão</em> (o comum são 2 ou 3). <em>Selador</em> é o produto passado antes da tinta em parede nova para a tinta render mais e não descascar.
+              </li>
+              <li class="rounded-lg border border-border/70 bg-surface/60 p-3 md:col-span-2">
+                <strong class="text-text">9. Elétrica e Hidráulica:</strong> Basta informar quantos quartos/salas, banheiros e cozinhas/lavanderias a casa tem para gerar uma lista inicial de rolos de fio e varas de cano (6 metros cada) para cotar no depósito.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-heading text-sm font-bold text-text sm:text-base">5 dicas de ouro antes de comprar os materiais:</h3>
+            <ol class="mt-2 list-decimal space-y-1.5 pl-5">
+              <li><strong class="text-text">Faça 3 orçamentos iguais:</strong> Gere o PDF com os preços em branco (ou copie a lista completa) e mande para 2 ou 3 depósitos de Hortolândia e região para comparar preço e frete.</li>
+              <li><strong class="text-text">Valide com o seu pedreiro:</strong> Cada profissional trabalha com um traço de massa ou tipo de material preferido. Mostre a lista gerada para ele ajustar antes de fechar o pedido.</li>
+              <li><strong class="text-text">Compre piso do mesmo lote:</strong> Caixas de piso ou azulejo de lotes diferentes podem dar diferença de cor. Compre tudo junto já com os 10% de reserva.</li>
+              <li><strong class="text-text">Não esqueça os custos invisíveis:</strong> Caçamba de entulho, frete de entrega, pregos, arame recozido e ferramentas pequenas podem ser adicionados pelo botão <strong class="text-text">+ Adicionar item extra</strong> na planilha.</li>
+              <li><strong class="text-text">Mantenha a reserva de 10% para imprevistos:</strong> Em toda obra aparecem ajustes no caminho; deixar essa margem no orçamento evita parar a construção no meio.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
     </section>
 
     <div class="no-print">
