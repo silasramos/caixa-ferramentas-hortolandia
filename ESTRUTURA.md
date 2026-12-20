@@ -21,6 +21,7 @@
 
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
+- [x] `calculadoras.astro` (Central de Calculadoras Úteis em menu próprio)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description únicos por página, JSON-LD, `robots.txt`, `og-image.jpg`

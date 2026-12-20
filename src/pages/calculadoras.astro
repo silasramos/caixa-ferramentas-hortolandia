@@ -1,0 +1,702 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+---
+
+<Layout
+  title="Central de Calculadoras Úteis Gratuita"
+  description="Calculadoras gratuitas no navegador: hora extra e 13º salário, álcool ou gasolina, energia elétrica (kWh), desconto à vista x parcelado, juros compostos, porcentagem/regra de 3 e IMC."
+>
+  <div class="space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Voltar para início
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          100% Gratuito • 7 Calculadoras
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Central de Calculadoras Úteis
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Escolha abaixo a calculadora que você precisa para trabalho, carro, compras, casa ou saúde. Tudo roda na hora no seu aparelho.
+      </p>
+    </section>
+
+    <AdSlot id="ad-calculadoras-topo" formato="banner" />
+
+    <!-- Seletor de calculadoras -->
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Tipos de calculadora">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-calc-tab="trabalhista"
+        class="calc-tab rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition sm:text-sm"
+      >
+        Hora Extra e 13º
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-calc-tab="combustivel"
+        class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm"
+      >
+        Álcool ou Gasolina
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-calc-tab="energia"
+        class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm"
+      >
+        Conta de Luz (kWh)
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-calc-tab="avista"
+        class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm"
+      >
+        À Vista × Parcelado
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-calc-tab="juros"
+        class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm"
+      >
+        Juros e Reserva
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-calc-tab="porcentagem"
+        class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm"
+      >
+        Porcentagem e Regra de 3
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-calc-tab="imc"
+        class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm"
+      >
+        IMC e Água Diária
+      </button>
+    </div>
+
+    <!-- 1. Trabalhista: Hora Extra, 13º e Férias (valores brutos CLT) -->
+    <section id="calc-trabalhista" class="calc-panel grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+        <h2 class="font-heading text-lg font-bold text-text">Hora Extra, 13º e Férias (Bruto)</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="trab-salario" class="mb-1.5 block text-sm font-medium text-text">
+              Salário bruto mensal (R$)
+            </label>
+            <input id="trab-salario" type="number" min="0" step="50" value="2200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="trab-jornada" class="mb-1.5 block text-sm font-medium text-text">
+              Carga horária mensal
+            </label>
+            <select id="trab-jornada" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+              <option value="220" selected>220h (44h/semana)</option>
+              <option value="200">200h (40h/semana)</option>
+              <option value="180">180h (36h/semana)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="trab-he50" class="mb-1.5 block text-sm font-medium text-text">
+              Horas extras 50%
+            </label>
+            <input id="trab-he50" type="number" min="0" step="0.5" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="trab-he100" class="mb-1.5 block text-sm font-medium text-text">
+              Horas extras 100%
+            </label>
+            <input id="trab-he100" type="number" min="0" step="0.5" value="0" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="trab-meses" class="mb-1.5 block text-sm font-medium text-text">
+              Meses no ano (13º)
+            </label>
+            <input id="trab-meses" type="number" min="1" max="12" step="1" value="12" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+      </form>
+
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Resultado bruto estimado</span>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Valor da hora normal</p>
+            <p id="res-trab-hora" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Total em horas extras</p>
+            <p id="res-trab-he-total" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">13º proporcional (bruto)</p>
+            <p id="res-trab-13" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            <p id="res-trab-13-p1" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Férias + 1/3 (bruto)</p>
+            <p id="res-trab-ferias" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+        </div>
+        <p class="text-xs text-muted">
+          Valores brutos antes dos descontos legais (INSS/IRRF/benefícios conforme sua faixa e holerite).
+        </p>
+      </aside>
+    </section>
+
+    <!-- 2. Combustível: Álcool ou Gasolina + Custo de Viagem -->
+    <section id="calc-combustivel" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+        <h2 class="font-heading text-lg font-bold text-text">Álcool ou Gasolina + Custo do Trajeto</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="comb-alcool" class="mb-1.5 block text-sm font-medium text-text">
+              Preço do Etanol / Álcool (R$/L)
+            </label>
+            <input id="comb-alcool" type="number" min="0.1" step="0.01" placeholder="Ex.: 3.99" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="comb-gasolina" class="mb-1.5 block text-sm font-medium text-text">
+              Preço da Gasolina (R$/L)
+            </label>
+            <input id="comb-gasolina" type="number" min="0.1" step="0.01" placeholder="Ex.: 5.99" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="comb-km-alcool" class="mb-1.5 block text-xs font-medium text-muted">
+              Consumo Álcool (km/L, opc.)
+            </label>
+            <input id="comb-km-alcool" type="number" min="1" step="0.5" placeholder="Ex.: 8.5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="comb-km-gas" class="mb-1.5 block text-xs font-medium text-muted">
+              Consumo Gasolina (km/L, opc.)
+            </label>
+            <input id="comb-km-gas" type="number" min="1" step="0.5" placeholder="Ex.: 12" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="comb-distancia" class="mb-1.5 block text-xs font-medium text-muted">
+              Distância da viagem (km, opc.)
+            </label>
+            <input id="comb-distancia" type="number" min="0" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+      </form>
+
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Comparativo no posto</span>
+        <div class="rounded-xl border border-border bg-bg p-4">
+          <p class="text-xs text-muted">Melhor opção</p>
+          <p id="res-comb-melhor" class="mt-1 font-heading text-2xl font-bold text-accent">
+            Informe os dois preços
+          </p>
+          <p id="res-comb-detalhe" class="mt-1 text-xs text-muted">
+            Sem informar o consumo do carro, usamos a regra prática dos 70%.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Viagem no Álcool</p>
+            <p id="res-comb-viagem-alcool" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Viagem na Gasolina</p>
+            <p id="res-comb-viagem-gas" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. Consumo de Energia Elétrica (kWh) -->
+    <section id="calc-energia" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-heading text-lg font-bold text-text">Consumo de Aparelho (kWh)</h2>
+          <select id="ene-preset" aria-label="Escolher aparelho comum" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-brand focus:border-brand focus:outline-none">
+            <option value="">Atalhos de potência...</option>
+            <option value="5500">Chuveiro elétrico (5.500 W)</option>
+            <option value="1200">Ar-condicionado 9000 BTU (1.200 W)</option>
+            <option value="1500">Airfryer / Micro-ondas (1.500 W)</option>
+            <option value="150">Geladeira média (150 W)</option>
+            <option value="100">TV LED / Computador (100 W)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="ene-watts" class="mb-1.5 block text-sm font-medium text-text">
+              Potência do aparelho (Watts)
+            </label>
+            <input id="ene-watts" type="number" min="1" step="10" value="5500" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="ene-horas" class="mb-1.5 block text-sm font-medium text-text">
+              Horas ligado por dia
+            </label>
+            <input id="ene-horas" type="number" min="0.1" max="24" step="0.25" value="1" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="ene-dias" class="mb-1.5 block text-sm font-medium text-text">
+              Dias de uso no mês
+            </label>
+            <input id="ene-dias" type="number" min="1" max="31" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="ene-tarifa" class="mb-1.5 block text-sm font-medium text-text">
+              Tarifa da sua conta (R$/kWh, opc.)
+            </label>
+            <input id="ene-tarifa" type="number" min="0" step="0.01" placeholder="Veja na conta de luz" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+      </form>
+
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Consumo mensal</span>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Gasto mensal em energia</p>
+            <p id="res-ene-kwh" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Custo estimado na conta</p>
+            <p id="res-ene-reais" class="mt-1 font-heading text-2xl font-bold text-accent">
+              Informe R$/kWh
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-muted">
+          Fórmula: (Watts × Horas/dia × Dias) ÷ 1.000 = kWh. Confira o valor do kWh com impostos na sua fatura.
+        </p>
+      </aside>
+    </section>
+
+    <!-- 4. À Vista x Parcelado -->
+    <section id="calc-avista" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+        <h2 class="font-heading text-lg font-bold text-text">Vale mais à vista ou parcelado?</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="av-preco" class="mb-1.5 block text-sm font-medium text-text">
+              Preço normal do produto (R$)
+            </label>
+            <input id="av-preco" type="number" min="1" step="10" value="1000" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="av-desconto" class="mb-1.5 block text-sm font-medium text-text">
+              Desconto à vista no Pix (%)
+            </label>
+            <input id="av-desconto" type="number" min="0" max="90" step="0.5" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="av-parcelas" class="mb-1.5 block text-sm font-medium text-text">
+              Quantidade de parcelas
+            </label>
+            <input id="av-parcelas" type="number" min="1" max="60" step="1" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="av-valor-parcela" class="mb-1.5 block text-sm font-medium text-text">
+              Valor de cada parcela (R$)
+            </label>
+            <input id="av-valor-parcela" type="number" min="1" step="1" value="105" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+      </form>
+
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Comparativo de compra</span>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Total à vista (com desconto)</p>
+            <p id="res-av-vista" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Total parcelado</p>
+            <p id="res-av-prazo" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-border bg-bg p-4">
+          <p class="text-xs text-muted">Economia pagando à vista</p>
+          <p id="res-av-economia" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 5. Juros Compostos e Meta -->
+    <section id="calc-juros" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+        <h2 class="font-heading text-lg font-bold text-text">Simulador de Reserva e Juros Compostos</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="jur-inicial" class="mb-1.5 block text-sm font-medium text-text">
+              Valor inicial (R$)
+            </label>
+            <input id="jur-inicial" type="number" min="0" step="50" value="500" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="jur-mensal" class="mb-1.5 block text-sm font-medium text-text">
+              Depósito por mês (R$)
+            </label>
+            <input id="jur-mensal" type="number" min="0" step="50" value="200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="jur-taxa" class="mb-1.5 block text-sm font-medium text-text">
+              Rendimento ao mês (%)
+            </label>
+            <input id="jur-taxa" type="number" min="0" max="50" step="0.05" value="0.8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="jur-meses" class="mb-1.5 block text-sm font-medium text-text">
+              Prazo (meses)
+            </label>
+            <input id="jur-meses" type="number" min="1" max="480" step="1" value="24" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+      </form>
+
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Projeção simulada</span>
+        <div class="rounded-xl border border-border bg-bg p-4">
+          <p class="text-xs text-muted">Total acumulado no final</p>
+          <p id="res-jur-final" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Total depositado do seu bolso</p>
+            <p id="res-jur-investido" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Ganho em juros</p>
+            <p id="res-jur-rendimento" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 6. Porcentagem e Regra de 3 -->
+    <section id="calc-porcentagem" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6">
+        <h2 class="font-heading text-lg font-bold text-text">Porcentagem Rápida</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="pct-taxa" class="mb-1.5 block text-sm font-medium text-text">
+              Porcentagem (%)
+            </label>
+            <input id="pct-taxa" type="number" step="0.1" value="15" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="pct-valor" class="mb-1.5 block text-sm font-medium text-text">
+              Sobre o valor
+            </label>
+            <input id="pct-valor" type="number" step="1" value="200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-border bg-bg p-3">
+            <p class="text-xs text-muted">Resultado (%)</p>
+            <p id="res-pct-parte" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3">
+            <p class="text-xs text-muted">Com acréscimo (+)</p>
+            <p id="res-pct-mais" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3">
+            <p class="text-xs text-muted">Com desconto (−)</p>
+            <p id="res-pct-menos" class="mt-1 font-heading text-lg font-bold text-accent">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <h2 class="font-heading text-lg font-bold text-text">Regra de 3 Simples</h2>
+        <p class="text-xs text-muted">Se <strong class="text-text">A</strong> equivale a <strong class="text-text">B</strong>, então <strong class="text-text">C</strong> equivale a <strong class="text-text">X</strong>:</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="r3-a" class="mb-1 block text-xs font-medium text-muted">Valor A</label>
+            <input id="r3-a" type="number" step="0.1" value="10" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="r3-b" class="mb-1 block text-xs font-medium text-muted">Equivale a B</label>
+            <input id="r3-b" type="number" step="0.1" value="50" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="r3-c" class="mb-1 block text-xs font-medium text-muted">Valor C</label>
+            <input id="r3-c" type="number" step="0.1" value="25" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div class="rounded-xl border border-border bg-bg px-3 py-2">
+            <p class="text-xs text-muted">Resultado X</p>
+            <p id="res-r3-x" class="font-heading text-lg font-bold text-accent">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. IMC e Hidratação -->
+    <section id="calc-imc" class="calc-panel hidden grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6" onsubmit="return false;">
+        <h2 class="font-heading text-lg font-bold text-text">IMC e Água Diária</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="imc-peso" class="mb-1.5 block text-sm font-medium text-text">
+              Seu peso (kg)
+            </label>
+            <input id="imc-peso" type="number" min="20" max="350" step="0.5" value="72" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="imc-altura" class="mb-1.5 block text-sm font-medium text-text">
+              Sua altura (cm)
+            </label>
+            <input id="imc-altura" type="number" min="80" max="250" step="1" value="172" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+      </form>
+
+      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:col-span-6">
+        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Referência informativa</span>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Seu IMC</p>
+            <p id="res-imc-valor" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+            <p id="res-imc-faixa" class="mt-0.5 text-xs font-semibold text-brand">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Água recomendada (~35 ml/kg)</p>
+            <p id="res-imc-agua" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+          </div>
+        </div>
+        <p class="text-xs text-muted">
+          Indicador geral informativo; não substitui avaliação médica ou nutricional.
+        </p>
+      </aside>
+    </section>
+
+    <InboundBanner />
+  </div>
+</Layout>
+
+<script>
+  const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const num = (id: string, fallback = 0) => {
+    const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+    if (!el) return fallback;
+    const val = Number(el.value);
+    return Number.isFinite(val) ? val : fallback;
+  };
+  const optNum = (id: string) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    if (!el || !el.value.trim()) return null;
+    const val = Number(el.value);
+    return Number.isFinite(val) && val > 0 ? val : null;
+  };
+
+  // Abas
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.calc-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.calc-panel');
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const alvo = btn.dataset.calcTab!;
+      tabs.forEach((t) => {
+        const ativo = t.dataset.calcTab === alvo;
+        t.setAttribute('aria-selected', String(ativo));
+        t.className = ativo
+          ? 'calc-tab rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition sm:text-sm'
+          : 'calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm';
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.id !== `calc-${alvo}`);
+      });
+    });
+  });
+
+  // 1. Trabalhista
+  function calcTrabalhista() {
+    const sal = Math.max(0, num('trab-salario'));
+    const jornada = Math.max(1, num('trab-jornada', 220));
+    const he50 = Math.max(0, num('trab-he50'));
+    const he100 = Math.max(0, num('trab-he100'));
+    const meses = Math.min(12, Math.max(1, num('trab-meses', 12)));
+
+    const valorHora = sal / jornada;
+    const totalHe = he50 * valorHora * 1.5 + he100 * valorHora * 2;
+    const decimoTerceiro = (sal / 12) * meses;
+    const ferias = sal + sal / 3;
+
+    document.getElementById('res-trab-hora')!.textContent = brl(valorHora);
+    document.getElementById('res-trab-he-total')!.textContent = brl(totalHe);
+    document.getElementById('res-trab-13')!.textContent = brl(decimoTerceiro);
+    document.getElementById('res-trab-13-p1')!.textContent = `1ª parcela (50%): ${brl(decimoTerceiro / 2)}`;
+    document.getElementById('res-trab-ferias')!.textContent = brl(ferias);
+  }
+
+  // 2. Combustível
+  function calcCombustivel() {
+    const alcool = optNum('comb-alcool');
+    const gas = optNum('comb-gasolina');
+    const kmAlcool = optNum('comb-km-alcool');
+    const kmGas = optNum('comb-km-gas');
+    const dist = Math.max(0, num('comb-distancia'));
+
+    const melhorEl = document.getElementById('res-comb-melhor')!;
+    const detalheEl = document.getElementById('res-comb-detalhe')!;
+    const vAlcoolEl = document.getElementById('res-comb-viagem-alcool')!;
+    const vGasEl = document.getElementById('res-comb-viagem-gas')!;
+
+    if (alcool && gas) {
+      if (kmAlcool && kmGas) {
+        const custoKmA = alcool / kmAlcool;
+        const custoKmG = gas / kmGas;
+        const venceAlcool = custoKmA <= custoKmG;
+        melhorEl.textContent = venceAlcool ? 'Compensa Álcool (Etanol)' : 'Compensa Gasolina';
+        detalheEl.textContent = `Custo real por km: Álcool ${brl(custoKmA)}/km × Gasolina ${brl(custoKmG)}/km.`;
+      } else {
+        const razao = alcool / gas;
+        const venceAlcool = razao <= 0.7;
+        melhorEl.textContent = venceAlcool ? 'Compensa Álcool (Etanol)' : 'Compensa Gasolina';
+        detalheEl.textContent = `Álcool está em ${(razao * 100).toFixed(0)}% do preço da gasolina (regra dos 70%).`;
+      }
+    } else {
+      melhorEl.textContent = 'Informe os dois preços';
+      detalheEl.textContent = 'Sem informar o consumo do carro, usamos a regra prática dos 70%.';
+    }
+
+    vAlcoolEl.textContent = alcool && kmAlcool && dist > 0 ? brl((dist / kmAlcool) * alcool) : '—';
+    vGasEl.textContent = gas && kmGas && dist > 0 ? brl((dist / kmGas) * gas) : '—';
+  }
+
+  // 3. Energia
+  function calcEnergia() {
+    const watts = Math.max(0, num('ene-watts'));
+    const horas = Math.max(0, num('ene-horas'));
+    const dias = Math.max(0, num('ene-dias'));
+    const tarifa = optNum('ene-tarifa');
+
+    const kwh = (watts * horas * dias) / 1000;
+    document.getElementById('res-ene-kwh')!.textContent = `${kwh.toFixed(1).replace('.', ',')} kWh/mês`;
+    document.getElementById('res-ene-reais')!.textContent = tarifa ? `${brl(kwh * tarifa)}/mês` : 'Informe R$/kWh';
+  }
+
+  document.getElementById('ene-preset')?.addEventListener('change', (e) => {
+    const val = (e.target as HTMLSelectElement).value;
+    if (val) {
+      (document.getElementById('ene-watts') as HTMLInputElement).value = val;
+      calcEnergia();
+    }
+  });
+
+  // 4. À vista x Parcelado
+  function calcAvista() {
+    const preco = Math.max(0, num('av-preco'));
+    const desc = Math.max(0, Math.min(100, num('av-desconto')));
+    const parcelas = Math.max(1, num('av-parcelas', 1));
+    const valorParcela = Math.max(0, num('av-valor-parcela'));
+
+    const vista = preco * (1 - desc / 100);
+    const prazo = parcelas * valorParcela;
+    const diff = prazo - vista;
+
+    document.getElementById('res-av-vista')!.textContent = brl(vista);
+    document.getElementById('res-av-prazo')!.textContent = `${brl(prazo)} (${parcelas}x)`;
+    document.getElementById('res-av-economia')!.textContent =
+      diff >= 0
+        ? `${brl(diff)} mais barato à vista`
+        : `${brl(Math.abs(diff))} mais barato parcelado`;
+  }
+
+  // 5. Juros Compostos
+  function calcJuros() {
+    const inicial = Math.max(0, num('jur-inicial'));
+    const mensal = Math.max(0, num('jur-mensal'));
+    const taxa = Math.max(0, num('jur-taxa')) / 100;
+    const meses = Math.min(480, Math.max(1, Math.round(num('jur-meses', 1))));
+
+    let saldo = inicial;
+    for (let i = 0; i < meses; i++) {
+      saldo = saldo * (1 + taxa) + mensal;
+    }
+    const investido = inicial + mensal * meses;
+    const juros = saldo - investido;
+
+    document.getElementById('res-jur-final')!.textContent = brl(saldo);
+    document.getElementById('res-jur-investido')!.textContent = brl(investido);
+    document.getElementById('res-jur-rendimento')!.textContent = brl(Math.max(0, juros));
+  }
+
+  // 6. Porcentagem e Regra de 3
+  function calcPorcentagem() {
+    const taxa = num('pct-taxa');
+    const valor = num('pct-valor');
+    const parte = (valor * taxa) / 100;
+
+    document.getElementById('res-pct-parte')!.textContent = parte.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    document.getElementById('res-pct-mais')!.textContent = (valor + parte).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    document.getElementById('res-pct-menos')!.textContent = (valor - parte).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+
+    const a = num('r3-a');
+    const b = num('r3-b');
+    const c = num('r3-c');
+    document.getElementById('res-r3-x')!.textContent =
+      a !== 0 ? ((b * c) / a).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '—';
+  }
+
+  // 7. IMC e Água
+  function calcImc() {
+    const peso = Math.max(1, num('imc-peso', 70));
+    const alturaM = Math.max(0.5, num('imc-altura', 170) / 100);
+    const imc = peso / (alturaM * alturaM);
+
+    let faixa = 'Peso adequado';
+    if (imc < 18.5) faixa = 'Abaixo do peso';
+    else if (imc < 25) faixa = 'Peso adequado';
+    else if (imc < 30) faixa = 'Sobrepeso';
+    else faixa = 'Obesidade';
+
+    const litros = (peso * 35) / 1000;
+    document.getElementById('res-imc-valor')!.textContent = imc.toFixed(1).replace('.', ',');
+    document.getElementById('res-imc-faixa')!.textContent = faixa;
+    document.getElementById('res-imc-agua')!.textContent = `${litros.toFixed(1).replace('.', ',')} L/dia`;
+  }
+
+  function atualizarTodas() {
+    calcTrabalhista();
+    calcCombustivel();
+    calcEnergia();
+    calcAvista();
+    calcJuros();
+    calcPorcentagem();
+    calcImc();
+  }
+
+  document.querySelectorAll('.calc-panel input, .calc-panel select').forEach((el) => {
+    el.addEventListener('input', atualizarTodas);
+    el.addEventListener('change', atualizarTodas);
+  });
+
+  atualizarTodas();
+</script>

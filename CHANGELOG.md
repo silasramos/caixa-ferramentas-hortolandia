@@ -11,3 +11,4 @@
 - 2026-12-20 — Adicionadas 13 opções de cidades vizinhas da região (Sumaré, Campinas, Monte Mor, Paulínia, Nova Odessa, Americana, Indaiatuba, Valinhos, Vinhedo, Santa Bárbara d'Oeste e Jaguariúna) em `frete.astro`.
 - 2026-12-20 — Lista de `frete.astro` ampliada para 35 opções de cidades/regiões em um raio de até 50 km de Hortolândia-SP.
 - 2026-12-20 — `curriculo.astro` atualizado para gerador profissional: 3 modelos (Clássico, Moderno e ATS), cor personalizável, LinkedIn, cursos, idiomas, sugestão de resumo e carta de apresentação opcional na página 2 do PDF.
+- 2026-12-20 — Criada a Central de Calculadoras (`/calculadoras`) com 7 calculadoras (Hora Extra e 13º, Álcool ou Gasolina, Energia kWh, À Vista x Parcelado, Juros Compostos, Porcentagem/Regra de 3 e IMC/Água) e adicionada ao menu principal e à Home.

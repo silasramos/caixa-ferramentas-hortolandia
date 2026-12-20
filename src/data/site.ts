@@ -28,6 +28,7 @@ export const site = {
     { label: 'Frete', href: '/frete' },
     { label: 'Churrasco', href: '/churrasco' },
     { label: 'Obra', href: '/obra' },
+    { label: 'Calculadoras', href: '/calculadoras' },
     { label: 'Anuncie', href: '/anuncie' },
   ] satisfies NavItem[],
 } as const;

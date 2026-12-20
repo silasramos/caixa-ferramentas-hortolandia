@@ -108,12 +108,12 @@ const jsonLd = {
           aria-expanded="false"
           aria-controls="menu-mobile"
           aria-label="Abrir menu de navegação"
-          class="inline-flex h-10 items-center justify-center rounded-xl border border-border bg-bg px-3 text-xs font-semibold text-text transition hover:border-brand/60 md:hidden"
+          class="inline-flex h-10 items-center justify-center rounded-xl border border-border bg-bg px-3 text-xs font-semibold text-text transition hover:border-brand/60 lg:hidden"
         >
           Menu
         </button>
 
-        <nav aria-label="Navegação principal" class="hidden items-center gap-1 md:flex">
+        <nav aria-label="Navegação principal" class="hidden items-center gap-1 lg:flex">
           {
             site.navegacao.map((item) => {
               const itemPath = item.href.replace(/\/+$/, '') || '/';
@@ -123,7 +123,7 @@ const jsonLd = {
                   href={item.href}
                   aria-current={ativo ? 'page' : undefined}
                   class:list={[
-                    'rounded-lg px-3 py-1.5 text-sm font-medium transition',
+                    'whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition',
                     ativo
                       ? 'bg-brand/15 text-brand'
                       : 'text-muted hover:bg-surface-hover hover:text-text',
@@ -140,7 +140,7 @@ const jsonLd = {
       <nav
         id="menu-mobile"
         aria-label="Navegação mobile"
-        class="hidden border-t border-border bg-surface px-4 py-3 md:hidden"
+        class="hidden border-t border-border bg-surface px-4 py-3 lg:hidden"
       >
         <div class="flex flex-col gap-1">
           {
