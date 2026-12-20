@@ -36,3 +36,4 @@
 - 2026-12-20 — `anuncie.astro` atualizado com duas opções de anúncio passivo (`Destaque por Cidade` e `Destaque Regional`), mantendo WhatsApp `5519981933984` e e-mail `silasramos@gmail.com`.
 - 2026-12-20 — Rotas independentes `combustivel.astro` (com atalhos de distância na RMC) e `porcentagem.astro` atualizadas com aviso de estimativa, link direto para `/anuncie` e textos regionais da RMC; rotas confirmadas em `public/sitemap.xml` e `public/robots.txt`.
 - 2026-12-20 — Adicionado campo de busca instantânea em JS puro na Home (`index.astro`) para filtrar cards de cidades e ferramentas em tempo real, com fallback para `/calculadoras`.
+- 2026-12-20 — Atualizada `sobre.astro` para o `Guia da RMC` (rapidez no celular e privacidade local), criada `faq.astro` com 6 perguntas e respostas, e adicionado `/faq` no rodapé (`Layout.astro`) e em `public/sitemap.xml`.

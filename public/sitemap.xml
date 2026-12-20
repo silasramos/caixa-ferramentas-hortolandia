@@ -81,6 +81,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/faq/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/privacidade/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

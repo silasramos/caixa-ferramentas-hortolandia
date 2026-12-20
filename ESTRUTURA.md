@@ -29,7 +29,7 @@
 - [x] `calculadoras.astro`, `combustivel.astro` e `porcentagem.astro` (Central de Calculadoras + rotas SEO dedicadas com aviso de estimativa, atalhos RMC e link para `/anuncie`)
 - [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`)
 - [x] `[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete` e `/sumare/frete` com bairros reais de cada cidade)
-- [x] `sobre.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional e AdSense)
+- [x] `sobre.astro`, `faq.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional, FAQ geral e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 19 páginas, JSON-LD, `robots.txt`, `sitemap.xml`, `og-image.jpg` e links das 3 cidades no rodapé
