@@ -57,6 +57,36 @@ export const bairrosCoordenadas: BairroCoordenada[] = [
   { nome: 'Jardim São Gabriel', slug: 'jardim-sao-gabriel', lat: -22.932, lng: -47.037 },
   { nome: 'Parque Itália', slug: 'parque-italia', lat: -22.915, lng: -47.064 },
   { nome: 'Jardim Leonor', slug: 'jardim-leonor', lat: -22.921, lng: -47.062 },
+
+  // Sudoeste / Ouro Verde
+  { nome: 'Vila União', slug: 'vila-uniao', lat: -22.946, lng: -47.121 },
+  { nome: 'Jardim Morumbi', slug: 'jardim-morumbi', lat: -22.961, lng: -47.136 },
+  { nome: 'Parque Universitário', slug: 'parque-universitario', lat: -22.987, lng: -47.149 },
+  { nome: 'Jardim Aeronave de Viracopos', slug: 'jardim-aeronave-de-viracopos', lat: -22.981, lng: -47.141 },
+  { nome: 'Jardim Santa Lúcia', slug: 'jardim-santa-lucia', lat: -22.936, lng: -47.118 },
+  { nome: 'Jardim Ipaussurama', slug: 'jardim-ipaussurama', lat: -22.919, lng: -47.119 },
+  { nome: 'Jardim Campos Elíseos', slug: 'jardim-campos-eliseos', lat: -22.942, lng: -47.105 },
+  { nome: 'Vila Campos Sales', slug: 'vila-campos-sales', lat: -22.952, lng: -47.108 },
+  { nome: 'Jardim Novos Campos Elíseos', slug: 'jardim-novos-campos-eliseos', lat: -22.949, lng: -47.102 },
+  { nome: 'Parque Valença', slug: 'parque-valenca', lat: -22.929, lng: -47.148 },
+  { nome: 'Jardim Florence', slug: 'jardim-florence', lat: -22.927, lng: -47.163 },
+  { nome: 'Jardim Itatinga', slug: 'jardim-itatinga', lat: -22.957, lng: -47.116 },
+  { nome: 'Jardim São José', slug: 'jardim-sao-jose', lat: -22.955, lng: -47.131 },
+
+  // Oeste / Noroeste / Campo Grande
+  { nome: 'Jardim Garcia', slug: 'jardim-garcia', lat: -22.904, lng: -47.104 },
+  { nome: 'Jardim Eulina', slug: 'jardim-eulina', lat: -22.885, lng: -47.093 },
+  { nome: 'Jardim Nova Aparecida', slug: 'jardim-nova-aparecida', lat: -22.864, lng: -47.136 },
+  { nome: 'Padre Anchieta', slug: 'padre-anchieta', lat: -22.866, lng: -47.152 },
+  { nome: 'Vila San Martin', slug: 'vila-san-martin', lat: -22.852, lng: -47.145 },
+  { nome: 'Parque Via Norte', slug: 'parque-via-norte', lat: -22.874, lng: -47.127 },
+  { nome: 'Jardim São Marcos', slug: 'jardim-sao-marcos', lat: -22.866, lng: -47.106 },
+  { nome: 'Jardim Santa Mônica', slug: 'jardim-santa-monica', lat: -22.868, lng: -47.096 },
+  { nome: 'Parque Shalom', slug: 'parque-shalom', lat: -22.861, lng: -47.116 },
+  { nome: 'Parque Itajaí', slug: 'parque-itajai', lat: -22.961, lng: -47.185 },
+  { nome: 'Jardim Satélite Íris', slug: 'jardim-satelite-iris', lat: -22.925, lng: -47.141 },
+  { nome: 'Jardim Fernanda', slug: 'jardim-fernanda', lat: -22.996, lng: -47.109 },
+  { nome: 'Vida Nova', slug: 'vida-nova', lat: -22.977, lng: -47.158 },
 ];
 
 export const bairros: string[] = bairrosCoordenadas.map((bairro) => bairro.nome);
