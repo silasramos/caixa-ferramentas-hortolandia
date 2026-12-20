@@ -15,8 +15,8 @@
 - [x] `InboundBanner.astro` e `BotaoWhatsApp.astro` (captação receptiva para `/anuncie`)
 
 ## Fase 2 — Home e ferramentas principais
-- [ ] `index.astro` (Home limpa estilo Caixa de Ferramentas de Hortolândia)
-- [ ] `curriculo.astro` e `frete.astro`
+- [x] `index.astro` (Home limpa estilo Caixa de Ferramentas de Hortolândia)
+- [x] `curriculo.astro` e `frete.astro`
 - [ ] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 
 ## Fase 3 — Páginas de apoio

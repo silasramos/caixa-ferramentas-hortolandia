@@ -1,0 +1,685 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+---
+
+<Layout
+  title="Gerador de Currículo PDF Gratuito"
+  description="Monte seu currículo grátis em minutos e salve em PDF direto pelo celular ou computador, sem cadastro. Caixa de Ferramentas de Hortolândia."
+>
+  <div class="space-y-8">
+    <!-- Cabeçalho da ferramenta -->
+    <section class="no-print space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Voltar para início
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          100% Gratuito • Sem cadastro
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Gerador de Currículo PDF
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Preencha seus dados abaixo, confira o modelo ao lado (ou logo abaixo no celular) e clique em{' '}
+        <strong class="text-text">Salvar em PDF</strong>. Tudo fica salvo apenas no seu aparelho.
+      </p>
+    </section>
+
+    <div class="no-print">
+      <AdSlot id="ad-curriculo-topo" formato="banner" />
+    </div>
+
+    <!-- Área principal: Formulário + Prévia A4 -->
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <!-- Formulário -->
+      <form
+        id="form-curriculo"
+        class="no-print space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6"
+        onsubmit="return false;"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <h2 class="font-heading text-lg font-bold text-text">Seus dados</h2>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-exemplo"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Preencher exemplo
+            </button>
+            <button
+              type="button"
+              id="btn-limpar"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Limpar tudo
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="nome" class="mb-1.5 block text-sm font-medium text-text">
+              Nome completo
+            </label>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              placeholder="Ex.: Maria Aparecida da Silva"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="objetivo" class="mb-1.5 block text-sm font-medium text-text">
+              Cargo ou objetivo profissional
+            </label>
+            <input
+              id="objetivo"
+              name="objetivo"
+              type="text"
+              placeholder="Ex.: Auxiliar de Logística / Operador de Produção"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cidade" class="mb-1.5 block text-sm font-medium text-text">
+                Bairro e cidade
+              </label>
+              <input
+                id="cidade"
+                name="cidade"
+                type="text"
+                placeholder="Ex.: Jardim Amanda, Hortolândia - SP"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="infoExtra" class="mb-1.5 block text-sm font-medium text-text">
+                Idade / CNH (opcional)
+              </label>
+              <input
+                id="infoExtra"
+                name="infoExtra"
+                type="text"
+                placeholder="Ex.: 28 anos • CNH B"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="telefone" class="mb-1.5 block text-sm font-medium text-text">
+                Telefone / WhatsApp
+              </label>
+              <input
+                id="telefone"
+                name="telefone"
+                type="tel"
+                placeholder="Ex.: (19) 90000-0000"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-medium text-text">
+                E-mail (opcional)
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Ex.: seuemail@exemplo.com"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="resumo" class="mb-1.5 block text-sm font-medium text-text">
+              Resumo sobre você (opcional)
+            </label>
+            <textarea
+              id="resumo"
+              name="resumo"
+              rows="3"
+              placeholder="Ex.: Profissional pontual, com experiência em separação de pedidos, conferência de notas e atendimento ao cliente."
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Experiências dinâmicas -->
+        <div class="space-y-4 border-t border-border pt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-heading text-base font-bold text-text">Experiências de trabalho</h3>
+              <p class="text-xs text-muted">Se for seu primeiro emprego, pode deixar em branco.</p>
+            </div>
+            <button
+              type="button"
+              id="btn-add-exp"
+              class="rounded-lg border border-brand/40 bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/20"
+            >
+              + Adicionar experiência
+            </button>
+          </div>
+
+          <div id="lista-experiencias" class="space-y-4"></div>
+        </div>
+
+        <!-- Formação e Habilidades -->
+        <div class="space-y-4 border-t border-border pt-5">
+          <div>
+            <label for="formacao" class="mb-1.5 block text-sm font-medium text-text">
+              Escolaridade e cursos (1 por linha)
+            </label>
+            <textarea
+              id="formacao"
+              name="formacao"
+              rows="3"
+              placeholder="Ex.: Ensino Médio Completo - E.E. Hortolândia (2020)&#10;Curso de Operador de Empilhadeira - SENAI (2023)"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="habilidades" class="mb-1.5 block text-sm font-medium text-text">
+              Habilidades e diferenciais (separados por vírgula)
+            </label>
+            <textarea
+              id="habilidades"
+              name="habilidades"
+              rows="2"
+              placeholder="Ex.: Organização, Excel básico, Disponibilidade de horário, Trabalho em equipe"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Ações móveis no final do formulário -->
+        <div class="border-t border-border pt-4 lg:hidden">
+          <button
+            type="button"
+            data-print-btn
+            class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+          >
+            Salvar em PDF / Imprimir
+          </button>
+        </div>
+      </form>
+
+      <!-- Coluna da prévia A4 -->
+      <div class="space-y-4 lg:sticky lg:top-6 lg:col-span-6">
+        <div class="no-print flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-heading text-sm font-bold text-text">Prévia do currículo</p>
+            <p class="text-xs text-muted">
+              Na janela de impressão, escolha <strong class="text-text">Salvar como PDF</strong>.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-print-btn
+            class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+          >
+            Salvar em PDF
+          </button>
+        </div>
+
+        <!-- Folha branca A4 para impressão -->
+        <article
+          id="curriculo-folha"
+          aria-label="Visualização do currículo"
+          class="rounded-2xl border border-border bg-white p-6 text-neutral-900 shadow-lg sm:p-8"
+        >
+          <header class="border-b-2 border-neutral-900 pb-4">
+            <h2 id="prev-nome" class="font-heading text-2xl font-bold tracking-tight text-neutral-950">
+              Seu Nome Completo
+            </h2>
+            <p id="prev-objetivo" class="mt-1 text-base font-semibold text-sky-700">
+              Cargo ou Objetivo Profissional
+            </p>
+            <p id="prev-contato" class="mt-2 text-xs leading-relaxed text-neutral-600 sm:text-sm">
+              Hortolândia - SP
+            </p>
+          </header>
+
+          <div class="mt-5 space-y-5 text-sm leading-relaxed text-neutral-800">
+            <section id="sec-prev-resumo" class="hidden">
+              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
+                Resumo Profissional
+              </h3>
+              <p id="prev-resumo" class="mt-2 whitespace-pre-line"></p>
+            </section>
+
+            <section id="sec-prev-exp" class="hidden">
+              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
+                Experiência Profissional
+              </h3>
+              <div id="prev-experiencias" class="mt-2.5 space-y-3.5"></div>
+            </section>
+
+            <section id="sec-prev-formacao" class="hidden">
+              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
+                Formação e Cursos
+              </h3>
+              <ul id="prev-formacao" class="mt-2 list-disc space-y-1 pl-5"></ul>
+            </section>
+
+            <section id="sec-prev-habilidades" class="hidden">
+              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
+                Habilidades e Diferenciais
+              </h3>
+              <ul id="prev-habilidades" class="mt-2 flex flex-wrap gap-1.5"></ul>
+            </section>
+
+            <p id="prev-vazio" class="py-6 text-center text-sm text-neutral-400">
+              Comece a digitar seus dados ao lado para montar seu currículo automaticamente.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="no-print">
+      <InboundBanner ctaHref="#topo-anuncio" />
+      <div id="topo-anuncio" class="sr-only" aria-hidden="true"></div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    :global(header),
+    :global(footer),
+    .no-print {
+      display: none !important;
+    }
+
+    :global(main) {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    #curriculo-folha {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+  }
+</style>
+
+<script>
+  interface Experiencia {
+    cargo: string;
+    empresa: string;
+    periodo: string;
+    atividades: string;
+  }
+
+  interface CurriculoData {
+    nome: string;
+    objetivo: string;
+    cidade: string;
+    infoExtra: string;
+    telefone: string;
+    email: string;
+    resumo: string;
+    formacao: string;
+    habilidades: string;
+    experiencias: Experiencia[];
+  }
+
+  const STORAGE_KEY = 'cfh_curriculo_v1';
+
+  const estadoVazio = (): CurriculoData => ({
+    nome: '',
+    objetivo: '',
+    cidade: '',
+    infoExtra: '',
+    telefone: '',
+    email: '',
+    resumo: '',
+    formacao: '',
+    habilidades: '',
+    experiencias: [{ cargo: '', empresa: '', periodo: '', atividades: '' }],
+  });
+
+  const estadoExemplo = (): CurriculoData => ({
+    nome: 'Carlos Eduardo Ferreira',
+    objetivo: 'Auxiliar de Logística / Produção',
+    cidade: 'Jardim Rosolen, Hortolândia - SP',
+    infoExtra: '29 anos • CNH B',
+    telefone: '(19) 99000-0000',
+    email: 'carlos.exemplo@email.com',
+    resumo:
+      'Profissional dedicado com experiência em conferência de mercadorias, separação de pedidos e organização de estoque.',
+    formacao:
+      'Ensino Médio Completo — E.E. Jardim Rosolen (2016)\nCurso de Operador de Empilhadeira — SENAI Hortolândia (2022)',
+    habilidades: 'Conferência de notas, Organização de estoque, Excel básico, Trabalho em equipe',
+    experiencias: [
+      {
+        cargo: 'Auxiliar de Logística',
+        empresa: 'Transportadora Modelo Ltda',
+        periodo: '03/2022 — 10/2025',
+        atividades: 'Carga e descarga de caminhões, separação por código de barras e inventário diário.',
+      },
+      {
+        cargo: 'Repositor de Estoque',
+        empresa: 'Supermercado Bairro Novo',
+        periodo: '01/2020 — 02/2022',
+        atividades: 'Controle de validade, reposição de gôndolas e atendimento aos clientes.',
+      },
+    ],
+  });
+
+  function carregarEstado(): CurriculoData {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return estadoVazio();
+      const parsed = JSON.parse(raw) as Partial<CurriculoData>;
+      return {
+        ...estadoVazio(),
+        ...parsed,
+        experiencias:
+          Array.isArray(parsed.experiencias) && parsed.experiencias.length > 0
+            ? parsed.experiencias
+            : [{ cargo: '', empresa: '', periodo: '', atividades: '' }],
+      };
+    } catch {
+      return estadoVazio();
+    }
+  }
+
+  let dados: CurriculoData = carregarEstado();
+
+  const camposSimples = [
+    'nome',
+    'objetivo',
+    'cidade',
+    'infoExtra',
+    'telefone',
+    'email',
+    'resumo',
+    'formacao',
+    'habilidades',
+  ] as const;
+
+  const listaExpEl = document.getElementById('lista-experiencias') as HTMLDivElement;
+
+  function salvarLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+    } catch {
+      // ignora se armazenamento privado bloquear
+    }
+  }
+
+  function preencherInputsSimples() {
+    for (const campo of camposSimples) {
+      const el = document.getElementById(campo) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (el) el.value = dados[campo];
+    }
+  }
+
+  function criarInputExperiencia(labelText: string, value: string, placeholder: string, onChange: (val: string) => void) {
+    const wrapper = document.createElement('div');
+    const label = document.createElement('label');
+    label.className = 'mb-1 block text-xs font-medium text-muted';
+    label.textContent = labelText;
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = value;
+    input.placeholder = placeholder;
+    input.className =
+      'w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none';
+    input.addEventListener('input', () => onChange(input.value));
+
+    wrapper.appendChild(label);
+    wrapper.appendChild(input);
+    return wrapper;
+  }
+
+  function renderFormularioExperiencias() {
+    listaExpEl.textContent = '';
+
+    dados.experiencias.forEach((exp, index) => {
+      const card = document.createElement('div');
+      card.className = 'space-y-3 rounded-xl border border-border bg-bg p-4';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'flex items-center justify-between gap-2';
+
+      const titulo = document.createElement('span');
+      titulo.className = 'text-xs font-semibold text-muted uppercase';
+      titulo.textContent = `Experiência ${index + 1}`;
+      topRow.appendChild(titulo);
+
+      if (dados.experiencias.length > 1) {
+        const btnRemover = document.createElement('button');
+        btnRemover.type = 'button';
+        btnRemover.className = 'text-xs font-medium text-muted transition hover:text-red-400';
+        btnRemover.textContent = 'Remover';
+        btnRemover.addEventListener('click', () => {
+          dados.experiencias.splice(index, 1);
+          salvarLocal();
+          renderFormularioExperiencias();
+          atualizarPrevia();
+        });
+        topRow.appendChild(btnRemover);
+      }
+
+      card.appendChild(topRow);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 gap-3 sm:grid-cols-2';
+      grid.appendChild(
+        criarInputExperiencia('Cargo', exp.cargo, 'Ex.: Auxiliar Administrativo', (v) => {
+          dados.experiencias[index].cargo = v;
+          salvarLocal();
+          atualizarPrevia();
+        }),
+      );
+      grid.appendChild(
+        criarInputExperiencia('Empresa', exp.empresa, 'Ex.: Empresa XYZ', (v) => {
+          dados.experiencias[index].empresa = v;
+          salvarLocal();
+          atualizarPrevia();
+        }),
+      );
+      card.appendChild(grid);
+
+      card.appendChild(
+        criarInputExperiencia('Período', exp.periodo, 'Ex.: 01/2023 — Atual', (v) => {
+          dados.experiencias[index].periodo = v;
+          salvarLocal();
+          atualizarPrevia();
+        }),
+      );
+
+      const atvWrap = document.createElement('div');
+      const atvLabel = document.createElement('label');
+      atvLabel.className = 'mb-1 block text-xs font-medium text-muted';
+      atvLabel.textContent = 'O que você fazia lá';
+      const atvArea = document.createElement('textarea');
+      atvArea.rows = 2;
+      atvArea.value = exp.atividades;
+      atvArea.placeholder = 'Ex.: Atendimento ao público, controle de estoque e emissão de notas.';
+      atvArea.className =
+        'w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none';
+      atvArea.addEventListener('input', () => {
+        dados.experiencias[index].atividades = atvArea.value;
+        salvarLocal();
+        atualizarPrevia();
+      });
+      atvWrap.appendChild(atvLabel);
+      atvWrap.appendChild(atvArea);
+      card.appendChild(atvWrap);
+
+      listaExpEl.appendChild(card);
+    });
+  }
+
+  function atualizarPrevia() {
+    const prevNome = document.getElementById('prev-nome')!;
+    const prevObj = document.getElementById('prev-objetivo')!;
+    const prevContato = document.getElementById('prev-contato')!;
+
+    prevNome.textContent = dados.nome.trim() || 'Seu Nome Completo';
+    prevObj.textContent = dados.objetivo.trim() || 'Cargo ou Objetivo Profissional';
+
+    const partesContato = [dados.cidade, dados.telefone, dados.email, dados.infoExtra]
+      .map((item) => item.trim())
+      .filter(Boolean);
+    prevContato.textContent = partesContato.length > 0 ? partesContato.join('  •  ') : 'Hortolândia - SP';
+
+    // Resumo
+    const secResumo = document.getElementById('sec-prev-resumo')!;
+    const prevResumo = document.getElementById('prev-resumo')!;
+    const temResumo = Boolean(dados.resumo.trim());
+    secResumo.classList.toggle('hidden', !temResumo);
+    prevResumo.textContent = dados.resumo.trim();
+
+    // Experiências
+    const secExp = document.getElementById('sec-prev-exp')!;
+    const prevExp = document.getElementById('prev-experiencias')!;
+    prevExp.textContent = '';
+    const expsValidas = dados.experiencias.filter(
+      (e) => e.cargo.trim() || e.empresa.trim() || e.periodo.trim() || e.atividades.trim(),
+    );
+    secExp.classList.toggle('hidden', expsValidas.length === 0);
+
+    for (const exp of expsValidas) {
+      const item = document.createElement('div');
+
+      const header = document.createElement('div');
+      header.className = 'flex flex-wrap items-baseline justify-between gap-2';
+
+      const titulo = document.createElement('p');
+      titulo.className = 'font-bold text-neutral-950';
+      titulo.textContent = [exp.cargo.trim(), exp.empresa.trim()].filter(Boolean).join(' — ');
+      header.appendChild(titulo);
+
+      if (exp.periodo.trim()) {
+        const periodo = document.createElement('span');
+        periodo.className = 'text-xs font-medium text-neutral-600';
+        periodo.textContent = exp.periodo.trim();
+        header.appendChild(periodo);
+      }
+
+      item.appendChild(header);
+
+      if (exp.atividades.trim()) {
+        const desc = document.createElement('p');
+        desc.className = 'mt-0.5 text-neutral-700 whitespace-pre-line';
+        desc.textContent = exp.atividades.trim();
+        item.appendChild(desc);
+      }
+
+      prevExp.appendChild(item);
+    }
+
+    // Formação
+    const secFormacao = document.getElementById('sec-prev-formacao')!;
+    const prevFormacao = document.getElementById('prev-formacao')!;
+    prevFormacao.textContent = '';
+    const linhasFormacao = dados.formacao
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    secFormacao.classList.toggle('hidden', linhasFormacao.length === 0);
+
+    for (const linha of linhasFormacao) {
+      const li = document.createElement('li');
+      li.textContent = linha;
+      prevFormacao.appendChild(li);
+    }
+
+    // Habilidades
+    const secHab = document.getElementById('sec-prev-habilidades')!;
+    const prevHab = document.getElementById('prev-habilidades')!;
+    prevHab.textContent = '';
+    const listaHab = dados.habilidades
+      .split(/[,\n]/)
+      .map((h) => h.trim())
+      .filter(Boolean);
+    secHab.classList.toggle('hidden', listaHab.length === 0);
+
+    for (const hab of listaHab) {
+      const li = document.createElement('li');
+      li.className = 'rounded-md border border-neutral-300 bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-800';
+      li.textContent = hab;
+      prevHab.appendChild(li);
+    }
+
+    const algumConteudo =
+      temResumo || expsValidas.length > 0 || linhasFormacao.length > 0 || listaHab.length > 0;
+    document.getElementById('prev-vazio')!.classList.toggle('hidden', algumConteudo);
+  }
+
+  for (const campo of camposSimples) {
+    const el = document.getElementById(campo) as HTMLInputElement | HTMLTextAreaElement | null;
+    el?.addEventListener('input', () => {
+      dados[campo] = el.value;
+      salvarLocal();
+      atualizarPrevia();
+    });
+  }
+
+  document.getElementById('btn-add-exp')?.addEventListener('click', () => {
+    dados.experiencias.push({ cargo: '', empresa: '', periodo: '', atividades: '' });
+    salvarLocal();
+    renderFormularioExperiencias();
+  });
+
+  document.getElementById('btn-exemplo')?.addEventListener('click', () => {
+    dados = estadoExemplo();
+    salvarLocal();
+    preencherInputsSimples();
+    renderFormularioExperiencias();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-limpar')?.addEventListener('click', () => {
+    dados = estadoVazio();
+    salvarLocal();
+    preencherInputsSimples();
+    renderFormularioExperiencias();
+    atualizarPrevia();
+  });
+
+  document.querySelectorAll('[data-print-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+
+  preencherInputsSimples();
+  renderFormularioExperiencias();
+  atualizarPrevia();
+</script>

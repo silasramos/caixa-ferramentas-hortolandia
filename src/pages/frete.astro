@@ -1,0 +1,467 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+---
+
+<Layout
+  title="Calculadora de Frete por Bairro em Hortolândia"
+  description="Calcule a distância aproximada entre bairros de Hortolândia-SP, monte o resumo pronto para pedir orçamento no WhatsApp e simule o custo do frete."
+>
+  <div class="space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Voltar para início
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          100% Gratuito • Bairros de Hortolândia
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Calculadora de Frete por Bairro
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Escolha o bairro de saída e o de entrega em Hortolândia para ver a distância aproximada, montar a mensagem de orçamento pronta para WhatsApp e simular o valor com o motorista.
+      </p>
+    </section>
+
+    <AdSlot id="ad-frete-topo" formato="banner" />
+
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <!-- Painel de configuração -->
+      <form
+        id="form-frete"
+        class="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-7"
+        onsubmit="return false;"
+      >
+        <div class="space-y-4">
+          <h2 class="font-heading text-lg font-bold text-text">1. Trajeto em Hortolândia</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="origem" class="mb-1.5 block text-sm font-medium text-text">
+                Bairro de origem (retirada)
+              </label>
+              <select
+                id="origem"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              ></select>
+            </div>
+
+            <div>
+              <label for="destino" class="mb-1.5 block text-sm font-medium text-text">
+                Bairro de destino (entrega)
+              </label>
+              <select
+                id="destino"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              ></select>
+            </div>
+          </div>
+
+          <div>
+            <div class="mb-1.5 flex items-center justify-between gap-2">
+              <label for="distanciaKm" class="text-sm font-medium text-text">
+                Distância estimada (km)
+              </label>
+              <button
+                type="button"
+                id="btn-recalcular-km"
+                class="text-xs font-medium text-brand hover:underline"
+              >
+                Usar cálculo automático
+              </button>
+            </div>
+            <input
+              id="distanciaKm"
+              type="number"
+              min="0.5"
+              max="200"
+              step="0.1"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+            <p class="mt-1 text-xs text-muted">
+              Calculada automaticamente pela região dos bairros; ajuste se já mediu no GPS.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4 border-t border-border pt-5">
+          <h2 class="font-heading text-lg font-bold text-text">2. Detalhes da carga</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="veiculo" class="mb-1.5 block text-sm font-medium text-text">
+                Tamanho do veículo
+              </label>
+              <select
+                id="veiculo"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                <option value="Carro / Picape pequena">Carro / Picape pequena</option>
+                <option value="Utilitário / Fiorino" selected>Utilitário / Fiorino</option>
+                <option value="Van / Caminhão pequeno">Van / Caminhão pequeno</option>
+                <option value="Caminhão baú (mudança)">Caminhão baú (mudança)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ajudantes" class="mb-1.5 block text-sm font-medium text-text">
+                Ajudantes necessários
+              </label>
+              <select
+                id="ajudantes"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                <option value="0">0 (apenas motorista)</option>
+                <option value="1" selected>1 ajudante</option>
+                <option value="2">2 ajudantes</option>
+                <option value="3">3 ajudantes</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3.5">
+            <input
+              id="temEscada"
+              type="checkbox"
+              class="h-4 w-4 rounded border-border accent-brand"
+            />
+            <span class="text-sm text-text">
+              Há escada sem elevador na retirada ou na entrega
+            </span>
+          </label>
+        </div>
+
+        <!-- Simulação opcional de valores -->
+        <div class="space-y-4 border-t border-border pt-5">
+          <div>
+            <h2 class="font-heading text-lg font-bold text-text">3. Simulador de valor (opcional)</h2>
+            <p class="mt-1 text-xs text-muted">
+              Informe os valores combinados com o motorista ou freteiro para somar o total estimado.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="taxaSaida" class="mb-1.5 block text-xs font-medium text-muted">
+                Taxa fixa de saída (R$)
+              </label>
+              <input
+                id="taxaSaida"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Ex.: informe o valor"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="valorKm" class="mb-1.5 block text-xs font-medium text-muted">
+                Valor por km rodado (R$)
+              </label>
+              <input
+                id="valorKm"
+                type="number"
+                min="0"
+                step="0.5"
+                placeholder="Ex.: informe o valor"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="valorAjudante" class="mb-1.5 block text-xs font-medium text-muted">
+                Valor por ajudante (R$)
+              </label>
+              <input
+                id="valorAjudante"
+                type="number"
+                min="0"
+                step="5"
+                placeholder="Ex.: informe o valor"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="valorEscada" class="mb-1.5 block text-xs font-medium text-muted">
+                Adicional por escada (R$)
+              </label>
+              <input
+                id="valorEscada"
+                type="number"
+                min="0"
+                step="5"
+                placeholder="Ex.: informe o valor"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Resultado e Mensagem Pronta -->
+      <aside class="space-y-4 lg:sticky lg:top-6 lg:col-span-5">
+        <div class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div>
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+              Resumo do trajeto
+            </span>
+            <p id="res-rota" class="mt-1 font-heading text-lg font-bold text-text">
+              —
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Distância aprox.</p>
+              <p id="res-km" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Tempo urbano est.</p>
+              <p id="res-tempo" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Total simulado (com suas tarifas)</p>
+            <p id="res-total" class="mt-1 font-heading text-2xl font-bold text-accent">
+              Preencha as tarifas
+            </p>
+            <p id="res-detalhe" class="mt-1 text-xs text-muted">
+              Os valores em R$ só aparecem quando você informa suas tarifas na etapa 3.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 border-t border-border pt-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-heading text-sm font-bold text-text">
+                Texto pronto para pedir orçamento
+              </h3>
+              <button
+                type="button"
+                id="btn-copiar"
+                class="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+              >
+                Copiar texto
+              </button>
+            </div>
+
+            <pre
+              id="res-mensagem"
+              class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"
+            ></pre>
+            <p id="feedback-copiar" role="status" class="min-h-[1rem] text-xs font-medium text-accent"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <InboundBanner ctaHref="#topo-anuncio-frete" />
+    <div id="topo-anuncio-frete" class="sr-only" aria-hidden="true"></div>
+  </div>
+</Layout>
+
+<script>
+  interface Bairro {
+    nome: string;
+    lat: number;
+    lon: number;
+  }
+
+  const BAIRROS: Bairro[] = [
+    { nome: 'Centro', lat: -22.8583, lon: -47.22 },
+    { nome: 'Jardim Adelaide', lat: -22.874, lon: -47.239 },
+    { nome: 'Jardim Amanda I', lat: -22.893, lon: -47.228 },
+    { nome: 'Jardim Amanda II', lat: -22.899, lon: -47.218 },
+    { nome: 'Jardim Boa Esperança', lat: -22.832, lon: -47.215 },
+    { nome: 'Jardim Campos Verdes', lat: -22.889, lon: -47.212 },
+    { nome: 'Jardim Green Park Residence', lat: -22.857, lon: -47.232 },
+    { nome: 'Jardim Nossa Senhora de Fátima', lat: -22.854, lon: -47.194 },
+    { nome: 'Jardim Nova América', lat: -22.879, lon: -47.191 },
+    { nome: 'Jardim Novo Ângulo', lat: -22.864, lon: -47.191 },
+    { nome: 'Jardim Primavera', lat: -22.867, lon: -47.216 },
+    { nome: 'Jardim Rosolen', lat: -22.878, lon: -47.202 },
+    { nome: 'Jardim Santa Clara do Lago', lat: -22.883, lon: -47.226 },
+    { nome: 'Jardim São Sebastião', lat: -22.843, lon: -47.212 },
+    { nome: 'Jardim Sumarezinho', lat: -22.838, lon: -47.201 },
+    { nome: 'Jardim Terras de Santo Antônio', lat: -22.886, lon: -47.182 },
+    { nome: 'Parque Gabriel', lat: -22.851, lon: -47.235 },
+    { nome: 'Parque Orestes Ôngaro', lat: -22.868, lon: -47.185 },
+    { nome: 'Remanso Campineiro', lat: -22.858, lon: -47.209 },
+    { nome: 'Vila Real', lat: -22.85, lon: -47.224 },
+  ];
+
+  const origemEl = document.getElementById('origem') as HTMLSelectElement;
+  const destinoEl = document.getElementById('destino') as HTMLSelectElement;
+  const distanciaEl = document.getElementById('distanciaKm') as HTMLInputElement;
+  const veiculoEl = document.getElementById('veiculo') as HTMLSelectElement;
+  const ajudantesEl = document.getElementById('ajudantes') as HTMLSelectElement;
+  const escadaEl = document.getElementById('temEscada') as HTMLInputElement;
+
+  const taxaSaidaEl = document.getElementById('taxaSaida') as HTMLInputElement;
+  const valorKmEl = document.getElementById('valorKm') as HTMLInputElement;
+  const valorAjudanteEl = document.getElementById('valorAjudante') as HTMLInputElement;
+  const valorEscadaEl = document.getElementById('valorEscada') as HTMLInputElement;
+
+  const resRotaEl = document.getElementById('res-rota')!;
+  const resKmEl = document.getElementById('res-km')!;
+  const resTempoEl = document.getElementById('res-tempo')!;
+  const resTotalEl = document.getElementById('res-total')!;
+  const resDetalheEl = document.getElementById('res-detalhe')!;
+  const resMensagemEl = document.getElementById('res-mensagem')!;
+  const feedbackCopiarEl = document.getElementById('feedback-copiar')!;
+
+  let distanciaEditadaManualmente = false;
+
+  function popularBairros() {
+    BAIRROS.forEach((bairro, index) => {
+      const opt1 = document.createElement('option');
+      opt1.value = String(index);
+      opt1.textContent = bairro.nome;
+      if (bairro.nome === 'Jardim Amanda I') opt1.selected = true;
+      origemEl.appendChild(opt1);
+
+      const opt2 = document.createElement('option');
+      opt2.value = String(index);
+      opt2.textContent = bairro.nome;
+      if (bairro.nome === 'Centro') opt2.selected = true;
+      destinoEl.appendChild(opt2);
+    });
+  }
+
+  function calcularDistanciaBairrosKm(a: Bairro, b: Bairro): number {
+    if (a.nome === b.nome) return 1.5;
+    const toRad = (deg: number) => (deg * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(b.lat - a.lat);
+    const dLon = toRad(b.lon - a.lon);
+    const lat1 = toRad(a.lat);
+    const lat2 = toRad(b.lat);
+
+    const h =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+    const linhaReta = 2 * R * Math.asin(Math.sqrt(h));
+    // Fator viário urbano aproximado de 1.3x
+    return Math.max(1.2, Math.round(linhaReta * 1.3 * 10) / 10);
+  }
+
+  function parseNumero(input: HTMLInputElement): number | null {
+    const raw = input.value.trim();
+    if (!raw) return null;
+    const num = Number(raw);
+    return Number.isFinite(num) && num >= 0 ? num : null;
+  }
+
+  function formatarReais(valor: number): string {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function atualizarDistanciaAutomatica() {
+    const a = BAIRROS[Number(origemEl.value)];
+    const b = BAIRROS[Number(destinoEl.value)];
+    if (!a || !b) return;
+    const km = calcularDistanciaBairrosKm(a, b);
+    distanciaEl.value = km.toFixed(1);
+    distanciaEditadaManualmente = false;
+  }
+
+  function atualizarCalculo() {
+    const a = BAIRROS[Number(origemEl.value)];
+    const b = BAIRROS[Number(destinoEl.value)];
+    if (!a || !b) return;
+
+    const km = Math.max(0.5, Number(distanciaEl.value) || calcularDistanciaBairrosKm(a, b));
+    const minutos = Math.max(8, Math.round(km * 2.6 + 5));
+    const qtdAjudantes = Number(ajudantesEl.value) || 0;
+    const temEscada = escadaEl.checked;
+    const veiculo = veiculoEl.value;
+
+    resRotaEl.textContent = `${a.nome} → ${b.nome}`;
+    resKmEl.textContent = `${km.toFixed(1).replace('.', ',')} km`;
+    resTempoEl.textContent = `~${minutos} min`;
+
+    const saida = parseNumero(taxaSaidaEl);
+    const porKm = parseNumero(valorKmEl);
+    const porAjudante = parseNumero(valorAjudanteEl);
+    const escada = parseNumero(valorEscadaEl);
+
+    const algumValorInformado =
+      saida !== null || porKm !== null || porAjudante !== null || escada !== null;
+
+    if (algumValorInformado) {
+      const totalSaida = saida ?? 0;
+      const totalKm = (porKm ?? 0) * km;
+      const totalAjudantes = (porAjudante ?? 0) * qtdAjudantes;
+      const totalEscada = temEscada ? (escada ?? 0) : 0;
+      const total = totalSaida + totalKm + totalAjudantes + totalEscada;
+
+      resTotalEl.textContent = formatarReais(total);
+      resDetalheEl.textContent = `Saída ${formatarReais(totalSaida)} + Distância ${formatarReais(totalKm)} + Ajudantes ${formatarReais(totalAjudantes)}${temEscada ? ` + Escada ${formatarReais(totalEscada)}` : ''}`;
+    } else {
+      resTotalEl.textContent = 'Preencha as tarifas';
+      resDetalheEl.textContent =
+        'Os valores em R$ só aparecem quando você informa suas tarifas na etapa 3.';
+    }
+
+    const mensagem = [
+      'Olá! Gostaria de um orçamento de frete em Hortolândia:',
+      `• Saída: ${a.nome}`,
+      `• Entrega: ${b.nome}`,
+      `• Distância aproximada: ${km.toFixed(1).replace('.', ',')} km`,
+      `• Veículo sugerido: ${veiculo}`,
+      `• Ajudantes: ${qtdAjudantes}`,
+      `• Escada sem elevador: ${temEscada ? 'Sim' : 'Não'}`,
+    ].join('\n');
+
+    resMensagemEl.textContent = mensagem;
+  }
+
+  popularBairros();
+  atualizarDistanciaAutomatica();
+  atualizarCalculo();
+
+  [origemEl, destinoEl].forEach((el) => {
+    el.addEventListener('change', () => {
+      if (!distanciaEditadaManualmente) {
+        atualizarDistanciaAutomatica();
+      }
+      atualizarCalculo();
+    });
+  });
+
+  distanciaEl.addEventListener('input', () => {
+    distanciaEditadaManualmente = true;
+    atualizarCalculo();
+  });
+
+  document.getElementById('btn-recalcular-km')?.addEventListener('click', () => {
+    atualizarDistanciaAutomatica();
+    atualizarCalculo();
+  });
+
+  [veiculoEl, ajudantesEl, escadaEl, taxaSaidaEl, valorKmEl, valorAjudanteEl, valorEscadaEl].forEach(
+    (el) => {
+      el.addEventListener('input', atualizarCalculo);
+      el.addEventListener('change', atualizarCalculo);
+    },
+  );
+
+  document.getElementById('btn-copiar')?.addEventListener('click', async () => {
+    const texto = resMensagemEl.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(texto);
+      feedbackCopiarEl.textContent = 'Texto copiado! Agora é só colar no WhatsApp.';
+    } catch {
+      feedbackCopiarEl.textContent = 'Selecione o texto acima e copie manualmente.';
+    }
+  });
+</script>

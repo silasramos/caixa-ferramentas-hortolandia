@@ -24,6 +24,8 @@ export const site = {
   },
   navegacao: [
     { label: 'Início', href: '/' },
+    { label: 'Currículo PDF', href: '/curriculo' },
+    { label: 'Frete', href: '/frete' },
   ] satisfies NavItem[],
 } as const;
 
