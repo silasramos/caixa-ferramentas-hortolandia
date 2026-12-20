@@ -1,0 +1,478 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqDividas = [
+  {
+    pergunta: 'Qual a diferença entre o método Bola de Neve e o método Avalanche?',
+    resposta:
+      'Na Bola de Neve, você foca o valor extra em quitar primeiro a dívida de menor saldo para ganhar fôlego psicológico e liberar parcelas mais rápido. Na Avalanche, você ataca primeiro a dívida com maior taxa de juros mensal, pagando menos juros no total.',
+  },
+  {
+    pergunta: 'O que acontece quando uma das dívidas é quitada?',
+    resposta:
+      'Nos dois métodos, o valor da parcela mínima da dívida quitada não é gasto: ele se soma ao valor extra para acelerar a quitação da próxima dívida da fila.',
+  },
+  {
+    pergunta: 'Meus valores de dívidas ficam guardados em algum servidor?',
+    resposta:
+      'Não. Toda a simulação roda 100% no navegador do seu aparelho e não envia nenhum dado financeiro pela internet.',
+  },
+];
+---
+
+<Layout
+  title="Planejador de Quitação de Dívidas (Bola de Neve vs. Avalanche)"
+  description="Cadastre até 5 dívidas (saldo, juros mensais e parcela mínima) + valor extra mensal e compare as estratégias Bola de Neve e Avalanche para sair das dívidas pagando menos juros."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-dividas">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Privado no aparelho
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Planejador de Quitação de Dívidas
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Cadastre até 5 dívidas, informe quanto consegue separar a mais por mês e compare os métodos <strong class="text-text">Bola de Neve</strong> (menor saldo primeiro) e <strong class="text-text">Avalanche</strong> (maior juros primeiro).
+        </p>
+      </section>
+
+      <!-- Lista de dívidas + Extra -->
+      <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <div>
+            <h2 class="font-heading text-lg font-bold text-text">1. Suas dívidas (até 5) e valor extra</h2>
+            <p class="text-xs text-muted">Edite os exemplos abaixo ou adicione suas contas.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-div-add"
+              class="rounded-lg border border-brand/50 bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              + Adicionar dívida
+            </button>
+            <button
+              type="button"
+              id="btn-div-exemplo"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Restaurar exemplo
+            </button>
+          </div>
+        </div>
+
+        <div id="lista-dividas" class="space-y-3"></div>
+
+        <div class="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2">
+          <div>
+            <label for="div-extra" class="mb-1.5 block text-sm font-medium text-text">
+              Valor extra disponível por mês (R$)
+            </label>
+            <input
+              id="div-extra"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="50"
+              value="350"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Total comprometido por mês (mínimas + extra)</p>
+            <p id="res-div-orcamento" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+            <p id="res-div-saldo-total" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparação Bola de Neve vs Avalanche -->
+      <section class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <div>
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+              2. Comparativo das estratégias
+            </span>
+            <p id="res-div-melhor" class="mt-0.5 text-xs text-muted">—</p>
+          </div>
+          <button
+            type="button"
+            id="btn-copiar-div"
+            class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+          >
+            Copiar plano
+          </button>
+        </div>
+
+        <div
+          id="alerta-div-invalida"
+          class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm"
+        >
+          Com os valores informados, a soma das parcelas mínimas e do valor extra não cobre os juros mensais de uma ou mais dívidas (ou ultrapassa 30 anos). Aumente o valor extra ou renegocie a taxa de juros.
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Bola de Neve -->
+          <div class="space-y-3 rounded-2xl border border-border bg-bg p-4 sm:p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading text-base font-bold text-text">Bola de Neve</h3>
+              <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] text-muted">
+                Menor saldo primeiro
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-border bg-surface p-3">
+                <p class="text-[11px] text-muted">Tempo até quitar</p>
+                <p id="res-bn-meses" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+              </div>
+              <div class="rounded-xl border border-border bg-surface p-3">
+                <p class="text-[11px] text-muted">Total de juros</p>
+                <p id="res-bn-juros" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-muted">Ordem de quitação sugerida:</p>
+              <ol id="res-bn-ordem" class="mt-1.5 list-decimal space-y-1 pl-4 text-xs text-text"></ol>
+            </div>
+          </div>
+
+          <!-- Avalanche -->
+          <div class="space-y-3 rounded-2xl border border-accent/40 bg-bg p-4 sm:p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading text-base font-bold text-accent">Avalanche</h3>
+              <span class="rounded-full border border-accent/35 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+                Maior juros primeiro
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-border bg-surface p-3">
+                <p class="text-[11px] text-muted">Tempo até quitar</p>
+                <p id="res-av-meses" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+              </div>
+              <div class="rounded-xl border border-border bg-surface p-3">
+                <p class="text-[11px] text-muted">Total de juros</p>
+                <p id="res-av-juros" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-muted">Ordem de quitação sugerida:</p>
+              <ol id="res-av-ordem" class="mt-1.5 list-decimal space-y-1 pl-4 text-xs text-text"></ol>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs leading-relaxed text-muted">
+          <strong class="text-text">Aviso de estimativa:</strong> simulação mensal com juros compostos simples sobre o saldo restante; não inclui IOF, seguros ou multas contratuais.
+        </p>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Planejador de Quitação de Dívidas"
+        caminho="/dividas"
+        chamada="Achou útil? Mande este planejador gratuito e privado para quem quer organizar as contas."
+      />
+
+      <ToolFaq itens={faqDividas} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  interface Divida {
+    id: string;
+    nome: string;
+    saldo: number;
+    juros: number;
+    minima: number;
+  }
+
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const exemploDividas = (): Divida[] => [
+    { id: 'd1', nome: 'Cartão de crédito', saldo: 1800, juros: 11.5, minima: 220 },
+    { id: 'd2', nome: 'Crediário / Loja', saldo: 950, juros: 4.5, minima: 150 },
+    { id: 'd3', nome: 'Empréstimo pessoal', saldo: 4500, juros: 3.2, minima: 280 },
+  ];
+
+  let dividas: Divida[] = exemploDividas();
+
+  const listaEl = document.getElementById('lista-dividas')!;
+  const extraEl = document.getElementById('div-extra') as HTMLInputElement;
+  const btnAdd = document.getElementById('btn-div-add') as HTMLButtonElement;
+
+  interface SimResultado {
+    quitou: boolean;
+    meses: number;
+    jurosTotais: number;
+    ordem: string[];
+  }
+
+  function simular(lista: Divida[], extra: number, estrategia: 'neve' | 'avalanche'): SimResultado {
+    const ativas = lista
+      .filter((d) => d.saldo > 0)
+      .map((d) => ({ ...d }));
+
+    if (ativas.length === 0) {
+      return { quitou: true, meses: 0, jurosTotais: 0, ordem: [] };
+    }
+
+    const ordenar = (arr: Divida[]) =>
+      arr.sort((a, b) =>
+        estrategia === 'neve'
+          ? a.saldo - b.saldo || b.juros - a.juros
+          : b.juros - a.juros || a.saldo - b.saldo,
+      );
+
+    ordenar(ativas);
+    const ordemInicial = ativas.map((d) => `${d.nome || 'Dívida'} (${brl(d.saldo)} • ${d.juros}%/mês)`);
+
+    const orcamentoMensalTotal =
+      ativas.reduce((acc, d) => acc + Math.max(0, d.minima), 0) + Math.max(0, extra);
+
+    if (orcamentoMensalTotal <= 0) {
+      return { quitou: false, meses: 360, jurosTotais: 0, ordem: ordemInicial };
+    }
+
+    let meses = 0;
+    let jurosTotais = 0;
+
+    while (ativas.some((d) => d.saldo > 0.01) && meses < 360) {
+      meses += 1;
+
+      // 1. Aplica juros mensais
+      for (const d of ativas) {
+        if (d.saldo <= 0) continue;
+        const juroMes = d.saldo * (Math.max(0, d.juros) / 100);
+        jurosTotais += juroMes;
+        d.saldo += juroMes;
+      }
+
+      // 2. Paga parcelas mínimas nas ativas e guarda sobra para bola de neve / avalanche
+      let disponivel = orcamentoMensalTotal;
+      for (const d of ativas) {
+        if (d.saldo <= 0) continue;
+        const pago = Math.min(d.saldo, Math.max(0, d.minima), disponivel);
+        d.saldo -= pago;
+        disponivel -= pago;
+      }
+
+      // 3. Direciona todo o restante seguindo a prioridade da estratégia
+      ordenar(ativas);
+      for (const d of ativas) {
+        if (d.saldo <= 0 || disponivel <= 0) continue;
+        const pagoExtra = Math.min(d.saldo, disponivel);
+        d.saldo -= pagoExtra;
+        disponivel -= pagoExtra;
+      }
+    }
+
+    const quitou = ativas.every((d) => d.saldo <= 0.01);
+    return { quitou, meses, jurosTotais, ordem: ordemInicial };
+  }
+
+  function atualizarCalculos() {
+    const extra = Math.max(0, Number(extraEl.value) || 0);
+    const saldoTotal = dividas.reduce((acc, d) => acc + Math.max(0, d.saldo), 0);
+    const somaMinimas = dividas.reduce((acc, d) => acc + Math.max(0, d.minima), 0);
+
+    document.getElementById('res-div-orcamento')!.textContent =
+      `${brl(somaMinimas + extra)} / mês`;
+    document.getElementById('res-div-saldo-total')!.textContent =
+      `Saldo total das dívidas: ${brl(saldoTotal)}`;
+
+    const bn = simular(dividas, extra, 'neve');
+    const av = simular(dividas, extra, 'avalanche');
+
+    const invalido = !bn.quitou || !av.quitou;
+    document.getElementById('alerta-div-invalida')!.classList.toggle('hidden', !invalido);
+
+    document.getElementById('res-bn-meses')!.textContent = bn.quitou ? `${bn.meses} meses` : '+360 meses';
+    document.getElementById('res-bn-juros')!.textContent = bn.quitou ? brl(bn.jurosTotais) : '—';
+
+    document.getElementById('res-av-meses')!.textContent = av.quitou ? `${av.meses} meses` : '+360 meses';
+    document.getElementById('res-av-juros')!.textContent = av.quitou ? brl(av.jurosTotais) : '—';
+
+    const preencherLista = (id: string, itens: string[]) => {
+      const ol = document.getElementById(id)!;
+      ol.textContent = '';
+      itens.forEach((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        ol.appendChild(li);
+      });
+    };
+
+    preencherLista('res-bn-ordem', bn.ordem);
+    preencherLista('res-av-ordem', av.ordem);
+
+    const melhorEl = document.getElementById('res-div-melhor')!;
+    if (invalido) {
+      melhorEl.textContent = 'Ajuste o valor extra para cobrir os juros mensais.';
+    } else if (dividas.filter((d) => d.saldo > 0).length === 0) {
+      melhorEl.textContent = 'Adicione ao menos uma dívida com saldo maior que zero.';
+    } else {
+      const econ = bn.jurosTotais - av.jurosTotais;
+      if (econ > 1) {
+        melhorEl.textContent = `A estratégia Avalanche economiza ${brl(econ)} em juros em relação à Bola de Neve.`;
+      } else if (econ < -1) {
+        melhorEl.textContent = `A estratégia Bola de Neve economiza ${brl(Math.abs(econ))} em juros.`;
+      } else {
+        melhorEl.textContent = 'As duas estratégias têm custo de juros praticamente igual neste cenário.';
+      }
+    }
+  }
+
+  function renderLista() {
+    listaEl.textContent = '';
+    btnAdd.disabled = dividas.length >= 5;
+    btnAdd.classList.toggle('opacity-50', dividas.length >= 5);
+
+    dividas.forEach((d, idx) => {
+      const card = document.createElement('div');
+      card.className = 'space-y-3 rounded-xl border border-border bg-bg p-3.5 sm:p-4';
+
+      const topo = document.createElement('div');
+      topo.className = 'flex items-center justify-between gap-2';
+
+      const titulo = document.createElement('span');
+      titulo.className = 'text-xs font-bold tracking-wider text-muted uppercase';
+      titulo.textContent = `Dívida ${idx + 1}`;
+      topo.appendChild(titulo);
+
+      if (dividas.length > 1) {
+        const rem = document.createElement('button');
+        rem.type = 'button';
+        rem.className = 'text-xs font-medium text-muted transition hover:text-red-400';
+        rem.textContent = 'Remover';
+        rem.addEventListener('click', () => {
+          dividas = dividas.filter((x) => x.id !== d.id);
+          renderLista();
+        });
+        topo.appendChild(rem);
+      }
+
+      card.appendChild(topo);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 gap-2.5 sm:grid-cols-4';
+
+      const nomeWrap = document.createElement('div');
+      const nomeLbl = document.createElement('label');
+      nomeLbl.className = 'mb-1 block text-[11px] font-medium text-muted';
+      nomeLbl.textContent = 'Nome da dívida';
+      const nomeInp = document.createElement('input');
+      nomeInp.type = 'text';
+      nomeInp.value = d.nome;
+      nomeInp.className =
+        'w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none';
+      nomeInp.addEventListener('input', () => {
+        d.nome = nomeInp.value;
+        atualizarCalculos();
+      });
+      nomeWrap.appendChild(nomeLbl);
+      nomeWrap.appendChild(nomeInp);
+      grid.appendChild(nomeWrap);
+
+      const campoNum = (lbl: string, val: number, step: string, cb: (n: number) => void) => {
+        const w = document.createElement('div');
+        const l = document.createElement('label');
+        l.className = 'mb-1 block text-[11px] font-medium text-muted';
+        l.textContent = lbl;
+        const i = document.createElement('input');
+        i.type = 'number';
+        i.min = '0';
+        i.step = step;
+        i.value = String(val);
+        i.className =
+          'w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none';
+        i.addEventListener('input', () => {
+          cb(Math.max(0, Number(i.value) || 0));
+          atualizarCalculos();
+        });
+        w.appendChild(l);
+        w.appendChild(i);
+        return w;
+      };
+
+      grid.appendChild(campoNum('Saldo atual (R$)', d.saldo, '50', (n) => { d.saldo = n; }));
+      grid.appendChild(campoNum('Juros (% ao mês)', d.juros, '0.1', (n) => { d.juros = n; }));
+      grid.appendChild(campoNum('Parcela mínima (R$)', d.minima, '10', (n) => { d.minima = n; }));
+
+      card.appendChild(grid);
+      listaEl.appendChild(card);
+    });
+
+    atualizarCalculos();
+  }
+
+  extraEl.addEventListener('input', atualizarCalculos);
+
+  btnAdd.addEventListener('click', () => {
+    if (dividas.length >= 5) return;
+    dividas.push({
+      id: `d-${Date.now()}`,
+      nome: `Dívida ${dividas.length + 1}`,
+      saldo: 1000,
+      juros: 5,
+      minima: 100,
+    });
+    renderLista();
+  });
+
+  document.getElementById('btn-div-exemplo')?.addEventListener('click', () => {
+    dividas = exemploDividas();
+    renderLista();
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-div') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const extra = Math.max(0, Number(extraEl.value) || 0);
+    const bn = simular(dividas, extra, 'neve');
+    const av = simular(dividas, extra, 'avalanche');
+    const linhas = [
+      'PLANO DE QUITAÇÃO DE DÍVIDAS:',
+      `- Bola de Neve: ${bn.quitou ? `${bn.meses} meses | Juros: ${brl(bn.jurosTotais)}` : 'não quitado no prazo'}`,
+      `- Avalanche: ${av.quitou ? `${av.meses} meses | Juros: ${brl(av.jurosTotais)}` : 'não quitado no prazo'}`,
+      '',
+      document.getElementById('res-div-melhor')!.textContent || '',
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Plano copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar plano';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  renderLista();
+</script>

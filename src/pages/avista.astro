@@ -1,0 +1,288 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqAvista = [
+  {
+    pergunta: 'Quando vale mais a pena pagar à vista no Pix em vez de parcelar sem juros?',
+    resposta:
+      'Se o desconto à vista for maior do que o rendimento líquido que o seu dinheiro teria investido durante os meses do parcelamento, pagar à vista é mais vantajoso. A calculadora compara o Valor Presente das parcelas exatamente com o preço com desconto.',
+  },
+  {
+    pergunta: 'Qual rendimento mensal devo usar como referência?',
+    resposta:
+      'Para aplicações conservadoras líquidas (como Tesouro Selic, CDB 100% CDI ou caixinhas bancárias já descontando Imposto de Renda), costuma ficar entre 0,70% e 0,95% ao mês conforme a taxa Selic do momento. Para poupança, cerca de 0,50% a 0,65% ao mês.',
+  },
+  {
+    pergunta: 'E se eu não tiver o dinheiro completo guardado no momento?',
+    resposta:
+      'Nesse caso, o parcelamento sem juros costuma ser a saída prática desde que a parcela caiba no orçamento sem atrasar a fatura (pois juros de cartão rotativo são muito altos).',
+  },
+];
+---
+
+<Layout
+  title="À Vista com Desconto vs. Parcelado (Qual Vale Mais a Pena)"
+  description="Descubra se compensa mais pagar à vista com desconto ou parcelar deixando o dinheiro aplicado: informe preço cheio, % de desconto, parcelas e rendimento mensal."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-avista">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          À Vista com Desconto vs. Parcelado
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Compare matematicamente se é melhor aproveitar o desconto à vista (Pix/dinheiro) ou parcelar sem juros deixando seu dinheiro rendendo na aplicação.
+        </p>
+      </section>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-avista"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Condições da compra e rendimento</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label for="av-preco" class="mb-1.5 block text-sm font-medium text-text">
+                Preço cheio parcelado (R$)
+              </label>
+              <input
+                id="av-preco"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="10"
+                value="2000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="av-desc" class="mb-1.5 block text-sm font-medium text-text">
+                Desconto à vista (%)
+              </label>
+              <input
+                id="av-desc"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="95"
+                step="0.5"
+                value="8"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="av-parcelas" class="mb-1.5 block text-sm font-medium text-text">
+                Número de parcelas
+              </label>
+              <input
+                id="av-parcelas"
+                type="number"
+                min="1"
+                max="60"
+                step="1"
+                value="10"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="av-rendimento" class="mb-1.5 block text-sm font-medium text-text">
+                Rendimento líquido (% ao mês)
+              </label>
+              <input
+                id="av-rendimento"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="10"
+                step="0.05"
+                value="0.80"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Veredito financeiro
+              </span>
+              <p id="res-av-sub" class="mt-0.5 text-xs text-muted">
+                Comparação usando Valor Presente das parcelas (1ª parcela em 30 dias)
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-av"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-4 sm:p-5">
+            <p class="text-xs font-semibold tracking-wider text-accent uppercase">Melhor escolha</p>
+            <p id="res-av-veredito" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+            <p id="res-av-detalhe" class="mt-1 text-xs leading-relaxed text-muted sm:text-sm">—</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Valor à vista (com desconto)</p>
+              <p id="res-av-vista" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+              <p id="res-av-econ-bruta" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Parcelado ({10}x sem juros)</p>
+              <p id="res-av-parcela" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+              <p id="res-av-total-parc" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Valor presente das parcelas</p>
+              <p id="res-av-vp" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+              <p id="res-av-desconto-min" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+          </div>
+
+          <p class="text-xs leading-relaxed text-muted">
+            <strong class="text-text">Aviso de estimativa:</strong> considera que você já tem o dinheiro da compra à vista disponível e que, se parcelar, deixará esse valor aplicado sacando apenas o valor de cada parcela no vencimento.
+          </p>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="À Vista com Desconto vs. Parcelado"
+        caminho="/avista"
+        chamada="Achou útil? Mande esta calculadora para quem está em dúvida entre pagar no Pix ou parcelar."
+      />
+
+      <ToolFaq itens={faqAvista} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const precoEl = document.getElementById('av-preco') as HTMLInputElement;
+  const descEl = document.getElementById('av-desc') as HTMLInputElement;
+  const parcEl = document.getElementById('av-parcelas') as HTMLInputElement;
+  const rendEl = document.getElementById('av-rendimento') as HTMLInputElement;
+
+  function calcular() {
+    const preco = Math.max(0, Number(precoEl.value) || 0);
+    const descPct = Math.max(0, Math.min(99, Number(descEl.value) || 0));
+    const n = Math.max(1, Math.min(60, Math.floor(Number(parcEl.value) || 1)));
+    const i = Math.max(0, Number(rendEl.value) || 0) / 100;
+
+    const valorVista = preco * (1 - descPct / 100);
+    const parcela = preco / n;
+    const vpParcelas = i > 0 ? parcela * ((1 - Math.pow(1 + i, -n)) / i) : preco;
+    const diferencaHoje = vpParcelas - valorVista;
+    const descontoEmpate = preco > 0 ? (1 - vpParcelas / preco) * 100 : 0;
+
+    return {
+      preco,
+      descPct,
+      n,
+      i,
+      valorVista,
+      parcela,
+      vpParcelas,
+      diferencaHoje,
+      descontoEmpate,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcular();
+    document.getElementById('res-av-vista')!.textContent = brl(r.valorVista);
+    document.getElementById('res-av-econ-bruta')!.textContent =
+      `Desconto nominal de ${brl(r.preco - r.valorVista)}`;
+    document.getElementById('res-av-parcela')!.textContent = `${r.n}x de ${brl(r.parcela)}`;
+    document.getElementById('res-av-total-parc')!.textContent = `Total: ${brl(r.preco)}`;
+    document.getElementById('res-av-vp')!.textContent = brl(r.vpParcelas);
+    document.getElementById('res-av-desconto-min')!.textContent =
+      `Empate com ${r.descontoEmpate.toFixed(2).replace('.', ',')}% de desconto`;
+
+    const vereditoEl = document.getElementById('res-av-veredito')!;
+    const detEl = document.getElementById('res-av-detalhe')!;
+
+    if (Math.abs(r.diferencaHoje) < 0.5) {
+      vereditoEl.textContent = 'Praticamente empate entre as duas opções';
+      detEl.textContent = `O desconto à vista equivale ao rendimento estimado no período.`;
+    } else if (r.diferencaHoje > 0) {
+      vereditoEl.textContent = `Pagar À VISTA compensa mais (+${brl(r.diferencaHoje)} de vantagem)`;
+      detEl.textContent = `Mesmo aplicando o dinheiro a ${(r.i * 100).toFixed(2).replace('.', ',')}% ao mês, o desconto de ${r.descPct}% supera o rendimento das parcelas.`;
+    } else {
+      vereditoEl.textContent = `PARCELAR compensa mais (+${brl(Math.abs(r.diferencaHoje))} de vantagem)`;
+      detEl.textContent = `Deixar o valor aplicado a ${(r.i * 100).toFixed(2).replace('.', ',')}% ao mês e pagar ${r.n}x rende mais do que o desconto de ${r.descPct}% à vista.`;
+    }
+  }
+
+  [precoEl, descEl, parcEl, rendEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-av') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcular();
+    const linhas = [
+      'À VISTA VS. PARCELADO:',
+      `- À vista (${r.descPct}% desc.): ${brl(r.valorVista)}`,
+      `- Parcelado: ${r.n}x de ${brl(r.parcela)} (Total ${brl(r.preco)})`,
+      `- Valor presente das parcelas (${(r.i * 100).toFixed(2).replace('.', ',')}% a.m.): ${brl(r.vpParcelas)}`,
+      `- Conclusão: ${document.getElementById('res-av-veredito')!.textContent}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

@@ -1,0 +1,363 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqMoradia = [
+  {
+    pergunta: 'Esta simulação já inclui seguros, ITBI, cartório e correção por TR ou IPCA?',
+    resposta:
+      'Não. Trata-se de um comparativo mensal simples pela Tabela Price para dar uma noção inicial entre aluguel e parcela fixa estimada. Financiamentos reais têm custos de escritura/ITBI (cerca de 3% a 5% do imóvel), seguros MIP/DFI e correção monetária.',
+  },
+  {
+    pergunta: 'Por que o rendimento sobre o valor da entrada entra na comparação?',
+    resposta:
+      'Porque o dinheiro dado na entrada deixa de render em uma aplicação. Se o aluguel for mais barato que a parcela, além de manter a entrada aplicada, você pode investir a diferença mensal.',
+  },
+  {
+    pergunta: 'Quando costuma valer mais financiar do que alugar?',
+    resposta:
+      'Quando você tem boa entrada para reduzir os juros, consegue taxas subsidiadas (como programas habitacionais), pretende morar por muitos anos no mesmo imóvel e a parcela cabe com folga no orçamento familiar.',
+  },
+];
+---
+
+<Layout
+  title="Aluguel vs. Financiamento (Simulador Mensal Simples)"
+  description="Compare aluguel mensal com parcela estimada de financiamento imobiliário: valor do imóvel, entrada, prazo, taxa anual e custo de oportunidade da entrada."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-moradia">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Aluguel vs. Financiamento
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Compare o custo mensal do aluguel com a parcela estimada de financiamento imobiliário na RMC e veja quanto a entrada renderia se continuasse investida.
+        </p>
+      </section>
+
+      <!-- Aviso de estimativa -->
+      <div
+        role="note"
+        class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm"
+      >
+        <strong class="font-semibold text-amber-300">Aviso de estimativa:</strong> simulação mensal simplificada (Tabela Price, juros fixos). Não inclui seguros obrigatórios (MIP/DFI), correção por TR/IPCA, taxas bancárias, ITBI/cartório nem valorização do imóvel ou reajuste anual do aluguel.
+      </div>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-moradia"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Dados do aluguel e do imóvel</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="mor-aluguel" class="mb-1.5 block text-sm font-medium text-text">
+                Valor do aluguel mensal (R$)
+              </label>
+              <input
+                id="mor-aluguel"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="1600"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mor-imovel" class="mb-1.5 block text-sm font-medium text-text">
+                Valor do imóvel (R$)
+              </label>
+              <input
+                id="mor-imovel"
+                type="number"
+                inputmode="decimal"
+                min="10000"
+                step="5000"
+                value="320000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mor-entrada" class="mb-1.5 block text-sm font-medium text-text">
+                Valor da entrada (R$)
+              </label>
+              <input
+                id="mor-entrada"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="2000"
+                value="64000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-3">
+            <div>
+              <label for="mor-anos" class="mb-1.5 block text-sm font-medium text-text">
+                Prazo do financiamento (anos)
+              </label>
+              <input
+                id="mor-anos"
+                type="number"
+                min="1"
+                max="35"
+                step="1"
+                value="30"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mor-taxa" class="mb-1.5 block text-sm font-medium text-text">
+                Taxa de juros anual (% a.a.)
+              </label>
+              <input
+                id="mor-taxa"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="35"
+                step="0.1"
+                value="10.5"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mor-rendimento" class="mb-1.5 block text-sm font-medium text-text">
+                Rendimento da entrada (% a.m.)
+              </label>
+              <input
+                id="mor-rendimento"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="5"
+                step="0.05"
+                value="0.80"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Comparativo mensal simples
+              </span>
+              <p id="res-mor-financiado" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-mor"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Parcela estimada do financiamento</p>
+              <p id="res-mor-parcela" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-mor-diferenca" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Rendimento mensal da entrada investida</p>
+              <p id="res-mor-rend-entrada" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-mor-aluguel-liquido" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Aluguel mensal informado</p>
+              <p id="res-mor-aluguel" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Total pago ao final (entrada + parc.)</p>
+              <p id="res-mor-total-pago" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Total só em juros no prazo</p>
+              <p id="res-mor-total-juros" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs font-semibold text-text">Leitura rápida deste cenário:</p>
+            <p id="res-mor-conclusao" class="mt-1 text-xs leading-relaxed text-muted sm:text-sm">—</p>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Simulador Aluguel vs. Financiamento"
+        caminho="/moradia"
+        chamada="Achou útil? Mande este simulador para quem está avaliando alugar ou financiar um imóvel."
+      />
+
+      <ToolFaq itens={faqMoradia} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const aluguelEl = document.getElementById('mor-aluguel') as HTMLInputElement;
+  const imovelEl = document.getElementById('mor-imovel') as HTMLInputElement;
+  const entradaEl = document.getElementById('mor-entrada') as HTMLInputElement;
+  const anosEl = document.getElementById('mor-anos') as HTMLInputElement;
+  const taxaEl = document.getElementById('mor-taxa') as HTMLInputElement;
+  const rendEl = document.getElementById('mor-rendimento') as HTMLInputElement;
+
+  function calcular() {
+    const aluguel = Math.max(0, Number(aluguelEl.value) || 0);
+    const imovel = Math.max(0, Number(imovelEl.value) || 0);
+    const entrada = Math.max(0, Math.min(imovel, Number(entradaEl.value) || 0));
+    const anos = Math.max(1, Math.min(35, Math.floor(Number(anosEl.value) || 30)));
+    const taxaAnual = Math.max(0, Number(taxaEl.value) || 0);
+    const rendMensal = Math.max(0, Number(rendEl.value) || 0) / 100;
+
+    const financiado = Math.max(0, imovel - entrada);
+    const meses = anos * 12;
+    const i = taxaAnual > 0 ? Math.pow(1 + taxaAnual / 100, 1 / 12) - 1 : 0;
+
+    const parcela =
+      financiado === 0
+        ? 0
+        : i === 0
+          ? financiado / meses
+          : (financiado * (i * Math.pow(1 + i, meses))) / (Math.pow(1 + i, meses) - 1);
+
+    const totalParcelas = parcela * meses;
+    const totalPago = entrada + totalParcelas;
+    const totalJuros = Math.max(0, totalParcelas - financiado);
+    const rendEntrada = entrada * rendMensal;
+    const aluguelMenosRend = aluguel - rendEntrada;
+    const difParcelaAluguel = parcela - aluguel;
+
+    return {
+      aluguel,
+      imovel,
+      entrada,
+      anos,
+      meses,
+      taxaAnual,
+      i,
+      financiado,
+      parcela,
+      totalPago,
+      totalJuros,
+      rendEntrada,
+      aluguelMenosRend,
+      difParcelaAluguel,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcular();
+    document.getElementById('res-mor-financiado')!.textContent =
+      `Valor financiado: ${brl(r.financiado)} em ${r.meses} meses (taxa eq. ${(r.i * 100).toFixed(2).replace('.', ',')}% a.m.)`;
+    document.getElementById('res-mor-parcela')!.textContent = brl(r.parcela);
+
+    if (r.difParcelaAluguel > 0) {
+      document.getElementById('res-mor-diferenca')!.textContent =
+        `${brl(r.difParcelaAluguel)}/mês mais caro que o aluguel`;
+    } else if (r.difParcelaAluguel < 0) {
+      document.getElementById('res-mor-diferenca')!.textContent =
+        `${brl(Math.abs(r.difParcelaAluguel))}/mês mais barato que o aluguel`;
+    } else {
+      document.getElementById('res-mor-diferenca')!.textContent = 'Mesmo valor do aluguel';
+    }
+
+    document.getElementById('res-mor-rend-entrada')!.textContent = `${brl(r.rendEntrada)}/mês`;
+    document.getElementById('res-mor-aluguel-liquido')!.textContent =
+      r.aluguelMenosRend >= 0
+        ? `Aluguel líquido após rendimento da entrada: ${brl(r.aluguelMenosRend)}/mês`
+        : `Rendimento da entrada cobre o aluguel e sobram ${brl(Math.abs(r.aluguelMenosRend))}/mês`;
+
+    document.getElementById('res-mor-aluguel')!.textContent = brl(r.aluguel);
+    document.getElementById('res-mor-total-pago')!.textContent = brl(r.totalPago);
+    document.getElementById('res-mor-total-juros')!.textContent = brl(r.totalJuros);
+
+    const concEl = document.getElementById('res-mor-conclusao')!;
+    if (r.difParcelaAluguel > 0) {
+      concEl.textContent = `No curto prazo, alugar libera ${brl(r.difParcelaAluguel)}/mês frente à parcela estimada e mantém a entrada de ${brl(r.entrada)} rendendo ~${brl(r.rendEntrada)}/mês. Por outro lado, o financiamento constrói patrimônio próprio ao final dos ${r.anos} anos.`;
+    } else {
+      concEl.textContent = `Neste cenário, a parcela estimada (${brl(r.parcela)}) é menor ou igual ao aluguel (${brl(r.aluguel)}), embora você imobilize ${brl(r.entrada)} de entrada e pague ${brl(r.totalJuros)} em juros ao longo dos ${r.anos} anos.`;
+    }
+  }
+
+  [aluguelEl, imovelEl, entradaEl, anosEl, taxaEl, rendEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-mor') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcular();
+    const linhas = [
+      `ALUGUEL VS. FINANCIAMENTO (Imóvel ${brl(r.imovel)} / Entrada ${brl(r.entrada)}):`,
+      `- Aluguel mensal: ${brl(r.aluguel)}`,
+      `- Parcela estimada (${r.anos} anos, ${r.taxaAnual}% a.a.): ${brl(r.parcela)}`,
+      `- Rendimento mensal estimado da entrada: ${brl(r.rendEntrada)}/mês`,
+      `- Total pago no financiamento (entrada + parcelas): ${brl(r.totalPago)} (Juros: ${brl(r.totalJuros)})`,
+      '',
+      'Aviso: estimativa mensal simples (sem seguros MIP/DFI, TR/IPCA ou custos de cartório).',
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

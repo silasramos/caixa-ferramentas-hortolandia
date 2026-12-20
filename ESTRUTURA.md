@@ -39,6 +39,7 @@
 - [x] `piso.astro` e `cubagem.astro` (Calculadora de Piso/Azulejo/Argamassa e Calculadora de Peso Cubado/Volume m³ com link para `/frete`, adicionadas em `public/sitemap.xml` e com links em `/obra` e `/calculadoras`)
 - [x] `caixa-dagua.astro` e `medidas-obra.astro` (Calculadora de Caixa d'Água e Conversor/Estimador de Tinta e Rodapé, adicionadas em `public/sitemap.xml` e com links em `/obra` e `/calculadoras`)
 - [x] `atacado.astro`, `promocao.astro` e `equilibrio.astro` (Comparador de Embalagens/Atacado, Simulador de Desconto Progressivo/"Leve X Pague Y" e Ponto de Equilíbrio, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
+- [x] `avista.astro`, `dividas.astro` e `moradia.astro` (À Vista vs. Parcelado, Planejador de Quitação de Dívidas Bola de Neve/Avalanche e Aluguel vs. Financiamento, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
