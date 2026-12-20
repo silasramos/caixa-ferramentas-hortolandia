@@ -8,9 +8,9 @@ import InboundBanner from '../components/InboundBanner.astro';
 
 const faqCombustivel = [
   {
-    pergunta: 'Quando vale mais a pena abastecer com Álcool (Etanol) ou Gasolina em Hortolândia?',
+    pergunta: 'Quando vale mais a pena abastecer com Álcool (Etanol) ou Gasolina na RMC?',
     resposta:
-      'Pela regra prática dos 70%, o etanol compensa quando custa até 70% do preço da gasolina. Se você souber quantos km/L seu carro faz na região (ex.: Jardim Amanda até Campinas ou Sumaré), informe os consumos para ter o custo real por quilômetro.',
+      'Pela regra prática dos 70%, o etanol compensa quando custa até 70% do preço da gasolina. Se você souber quantos km/L seu carro faz nos trajetos entre Campinas, Hortolândia e Sumaré, informe os consumos para ver o custo real por quilômetro.',
   },
   {
     pergunta: 'Como saber o consumo real (km/L) do meu carro ou moto?',
@@ -27,7 +27,7 @@ const faqCombustivel = [
 
 <Layout
   title="Calculadora de Álcool ou Gasolina e Consumo Real (km/L)"
-  description="Descubra se compensa abastecer com álcool ou gasolina, estime o custo da viagem e calcule a média real de km/L do seu carro ou moto em Hortolândia e região."
+  description="Descubra se compensa abastecer com álcool ou gasolina, estime o custo simples de viagem na RMC (Campinas, Hortolândia e Sumaré) e calcule a média real de km/L."
   largura="larga"
 >
   <ToolShell adId="ad-lateral-combustivel">
@@ -52,7 +52,7 @@ const faqCombustivel = [
           Calculadora de Álcool ou Gasolina e Consumo Real
         </h1>
         <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Compare o preço da bomba pela regra dos 70% ou pelo consumo real do seu carro e calcule quanto vai gastar no trajeto.
+          Compare o preço da bomba pela regra dos 70% ou pelo consumo real do seu carro e estime quanto vai gastar em viagens na Região Metropolitana de Campinas (RMC).
         </p>
       </section>
 
@@ -60,7 +60,7 @@ const faqCombustivel = [
 
       <!-- Comparador Álcool x Gasolina -->
       <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h2 class="font-heading text-lg font-bold text-text">1. Álcool ou Gasolina + Custo da Viagem</h2>
+        <h2 class="font-heading text-lg font-bold text-text">1. Álcool ou Gasolina + Custo de Viagem na RMC</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label for="comb-alcool" class="mb-1.5 block text-sm font-medium text-text">
@@ -95,6 +95,19 @@ const faqCombustivel = [
             </label>
             <input id="comb-distancia" type="number" min="0" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-muted">Atalhos RMC (ida aproximada):</span>
+          <button type="button" data-dist-preset="10" class="rounded-lg border border-border bg-bg px-2.5 py-1 text-xs text-muted transition hover:border-brand/60 hover:text-text">
+            Hortolândia ↔ Sumaré (10 km)
+          </button>
+          <button type="button" data-dist-preset="18" class="rounded-lg border border-border bg-bg px-2.5 py-1 text-xs text-muted transition hover:border-brand/60 hover:text-text">
+            Campinas ↔ Hortolândia (18 km)
+          </button>
+          <button type="button" data-dist-preset="25" class="rounded-lg border border-border bg-bg px-2.5 py-1 text-xs text-muted transition hover:border-brand/60 hover:text-text">
+            Campinas ↔ Sumaré (25 km)
+          </button>
         </div>
 
         <div class="space-y-3 border-t border-border pt-4">
@@ -149,9 +162,16 @@ const faqCombustivel = [
         </div>
       </section>
 
+      <!-- Aviso de estimativa + link comercial -->
+      <div class="rounded-2xl border border-border bg-surface/80 p-4 text-xs leading-relaxed text-muted">
+        <strong class="text-text">Aviso de estimativa:</strong> os cálculos de combustível, regra dos 70% e custo de viagem na RMC são referências simples para planejamento e podem variar conforme trânsito, ar-condicionado e calibragem. Tem posto, oficina ou auto center na região?{' '}
+        <a href="/anuncie" class="font-semibold text-brand hover:underline">Anuncie no portal</a>.
+      </div>
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Álcool ou Gasolina"
         caminho="/combustivel"
+        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos da região."
       />
 
       <ToolFaq itens={faqCombustivel} />
@@ -217,5 +237,14 @@ const faqCombustivel = [
   }
 
   document.querySelectorAll('input').forEach((el) => el.addEventListener('input', atualizar));
+  document.querySelectorAll<HTMLButtonElement>('[data-dist-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const distInput = document.getElementById('comb-distancia') as HTMLInputElement | null;
+      if (distInput && btn.dataset.distPreset) {
+        distInput.value = btn.dataset.distPreset;
+        atualizar();
+      }
+    });
+  });
   atualizar();
 </script>

@@ -8,14 +8,14 @@ import InboundBanner from '../components/InboundBanner.astro';
 
 const faqPorcentagem = [
   {
-    pergunta: 'Como calcular desconto rápido em lojas e mercados de Hortolândia?',
+    pergunta: 'Como calcular desconto rápido em compras na RMC?',
     resposta:
       'Digite a porcentagem do desconto (ex.: 15%) e o preço do produto no bloco de Porcentagem Rápida para ver o valor descontado e o preço final na hora.',
   },
   {
     pergunta: 'Para que serve a Regra de 3 Simples no dia a dia?',
     resposta:
-      'Ela ajuda a adaptar receitas, comparar quantidades diferentes no mercado ou calcular proporções de trabalho em bairros como Jardim Amanda, Jardim Rosolen, Remanso Campineiro e Jardim Novo Ângulo.',
+      'Ela ajuda a adaptar receitas, comparar quantidades diferentes no mercado ou calcular proporções de orçamento e trabalho em Campinas, Hortolândia, Sumaré e região.',
   },
   {
     pergunta: 'Como descobrir quantos % um preço subiu ou baixou entre dois valores?',
@@ -27,7 +27,7 @@ const faqPorcentagem = [
 
 <Layout
   title="Calculadora de Porcentagem, Desconto e Regra de 3 Simples"
-  description="Calcule porcentagem, aumento, desconto à vista, variação percentual e regra de 3 simples direto no celular. Ferramenta gratuita da Caixa de Ferramentas de Hortolândia."
+  description="Calcule porcentagem, aumento, desconto à vista, variação percentual e regra de 3 simples direto no celular. Ferramenta gratuita do Guia da RMC."
   largura="larga"
 >
   <ToolShell adId="ad-lateral-porcentagem">
@@ -132,9 +132,16 @@ const faqPorcentagem = [
         </div>
       </section>
 
+      <!-- Aviso de estimativa + link comercial -->
+      <div class="rounded-2xl border border-border bg-surface/80 p-4 text-xs leading-relaxed text-muted">
+        <strong class="text-text">Aviso de estimativa:</strong> os resultados de porcentagem, acréscimo, desconto e regra de 3 são cálculos auxiliares para conferência rápida (com arredondamento de até 2 casas decimais). Confira valores finais diretamente no cupom, contrato ou orçamento. Quer divulgar sua loja ou serviço na região?{' '}
+        <a href="/anuncie" class="font-semibold text-brand hover:underline">Anuncie no portal</a>.
+      </div>
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Porcentagem e Regra de 3"
         caminho="/porcentagem"
+        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos da região."
       />
 
       <ToolFaq itens={faqPorcentagem} />
