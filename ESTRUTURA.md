@@ -27,7 +27,7 @@
 - [x] Acessibilidade (teclado, contraste, alt), performance e revisão visual
 
 ## Fase 5 — Publicação (somente quando o usuário pedir)
-- [ ] Repositório no GitHub
+- [x] Repositório no GitHub
 - [ ] Deploy no Cloudflare Pages
 - [ ] Domínio + HTTPS e teste final em celular real
 
