@@ -5,8 +5,8 @@ import { site } from '../data/site';
 ---
 
 <Layout
-  title="Anuncie no Portal — Caixa de Ferramentas de Hortolândia"
-  description="Divulgue sua empresa de Hortolândia-SP de forma receptiva nas páginas das ferramentas mais acessadas pelos moradores da cidade."
+  title="Anuncie no Portal — Destaque por Cidade ou Regional"
+  description="Divulgue sua empresa na Região Metropolitana de Campinas com duas opções de anúncio passivo: Destaque por Cidade (/campinas, /hortolandia ou /sumare) ou Destaque Regional."
 >
   <div class="space-y-10">
     <section class="space-y-4">
@@ -18,7 +18,7 @@ import { site } from '../data/site';
           &larr; Voltar para início
         </a>
         <span class="inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
-          Mídia local em {site.cidade}
+          Mídia regional • RMC (Campinas, Hortolândia e Sumaré)
         </span>
       </div>
 
@@ -26,34 +26,35 @@ import { site } from '../data/site';
         Anuncie para quem está procurando resolver um problema agora
       </h1>
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        A {site.nome} reúne moradores de {site.cidade} que precisam montar currículo, contratar frete, comprar para churrasco ou fazer obra. Sua marca aparece no momento exato da necessidade, sem abordagens invasivas.
+        O {site.nome} reúne moradores de Campinas, Hortolândia e Sumaré que precisam montar currículo, contratar frete, comprar para churrasco ou fazer obra. Sua marca aparece de forma passiva e receptiva no momento da busca, sem contato ativo nem abordagem invasiva.
       </p>
     </section>
 
-    <!-- Formatos disponíveis (sem valores inventados) -->
+    <!-- Duas opções de anúncio passivo (sem valores inventados) -->
     <section aria-labelledby="titulo-formatos" class="space-y-5">
       <div>
         <h2 id="titulo-formatos" class="font-heading text-xl font-bold text-text sm:text-2xl">
-          Formatos de divulgação disponíveis
+          Duas opções de anúncio passivo
         </h2>
         <p class="mt-1 text-sm text-muted">
-          Escolha o espaço ideal para o seu negócio. Condições e disponibilidade são informadas diretamente pelo canal comercial.
+          Sem prospecção ativa: o cliente encontra sua empresa enquanto usa o portal e chama direto no seu canal. Escolha a abrangência ideal para o seu negócio.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
         <article class="flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6">
           <div class="space-y-3">
-            <span class="inline-flex rounded-full border border-border bg-bg px-3 py-1 text-xs font-semibold text-muted">
-              Portal completo
+            <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+              Opção 1 • Segmentação local
             </span>
-            <h3 class="font-heading text-xl font-bold text-text">Banner na Página Inicial</h3>
+            <h3 class="font-heading text-xl font-bold text-text">Destaque por Cidade</h3>
             <p class="text-sm leading-relaxed text-muted">
-              Exposição no topo da Home do portal para todos os moradores que acessam o site diariamente.
+              Presença focada apenas na página da cidade que você atende — por exemplo em <strong class="font-semibold text-text">/campinas</strong>, <strong class="font-semibold text-text">/hortolandia</strong> ou <strong class="font-semibold text-text">/sumare</strong> — e na respectiva calculadora de frete local.
             </p>
             <ul class="space-y-1.5 text-xs text-muted">
-              <li>• Link direto para seu WhatsApp ou site</li>
-              <li>• Visual integrado ao modo escuro do portal</li>
+              <li>• Ideal para comércios, açougues, depósitos e fretes de uma cidade específica</li>
+              <li>• Exibição na página da cidade escolhida e nos destaques locais</li>
+              <li>• Link direto para o seu WhatsApp comercial ou site</li>
             </ul>
           </div>
           <div class="border-t border-border pt-4">
@@ -65,37 +66,16 @@ import { site } from '../data/site';
         <article class="flex flex-col justify-between gap-5 rounded-2xl border border-brand/50 bg-surface p-6">
           <div class="space-y-3">
             <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
-              Mais segmentado
+              Opção 2 • Alcance em toda a RMC
             </span>
-            <h3 class="font-heading text-xl font-bold text-text">Patrocinador de Ferramenta</h3>
+            <h3 class="font-heading text-xl font-bold text-text">Destaque Regional</h3>
             <p class="text-sm leading-relaxed text-muted">
-              Sua empresa em destaque dentro de uma ferramenta específica, ligada diretamente ao seu ramo.
+              Exposição no topo do portal e dentro das ferramentas universais acessadas por moradores de toda a Região Metropolitana de Campinas, como <strong class="font-semibold text-text">Currículo</strong>, <strong class="font-semibold text-text">Churrasco</strong> e <strong class="font-semibold text-text">Obra</strong>.
             </p>
             <ul class="space-y-1.5 text-xs text-muted">
-              <li>• Frete e mudanças na página /frete</li>
-              <li>• Depósito e materiais na página /obra</li>
-              <li>• Açougue e bebidas na página /churrasco</li>
-              <li>• Cursos e vagas na página /curriculo</li>
-            </ul>
-          </div>
-          <div class="border-t border-border pt-4">
-            {/* TODO: dado real - definir tabela de valores em BRIEFING.md quando comercialização começar */}
-            <p class="text-sm font-semibold text-brand">Valor sob consulta</p>
-          </div>
-        </article>
-
-        <article class="flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6">
-          <div class="space-y-3">
-            <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-              Combo mensal
-            </span>
-            <h3 class="font-heading text-xl font-bold text-text">Pacote Parceiro Local</h3>
-            <p class="text-sm leading-relaxed text-muted">
-              Presença contínua na página inicial e nas ferramentas relacionadas ao seu serviço em Hortolândia.
-            </p>
-            <ul class="space-y-1.5 text-xs text-muted">
-              <li>• Arte simples inclusa (sem custo extra)</li>
-              <li>• Troca de oferta ou telefone quando precisar</li>
+              <li>• Visibilidade no topo do portal e nas páginas /curriculo, /churrasco, /obra e /calculadoras</li>
+              <li>• Ideal para empresas que atendem Campinas, Hortolândia, Sumaré e região</li>
+              <li>• Troca de oferta, texto ou link quando precisar</li>
             </ul>
           </div>
           <div class="border-t border-border pt-4">
@@ -113,7 +93,7 @@ import { site } from '../data/site';
           Quer reservar seu espaço?
         </h2>
         <p class="text-sm leading-relaxed text-muted sm:text-base">
-          Entre em contato pelo nosso canal comercial para verificar disponibilidade na ferramenta desejada.
+          Fale diretamente com nosso canal comercial e informe se deseja o <strong class="font-semibold text-text">Destaque por Cidade</strong> ou o <strong class="font-semibold text-text">Destaque Regional</strong>.
         </p>
 
         <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
@@ -125,6 +105,10 @@ import { site } from '../data/site';
             {site.contato.email}
           </a>
         </div>
+
+        <p class="text-xs text-muted">
+          WhatsApp: (19) 98193-3984 • E-mail: {site.contato.email}
+        </p>
       </div>
     </section>
   </div>

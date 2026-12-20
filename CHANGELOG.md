@@ -33,3 +33,4 @@
 - 2026-12-20 — Nome do portal em `src/data/site.ts` atualizado para `Guia da RMC` (mantendo `silasramos@gmail.com`, `5519981933984` e arquivos de `src/data/cidades/`).
 - 2026-12-20 — Home (`index.astro`) atualizada para a marca `Guia da RMC` mantendo seletor de Campinas, Hortolândia e Sumaré, cards das ferramentas e 1 slot discreto no topo.
 - 2026-12-20 — Textos regionais do cabeçalho/rodapé (`Layout.astro`), compartilhamento (`CompartilharWhatsApp.astro`) e Home (`index.astro`) atualizados para Região Metropolitana de Campinas (Campinas, Hortolândia e Sumaré).
+- 2026-12-20 — `anuncie.astro` atualizado com duas opções de anúncio passivo (`Destaque por Cidade` e `Destaque Regional`), mantendo WhatsApp `5519981933984` e e-mail `silasramos@gmail.com`.

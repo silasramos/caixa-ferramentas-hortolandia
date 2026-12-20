@@ -21,6 +21,7 @@
 - [x] Textos regionais do cabeçalho/rodapé (`Layout.astro`) e da Home (`index.astro`) atualizados para RMC (Campinas, Hortolândia e Sumaré)
 - [x] `curriculo.astro` e `frete.astro`
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
+- [x] `anuncie.astro` atualizado com duas opções de anúncio passivo (`Destaque por Cidade` e `Destaque Regional`)
 
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
