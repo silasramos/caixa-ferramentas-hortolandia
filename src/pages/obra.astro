@@ -5,11 +5,11 @@ import InboundBanner from '../components/InboundBanner.astro';
 ---
 
 <Layout
-  title="Calculadora de Obra e Reforma Gratuita"
-  description="Calcule quantos tijolos, sacos de cimento, piso, argamassa e litros de tinta comprar na sua obra ou reforma, com lista pronta para copiar."
+  title="Calculadora de Obra Completa — Da Fundação ao Acabamento e Custos"
+  description="Calcule materiais e custos da casa inteira: fundação, concreto, alvenaria, reboco, laje, telhado, piso, forro, pintura, elétrica, hidráulica e orçamento completo editável."
 >
   <div class="space-y-8">
-    <section class="space-y-3">
+    <section class="no-print space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <a
           href="/"
@@ -18,445 +18,1051 @@ import InboundBanner from '../components/InboundBanner.astro';
           &larr; Voltar para início
         </a>
         <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-          100% Gratuito • Sem desperdício
+          100% Gratuito • Da fundação ao acabamento
         </span>
       </div>
 
       <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-        Calculadora de Obra e Reforma
+        Calculadora de Obra Completa e Custos
       </h1>
-      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Escolha o serviço (parede, piso ou pintura), informe as medidas e copie a lista aproximada de materiais antes de ir à loja.
+      <p class="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+        Calcule cada etapa da construção ou reforma, adicione ao <strong class="text-text">Orçamento Geral da Casa</strong> e informe os preços da sua loja de materiais para saber o custo total com mão de obra.
       </p>
     </section>
 
-    <AdSlot id="ad-obra-topo" formato="banner" />
-
-    <!-- Abas de cálculo -->
-    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Tipo de cálculo de obra">
-      <button
-        type="button"
-        role="tab"
-        aria-selected="true"
-        data-tab="parede"
-        class="tab-btn rounded-xl border border-brand bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand transition"
-      >
-        Parede e Tijolos
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected="false"
-        data-tab="piso"
-        class="tab-btn rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-text"
-      >
-        Piso e Azulejo
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected="false"
-        data-tab="pintura"
-        class="tab-btn rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-text"
-      >
-        Pintura (Tinta)
-      </button>
+    <div class="no-print">
+      <AdSlot id="ad-obra-topo" formato="banner" />
     </div>
 
-    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <!-- Formulários -->
+    <!-- Barra de etapas -->
+    <div class="no-print space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-xs font-semibold tracking-wider text-muted uppercase">
+          Escolha a etapa da obra (9 serviços + orçamento geral)
+        </p>
+        <span id="badge-etapas-salvas" class="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+          0 etapas no orçamento
+        </span>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Etapas da obra">
+        <button type="button" role="tab" aria-selected="true" data-obra-tab="fundacao" class="obra-tab rounded-xl border border-brand bg-brand/15 px-3 py-2 text-xs font-semibold text-brand transition sm:text-sm">1. Fundação e Concreto</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="alvenaria" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">2. Paredes e Tijolos</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="reboco" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">3. Chapisco e Reboco</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="laje" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">4. Laje e Ferragem</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="telhado" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">5. Telhado</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="piso" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">6. Piso e Azulejo</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="forro" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">7. Forro (PVC / Gesso)</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="pintura" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">8. Pintura Completa</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="instalacoes" class="obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">9. Elétrica e Hidráulica</button>
+        <button type="button" role="tab" aria-selected="false" data-obra-tab="orcamento" class="obra-tab rounded-xl border border-accent/50 bg-accent/15 px-3.5 py-2 text-xs font-bold text-accent transition sm:text-sm">Orçamento Geral da Casa (R$)</button>
+      </div>
+    </div>
+
+    <!-- Área dos serviços (1 a 9) -->
+    <div id="area-servicos" class="no-print grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <!-- Formulário da etapa ativa -->
       <div class="rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6">
-        <!-- Painel Parede -->
-        <form id="painel-parede" class="space-y-4" onsubmit="return false;">
-          <h2 class="font-heading text-lg font-bold text-text">Medidas da parede</h2>
-
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <!-- 1. Fundação e Concreto -->
+        <form id="painel-fundacao" class="obra-painel space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">1. Fundação, Baldrame e Contrapiso</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label for="parede-largura" class="mb-1.5 block text-sm font-medium text-text">
-                Comprimento (metros)
-              </label>
-              <input
-                id="parede-largura"
-                type="number"
-                min="0.5"
-                step="0.1"
-                value="5"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              />
+              <label for="fun-comp" class="mb-1.5 block text-sm font-medium text-text">Comprimento (m)</label>
+              <input id="fun-comp" type="number" min="0.5" step="0.1" value="8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
-
             <div>
-              <label for="parede-altura" class="mb-1.5 block text-sm font-medium text-text">
-                Altura (metros)
-              </label>
-              <input
-                id="parede-altura"
-                type="number"
-                min="0.5"
-                step="0.1"
-                value="2.8"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              />
+              <label for="fun-larg" class="mb-1.5 block text-sm font-medium text-text">Largura (m)</label>
+              <input id="fun-larg" type="number" min="0.15" step="0.05" value="6" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="fun-esp" class="mb-1.5 block text-sm font-medium text-text">Espessura (cm)</label>
+              <input id="fun-esp" type="number" min="2" step="1" value="8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
           </div>
-
-          <div>
-            <label for="parede-desconto" class="mb-1.5 block text-sm font-medium text-text">
-              Descontar portas/janelas (m², opcional)
-            </label>
-            <input
-              id="parede-desconto"
-              type="number"
-              min="0"
-              step="0.5"
-              value="0"
-              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-            />
-          </div>
-
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="tipo-tijolo" class="mb-1.5 block text-sm font-medium text-text">
-                Tipo de bloco / tijolo
-              </label>
-              <select
-                id="tipo-tijolo"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              >
-                <option value="25" selected>Bloco cerâmico 8 furos (9×19×19) — ~25/m²</option>
-                <option value="12.5">Bloco de concreto (14×19×39) — ~12,5/m²</option>
-                <option value="65">Tijolo maciço comum (parede 1/2 vez) — ~65/m²</option>
+              <label for="fun-traco" class="mb-1.5 block text-sm font-medium text-text">Tipo de concreto</label>
+              <select id="fun-traco" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="estrutural" selected>Estrutural (sapatas/vigas/pilares)</option>
+                <option value="contrapiso">Contrapiso / calçada / radier leve</option>
               </select>
             </div>
-
             <div>
-              <label for="parede-perda" class="mb-1.5 block text-sm font-medium text-text">
-                Margem de quebra/perda
-              </label>
-              <select
-                id="parede-perda"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              >
-                <option value="1.05">5% (obra bem planejada)</option>
+              <label for="fun-perda" class="mb-1.5 block text-sm font-medium text-text">Margem de segurança</label>
+              <select id="fun-perda" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="1.05">5%</option>
                 <option value="1.10" selected>10% (recomendado)</option>
               </select>
             </div>
           </div>
         </form>
 
-        <!-- Painel Piso -->
-        <form id="painel-piso" class="hidden space-y-4" onsubmit="return false;">
-          <h2 class="font-heading text-lg font-bold text-text">Medidas do ambiente</h2>
-
+        <!-- 2. Alvenaria -->
+        <form id="painel-alvenaria" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">2. Paredes e Muros (Alvenaria)</h2>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="piso-largura" class="mb-1.5 block text-sm font-medium text-text">
-                Largura (metros)
-              </label>
-              <input
-                id="piso-largura"
-                type="number"
-                min="0.5"
-                step="0.1"
-                value="4"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              />
+              <label for="alv-comp" class="mb-1.5 block text-sm font-medium text-text">Soma do comprimento das paredes (m)</label>
+              <input id="alv-comp" type="number" min="0.5" step="0.5" value="28" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
-
             <div>
-              <label for="piso-comprimento" class="mb-1.5 block text-sm font-medium text-text">
-                Comprimento (metros)
-              </label>
-              <input
-                id="piso-comprimento"
-                type="number"
-                min="0.5"
-                step="0.1"
-                value="5"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              />
+              <label for="alv-alt" class="mb-1.5 block text-sm font-medium text-text">Altura / Pé-direito (m)</label>
+              <input id="alv-alt" type="number" min="0.5" step="0.1" value="2.8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
           </div>
-
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label for="piso-caixa" class="mb-1.5 block text-sm font-medium text-text">
-                m² por caixa (veja na embalagem)
-              </label>
-              <input
-                id="piso-caixa"
-                type="number"
-                min="0.5"
-                step="0.05"
-                value="2.0"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              />
+              <label for="alv-desc" class="mb-1.5 block text-xs font-medium text-muted">Portas/janelas (m²)</label>
+              <input id="alv-desc" type="number" min="0" step="0.5" value="8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
-
             <div>
-              <label for="piso-perda" class="mb-1.5 block text-sm font-medium text-text">
-                Sobra para recortes
-              </label>
-              <select
-                id="piso-perda"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              >
-                <option value="1.10" selected>10% (assentamento reto)</option>
-                <option value="1.15">15% (diagonal ou muitos cantos)</option>
+              <label for="alv-tijolo" class="mb-1.5 block text-xs font-medium text-muted">Tipo de bloco</label>
+              <select id="alv-tijolo" class="w-full rounded-xl border border-border bg-bg px-3 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="25" selected>Cerâmico 8 furos (~25/m²)</option>
+                <option value="12.5">Bloco concreto 14×19×39 (~12,5/m²)</option>
+                <option value="65">Tijolo maciço 1/2 vez (~65/m²)</option>
+              </select>
+            </div>
+            <div>
+              <label for="alv-perda" class="mb-1.5 block text-xs font-medium text-muted">Quebra/perda</label>
+              <select id="alv-perda" class="w-full rounded-xl border border-border bg-bg px-3 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="1.05">5%</option>
+                <option value="1.10" selected>10%</option>
               </select>
             </div>
           </div>
         </form>
 
-        <!-- Painel Pintura -->
-        <form id="painel-pintura" class="hidden space-y-4" onsubmit="return false;">
-          <h2 class="font-heading text-lg font-bold text-text">Área para pintar</h2>
+        <!-- 3. Reboco -->
+        <form id="painel-reboco" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">3. Chapisco e Reboco (Emboço)</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="reb-area" class="mb-1.5 block text-sm font-medium text-text">Área de parede (m²)</label>
+              <input id="reb-area" type="number" min="1" step="1" value="70" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="reb-lados" class="mb-1.5 block text-sm font-medium text-text">Quantos lados?</label>
+              <select id="reb-lados" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="1">1 lado (só interno ou externo)</option>
+                <option value="2" selected>2 lados (interno e externo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="reb-esp" class="mb-1.5 block text-sm font-medium text-text">Espessura (cm)</label>
+              <input id="reb-esp" type="number" min="1" max="5" step="0.5" value="2" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+          </div>
+        </form>
 
+        <!-- 4. Laje -->
+        <form id="painel-laje" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">4. Laje Pré-Moldada e Capa de Concreto</h2>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="pintura-area" class="mb-1.5 block text-sm font-medium text-text">
-                Área total das paredes (m²)
-              </label>
-              <input
-                id="pintura-area"
-                type="number"
-                min="1"
-                step="0.5"
-                value="35"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              />
+              <label for="laj-larg" class="mb-1.5 block text-sm font-medium text-text">Largura / Vão das vigotas (m)</label>
+              <input id="laj-larg" type="number" min="1" step="0.1" value="6" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
             </div>
-
             <div>
-              <label for="pintura-demaos" class="mb-1.5 block text-sm font-medium text-text">
-                Número de demãos
-              </label>
-              <select
-                id="pintura-demaos"
-                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              >
-                <option value="2" selected>2 demãos (padrão)</option>
-                <option value="3">3 demãos (cor forte ou parede nova)</option>
+              <label for="laj-comp" class="mb-1.5 block text-sm font-medium text-text">Comprimento (m)</label>
+              <input id="laj-comp" type="number" min="1" step="0.1" value="8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="laj-capa" class="mb-1.5 block text-sm font-medium text-text">Capa de concreto (cm)</label>
+              <input id="laj-capa" type="number" min="3" max="10" step="1" value="5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="laj-ench" class="mb-1.5 block text-sm font-medium text-text">Tipo de enchimento</label>
+              <select id="laj-ench" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="ceramica" selected>Lajota cerâmica (~8,3 un/m²)</option>
+                <option value="eps">Isopor / EPS (~2 placas/m²)</option>
               </select>
             </div>
           </div>
+        </form>
 
-          <div>
-            <label for="pintura-rendimento" class="mb-1.5 block text-sm font-medium text-text">
-              Rendimento da tinta (m² por litro em cada demão)
-            </label>
-            <input
-              id="pintura-rendimento"
-              type="number"
-              min="2"
-              max="25"
-              step="0.5"
-              value="10"
-              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-            />
-            <p class="mt-1 text-xs text-muted">
-              Consulte o rendimento no rótulo da lata para ajustar com precisão.
-            </p>
+        <!-- 5. Telhado -->
+        <form id="painel-telhado" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">5. Telhado e Cobertura</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="tel-area" class="mb-1.5 block text-sm font-medium text-text">Área da planta da casa (m²)</label>
+              <input id="tel-area" type="number" min="2" step="1" value="48" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="tel-beiral" class="mb-1.5 block text-sm font-medium text-text">Inclinação + beirais</label>
+              <select id="tel-beiral" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="1.15">Baixa / embutida (+15%)</option>
+                <option value="1.25" selected>Padrão com beiral (+25%)</option>
+                <option value="1.35">Alta / 4 águas (+35%)</option>
+              </select>
+            </div>
           </div>
+          <div>
+            <label for="tel-tipo" class="mb-1.5 block text-sm font-medium text-text">Tipo de telha</label>
+            <select id="tel-tipo" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+              <option value="fibro" selected>Fibrocimento 2,44×1,10m (~0,45/m²)</option>
+              <option value="ceramica">Cerâmica Portuguesa / Romana (~16/m²)</option>
+              <option value="sanduiche">Termoacústica / Metálica (m²)</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- 6. Piso e Azulejo -->
+        <form id="painel-piso" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">6. Piso e Revestimento (Banheiro/Cozinha)</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="pis-area" class="mb-1.5 block text-sm font-medium text-text">Área de piso (m²)</label>
+              <input id="pis-area" type="number" min="1" step="0.5" value="48" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="pis-parede" class="mb-1.5 block text-sm font-medium text-text">Azulejo em parede (m², opc.)</label>
+              <input id="pis-parede" type="number" min="0" step="0.5" value="25" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="pis-caixa" class="mb-1.5 block text-sm font-medium text-text">m² por caixa (na embalagem)</label>
+              <input id="pis-caixa" type="number" min="0.5" step="0.05" value="2.0" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="pis-perda" class="mb-1.5 block text-sm font-medium text-text">Sobra para recortes</label>
+              <select id="pis-perda" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="1.10" selected>10% (reto)</option>
+                <option value="1.15">15% (diagonal / muitos recortes)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <!-- 7. Forro -->
+        <form id="painel-forro" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">7. Forro de PVC ou Gesso / Drywall</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="for-larg" class="mb-1.5 block text-sm font-medium text-text">Largura (m)</label>
+              <input id="for-larg" type="number" min="1" step="0.1" value="6" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="for-comp" class="mb-1.5 block text-sm font-medium text-text">Comprimento (m)</label>
+              <input id="for-comp" type="number" min="1" step="0.1" value="8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="for-tipo" class="mb-1.5 block text-sm font-medium text-text">Material</label>
+              <select id="for-tipo" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="pvc" selected>Forro PVC</option>
+                <option value="drywall">Gesso Acartonado / Drywall</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <!-- 8. Pintura -->
+        <form id="painel-pintura" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">8. Pintura Completa (Tinta, Selador e Massa)</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="pin-area" class="mb-1.5 block text-sm font-medium text-text">Área total (m²)</label>
+              <input id="pin-area" type="number" min="1" step="1" value="140" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="pin-demaos" class="mb-1.5 block text-sm font-medium text-text">Demãos de tinta</label>
+              <select id="pin-demaos" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                <option value="2" selected>2 demãos</option>
+                <option value="3">3 demãos</option>
+              </select>
+            </div>
+            <div>
+              <label for="pin-rend" class="mb-1.5 block text-sm font-medium text-text">Rendimento (m²/L)</label>
+              <input id="pin-rend" type="number" min="2" max="25" step="0.5" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+              <input id="pin-selador" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span class="text-sm text-text">Incluir Selador acrílico</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+              <input id="pin-massa" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span class="text-sm text-text">Incluir Massa corrida / acrílica</span>
+            </label>
+          </div>
+        </form>
+
+        <!-- 9. Elétrica e Hidráulica -->
+        <form id="painel-instalacoes" class="obra-painel hidden space-y-4" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">9. Elétrica e Hidráulica por Cômodos</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="ins-quartos" class="mb-1.5 block text-sm font-medium text-text">Quartos e Salas</label>
+              <input id="ins-quartos" type="number" min="0" max="20" step="1" value="3" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="ins-banheiros" class="mb-1.5 block text-sm font-medium text-text">Banheiros</label>
+              <input id="ins-banheiros" type="number" min="0" max="10" step="1" value="1" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="ins-cozinhas" class="mb-1.5 block text-sm font-medium text-text">Cozinha / Lavanderia</label>
+              <input id="ins-cozinhas" type="number" min="0" max="5" step="1" value="1" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+          </div>
+          <p class="text-xs text-muted">
+            Gera estimativa inicial de pontos, rolos de fio (1,5mm / 2,5mm / 4mm) e varas de tubo PVC (6m) para orçamento.
+          </p>
         </form>
       </div>
 
-      <!-- Resultado -->
+      <!-- Painel de resultado da etapa ativa -->
       <aside class="space-y-4 lg:sticky lg:top-6 lg:col-span-6">
         <div class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-          <div>
-            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
-              Estimativa de materiais
-            </span>
-            <h2 id="obra-titulo-res" class="mt-1 font-heading text-xl font-bold text-text">
-              Parede e Tijolos
-            </h2>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">Materiais desta etapa</span>
+              <h2 id="obra-titulo-res" class="mt-1 font-heading text-xl font-bold text-text">1. Fundação e Concreto</h2>
+            </div>
+            <button
+              type="button"
+              id="btn-add-orcamento"
+              class="rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:text-sm"
+            >
+              + Somar no Orçamento Geral
+            </button>
           </div>
+          <p id="feedback-add-orcamento" role="status" class="hidden rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-xs font-medium text-accent"></p>
 
           <div id="obra-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
 
-          <p class="text-xs leading-relaxed text-muted">
-            Valores referenciais para planejamento. Sempre confira o rendimento na embalagem e valide com seu pedreiro antes da compra final.
-          </p>
-
           <div class="space-y-2.5 border-t border-border pt-4">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-heading text-sm font-bold text-text">
-                Lista pronta para levar na loja
-              </h3>
-              <button
-                type="button"
-                id="btn-copiar-obra"
-                class="rounded-lg bg-accent px-3.5 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
-              >
+              <h3 class="font-heading text-sm font-bold text-text">Lista pronta desta etapa</h3>
+              <button type="button" id="btn-copiar-obra" class="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
                 Copiar lista
               </button>
             </div>
-
-            <pre
-              id="obra-texto"
-              class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"
-            ></pre>
+            <pre id="obra-texto" class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"></pre>
             <p id="feedback-obra" role="status" class="min-h-[1rem] text-xs font-medium text-accent"></p>
           </div>
         </div>
       </aside>
     </div>
 
-    <InboundBanner />
+    <!-- 10. Painel Orçamento Geral da Casa (R$) -->
+    <section id="painel-orcamento" class="hidden space-y-6">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5">
+        <div>
+          <h2 class="font-heading text-xl font-bold text-text">Orçamento Geral da Casa (Materiais + Mão de Obra)</h2>
+          <p class="text-xs text-muted sm:text-sm">
+            Soma todas as etapas adicionadas. Informe abaixo os preços unitários (R$) do seu depósito para calcular o valor real da obra.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-limpar-orcamento" class="rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+            Zerar orçamento
+          </button>
+          <button type="button" id="btn-copiar-orcamento" class="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
+            Copiar orçamento completo
+          </button>
+          <button type="button" id="btn-print-orcamento" class="rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
+            Salvar em PDF
+          </button>
+        </div>
+      </div>
+
+      <p id="feedback-orcamento-geral" role="status" class="no-print min-h-[1rem] text-xs font-medium text-accent"></p>
+
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <!-- Lista consolidada de materiais + preços editáveis -->
+        <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-8">
+          <div class="flex items-center justify-between border-b border-border pb-3">
+            <h3 class="font-heading text-base font-bold text-text">Materiais acumulados das etapas</h3>
+            <span id="orc-qtd-etapas" class="text-xs text-muted">0 etapa(s)</span>
+          </div>
+
+          <div id="orc-etapas-tags" class="no-print flex flex-wrap gap-2"></div>
+
+          <div id="orc-lista-materiais" class="space-y-3"></div>
+        </div>
+
+        <!-- Mão de obra + Resumo final em R$ -->
+        <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6 lg:sticky lg:top-6 lg:col-span-4">
+          <h3 class="font-heading text-lg font-bold text-text">Custos Extras e Total</h3>
+
+          <div class="space-y-3">
+            <div>
+              <label for="orc-mo-valor" class="mb-1 block text-xs font-medium text-muted">
+                Mão de obra combinada (R$)
+              </label>
+              <input id="orc-mo-valor" type="number" min="0" step="100" placeholder="Informe o valor do pedreiro" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="orc-imprevisto" class="mb-1 block text-xs font-medium text-muted">
+                Reserva para imprevistos (%)
+              </label>
+              <input id="orc-imprevisto" type="number" min="0" max="50" step="1" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="space-y-2.5 border-t border-border pt-4">
+            <div class="flex justify-between text-sm">
+              <span class="text-muted">Materiais cotados:</span>
+              <strong id="orc-sub-mat" class="text-text">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-muted">Mão de obra:</span>
+              <strong id="orc-sub-mo" class="text-text">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-muted">Imprevistos:</span>
+              <strong id="orc-sub-imp" class="text-text">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between border-t border-border pt-3 text-base">
+              <span class="font-heading font-bold text-text">Total da Obra:</span>
+              <strong id="orc-total-geral" class="font-heading text-xl font-bold text-accent">R$ 0,00</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="no-print">
+      <InboundBanner />
+    </div>
   </div>
 </Layout>
 
-<script>
-  type Aba = 'parede' | 'piso' | 'pintura';
-  let abaAtiva: Aba = 'parede';
+<style>
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+    :global(header),
+    :global(footer),
+    .no-print {
+      display: none !important;
+    }
+    :global(#painel-orcamento) {
+      display: block !important;
+    }
+    #painel-orcamento input {
+      border: none !important;
+      background: transparent !important;
+      color: #111827 !important;
+      padding: 0 !important;
+    }
+  }
+</style>
 
-  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
-  const paineis: Record<Aba, HTMLElement> = {
-    parede: document.getElementById('painel-parede')!,
-    piso: document.getElementById('painel-piso')!,
-    pintura: document.getElementById('painel-pintura')!,
+<script>
+  type AbaObra =
+    | 'fundacao'
+    | 'alvenaria'
+    | 'reboco'
+    | 'laje'
+    | 'telhado'
+    | 'piso'
+    | 'forro'
+    | 'pintura'
+    | 'instalacoes'
+    | 'orcamento';
+
+  interface MaterialItem {
+    chave: string;
+    nome: string;
+    qtd: number;
+    unidade: string;
+    nota?: string;
+  }
+
+  interface EtapaResultado {
+    id: Exclude<AbaObra, 'orcamento'>;
+    titulo: string;
+    resumoMedida: string;
+    materiais: MaterialItem[];
+  }
+
+  interface OrcamentoSalvo {
+    etapas: Record<string, EtapaResultado>;
+    precos: Record<string, number>;
+    maoObra: number;
+    imprevistoPct: number;
+  }
+
+  const STORAGE_KEY = 'cfh_obra_orcamento_v1';
+  let abaAtiva: AbaObra = 'fundacao';
+  let resultadoAtual: EtapaResultado | null = null;
+
+  const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmt = (v: number, dec = 1) => v.toFixed(dec).replace('.', ',');
+  const num = (id: string, fallback = 0) => {
+    const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+    if (!el) return fallback;
+    const val = Number(el.value);
+    return Number.isFinite(val) ? val : fallback;
   };
 
-  const tituloResEl = document.getElementById('obra-titulo-res')!;
-  const cardsEl = document.getElementById('obra-cards')!;
-  const textoEl = document.getElementById('obra-texto')!;
-  const feedbackEl = document.getElementById('feedback-obra')!;
-
-  function addCard(label: string, valor: string, nota?: string) {
-    const card = document.createElement('div');
-    card.className = 'rounded-xl border border-border bg-bg p-3.5';
-
-    const p1 = document.createElement('p');
-    p1.className = 'text-xs text-muted';
-    p1.textContent = label;
-    card.appendChild(p1);
-
-    const p2 = document.createElement('p');
-    p2.className = 'mt-1 font-heading text-lg font-bold text-text';
-    p2.textContent = valor;
-    card.appendChild(p2);
-
-    if (nota) {
-      const p3 = document.createElement('p');
-      p3.className = 'mt-0.5 text-[11px] text-muted';
-      p3.textContent = nota;
-      card.appendChild(p3);
+  function carregarOrcamento(): OrcamentoSalvo {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<OrcamentoSalvo>;
+        return {
+          etapas: parsed.etapas ?? {},
+          precos: parsed.precos ?? {},
+          maoObra: Number(parsed.maoObra) || 0,
+          imprevistoPct: parsed.imprevistoPct !== undefined ? Number(parsed.imprevistoPct) : 10,
+        };
+      }
+    } catch {
+      // ignora
     }
-
-    cardsEl.appendChild(card);
+    return { etapas: {}, precos: {}, maoObra: 0, imprevistoPct: 10 };
   }
 
-  function calcularObra() {
+  let orcamento: OrcamentoSalvo = carregarOrcamento();
+
+  function salvarOrcamento() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orcamento));
+    } catch {
+      // ignora
+    }
+    atualizarBadgeEtapas();
+  }
+
+  function atualizarBadgeEtapas() {
+    const total = Object.keys(orcamento.etapas).length;
+    document.getElementById('badge-etapas-salvas')!.textContent =
+      `${total} ${total === 1 ? 'etapa' : 'etapas'} no orçamento`;
+  }
+
+  function calcularEtapa(id: Exclude<AbaObra, 'orcamento'>): EtapaResultado {
+    switch (id) {
+      case 'fundacao': {
+        const comp = Math.max(0.5, num('fun-comp', 1));
+        const larg = Math.max(0.15, num('fun-larg', 1));
+        const espM = Math.max(0.02, num('fun-esp', 8) / 100);
+        const traco = (document.getElementById('fun-traco') as HTMLSelectElement).value;
+        const perda = num('fun-perda', 1.1);
+
+        const vol = Math.max(0.1, comp * larg * espM * perda);
+        const cimentoPorM3 = traco === 'estrutural' ? 7 : 5.5;
+        const sacosCim = Math.max(1, Math.ceil(vol * cimentoPorM3));
+        const areia = Math.max(0.1, Math.round(vol * 0.65 * 10) / 10);
+        const brita = Math.max(0.1, Math.round(vol * 0.85 * 10) / 10);
+
+        return {
+          id,
+          titulo: '1. Fundação e Concreto',
+          resumoMedida: `${fmt(vol, 2)} m³ de concreto`,
+          materiais: [
+            { chave: 'cimento_50kg', nome: 'Cimento (saco 50 kg)', qtd: sacosCim, unidade: 'saco(s)', nota: traco === 'estrutural' ? 'Traço estrutural' : 'Traço contrapiso' },
+            { chave: 'areia_m3', nome: 'Areia média', qtd: areia, unidade: 'm³' },
+            { chave: 'brita_m3', nome: 'Brita 1', qtd: brita, unidade: 'm³' },
+            { chave: 'concreto_usinado', nome: 'Ou Concreto usinado (opc.)', qtd: Math.round(vol * 10) / 10, unidade: 'm³', nota: 'Caso peça caminhão betoneira' },
+          ],
+        };
+      }
+      case 'alvenaria': {
+        const comp = Math.max(0.5, num('alv-comp', 1));
+        const alt = Math.max(0.5, num('alv-alt', 2.8));
+        const desc = Math.max(0, num('alv-desc', 0));
+        const porM2 = num('alv-tijolo', 25);
+        const perda = num('alv-perda', 1.1);
+
+        const area = Math.max(0.5, comp * alt - desc);
+        const tijolos = Math.ceil(area * porM2 * perda);
+        const cim = Math.max(1, Math.ceil(area * 0.12));
+        const cal = Math.max(1, Math.ceil(area * 0.15));
+        const areia = Math.max(0.1, Math.round(area * 0.018 * 10) / 10);
+
+        return {
+          id,
+          titulo: '2. Paredes e Tijolos',
+          resumoMedida: `${fmt(area)} m² de parede`,
+          materiais: [
+            { chave: `bloco_${porM2}`, nome: 'Tijolos / Blocos', qtd: tijolos, unidade: 'un', nota: 'Já com quebra/perda' },
+            { chave: 'cimento_50kg', nome: 'Cimento (saco 50 kg)', qtd: cim, unidade: 'saco(s)' },
+            { chave: 'cal_20kg', nome: 'Cal hidratada (saco 20 kg)', qtd: cal, unidade: 'saco(s)' },
+            { chave: 'areia_m3', nome: 'Areia média', qtd: areia, unidade: 'm³' },
+          ],
+        };
+      }
+      case 'reboco': {
+        const areaBase = Math.max(1, num('reb-area', 1));
+        const lados = num('reb-lados', 2);
+        const espCm = Math.max(1, num('reb-esp', 2));
+        const areaTotal = areaBase * lados;
+        const vol = areaTotal * (espCm / 100) * 1.1;
+
+        const cim = Math.max(1, Math.ceil(vol * 5.5 + areaTotal * 0.03)); // inclui chapisco
+        const cal = Math.max(1, Math.ceil(vol * 10));
+        const areia = Math.max(0.1, Math.round(vol * 1.15 * 10) / 10);
+
+        return {
+          id,
+          titulo: '3. Chapisco e Reboco',
+          resumoMedida: `${fmt(areaTotal)} m² a rebocar`,
+          materiais: [
+            { chave: 'cimento_50kg', nome: 'Cimento (saco 50 kg)', qtd: cim, unidade: 'saco(s)', nota: 'Chapisco + reboco' },
+            { chave: 'cal_20kg', nome: 'Cal hidratada (saco 20 kg)', qtd: cal, unidade: 'saco(s)' },
+            { chave: 'areia_m3', nome: 'Areia fina/média', qtd: areia, unidade: 'm³' },
+          ],
+        };
+      }
+      case 'laje': {
+        const larg = Math.max(1, num('laj-larg', 6));
+        const comp = Math.max(1, num('laj-comp', 8));
+        const capaCm = Math.max(3, num('laj-capa', 5));
+        const ench = (document.getElementById('laj-ench') as HTMLSelectElement).value;
+        const area = larg * comp;
+
+        // Vigotas a cada 0,42m ao longo do comprimento
+        const qtdVigotas = Math.ceil(comp / 0.42);
+        const metrosVigota = Math.ceil(qtdVigotas * larg);
+        const qtdEnch = ench === 'ceramica' ? Math.ceil(area * 8.3 * 1.05) : Math.ceil(area * 2 * 1.05);
+        const telas = Math.max(1, Math.ceil((area * 1.1) / 6)); // tela 2x3m = 6m²
+        const volCapa = Math.max(0.3, area * (capaCm / 100) * 1.1);
+        const cim = Math.max(1, Math.ceil(volCapa * 7));
+        const areia = Math.max(0.1, Math.round(volCapa * 0.65 * 10) / 10);
+        const brita = Math.max(0.1, Math.round(volCapa * 0.85 * 10) / 10);
+
+        return {
+          id,
+          titulo: '4. Laje e Ferragem',
+          resumoMedida: `${fmt(area)} m² de laje`,
+          materiais: [
+            { chave: 'vigota_m', nome: 'Vigotas pré-moldadas', qtd: metrosVigota, unidade: 'm', nota: `${qtdVigotas} peças de ${fmt(larg)}m` },
+            { chave: `ench_${ench}`, nome: ench === 'ceramica' ? 'Lajotas cerâmicas' : 'Placas de EPS (Isopor)', qtd: qtdEnch, unidade: 'un' },
+            { chave: 'tela_aco', nome: 'Tela soldada Q92 (2×3 m)', qtd: telas, unidade: 'un' },
+            { chave: 'cimento_50kg', nome: 'Cimento (saco 50 kg)', qtd: cim, unidade: 'saco(s)' },
+            { chave: 'areia_m3', nome: 'Areia média', qtd: areia, unidade: 'm³' },
+            { chave: 'brita_m3', nome: 'Brita 1', qtd: brita, unidade: 'm³' },
+          ],
+        };
+      }
+      case 'telhado': {
+        const areaPlanta = Math.max(2, num('tel-area', 48));
+        const fator = num('tel-beiral', 1.25);
+        const tipo = (document.getElementById('tel-tipo') as HTMLSelectElement).value;
+        const areaInclinada = areaPlanta * fator;
+        const cumeeiras = Math.max(2, Math.ceil(Math.sqrt(areaPlanta) * 1.1));
+
+        const itens: MaterialItem[] = [];
+        if (tipo === 'fibro') {
+          const telhas = Math.ceil(areaInclinada * 0.45 * 1.05);
+          itens.push({ chave: 'telha_fibro', nome: 'Telha fibrocimento 2,44×1,10', qtd: telhas, unidade: 'un' });
+        } else if (tipo === 'ceramica') {
+          const telhas = Math.ceil(areaInclinada * 16 * 1.05);
+          itens.push({ chave: 'telha_ceramica', nome: 'Telha cerâmica (Portuguesa/Romana)', qtd: telhas, unidade: 'un' });
+        } else {
+          itens.push({ chave: 'telha_metalica', nome: 'Telha metálica / sanduíche', qtd: Math.ceil(areaInclinada * 1.05), unidade: 'm²' });
+        }
+        itens.push({ chave: 'cumeeira', nome: 'Cumeeira', qtd: cumeeiras, unidade: 'un' });
+        itens.push({ chave: 'madeiramento_m', nome: 'Madeiramento (caibros/ripas est.)', qtd: Math.ceil(areaInclinada * 3.5), unidade: 'm', nota: 'Metros lineares aproximados' });
+
+        return {
+          id,
+          titulo: '5. Telhado',
+          resumoMedida: `${fmt(areaInclinada)} m² de cobertura`,
+          materiais: itens,
+        };
+      }
+      case 'piso': {
+        const areaPiso = Math.max(0, num('pis-area', 48));
+        const areaParede = Math.max(0, num('pis-parede', 0));
+        const m2Caixa = Math.max(0.2, num('pis-caixa', 2));
+        const perda = num('pis-perda', 1.1);
+
+        const areaTotal = (areaPiso + areaParede) * perda;
+        const caixas = Math.ceil(areaTotal / m2Caixa);
+        const argamassa = Math.max(1, Math.ceil(((areaPiso + areaParede) * 4.5) / 20));
+        const rejunte = Math.max(1, Math.ceil((areaPiso + areaParede) * 0.4));
+
+        return {
+          id,
+          titulo: '6. Piso e Azulejo',
+          resumoMedida: `${fmt(areaPiso + areaParede)} m² (+recorte)`,
+          materiais: [
+            { chave: 'piso_cx', nome: 'Piso / Azulejo', qtd: caixas, unidade: 'caixa(s)', nota: `${fmt(areaTotal)} m² c/ sobra` },
+            { chave: 'argamassa_20kg', nome: 'Argamassa colante (20 kg)', qtd: argamassa, unidade: 'saco(s)' },
+            { chave: 'rejunte_kg', nome: 'Rejunte', qtd: rejunte, unidade: 'kg' },
+          ],
+        };
+      }
+      case 'forro': {
+        const larg = Math.max(1, num('for-larg', 6));
+        const comp = Math.max(1, num('for-comp', 8));
+        const tipo = (document.getElementById('for-tipo') as HTMLSelectElement).value;
+        const area = larg * comp;
+        const perimetro = Math.ceil((larg + comp) * 2 * 1.05);
+
+        if (tipo === 'pvc') {
+          const reguas = Math.ceil((comp / 0.2) * 1.05);
+          return {
+            id,
+            titulo: '7. Forro PVC',
+            resumoMedida: `${fmt(area)} m² de forro`,
+            materiais: [
+              { chave: 'forro_pvc_m2', nome: 'Forro PVC (total)', qtd: Math.ceil(area * 1.08), unidade: 'm²', nota: `~${reguas} réguas de ${fmt(larg)}m` },
+              { chave: 'rodaforro_m', nome: 'Rodaforro / Acabamento U', qtd: perimetro, unidade: 'm' },
+            ],
+          };
+        }
+
+        const placas = Math.ceil((area * 1.08) / 2.16);
+        return {
+          id,
+          titulo: '7. Forro Gesso / Drywall',
+          resumoMedida: `${fmt(area)} m² de forro`,
+          materiais: [
+            { chave: 'placa_drywall', nome: 'Placa Drywall (1,20×1,80 m)', qtd: placas, unidade: 'un' },
+            { chave: 'perfil_drywall_m', nome: 'Perfis metálicos + tabica', qtd: Math.ceil(area * 2.5 + perimetro), unidade: 'm' },
+          ],
+        };
+      }
+      case 'pintura': {
+        const area = Math.max(1, num('pin-area', 140));
+        const demaos = Math.max(1, num('pin-demaos', 2));
+        const rend = Math.max(1, num('pin-rend', 10));
+        const comSelador = (document.getElementById('pin-selador') as HTMLInputElement).checked;
+        const comMassa = (document.getElementById('pin-massa') as HTMLInputElement).checked;
+
+        const litrosTinta = Math.ceil((area * demaos) / rend);
+        const latas18 = Math.floor(litrosTinta / 18);
+        const restoL = litrosTinta % 18;
+        const galoes = restoL > 0 ? Math.ceil(restoL / 3.6) : 0;
+
+        const itens: MaterialItem[] = [
+          {
+            chave: 'tinta_L',
+            nome: 'Tinta acrílica (litros)',
+            qtd: litrosTinta,
+            unidade: 'L',
+            nota: `${latas18} lata(s) 18L${galoes > 0 ? ` + ${galoes} galão(ões) 3,6L` : ''}`,
+          },
+        ];
+
+        if (comSelador) {
+          const lSelador = Math.ceil(area / 10);
+          itens.push({ chave: 'selador_L', nome: 'Selador acrílico', qtd: lSelador, unidade: 'L', nota: '1 demão' });
+        }
+        if (comMassa) {
+          const baldes = Math.max(1, Math.ceil((area * 0.9) / 25));
+          itens.push({ chave: 'massa_25kg', nome: 'Massa corrida / acrílica (25 kg)', qtd: baldes, unidade: 'balde(s)' });
+        }
+
+        return {
+          id,
+          titulo: '8. Pintura Completa',
+          resumoMedida: `${fmt(area)} m² (${demaos} demãos)`,
+          materiais: itens,
+        };
+      }
+      case 'instalacoes': {
+        const quartos = Math.max(0, num('ins-quartos', 3));
+        const banheiros = Math.max(0, num('ins-banheiros', 1));
+        const cozinhas = Math.max(0, num('ins-cozinhas', 1));
+
+        const pontosEletrica = quartos * 5 + banheiros * 3 + cozinhas * 6;
+        const rolos15 = Math.max(1, Math.ceil((quartos + banheiros + cozinhas) * 0.4));
+        const rolos25 = Math.max(1, Math.ceil((quartos + banheiros + cozinhas) * 0.5));
+        const rolos40 = Math.max(1, Math.ceil((banheiros + cozinhas) * 0.5));
+        const varasAgua = Math.max(2, banheiros * 3 + cozinhas * 3);
+        const varasEsgoto = Math.max(2, banheiros * 2 + cozinhas * 2);
+
+        return {
+          id,
+          titulo: '9. Elétrica e Hidráulica',
+          resumoMedida: `${quartos + banheiros + cozinhas} cômodos`,
+          materiais: [
+            { chave: 'fio_15mm', nome: 'Cabo flexível 1,5mm (iluminação)', qtd: rolos15, unidade: 'rolo(s) 100m', nota: `~${pontosEletrica} pontos totais est.` },
+            { chave: 'fio_25mm', nome: 'Cabo flexível 2,5mm (tomadas)', qtd: rolos25, unidade: 'rolo(s) 100m' },
+            { chave: 'fio_40mm', nome: 'Cabo flexível 4mm/6mm (chuveiro)', qtd: rolos40, unidade: 'rolo(s) 100m' },
+            { chave: 'tubo_25mm', nome: 'Tubo PVC soldável 25mm (6m)', qtd: varasAgua, unidade: 'vara(s)' },
+            { chave: 'tubo_esgoto', nome: 'Tubos PVC esgoto 50/100mm (6m)', qtd: varasEsgoto, unidade: 'vara(s)' },
+          ],
+        };
+      }
+    }
+  }
+
+  function renderEtapaAtiva() {
+    if (abaAtiva === 'orcamento') return;
+    const res = calcularEtapa(abaAtiva);
+    resultadoAtual = res;
+
+    document.getElementById('obra-titulo-res')!.textContent = res.titulo;
+    const cardsEl = document.getElementById('obra-cards')!;
     cardsEl.textContent = '';
 
-    if (abaAtiva === 'parede') {
-      tituloResEl.textContent = 'Parede e Tijolos';
-      const larg = Math.max(0, Number((document.getElementById('parede-largura') as HTMLInputElement).value) || 0);
-      const alt = Math.max(0, Number((document.getElementById('parede-altura') as HTMLInputElement).value) || 0);
-      const desc = Math.max(0, Number((document.getElementById('parede-desconto') as HTMLInputElement).value) || 0);
-      const porM2 = Number((document.getElementById('tipo-tijolo') as HTMLSelectElement).value) || 25;
-      const perda = Number((document.getElementById('parede-perda') as HTMLSelectElement).value) || 1.1;
+    for (const mat of res.materiais) {
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-border bg-bg p-3.5';
 
-      const areaLiquida = Math.max(0.5, larg * alt - desc);
-      const tijolos = Math.ceil(areaLiquida * porM2 * perda);
-      // Referência prática média para assentamento: ~0,12 saco de cimento (50kg) e ~0,018 m³ de areia por m²
-      const sacosCimento = Math.max(1, Math.ceil(areaLiquida * 0.12));
-      const areiaM3 = Math.max(0.1, Math.round(areaLiquida * 0.018 * 10) / 10);
+      const p1 = document.createElement('p');
+      p1.className = 'text-xs text-muted';
+      p1.textContent = mat.nome;
+      card.appendChild(p1);
 
-      addCard('Área líquida', `${areaLiquida.toFixed(1).replace('.', ',')} m²`);
-      addCard('Tijolos / Blocos', `${tijolos} unidades`, 'Já com margem de quebra');
-      addCard('Cimento (saco 50 kg)', `${sacosCimento} saco(s)`, 'Estimativa de assentamento');
-      addCard('Areia média', `${areiaM3.toFixed(1).replace('.', ',')} m³`, 'Aproximado');
+      const p2 = document.createElement('p');
+      p2.className = 'mt-1 font-heading text-lg font-bold text-text';
+      p2.textContent = `${String(mat.qtd).replace('.', ',')} ${mat.unidade}`;
+      card.appendChild(p2);
 
-      textoEl.textContent = [
-        `Lista de materiais — Parede (${areaLiquida.toFixed(1).replace('.', ',')} m²):`,
-        `• Tijolos/blocos: ${tijolos} unidades`,
-        `• Cimento (50 kg): ${sacosCimento} saco(s)`,
-        `• Areia média: ${areiaM3.toFixed(1).replace('.', ',')} m³`,
-      ].join('\n');
-    } else if (abaAtiva === 'piso') {
-      tituloResEl.textContent = 'Piso e Azulejo';
-      const larg = Math.max(0, Number((document.getElementById('piso-largura') as HTMLInputElement).value) || 0);
-      const comp = Math.max(0, Number((document.getElementById('piso-comprimento') as HTMLInputElement).value) || 0);
-      const m2Caixa = Math.max(0.2, Number((document.getElementById('piso-caixa') as HTMLInputElement).value) || 2);
-      const perda = Number((document.getElementById('piso-perda') as HTMLSelectElement).value) || 1.1;
+      if (mat.nota) {
+        const p3 = document.createElement('p');
+        p3.className = 'mt-0.5 text-[11px] text-muted';
+        p3.textContent = mat.nota;
+        card.appendChild(p3);
+      }
 
-      const areaBase = Math.max(0.5, larg * comp);
-      const areaComSobra = areaBase * perda;
-      const caixas = Math.ceil(areaComSobra / m2Caixa);
-      // Argamassa colante: média ~4,5 kg/m² -> sacos de 20 kg
-      const sacosArgamassa = Math.max(1, Math.ceil((areaBase * 4.5) / 20));
-      // Rejunte aproximado: ~0,4 kg/m²
-      const kgRejunte = Math.max(1, Math.ceil(areaBase * 0.4));
-
-      addCard('Área com sobra', `${areaComSobra.toFixed(1).replace('.', ',')} m²`, `Área útil: ${areaBase.toFixed(1).replace('.', ',')} m²`);
-      addCard('Caixas de piso', `${caixas} caixa(s)`, `${m2Caixa.toFixed(2).replace('.', ',')} m²/caixa`);
-      addCard('Argamassa colante (20 kg)', `${sacosArgamassa} saco(s)`);
-      addCard('Rejunte estimado', `${kgRejunte} kg`);
-
-      textoEl.textContent = [
-        `Lista de materiais — Piso (${areaBase.toFixed(1).replace('.', ',')} m²):`,
-        `• Piso/revestimento: ${caixas} caixa(s) (${areaComSobra.toFixed(1).replace('.', ',')} m² com sobra)`,
-        `• Argamassa colante (20 kg): ${sacosArgamassa} saco(s)`,
-        `• Rejunte: ${kgRejunte} kg`,
-      ].join('\n');
-    } else {
-      tituloResEl.textContent = 'Pintura (Tinta)';
-      const area = Math.max(1, Number((document.getElementById('pintura-area') as HTMLInputElement).value) || 1);
-      const demaos = Math.max(1, Number((document.getElementById('pintura-demaos') as HTMLSelectElement).value) || 2);
-      const rendimento = Math.max(1, Number((document.getElementById('pintura-rendimento') as HTMLInputElement).value) || 10);
-
-      const litrosNecessarios = (area * demaos) / rendimento;
-      const galoes36 = Math.ceil(litrosNecessarios / 3.6);
-      const latas18 = Math.ceil(litrosNecessarios / 18);
-
-      addCard('Tinta estimada', `${litrosNecessarios.toFixed(1).replace('.', ',')} litros`, `${demaos} demãos`);
-      addCard('Opção em galão (3,6 L)', `${galoes36} galão(ões)`);
-      addCard('Opção em lata (18 L)', `${latas18} lata(s)`);
-
-      textoEl.textContent = [
-        `Lista de materiais — Pintura (${area.toFixed(1).replace('.', ',')} m², ${demaos} demãos):`,
-        `• Tinta necessária: ${litrosNecessarios.toFixed(1).replace('.', ',')} litros`,
-        `• Equivalente a ${galoes36} galão(ões) de 3,6 L ou ${latas18} lata(s) de 18 L`,
-      ].join('\n');
+      cardsEl.appendChild(card);
     }
+
+    document.getElementById('obra-texto')!.textContent = [
+      `${res.titulo} (${res.resumoMedida}):`,
+      ...res.materiais.map((m) => `• ${m.nome}: ${String(m.qtd).replace('.', ',')} ${m.unidade}`),
+    ].join('\n');
   }
+
+  function consolidarMateriais(): MaterialItem[] {
+    const mapa = new Map<string, MaterialItem>();
+    for (const etapa of Object.values(orcamento.etapas)) {
+      for (const m of etapa.materiais) {
+        const atual = mapa.get(m.chave);
+        if (atual) {
+          atual.qtd = Math.round((atual.qtd + m.qtd) * 100) / 100;
+        } else {
+          mapa.set(m.chave, { ...m });
+        }
+      }
+    }
+    return Array.from(mapa.values());
+  }
+
+  function atualizarTotaisOrcamento() {
+    const itens = consolidarMateriais();
+    let totalMat = 0;
+    for (const item of itens) {
+      const unit = orcamento.precos[item.chave] || 0;
+      totalMat += item.qtd * unit;
+    }
+    const mo = Math.max(0, orcamento.maoObra || 0);
+    const impPct = Math.max(0, orcamento.imprevistoPct || 0);
+    const imprevisto = (totalMat + mo) * (impPct / 100);
+    const totalGeral = totalMat + mo + imprevisto;
+
+    document.getElementById('orc-sub-mat')!.textContent = brl(totalMat);
+    document.getElementById('orc-sub-mo')!.textContent = brl(mo);
+    document.getElementById('orc-sub-imp')!.textContent = brl(imprevisto);
+    document.getElementById('orc-total-geral')!.textContent = brl(totalGeral);
+  }
+
+  function renderOrcamentoGeral() {
+    const etapas = Object.values(orcamento.etapas);
+    document.getElementById('orc-qtd-etapas')!.textContent = `${etapas.length} etapa(s)`;
+
+    const tagsEl = document.getElementById('orc-etapas-tags')!;
+    tagsEl.textContent = '';
+    for (const et of etapas) {
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-2 rounded-full border border-border bg-bg px-3 py-1 text-xs text-text';
+      chip.textContent = et.titulo;
+
+      const btnX = document.createElement('button');
+      btnX.type = 'button';
+      btnX.className = 'font-bold text-muted hover:text-red-400';
+      btnX.textContent = '×';
+      btnX.setAttribute('aria-label', `Remover ${et.titulo}`);
+      btnX.addEventListener('click', () => {
+        delete orcamento.etapas[et.id];
+        salvarOrcamento();
+        renderOrcamentoGeral();
+      });
+      chip.appendChild(btnX);
+      tagsEl.appendChild(chip);
+    }
+
+    const listaEl = document.getElementById('orc-lista-materiais')!;
+    listaEl.textContent = '';
+    const itens = consolidarMateriais();
+
+    if (itens.length === 0) {
+      const vazio = document.createElement('p');
+      vazio.className = 'rounded-xl border border-dashed border-border bg-bg p-6 text-center text-sm text-muted';
+      vazio.textContent = 'Nenhuma etapa adicionada ainda. Escolha uma etapa acima (1 a 9) e clique em "+ Somar no Orçamento Geral".';
+      listaEl.appendChild(vazio);
+    } else {
+      for (const item of itens) {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-1 items-center gap-3 rounded-xl border border-border bg-bg p-3.5 sm:grid-cols-12';
+
+        const info = document.createElement('div');
+        info.className = 'sm:col-span-5';
+        const nome = document.createElement('p');
+        nome.className = 'text-sm font-semibold text-text';
+        nome.textContent = item.nome;
+        const qtd = document.createElement('p');
+        qtd.className = 'text-xs text-brand';
+        qtd.textContent = `Quantidade: ${String(item.qtd).replace('.', ',')} ${item.unidade}`;
+        info.appendChild(nome);
+        info.appendChild(qtd);
+        row.appendChild(info);
+
+        const precoWrap = document.createElement('div');
+        precoWrap.className = 'sm:col-span-4';
+        const lbl = document.createElement('label');
+        lbl.className = 'mb-1 block text-[11px] text-muted';
+        lbl.textContent = `Preço unit. (R$ / ${item.unidade})`;
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.min = '0';
+        input.step = '0.5';
+        input.placeholder = 'Informe R$';
+        input.value = orcamento.precos[item.chave] ? String(orcamento.precos[item.chave]) : '';
+        input.className = 'w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none';
+        precoWrap.appendChild(lbl);
+        precoWrap.appendChild(input);
+        row.appendChild(precoWrap);
+
+        const subEl = document.createElement('div');
+        subEl.className = 'sm:col-span-3 sm:text-right';
+        const subLbl = document.createElement('p');
+        subLbl.className = 'text-[11px] text-muted';
+        subLbl.textContent = 'Subtotal';
+        const subVal = document.createElement('p');
+        subVal.className = 'font-heading text-sm font-bold text-text';
+        const inicialUnit = orcamento.precos[item.chave] || 0;
+        subVal.textContent = inicialUnit > 0 ? brl(item.qtd * inicialUnit) : '—';
+        subEl.appendChild(subLbl);
+        subEl.appendChild(subVal);
+        row.appendChild(subEl);
+
+        input.addEventListener('input', () => {
+          const val = Math.max(0, Number(input.value) || 0);
+          orcamento.precos[item.chave] = val;
+          subVal.textContent = val > 0 ? brl(item.qtd * val) : '—';
+          salvarOrcamento();
+          atualizarTotaisOrcamento();
+        });
+
+        listaEl.appendChild(row);
+      }
+    }
+
+    (document.getElementById('orc-mo-valor') as HTMLInputElement).value =
+      orcamento.maoObra > 0 ? String(orcamento.maoObra) : '';
+    (document.getElementById('orc-imprevisto') as HTMLInputElement).value = String(orcamento.imprevistoPct);
+    atualizarTotaisOrcamento();
+  }
+
+  // Troca de abas
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.obra-tab');
+  const areaServicosEl = document.getElementById('area-servicos')!;
+  const painelOrcamentoEl = document.getElementById('painel-orcamento')!;
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const novaAba = btn.dataset.tab as Aba;
-      abaAtiva = novaAba;
-
+      abaAtiva = btn.dataset.obraTab as AbaObra;
       tabBtns.forEach((b) => {
-        const ativo = b.dataset.tab === abaAtiva;
+        const ativo = b.dataset.obraTab === abaAtiva;
         b.setAttribute('aria-selected', String(ativo));
-        b.className = ativo
-          ? 'tab-btn rounded-xl border border-brand bg-brand/15 px-4 py-2.5 text-sm font-semibold text-brand transition'
-          : 'tab-btn rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-text';
+        if (b.dataset.obraTab === 'orcamento') {
+          b.className = ativo
+            ? 'obra-tab rounded-xl border border-accent bg-accent px-3.5 py-2 text-xs font-bold text-ink-on-brand transition sm:text-sm'
+            : 'obra-tab rounded-xl border border-accent/50 bg-accent/15 px-3.5 py-2 text-xs font-bold text-accent transition sm:text-sm';
+        } else {
+          b.className = ativo
+            ? 'obra-tab rounded-xl border border-brand bg-brand/15 px-3 py-2 text-xs font-semibold text-brand transition sm:text-sm'
+            : 'obra-tab rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm';
+        }
       });
 
-      (Object.keys(paineis) as Aba[]).forEach((chave) => {
-        paineis[chave].classList.toggle('hidden', chave !== abaAtiva);
-      });
+      const ehOrcamento = abaAtiva === 'orcamento';
+      areaServicosEl.classList.toggle('hidden', ehOrcamento);
+      painelOrcamentoEl.classList.toggle('hidden', !ehOrcamento);
 
-      calcularObra();
+      if (ehOrcamento) {
+        renderOrcamentoGeral();
+      } else {
+        document.querySelectorAll<HTMLElement>('.obra-painel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `painel-${abaAtiva}`);
+        });
+        document.getElementById('feedback-add-orcamento')!.classList.add('hidden');
+        renderEtapaAtiva();
+      }
     });
   });
 
-  document.querySelectorAll('#painel-parede input, #painel-parede select, #painel-piso input, #painel-piso select, #painel-pintura input, #painel-pintura select').forEach((el) => {
-    el.addEventListener('input', calcularObra);
-    el.addEventListener('change', calcularObra);
+  document.querySelectorAll('.obra-painel input, .obra-painel select').forEach((el) => {
+    el.addEventListener('input', renderEtapaAtiva);
+    el.addEventListener('change', renderEtapaAtiva);
+  });
+
+  document.getElementById('btn-add-orcamento')?.addEventListener('click', () => {
+    if (!resultadoAtual) return;
+    orcamento.etapas[resultadoAtual.id] = resultadoAtual;
+    salvarOrcamento();
+    const fb = document.getElementById('feedback-add-orcamento')!;
+    fb.textContent = `“${resultadoAtual.titulo}” somada ao Orçamento Geral! Clique na aba verde para cotar os preços.`;
+    fb.classList.remove('hidden');
   });
 
   document.getElementById('btn-copiar-obra')?.addEventListener('click', async () => {
+    const fb = document.getElementById('feedback-obra')!;
     try {
-      await navigator.clipboard.writeText(textoEl.textContent ?? '');
-      feedbackEl.textContent = 'Lista copiada! Agora é só colar no WhatsApp.';
+      await navigator.clipboard.writeText(document.getElementById('obra-texto')!.textContent ?? '');
+      fb.textContent = 'Lista copiada! Agora é só colar no WhatsApp.';
     } catch {
-      feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
+      fb.textContent = 'Selecione o texto acima e copie manualmente.';
     }
   });
 
-  calcularObra();
+  document.getElementById('orc-mo-valor')?.addEventListener('input', (e) => {
+    orcamento.maoObra = Math.max(0, Number((e.target as HTMLInputElement).value) || 0);
+    salvarOrcamento();
+    atualizarTotaisOrcamento();
+  });
+
+  document.getElementById('orc-imprevisto')?.addEventListener('input', (e) => {
+    orcamento.imprevistoPct = Math.max(0, Number((e.target as HTMLInputElement).value) || 0);
+    salvarOrcamento();
+    atualizarTotaisOrcamento();
+  });
+
+  document.getElementById('btn-limpar-orcamento')?.addEventListener('click', () => {
+    orcamento = { etapas: {}, precos: {}, maoObra: 0, imprevistoPct: 10 };
+    salvarOrcamento();
+    renderOrcamentoGeral();
+  });
+
+  document.getElementById('btn-copiar-orcamento')?.addEventListener('click', async () => {
+    const itens = consolidarMateriais();
+    const linhas = [
+      'Orçamento da Obra (Caixa de Ferramentas de Hortolândia):',
+      ...itens.map((i) => {
+        const unit = orcamento.precos[i.chave] || 0;
+        const sub = unit > 0 ? ` = ${brl(i.qtd * unit)}` : '';
+        return `• ${i.nome}: ${String(i.qtd).replace('.', ',')} ${i.unidade}${sub}`;
+      }),
+      `• Mão de obra: ${brl(orcamento.maoObra)}`,
+      `• Total Geral (c/ ${orcamento.imprevistoPct}% imprevistos): ${document.getElementById('orc-total-geral')!.textContent}`,
+    ];
+    const fb = document.getElementById('feedback-orcamento-geral')!;
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      fb.textContent = 'Orçamento completo copiado para o WhatsApp!';
+    } catch {
+      fb.textContent = 'Não foi possível copiar automaticamente.';
+    }
+  });
+
+  document.getElementById('btn-print-orcamento')?.addEventListener('click', () => window.print());
+
+  atualizarBadgeEtapas();
+  renderEtapaAtiva();
 </script>
