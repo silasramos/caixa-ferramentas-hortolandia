@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Termos de Uso"
+  description="Termos de Uso da Caixa de Ferramentas de Hortolândia: utilização gratuita das ferramentas e aviso sobre natureza estimativa dos cálculos."
+>
+  <article class="mx-auto max-w-3xl space-y-8">
+    <section class="space-y-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+      >
+        &larr; Voltar para início
+      </a>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Termos de Uso
+      </h1>
+      <p class="text-xs text-muted">
+        Última atualização: 20 de dezembro de 2026 • {site.nome}
+      </p>
+    </section>
+
+    <section class="space-y-5 rounded-2xl border border-border bg-surface p-6 text-sm leading-relaxed text-muted sm:p-8 sm:text-base">
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">1. Uso gratuito das ferramentas</h2>
+        <p>
+          A {site.nome} disponibiliza utilidades gratuitas no navegador para auxílio cotidiano de moradores e trabalhadores de {site.cidade} e região. Ao navegar pelo site, você concorda com estes termos.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">2. Resultados são apenas estimativas</h2>
+        <p>
+          Os valores, distâncias, quantidades e orçamentos exibidos nas calculadoras — especialmente em <strong class="text-text">Frete</strong>, <strong class="text-text">Churrasco</strong>, <strong class="text-text">Obra</strong> e na <strong class="text-text">Central de Calculadoras</strong> — são <strong class="text-text">estimativas referenciais para planejamento</strong>:
+        </p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong class="text-text">Frete:</strong> distâncias e tempos são aproximados; o valor final deve ser sempre combinado diretamente com o motorista ou transportadora.
+          </li>
+          <li>
+            <strong class="text-text">Churrasco:</strong> quantidades seguem médias gerais de consumo e podem variar conforme o perfil dos convidados.
+          </li>
+          <li>
+            <strong class="text-text">Obra e Reforma:</strong> quantidades de materiais e custos dependem do projeto estrutural, solo, traço e rendimento real dos produtos. Sempre valide a lista com seu pedreiro, mestre de obras ou engenheiro responsável antes de comprar.
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">3. Limitação de responsabilidade</h2>
+        <p>
+          O portal não garante precisão absoluta para fins contratuais, fiscais, trabalhistas ou de engenharia e não se responsabiliza por perdas, compras excedentes ou acordos comerciais firmados com terceiros.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">4. Anúncios e parceiros</h2>
+        <p>
+          Eventuais anúncios exibidos nas páginas são de responsabilidade de seus respectivos anunciantes e redes de publicidade.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">5. Contato</h2>
+        <p>
+          Dúvidas sobre estes termos podem ser enviadas para{' '}
+          <a href={`mailto:${site.contato.email}`} class="font-medium text-brand hover:underline">
+            {site.contato.email}
+          </a>.
+        </p>
+      </div>
+    </section>
+  </article>
+</Layout>

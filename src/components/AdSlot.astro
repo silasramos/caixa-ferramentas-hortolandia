@@ -1,22 +1,29 @@
 ---
+type FormatoAd = 'topo' | 'banner' | 'retangulo' | 'responsivo';
+
 interface Props {
   id?: string;
-  formato?: 'banner' | 'retangulo' | 'responsivo';
+  formato?: FormatoAd;
+  variante?: FormatoAd;
   rotulo?: string;
   class?: string;
 }
 
 const {
   id,
-  formato = 'responsivo',
+  formato,
+  variante,
   rotulo = 'Publicidade',
   class: className = '',
 } = Astro.props;
 
-const alturaPorFormato: Record<'banner' | 'retangulo' | 'responsivo', string> = {
-  banner: 'min-h-[96px]',
-  retangulo: 'min-h-[250px]',
-  responsivo: 'min-h-[112px] sm:min-h-[100px]',
+const modo: FormatoAd = variante ?? formato ?? 'responsivo';
+
+const classePorFormato: Record<FormatoAd, string> = {
+  topo: 'mx-auto max-w-[320px] min-h-[50px] md:max-w-[728px] md:min-h-[90px] rounded-lg border-border/70 bg-surface/35 px-3 py-1.5 gap-0.5',
+  banner: 'min-h-[96px] rounded-xl border-border bg-surface/50 px-4 py-3 gap-1.5',
+  retangulo: 'min-h-[250px] rounded-xl border-border bg-surface/50 px-4 py-3 gap-1.5',
+  responsivo: 'min-h-[112px] sm:min-h-[100px] rounded-xl border-border bg-surface/50 px-4 py-3 gap-1.5',
 };
 ---
 
@@ -24,14 +31,27 @@ const alturaPorFormato: Record<'banner' | 'retangulo' | 'responsivo', string> = 
   id={id}
   aria-label="Espaço publicitário"
   class:list={[
-    'flex w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-surface/50 px-4 py-3 text-center',
-    alturaPorFormato[formato],
+    'flex w-full flex-col items-center justify-center border border-dashed text-center',
+    classePorFormato[modo],
     className,
   ]}
 >
-  <span class="text-[11px] font-semibold tracking-wider text-muted uppercase">{rotulo}</span>
+  <span
+    class:list={[
+      'font-semibold tracking-wider text-muted uppercase',
+      modo === 'topo' ? 'text-[10px] leading-none' : 'text-[11px]',
+    ]}
+  >
+    {rotulo}
+  </span>
   {/* TODO: dado real - inserir tag do AdSense ou banner de afiliado */}
   <slot>
-    <p class="text-xs text-muted">Espaço reservado para anunciante ou rede de anúncios</p>
+    {
+      modo === 'topo' ? (
+        <p class="hidden text-xs text-muted/80 md:block">Espaço 728×90 (desktop) / 320×50 (celular)</p>
+      ) : (
+        <p class="text-xs text-muted">Espaço reservado para anunciante ou rede de anúncios</p>
+      )
+    }
   </slot>
 </aside>

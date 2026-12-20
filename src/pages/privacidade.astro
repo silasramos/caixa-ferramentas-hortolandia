@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Política de Privacidade"
+  description="Política de Privacidade da Caixa de Ferramentas de Hortolândia: processamento local no navegador, uso de armazenamento local e cookies de anúncios (Google AdSense)."
+>
+  <article class="mx-auto max-w-3xl space-y-8">
+    <section class="space-y-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+      >
+        &larr; Voltar para início
+      </a>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Política de Privacidade
+      </h1>
+      <p class="text-xs text-muted">
+        Última atualização: 20 de dezembro de 2026 • {site.nome}
+      </p>
+    </section>
+
+    <section class="space-y-5 rounded-2xl border border-border bg-surface p-6 text-sm leading-relaxed text-muted sm:p-8 sm:text-base">
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">1. Processamento local no navegador</h2>
+        <p>
+          Todas as calculadoras e o gerador de currículo em PDF deste portal funcionam <strong class="text-text">100% localmente no seu navegador</strong>. Não exigimos cadastro e não enviamos, coletamos nem armazenamos em servidor próprio os dados digitados por você (como nome, telefone, experiências profissionais ou medidas da sua obra).
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">2. Armazenamento local (localStorage)</h2>
+        <p>
+          Para evitar perda acidental do seu preenchimento ao recarregar a página, ferramentas como o Gerador de Currículo e a Planilha de Obra salvam um rascunho apenas na memória do seu próprio aparelho (<code class="rounded bg-bg px-1.5 py-0.5 text-xs text-brand">localStorage</code>). Você pode apagar essas informações a qualquer momento usando o botão de limpar da ferramenta ou limpando os dados do navegador.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">3. Publicidade e cookies de terceiros (Google AdSense)</h2>
+        <p>
+          Este portal utiliza (ou poderá utilizar) redes de anúncios de terceiros, como o <strong class="text-text">Google AdSense</strong>, para exibir publicidade que mantém o acesso gratuito.
+        </p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>
+            Fornecedores terceiros, incluindo o Google, utilizam cookies para veicular anúncios com base em visitas anteriores a este site ou a outros sites na internet.
+          </li>
+          <li>
+            O uso de cookies de publicidade permite ao Google e a seus parceiros exibir anúncios mais relevantes aos usuários.
+          </li>
+          <li>
+            Você pode desativar a publicidade personalizada acessando as <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="font-medium text-brand hover:underline">Configurações de Anúncios do Google</a> ou bloqueando cookies diretamente nas preferências do seu navegador.
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">4. Links externos</h2>
+        <p>
+          O portal pode conter links externos (como WhatsApp comercial ou sites de anunciantes). Não nos responsabilizamos pelas políticas de privacidade de serviços externos.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-heading text-lg font-bold text-text">5. Contato sobre privacidade</h2>
+        <p>
+          Em caso de dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail{' '}
+          <a href={`mailto:${site.contato.email}`} class="font-medium text-brand hover:underline">
+            {site.contato.email}
+          </a>.
+        </p>
+      </div>
+    </section>
+  </article>
+</Layout>

@@ -1,0 +1,38 @@
+---
+import AdSlot from './AdSlot.astro';
+import DestaquesLocais from './DestaquesLocais.astro';
+
+interface Props {
+  adId?: string;
+  destaquesTitulo?: string;
+  class?: string;
+}
+
+const {
+  adId = 'ad-lateral-ferramenta',
+  destaquesTitulo,
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    'grid w-full min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[170px_minmax(0,1fr)_250px] print:block',
+    className,
+  ]}
+>
+  <!-- Conteúdo central da ferramenta (primeiro no celular, coluna do meio no desktop) -->
+  <div class="order-1 mx-auto w-full min-w-0 max-w-3xl lg:order-2 print:max-w-none">
+    <slot />
+  </div>
+
+  <!-- Lateral esquerda no desktop (empilhada abaixo no celular) -->
+  <div class="no-print order-2 w-full min-w-0 lg:sticky lg:top-6 lg:order-1 print:hidden">
+    <AdSlot id={adId} formato="retangulo" class="min-h-[140px] lg:min-h-[480px]" />
+  </div>
+
+  <!-- Lateral direita no desktop (empilhada abaixo no celular) -->
+  <div class="no-print order-3 w-full min-w-0 lg:sticky lg:top-6 print:hidden">
+    <DestaquesLocais titulo={destaquesTitulo} />
+  </div>
+</div>

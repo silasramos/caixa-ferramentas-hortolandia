@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Sobre o Portal"
+  description="Conheça a Caixa de Ferramentas de Hortolândia: portal independente de utilidades gratuitas no navegador para moradores e trabalhadores da cidade."
+>
+  <article class="mx-auto max-w-3xl space-y-8">
+    <section class="space-y-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+      >
+        &larr; Voltar para início
+      </a>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Sobre a {site.nome}
+      </h1>
+      <p class="text-sm leading-relaxed text-muted sm:text-base">
+        Um portal independente de utilidades rápidas e gratuitas feito para facilitar o dia a dia de moradores, trabalhadores e famílias de {site.cidade} e região.
+      </p>
+    </section>
+
+    <section class="space-y-4 rounded-2xl border border-border bg-surface p-6 text-sm leading-relaxed text-muted sm:p-8 sm:text-base">
+      <h2 class="font-heading text-xl font-bold text-text">Nossa proposta</h2>
+      <p>
+        Criamos ferramentas simples para resolver necessidades reais sem exigir cadastro, login ou instalação de aplicativos: montar currículo em PDF, estimar frete por bairro e região, planejar churrasco, calcular materiais de obra e fazer contas do cotidiano.
+      </p>
+      <p>
+        Todo o processamento acontece diretamente no seu navegador. Isso mantém o site rápido mesmo em conexões móveis e garante que seus dados digitados nos formulários permaneçam com você.
+      </p>
+
+      <h2 class="pt-2 font-heading text-xl font-bold text-text">Como o portal se mantém gratuito</h2>
+      <p>
+        Para continuar 100% gratuito para quem usa, o site conta com espaços discretos de publicidade e parcerias locais receptivas na página <a href="/anuncie" class="font-medium text-brand hover:underline">/anuncie</a>.
+      </p>
+
+      <h2 class="pt-2 font-heading text-xl font-bold text-text">Contato</h2>
+      <p>
+        Dúvidas, sugestões de novas ferramentas ou interesse em divulgar seu negócio local:
+      </p>
+      <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+        <BotaoWhatsApp label="Falar pelo WhatsApp" />
+        <a
+          href={`mailto:${site.contato.email}`}
+          class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-bg px-5 py-2.5 text-sm font-semibold text-text transition hover:border-brand/60"
+        >
+          {site.contato.email}
+        </a>
+      </div>
+    </section>
+  </article>
+</Layout>

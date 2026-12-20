@@ -1,13 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
 import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+
+const faqCurriculo = [
+  {
+    pergunta: 'Este modelo serve para vagas em Hortolândia (Jardim Amanda, Rosolen, Centro e indústrias)?',
+    resposta:
+      'Sim. Os modelos Clássico, Moderno e Minimalista ATS são aceitos tanto em comércios de bairros como Jardim Amanda, Jardim Rosolen, Remanso Campineiro e Jardim Novo Ângulo quanto em grandes empresas e portais de RH da região.',
+  },
+  {
+    pergunta: 'Consigo montar e salvar em PDF direto pelo celular?',
+    resposta:
+      'Sim. Preencha os campos pelo navegador do celular, toque em Salvar em PDF e escolha a opção "Salvar como PDF" no menu de impressão do aparelho.',
+  },
+  {
+    pergunta: 'Os meus dados pessoais ficam salvos em algum servidor?',
+    resposta:
+      'Não. Tudo roda localmente no seu próprio aparelho para proteger sua privacidade, e você pode limpar os campos a qualquer momento.',
+  },
+];
 ---
 
 <Layout
   title="Gerador de Currículo Profissional PDF e Carta de Apresentação"
   description="Crie seu currículo profissional e carta de apresentação opcional em PDF direto no navegador, com modelos prontos para RH e ATS. Gratuito e sem cadastro."
+  largura="larga"
 >
+  <ToolShell adId="ad-lateral-curriculo">
   <div class="space-y-8">
     <!-- Cabeçalho da ferramenta -->
     <section class="no-print space-y-3">
@@ -37,11 +60,11 @@ import InboundBanner from '../components/InboundBanner.astro';
     </div>
 
     <!-- Área principal: Formulário + Prévia A4 -->
-    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <div class="grid grid-cols-1 items-start gap-6">
       <!-- Formulário -->
       <form
         id="form-curriculo"
-        class="no-print space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6"
+        class="no-print space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
         onsubmit="return false;"
       >
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
@@ -397,7 +420,7 @@ import InboundBanner from '../components/InboundBanner.astro';
       </form>
 
       <!-- Coluna da prévia A4 -->
-      <div class="space-y-4 lg:sticky lg:top-6 lg:col-span-6">
+      <div class="space-y-4">
         <div class="no-print flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p class="font-heading text-sm font-bold text-text">Prévia pronta para impressão</p>
@@ -520,10 +543,18 @@ import InboundBanner from '../components/InboundBanner.astro';
       </div>
     </div>
 
+    <CompartilharWhatsApp
+      tituloFerramenta="Gerador de Currículo Profissional PDF"
+      caminho="/curriculo"
+    />
+
+    <ToolFaq itens={faqCurriculo} />
+
     <div class="no-print">
       <InboundBanner />
     </div>
   </div>
+  </ToolShell>
 </Layout>
 
 <style>
@@ -574,8 +605,8 @@ import InboundBanner from '../components/InboundBanner.astro';
       color: #111827 !important;
     }
 
-    :global(header),
-    :global(footer),
+    :global(body > header),
+    :global(body > footer),
     .no-print {
       display: none !important;
     }

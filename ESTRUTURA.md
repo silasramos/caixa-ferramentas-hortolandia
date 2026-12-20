@@ -11,8 +11,9 @@
 
 ## Fase 1 — Componentes-base (executar em bloco)
 - [x] `ToolCard.astro` (cards grandes com dor resolvida e selo gratuito)
-- [x] `AdSlot.astro` (espaço reservado para AdSense/afiliados)
+- [x] `AdSlot.astro` (espaço reservado para AdSense/afiliados, com variante `topo`)
 - [x] `InboundBanner.astro` e `BotaoWhatsApp.astro` (captação receptiva para `/anuncie`)
+- [x] `DestaquesLocais.astro`, `ToolShell.astro`, `CompartilharWhatsApp.astro` e `ToolFaq.astro`
 
 ## Fase 2 — Home e ferramentas principais
 - [x] `index.astro` (Home limpa estilo Caixa de Ferramentas de Hortolândia)
@@ -22,10 +23,11 @@
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
 - [x] `calculadoras.astro` (Central de Calculadoras Úteis em menu próprio)
+- [x] `sobre.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
-- [x] SEO: title/description únicos por página, JSON-LD, `robots.txt`, `og-image.jpg`
-- [x] Acessibilidade (teclado, contraste, alt), performance e revisão visual
+- [x] SEO: title/description únicos por página, JSON-LD, `robots.txt`, `sitemap.xml`, `og-image.jpg`
+- [x] Acessibilidade (teclado, contraste, alt), FAQs locais e revisão visual
 
 ## Fase 5 — Publicação (somente quando o usuário pedir)
 - [x] Repositório no GitHub

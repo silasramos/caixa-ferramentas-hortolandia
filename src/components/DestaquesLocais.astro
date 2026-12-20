@@ -1,0 +1,75 @@
+---
+interface EspacoParceiro {
+  titulo: string;
+  categoria: string;
+  descricao: string;
+}
+
+interface Props {
+  titulo?: string;
+  class?: string;
+}
+
+const { titulo = 'Destaques de Hortolândia', class: className = '' } = Astro.props;
+
+const espacos: EspacoParceiro[] = [
+  {
+    titulo: 'Espaço Parceiro 1',
+    categoria: 'Serviços Locais',
+    descricao: 'Destaque para freteiros, mudanças, oficinas ou prestadores da cidade.',
+  },
+  {
+    titulo: 'Espaço Parceiro 2',
+    categoria: 'Construção e Casa',
+    descricao: 'Ideal para depósitos de materiais, ferragens, elétrica e reformas.',
+  },
+  {
+    titulo: 'Espaço Parceiro 3',
+    categoria: 'Comércio e Cursos',
+    descricao: 'Visibilidade para lojas, açougues, autoescolas e cursos locais.',
+  },
+];
+---
+
+<aside
+  aria-labelledby="titulo-destaques-locais"
+  class:list={[
+    'flex w-full flex-col gap-3 rounded-2xl border border-border bg-surface p-4',
+    className,
+  ]}
+>
+  <div class="space-y-1 border-b border-border pb-3">
+    <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+      Parceiros locais
+    </span>
+    <h2 id="titulo-destaques-locais" class="font-heading text-base font-bold text-text">
+      {titulo}
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+    {
+      espacos.map((espaco) => (
+        <article class="flex flex-col gap-1.5 rounded-xl border border-dashed border-border bg-bg/70 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold tracking-wide text-muted uppercase">
+              {espaco.categoria}
+            </span>
+            <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
+              Disponível
+            </span>
+          </div>
+          <h3 class="font-heading text-sm font-bold text-text">{espaco.titulo}</h3>
+          <p class="text-xs leading-relaxed text-muted">{espaco.descricao}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <a
+    href="/anuncie"
+    class="mt-1 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+  >
+    Anunciar aqui
+  </a>
+</aside>

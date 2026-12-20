@@ -1,13 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
 import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+
+const faqFrete = [
+  {
+    pergunta: 'A calculadora cobre todos os bairros de Hortolândia e cidades vizinhas?',
+    resposta:
+      'Sim. Você encontra bairros como Jardim Amanda, Jardim Novo Ângulo, Remanso Campineiro, Jardim Rosolen e Centro, além de 35 opções de cidades num raio de 50 km (Sumaré, Campinas, Indaiatuba, Monte Mor, Paulínia e região).',
+  },
+  {
+    pergunta: 'O valor calculado já é o preço oficial de um freteiro?',
+    resposta:
+      'Não. Os valores em reais só aparecem quando você preenche a taxa de saída e o valor por km combinados com o motorista, servindo como simulação transparente para evitar surpresas.',
+  },
+  {
+    pergunta: 'Como pedir orçamento rápido para um motorista pelo WhatsApp?',
+    resposta:
+      'Basta selecionar origem, destino, tamanho do veículo e se há escada; depois clique em "Copiar texto" e cole direto na conversa com o freteiro.',
+  },
+];
 ---
 
 <Layout
   title="Calculadora de Frete — Hortolândia e Região (Raio de 50 km)"
   description="Calcule a distância aproximada entre bairros de Hortolândia-SP e cidades em um raio de 50 km (Campinas, Sumaré, Indaiatuba, Americana, Jundiaí, Limeira e região) e monte o orçamento para WhatsApp."
+  largura="larga"
 >
+  <ToolShell adId="ad-lateral-frete">
   <div class="space-y-8">
     <section class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
@@ -32,11 +55,11 @@ import InboundBanner from '../components/InboundBanner.astro';
 
     <AdSlot id="ad-frete-topo" formato="banner" />
 
-    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
       <!-- Painel de configuração -->
       <form
         id="form-frete"
-        class="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-7"
+        class="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 md:col-span-7"
         onsubmit="return false;"
       >
         <div class="space-y-4">
@@ -208,7 +231,7 @@ import InboundBanner from '../components/InboundBanner.astro';
       </form>
 
       <!-- Resultado e Mensagem Pronta -->
-      <aside class="space-y-4 lg:sticky lg:top-6 lg:col-span-5">
+      <aside class="space-y-4 md:sticky md:top-6 md:col-span-5">
         <div class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
           <div>
             <span class="text-xs font-semibold tracking-wider text-brand uppercase">
@@ -264,8 +287,16 @@ import InboundBanner from '../components/InboundBanner.astro';
       </aside>
     </div>
 
+    <CompartilharWhatsApp
+      tituloFerramenta="Calculadora de Frete por Bairro e Região"
+      caminho="/frete"
+    />
+
+    <ToolFaq itens={faqFrete} />
+
     <InboundBanner />
   </div>
+  </ToolShell>
 </Layout>
 
 <script>
