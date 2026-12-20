@@ -16,7 +16,7 @@
 - [x] `DestaquesLocais.astro`, `ToolShell.astro`, `CompartilharWhatsApp.astro` e `ToolFaq.astro`
 
 ## Fase 2 — Home e ferramentas principais
-- [x] `index.astro` (Home limpa estilo Caixa de Ferramentas de Hortolândia)
+- [x] `index.astro` (Home limpa com apenas 1 slot discreto no topo e cards altos no celular)
 - [x] `curriculo.astro` e `frete.astro`
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 
