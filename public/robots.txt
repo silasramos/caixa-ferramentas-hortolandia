@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# TODO: adicionar Sitemap: https://SEUDOMINIO/sitemap.xml quando o domínio oficial for configurado

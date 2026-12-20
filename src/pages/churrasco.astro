@@ -1,0 +1,391 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+---
+
+<Layout
+  title="Calculadora de Churrasco Gratuita"
+  description="Calcule a quantidade certa de carne, linguiça, frango, bebidas, carvão e gelo para o seu churrasco e copie a lista de compras para o WhatsApp."
+>
+  <div class="space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Voltar para início
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          100% Gratuito • Lista copiável
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Calculadora de Churrasco
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Informe quantas pessoas vão participar e o que você pretende servir. A conta atualiza na hora para evitar falta ou desperdício no mercado.
+      </p>
+    </section>
+
+    <AdSlot id="ad-churrasco-topo" formato="banner" />
+
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <!-- Formulário -->
+      <form
+        id="form-churrasco"
+        class="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-6"
+        onsubmit="return false;"
+      >
+        <div class="space-y-4">
+          <h2 class="font-heading text-lg font-bold text-text">1. Quantidade de pessoas</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="homens" class="mb-1.5 block text-sm font-medium text-text">
+                Homens
+              </label>
+              <input
+                id="homens"
+                type="number"
+                min="0"
+                max="300"
+                value="5"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mulheres" class="mb-1.5 block text-sm font-medium text-text">
+                Mulheres
+              </label>
+              <input
+                id="mulheres"
+                type="number"
+                min="0"
+                max="300"
+                value="5"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="criancas" class="mb-1.5 block text-sm font-medium text-text">
+                Crianças
+              </label>
+              <input
+                id="criancas"
+                type="number"
+                min="0"
+                max="300"
+                value="2"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="duracao" class="mb-1.5 block text-sm font-medium text-text">
+              Duração prevista do churrasco
+            </label>
+            <select
+              id="duracao"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="0.85">Rápido (até 3 horas)</option>
+              <option value="1" selected>Padrão (4 a 5 horas)</option>
+              <option value="1.25">Longo (6 horas ou mais)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-3 border-t border-border pt-5">
+          <h2 class="font-heading text-lg font-bold text-text">2. O que vai ter na grelha?</h2>
+          <p class="text-xs text-muted">O total de carnes é dividido entre os itens marcados.</p>
+
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+              <input id="opt-bovina" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span class="text-sm text-text">Carne bovina</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+              <input id="opt-linguica" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span class="text-sm text-text">Linguiça toscana</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+              <input id="opt-frango" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span class="text-sm text-text">Frango / Asa / Coração</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+              <input id="opt-pao" type="checkbox" checked class="h-4 w-4 accent-brand" />
+              <span class="text-sm text-text">Pão de alho</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-3 border-t border-border pt-5">
+          <h2 class="font-heading text-lg font-bold text-text">3. Bebidas</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bebem-cerveja" class="mb-1.5 block text-sm font-medium text-text">
+                Quantos bebem cerveja?
+              </label>
+              <input
+                id="bebem-cerveja"
+                type="number"
+                min="0"
+                max="300"
+                value="6"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div class="flex items-end">
+              <label class="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3">
+                <input id="opt-refri" type="checkbox" checked class="h-4 w-4 accent-brand" />
+                <span class="text-sm text-text">Incluir refrigerante e água</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Resultado e lista copiável -->
+      <aside class="space-y-4 lg:sticky lg:top-6 lg:col-span-6">
+        <div class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                Lista calculada
+              </span>
+              <h2 class="font-heading text-xl font-bold text-text">Resumo para compras</h2>
+            </div>
+            <span id="churrasco-total-pessoas" class="rounded-full border border-border bg-bg px-3 py-1 text-xs font-medium text-muted">
+              12 pessoas
+            </span>
+          </div>
+
+          <div id="churrasco-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+
+          <div class="space-y-2.5 border-t border-border pt-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-heading text-sm font-bold text-text">
+                Lista pronta para WhatsApp
+              </h3>
+              <button
+                type="button"
+                id="btn-copiar-churrasco"
+                class="rounded-lg bg-accent px-3.5 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+              >
+                Copiar lista
+              </button>
+            </div>
+
+            <pre
+              id="churrasco-texto"
+              class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"
+            ></pre>
+            <p id="feedback-churrasco" role="status" class="min-h-[1rem] text-xs font-medium text-accent"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <InboundBanner />
+  </div>
+</Layout>
+
+<script>
+  const homensEl = document.getElementById('homens') as HTMLInputElement;
+  const mulheresEl = document.getElementById('mulheres') as HTMLInputElement;
+  const criancasEl = document.getElementById('criancas') as HTMLInputElement;
+  const duracaoEl = document.getElementById('duracao') as HTMLSelectElement;
+
+  const bovinaEl = document.getElementById('opt-bovina') as HTMLInputElement;
+  const linguicaEl = document.getElementById('opt-linguica') as HTMLInputElement;
+  const frangoEl = document.getElementById('opt-frango') as HTMLInputElement;
+  const paoEl = document.getElementById('opt-pao') as HTMLInputElement;
+  const bebemCervejaEl = document.getElementById('bebem-cerveja') as HTMLInputElement;
+  const refriEl = document.getElementById('opt-refri') as HTMLInputElement;
+
+  const totalPessoasEl = document.getElementById('churrasco-total-pessoas')!;
+  const cardsEl = document.getElementById('churrasco-cards')!;
+  const textoEl = document.getElementById('churrasco-texto')!;
+  const feedbackEl = document.getElementById('feedback-churrasco')!;
+
+  interface ItemLista {
+    nome: string;
+    quantidade: string;
+    detalhe?: string;
+  }
+
+  function arredondarMeioKg(gramas: number): string {
+    const kg = Math.ceil(gramas / 100) / 10;
+    return `${kg.toFixed(1).replace('.', ',')} kg`;
+  }
+
+  function adicionarCard(nome: string, quantidade: string, detalhe?: string) {
+    const card = document.createElement('div');
+    card.className = 'rounded-xl border border-border bg-bg p-3.5';
+
+    const label = document.createElement('p');
+    label.className = 'text-xs text-muted';
+    label.textContent = nome;
+    card.appendChild(label);
+
+    const val = document.createElement('p');
+    val.className = 'mt-1 font-heading text-lg font-bold text-text';
+    val.textContent = quantidade;
+    card.appendChild(val);
+
+    if (detalhe) {
+      const sub = document.createElement('p');
+      sub.className = 'mt-0.5 text-[11px] text-muted';
+      sub.textContent = detalhe;
+      card.appendChild(sub);
+    }
+
+    cardsEl.appendChild(card);
+  }
+
+  function calcularChurrasco() {
+    const homens = Math.max(0, Number(homensEl.value) || 0);
+    const mulheres = Math.max(0, Number(mulheresEl.value) || 0);
+    const criancas = Math.max(0, Number(criancasEl.value) || 0);
+    const fatorDuracao = Number(duracaoEl.value) || 1;
+    const totalPessoas = homens + mulheres + criancas;
+
+    totalPessoasEl.textContent = `${totalPessoas} ${totalPessoas === 1 ? 'pessoa' : 'pessoas'}`;
+
+    // Referência padrão: homem 450g, mulher 350g, criança 200g
+    const totalCarneGramas =
+      (homens * 450 + mulheres * 350 + criancas * 200) * fatorDuracao;
+
+    const pesosCarnes: Array<{ nome: string; peso: number; ativo: boolean }> = [
+      { nome: 'Carne bovina', peso: 0.55, ativo: bovinaEl.checked },
+      { nome: 'Linguiça toscana', peso: 0.25, ativo: linguicaEl.checked },
+      { nome: 'Frango / asa / coração', peso: 0.2, ativo: frangoEl.checked },
+    ];
+
+    const somaPesos = pesosCarnes
+      .filter((c) => c.ativo)
+      .reduce((acc, item) => acc + item.peso, 0);
+
+    const itens: ItemLista[] = [];
+
+    if (totalCarneGramas > 0 && somaPesos > 0) {
+      for (const item of pesosCarnes) {
+        if (!item.ativo) continue;
+        const gramasItem = totalCarneGramas * (item.peso / somaPesos);
+        itens.push({
+          nome: item.nome,
+          quantidade: arredondarMeioKg(gramasItem),
+        });
+      }
+    }
+
+    if (paoEl.checked && totalPessoas > 0) {
+      const unidades = Math.ceil((homens * 1.5 + mulheres * 1.2 + criancas * 0.8) * fatorDuracao);
+      const pacotes = Math.ceil(unidades / 5);
+      itens.push({
+        nome: 'Pão de alho',
+        quantidade: `${pacotes} ${pacotes === 1 ? 'pacote' : 'pacotes'}`,
+        detalhe: `Cerca de ${unidades} unidades`,
+      });
+    }
+
+    const qtdBebemCerveja = Math.min(
+      homens + mulheres,
+      Math.max(0, Number(bebemCervejaEl.value) || 0),
+    );
+    if (qtdBebemCerveja > 0) {
+      const latas = Math.ceil(qtdBebemCerveja * 5 * fatorDuracao);
+      itens.push({
+        nome: 'Cerveja (350 ml)',
+        quantidade: `${latas} latas`,
+        detalhe: `~${Math.ceil(latas / 12)} fardo(s) de 12`,
+      });
+    }
+
+    if (refriEl.checked && totalPessoas > 0) {
+      const litrosRefri = Math.ceil((totalPessoas * 0.6 * fatorDuracao) / 2) * 2;
+      const garrafas2L = Math.max(1, Math.ceil(litrosRefri / 2));
+      const litrosAgua = Math.max(2, Math.ceil(totalPessoas * 0.4));
+      itens.push({
+        nome: 'Refrigerante / Suco',
+        quantidade: `${garrafas2L} garrafa(s) de 2L`,
+      });
+      itens.push({
+        nome: 'Água mineral',
+        quantidade: `${litrosAgua} litros`,
+      });
+    }
+
+    if (totalCarneGramas > 0 && somaPesos > 0) {
+      const kgTotal = totalCarneGramas / 1000;
+      const sacosCarvao = Math.max(1, Math.ceil(kgTotal / 4));
+      itens.push({
+        nome: 'Carvão',
+        quantidade: `${sacosCarvao} saco(s) de 4 kg`,
+      });
+    }
+
+    if (totalPessoas > 0 && (qtdBebemCerveja > 0 || refriEl.checked)) {
+      const sacosGelo = Math.max(1, Math.ceil(totalPessoas / 10));
+      itens.push({
+        nome: 'Gelo em cubos',
+        quantidade: `${sacosGelo} saco(s) de 5 kg`,
+      });
+    }
+
+    cardsEl.textContent = '';
+    if (itens.length === 0) {
+      adicionarCard('Nenhum item selecionado', '—', 'Informe as pessoas e marque pelo menos um item.');
+      textoEl.textContent = 'Informe a quantidade de pessoas para gerar sua lista.';
+      return;
+    }
+
+    for (const item of itens) {
+      adicionarCard(item.nome, item.quantidade, item.detalhe);
+    }
+
+    const linhas = [
+      `Lista do Churrasco (${totalPessoas} pessoas):`,
+      ...itens.map((item) => `• ${item.nome}: ${item.quantidade}`),
+      '• Extras sugeridos: sal grosso, guardanapo e farofa.',
+    ];
+    textoEl.textContent = linhas.join('\n');
+  }
+
+  [
+    homensEl,
+    mulheresEl,
+    criancasEl,
+    duracaoEl,
+    bovinaEl,
+    linguicaEl,
+    frangoEl,
+    paoEl,
+    bebemCervejaEl,
+    refriEl,
+  ].forEach((el) => {
+    el.addEventListener('input', calcularChurrasco);
+    el.addEventListener('change', calcularChurrasco);
+  });
+
+  document.getElementById('btn-copiar-churrasco')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(textoEl.textContent ?? '');
+      feedbackEl.textContent = 'Lista copiada! Pode colar direto no WhatsApp.';
+    } catch {
+      feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
+    }
+  });
+
+  calcularChurrasco();
+</script>

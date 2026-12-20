@@ -17,14 +17,14 @@
 ## Fase 2 — Home e ferramentas principais
 - [x] `index.astro` (Home limpa estilo Caixa de Ferramentas de Hortolândia)
 - [x] `curriculo.astro` e `frete.astro`
-- [ ] `churrasco.astro`, `obra.astro` e `anuncie.astro`
+- [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 
 ## Fase 3 — Páginas de apoio
-- [ ] `404.astro` e navegação final sincronizada em `src/data/site.ts`
+- [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
-- [ ] SEO: title/description únicos por página, JSON-LD, `robots.txt`, `og-image.jpg`
-- [ ] Acessibilidade (teclado, contraste, alt), performance e revisão visual
+- [x] SEO: title/description únicos por página, JSON-LD, `robots.txt`, `og-image.jpg`
+- [x] Acessibilidade (teclado, contraste, alt), performance e revisão visual
 
 ## Fase 5 — Publicação (somente quando o usuário pedir)
 - [ ] Repositório no GitHub
@@ -32,5 +32,5 @@
 - [ ] Domínio + HTTPS e teste final em celular real
 
 ## Pendências de conteúdo
-- [ ] Criar `public/og-image.jpg` (1200x630)
-- [ ] Preencher WhatsApp comercial e e-mail em `BRIEFING.md`
+- [x] Criar `public/og-image.jpg` (1200x630)
+- [ ] Preencher WhatsApp comercial e e-mail em `BRIEFING.md` (e `src/data/site.ts`)

@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title="Anuncie no Portal — Caixa de Ferramentas de Hortolândia"
+  description="Divulgue sua empresa de Hortolândia-SP de forma receptiva nas páginas das ferramentas mais acessadas pelos moradores da cidade."
+>
+  <div class="space-y-10">
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Voltar para início
+        </a>
+        <span class="inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+          Mídia local em {site.cidade}
+        </span>
+      </div>
+
+      <h1 class="max-w-3xl font-heading text-2xl font-bold text-text sm:text-4xl">
+        Anuncie para quem está procurando resolver um problema agora
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        A {site.nome} reúne moradores de {site.cidade} que precisam montar currículo, contratar frete, comprar para churrasco ou fazer obra. Sua marca aparece no momento exato da necessidade, sem abordagens invasivas.
+      </p>
+    </section>
+
+    <!-- Formatos disponíveis (sem valores inventados) -->
+    <section aria-labelledby="titulo-formatos" class="space-y-5">
+      <div>
+        <h2 id="titulo-formatos" class="font-heading text-xl font-bold text-text sm:text-2xl">
+          Formatos de divulgação disponíveis
+        </h2>
+        <p class="mt-1 text-sm text-muted">
+          Escolha o espaço ideal para o seu negócio. Condições e disponibilidade são informadas diretamente pelo canal comercial.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <article class="flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6">
+          <div class="space-y-3">
+            <span class="inline-flex rounded-full border border-border bg-bg px-3 py-1 text-xs font-semibold text-muted">
+              Portal completo
+            </span>
+            <h3 class="font-heading text-xl font-bold text-text">Banner na Página Inicial</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Exposição no topo da Home do portal para todos os moradores que acessam o site diariamente.
+            </p>
+            <ul class="space-y-1.5 text-xs text-muted">
+              <li>• Link direto para seu WhatsApp ou site</li>
+              <li>• Visual integrado ao modo escuro do portal</li>
+            </ul>
+          </div>
+          <div class="border-t border-border pt-4">
+            {/* TODO: dado real - definir tabela de valores em BRIEFING.md quando comercialização começar */}
+            <p class="text-sm font-semibold text-brand">Valor sob consulta</p>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between gap-5 rounded-2xl border border-brand/50 bg-surface p-6">
+          <div class="space-y-3">
+            <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
+              Mais segmentado
+            </span>
+            <h3 class="font-heading text-xl font-bold text-text">Patrocinador de Ferramenta</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Sua empresa em destaque dentro de uma ferramenta específica, ligada diretamente ao seu ramo.
+            </p>
+            <ul class="space-y-1.5 text-xs text-muted">
+              <li>• Frete e mudanças na página /frete</li>
+              <li>• Depósito e materiais na página /obra</li>
+              <li>• Açougue e bebidas na página /churrasco</li>
+              <li>• Cursos e vagas na página /curriculo</li>
+            </ul>
+          </div>
+          <div class="border-t border-border pt-4">
+            {/* TODO: dado real - definir tabela de valores em BRIEFING.md quando comercialização começar */}
+            <p class="text-sm font-semibold text-brand">Valor sob consulta</p>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6">
+          <div class="space-y-3">
+            <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+              Combo mensal
+            </span>
+            <h3 class="font-heading text-xl font-bold text-text">Pacote Parceiro Local</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Presença contínua na página inicial e nas ferramentas relacionadas ao seu serviço em Hortolândia.
+            </p>
+            <ul class="space-y-1.5 text-xs text-muted">
+              <li>• Arte simples inclusa (sem custo extra)</li>
+              <li>• Troca de oferta ou telefone quando precisar</li>
+            </ul>
+          </div>
+          <div class="border-t border-border pt-4">
+            {/* TODO: dado real - definir tabela de valores em BRIEFING.md quando comercialização começar */}
+            <p class="text-sm font-semibold text-brand">Valor sob consulta</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bloco de contato comercial -->
+    <section aria-labelledby="titulo-contato-anuncie" class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <div class="max-w-2xl space-y-4">
+        <h2 id="titulo-contato-anuncie" class="font-heading text-xl font-bold text-text sm:text-2xl">
+          Quer reservar seu espaço?
+        </h2>
+        <p class="text-sm leading-relaxed text-muted sm:text-base">
+          Entre em contato pelo nosso canal comercial para verificar disponibilidade na ferramenta desejada.
+        </p>
+
+        <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+          <BotaoWhatsApp label="Solicitar disponibilidade no WhatsApp" />
+          {
+            site.contato.email ? (
+              <a
+                href={`mailto:${site.contato.email}`}
+                class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-bg px-5 py-2.5 text-sm font-semibold text-text transition hover:border-brand/60"
+              >
+                {site.contato.email}
+              </a>
+            ) : (
+              /* TODO: dado real - preencher e-mail comercial em BRIEFING.md e src/data/site.ts */
+              <span class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-dashed border-border bg-bg/70 px-4 py-2.5 text-sm font-medium text-muted">
+                E-mail comercial em breve (TODO)
+              </span>
+            )
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

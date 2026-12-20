@@ -93,14 +93,15 @@ import { site } from '../data/site';
         <ToolCard
           titulo="Calculadora de Churrasco"
           dor="Calcule a quantidade certa de carne, linguiça, bebidas e carvão pela quantidade de adultos e crianças."
-          href="#em-breve"
+          href="/churrasco"
           categoria="Festa e Família"
-          selo="Em breve"
-          cta="Em desenvolvimento"
+          selo="Gratuito • Na hora"
+          cta="Calcular churrasco"
+          destaque
         >
           <span
             slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-muted"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
             aria-hidden="true"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -116,14 +117,15 @@ import { site } from '../data/site';
         <ToolCard
           titulo="Calculadora de Obra"
           dor="Descubra quantos tijolos, sacos de cimento, areia e piso comprar por metro quadrado sem desperdício."
-          href="#em-breve"
+          href="/obra"
           categoria="Construção e Reforma"
-          selo="Em breve"
-          cta="Em desenvolvimento"
+          selo="Gratuito • Na hora"
+          cta="Calcular materiais"
+          destaque
         >
           <span
             slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-muted"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
             aria-hidden="true"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -137,7 +139,7 @@ import { site } from '../data/site';
     </section>
 
     <!-- Como funciona -->
-    <section id="em-breve" aria-labelledby="titulo-como-funciona" class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <section aria-labelledby="titulo-como-funciona" class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <h2 id="titulo-como-funciona" class="font-heading text-xl font-bold text-text">
         Por que usar a {site.nomeCurto}?
       </h2>
@@ -164,7 +166,6 @@ import { site } from '../data/site';
     </section>
 
     <!-- Captação receptiva de anunciantes -->
-    <InboundBanner ctaHref="#contato-anuncie" />
-    <div id="contato-anuncie" class="sr-only" aria-hidden="true"></div>
+    <InboundBanner />
   </div>
 </Layout>
