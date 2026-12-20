@@ -11,27 +11,55 @@ export const slug = 'campinas';
 export const descricaoCurta =
   'Utilidades gratuitas no navegador para moradores, motoristas e comércios das regiões de Campinas-SP.';
 
-export const bairros: string[] = [
-  'Ouro Verde',
-  'Campo Grande',
-  'Barão Geraldo',
-  'Taquaral',
-  'Cambuí',
-  'Sousas',
-  'Viracopos',
-  'Centro',
+export const bairrosCoordenadas: BairroCoordenada[] = [
+  // Polos iniciais já cadastrados
+  { nome: 'Ouro Verde', slug: 'ouro-verde', lat: -22.956, lng: -47.152 },
+  { nome: 'Campo Grande', slug: 'campo-grande', lat: -22.948, lng: -47.202 },
+  { nome: 'Barão Geraldo', slug: 'barao-geraldo', lat: -22.821, lng: -47.081 },
+  { nome: 'Taquaral', slug: 'taquaral', lat: -22.875, lng: -47.049 },
+  { nome: 'Cambuí', slug: 'cambui', lat: -22.896, lng: -47.051 },
+  { nome: 'Sousas', slug: 'sousas', lat: -22.883, lng: -46.968 },
+  { nome: 'Viracopos', slug: 'viracopos', lat: -23.007, lng: -47.134 },
+  { nome: 'Centro', slug: 'centro', lat: -22.906, lng: -47.061 },
+
+  // Norte / Leste / Centro expandido
+  { nome: 'Vila Teixeira', slug: 'vila-teixeira', lat: -22.893, lng: -47.087 },
+  { nome: 'Jardim do Trevo', slug: 'jardim-do-trevo', lat: -22.927, lng: -47.075 },
+  { nome: 'São Bernardo', slug: 'sao-bernardo', lat: -22.924, lng: -47.068 },
+  { nome: 'Vila João Jorge', slug: 'vila-joao-jorge', lat: -22.918, lng: -47.066 },
+  { nome: 'Vila Itapura', slug: 'vila-itapura', lat: -22.898, lng: -47.058 },
+  { nome: 'Jardim Flamboyant', slug: 'jardim-flamboyant', lat: -22.889, lng: -47.032 },
+  { nome: 'Vila Brandina', slug: 'vila-brandina', lat: -22.899, lng: -47.03 },
+  { nome: 'Parque das Universidades', slug: 'parque-das-universidades', lat: -22.838, lng: -47.057 },
+  { nome: 'Cidade Universitária', slug: 'cidade-universitaria', lat: -22.818, lng: -47.069 },
+  { nome: 'Jardim Santa Genebra', slug: 'jardim-santa-genebra', lat: -22.851, lng: -47.074 },
+  { nome: 'Jardim Santa Genebra II', slug: 'jardim-santa-genebra-ii', lat: -22.845, lng: -47.061 },
+  { nome: 'Parque Taquaral', slug: 'parque-taquaral', lat: -22.874, lng: -47.054 },
+  { nome: 'Fazenda Santa Cândida', slug: 'fazenda-santa-candida', lat: -22.855, lng: -47.054 },
+  { nome: 'Parque Imperador', slug: 'parque-imperador', lat: -22.842, lng: -47.022 },
+  { nome: 'Gramado', slug: 'gramado', lat: -22.886, lng: -47.018 },
+  { nome: 'Alphaville Campinas', slug: 'alphaville-campinas', lat: -22.828, lng: -47.034 },
+  { nome: 'Vila Nogueira', slug: 'vila-nogueira', lat: -22.866, lng: -47.043 },
+  { nome: 'Parque Brasil 500', slug: 'parque-brasil-500', lat: -22.796, lng: -47.093 },
+
+  // Sul / Sudeste
+  { nome: 'Jardim Proença', slug: 'jardim-proenca', lat: -22.911, lng: -47.049 },
+  { nome: 'Jardim Guarani', slug: 'jardim-guarani', lat: -22.903, lng: -47.041 },
+  { nome: 'Vila Marieta', slug: 'vila-marieta', lat: -22.921, lng: -47.054 },
+  { nome: 'Parque Industrial', slug: 'parque-industrial', lat: -22.929, lng: -47.081 },
+  { nome: 'Jardim das Bandeiras', slug: 'jardim-das-bandeiras', lat: -22.936, lng: -47.091 },
+  { nome: 'Jardim Nova Europa', slug: 'jardim-nova-europa', lat: -22.936, lng: -47.059 },
+  { nome: 'Parque Jambeiro', slug: 'parque-jambeiro', lat: -22.948, lng: -47.048 },
+  { nome: 'Vila Georgina', slug: 'vila-georgina', lat: -22.938, lng: -47.05 },
+  { nome: 'Jardim do Lago', slug: 'jardim-do-lago', lat: -22.941, lng: -47.074 },
+  { nome: 'Jardim do Lago II', slug: 'jardim-do-lago-ii', lat: -22.952, lng: -47.079 },
+  { nome: 'Jardim São Vicente', slug: 'jardim-sao-vicente', lat: -22.927, lng: -47.044 },
+  { nome: 'Jardim São Gabriel', slug: 'jardim-sao-gabriel', lat: -22.932, lng: -47.037 },
+  { nome: 'Parque Itália', slug: 'parque-italia', lat: -22.915, lng: -47.064 },
+  { nome: 'Jardim Leonor', slug: 'jardim-leonor', lat: -22.921, lng: -47.062 },
 ];
 
-export const bairrosCoordenadas: BairroCoordenada[] = [
-  { nome: 'Ouro Verde', lat: -22.956, lng: -47.152 },
-  { nome: 'Campo Grande', lat: -22.948, lng: -47.202 },
-  { nome: 'Barão Geraldo', lat: -22.821, lng: -47.081 },
-  { nome: 'Taquaral', lat: -22.875, lng: -47.049 },
-  { nome: 'Cambuí', lat: -22.896, lng: -47.051 },
-  { nome: 'Sousas', lat: -22.883, lng: -46.968 },
-  { nome: 'Viracopos', lat: -23.007, lng: -47.134 },
-  { nome: 'Centro', lat: -22.906, lng: -47.061 },
-];
+export const bairros: string[] = bairrosCoordenadas.map((bairro) => bairro.nome);
 
 export const referenciasLocais: string[] = [
   'Anhanguera',
