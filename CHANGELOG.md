@@ -10,3 +10,4 @@
 - 2026-12-20 — Site publicado no Cloudflare (`https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/`); URL oficial aplicada em `BRIEFING.md`, `site.ts` (canonical/OG/JSON-LD) e `robots.txt`.
 - 2026-12-20 — Adicionadas 13 opções de cidades vizinhas da região (Sumaré, Campinas, Monte Mor, Paulínia, Nova Odessa, Americana, Indaiatuba, Valinhos, Vinhedo, Santa Bárbara d'Oeste e Jaguariúna) em `frete.astro`.
 - 2026-12-20 — Lista de `frete.astro` ampliada para 35 opções de cidades/regiões em um raio de até 50 km de Hortolândia-SP.
+- 2026-12-20 — `curriculo.astro` atualizado para gerador profissional: 3 modelos (Clássico, Moderno e ATS), cor personalizável, LinkedIn, cursos, idiomas, sugestão de resumo e carta de apresentação opcional na página 2 do PDF.

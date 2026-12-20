@@ -5,8 +5,8 @@ import InboundBanner from '../components/InboundBanner.astro';
 ---
 
 <Layout
-  title="Gerador de Currículo PDF Gratuito"
-  description="Monte seu currículo grátis em minutos e salve em PDF direto pelo celular ou computador, sem cadastro. Caixa de Ferramentas de Hortolândia."
+  title="Gerador de Currículo Profissional PDF e Carta de Apresentação"
+  description="Crie seu currículo profissional e carta de apresentação opcional em PDF direto no navegador, com modelos prontos para RH e ATS. Gratuito e sem cadastro."
 >
   <div class="space-y-8">
     <!-- Cabeçalho da ferramenta -->
@@ -24,11 +24,11 @@ import InboundBanner from '../components/InboundBanner.astro';
       </div>
 
       <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-        Gerador de Currículo PDF
+        Gerador de Currículo Profissional PDF
       </h1>
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Preencha seus dados abaixo, confira o modelo ao lado (ou logo abaixo no celular) e clique em{' '}
-        <strong class="text-text">Salvar em PDF</strong>. Tudo fica salvo apenas no seu aparelho.
+        Escolha um modelo profissional, preencha seus dados e ative a{' '}
+        <strong class="text-text">Carta de Apresentação</strong> se precisar. Tudo fica salvo apenas no seu aparelho e sai pronto em PDF.
       </p>
     </section>
 
@@ -45,7 +45,7 @@ import InboundBanner from '../components/InboundBanner.astro';
         onsubmit="return false;"
       >
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-          <h2 class="font-heading text-lg font-bold text-text">Seus dados</h2>
+          <h2 class="font-heading text-lg font-bold text-text">1. Estilo e dados pessoais</h2>
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
@@ -64,31 +64,68 @@ import InboundBanner from '../components/InboundBanner.astro';
           </div>
         </div>
 
-        <div class="space-y-4">
+        <!-- Seletor de modelo e cor do documento -->
+        <div class="grid grid-cols-1 gap-4 rounded-xl border border-border bg-bg p-4 sm:grid-cols-2">
           <div>
-            <label for="nome" class="mb-1.5 block text-sm font-medium text-text">
-              Nome completo
+            <label for="modelo" class="mb-1.5 block text-xs font-semibold text-muted uppercase">
+              Modelo do currículo
             </label>
-            <input
-              id="nome"
-              name="nome"
-              type="text"
-              placeholder="Ex.: Maria Aparecida da Silva"
-              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
-            />
+            <select
+              id="modelo"
+              name="modelo"
+              class="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="classico">Clássico Corporativo</option>
+              <option value="moderno">Moderno Executivo</option>
+              <option value="ats">Minimalista ATS (para portais)</option>
+            </select>
           </div>
 
           <div>
-            <label for="objetivo" class="mb-1.5 block text-sm font-medium text-text">
-              Cargo ou objetivo profissional
+            <label for="corDestaque" class="mb-1.5 block text-xs font-semibold text-muted uppercase">
+              Cor de destaque no PDF
             </label>
-            <input
-              id="objetivo"
-              name="objetivo"
-              type="text"
-              placeholder="Ex.: Auxiliar de Logística / Operador de Produção"
-              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
-            />
+            <select
+              id="corDestaque"
+              name="corDestaque"
+              class="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="#0f4c81">Azul Corporativo</option>
+              <option value="#1f2937">Grafite Executivo</option>
+              <option value="#065f46">Verde Esmeralda</option>
+              <option value="#7f1d1d">Bordô Discreto</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dados pessoais -->
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="nome" class="mb-1.5 block text-sm font-medium text-text">
+                Nome completo
+              </label>
+              <input
+                id="nome"
+                name="nome"
+                type="text"
+                placeholder="Ex.: Maria Aparecida da Silva"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="objetivo" class="mb-1.5 block text-sm font-medium text-text">
+                Cargo ou objetivo profissional
+              </label>
+              <input
+                id="objetivo"
+                name="objetivo"
+                type="text"
+                placeholder="Ex.: Analista Administrativo / Logística"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -107,19 +144,19 @@ import InboundBanner from '../components/InboundBanner.astro';
 
             <div>
               <label for="infoExtra" class="mb-1.5 block text-sm font-medium text-text">
-                Idade / CNH (opcional)
+                Disponibilidade / CNH (opcional)
               </label>
               <input
                 id="infoExtra"
                 name="infoExtra"
                 type="text"
-                placeholder="Ex.: 28 anos • CNH B"
+                placeholder="Ex.: Início imediato • CNH B"
                 class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
               />
             </div>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label for="telefone" class="mb-1.5 block text-sm font-medium text-text">
                 Telefone / WhatsApp
@@ -135,7 +172,7 @@ import InboundBanner from '../components/InboundBanner.astro';
 
             <div>
               <label for="email" class="mb-1.5 block text-sm font-medium text-text">
-                E-mail (opcional)
+                E-mail
               </label>
               <input
                 id="email"
@@ -145,17 +182,39 @@ import InboundBanner from '../components/InboundBanner.astro';
                 class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
               />
             </div>
+
+            <div>
+              <label for="linkedin" class="mb-1.5 block text-sm font-medium text-text">
+                LinkedIn / Portfólio (opcional)
+              </label>
+              <input
+                id="linkedin"
+                name="linkedin"
+                type="text"
+                placeholder="Ex.: linkedin.com/in/seunome"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
           </div>
 
           <div>
-            <label for="resumo" class="mb-1.5 block text-sm font-medium text-text">
-              Resumo sobre você (opcional)
-            </label>
+            <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+              <label for="resumo" class="text-sm font-medium text-text">
+                Resumo profissional
+              </label>
+              <button
+                type="button"
+                id="btn-sugerir-resumo"
+                class="text-xs font-medium text-brand hover:underline"
+              >
+                Gerar sugestão de texto
+              </button>
+            </div>
             <textarea
               id="resumo"
               name="resumo"
               rows="3"
-              placeholder="Ex.: Profissional pontual, com experiência em separação de pedidos, conferência de notas e atendimento ao cliente."
+              placeholder="Ex.: Profissional com experiência em logística e conferência, foco em organização, cumprimento de metas e trabalho em equipe."
               class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
             ></textarea>
           </div>
@@ -165,8 +224,8 @@ import InboundBanner from '../components/InboundBanner.astro';
         <div class="space-y-4 border-t border-border pt-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-heading text-base font-bold text-text">Experiências de trabalho</h3>
-              <p class="text-xs text-muted">Se for seu primeiro emprego, pode deixar em branco.</p>
+              <h3 class="font-heading text-base font-bold text-text">2. Experiência profissional</h3>
+              <p class="text-xs text-muted">Comece da mais recente para a mais antiga.</p>
             </div>
             <button
               type="button"
@@ -180,32 +239,148 @@ import InboundBanner from '../components/InboundBanner.astro';
           <div id="lista-experiencias" class="space-y-4"></div>
         </div>
 
-        <!-- Formação e Habilidades -->
+        <!-- Formação, Cursos e Idiomas -->
         <div class="space-y-4 border-t border-border pt-5">
+          <h3 class="font-heading text-base font-bold text-text">3. Formação, cursos e competências</h3>
+
           <div>
             <label for="formacao" class="mb-1.5 block text-sm font-medium text-text">
-              Escolaridade e cursos (1 por linha)
+              Formação acadêmica (1 por linha)
             </label>
             <textarea
               id="formacao"
               name="formacao"
-              rows="3"
-              placeholder="Ex.: Ensino Médio Completo - E.E. Hortolândia (2020)&#10;Curso de Operador de Empilhadeira - SENAI (2023)"
+              rows="2"
+              placeholder="Ex.: Tecnólogo em Logística — FATEC (2023)&#10;Ensino Médio Completo — E.E. Hortolândia (2019)"
               class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
             ></textarea>
           </div>
 
           <div>
-            <label for="habilidades" class="mb-1.5 block text-sm font-medium text-text">
-              Habilidades e diferenciais (separados por vírgula)
+            <label for="cursos" class="mb-1.5 block text-sm font-medium text-text">
+              Cursos e certificações (1 por linha, opcional)
             </label>
             <textarea
-              id="habilidades"
-              name="habilidades"
+              id="cursos"
+              name="cursos"
               rows="2"
-              placeholder="Ex.: Organização, Excel básico, Disponibilidade de horário, Trabalho em equipe"
+              placeholder="Ex.: Operador de Empilhadeira — SENAI (2023)&#10;Excel Intermediário e Indicadores (2024)"
               class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
             ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="habilidades" class="mb-1.5 block text-sm font-medium text-text">
+                Competências (separadas por vírgula)
+              </label>
+              <textarea
+                id="habilidades"
+                name="habilidades"
+                rows="2"
+                placeholder="Ex.: Pacote Office, Controle de estoque, ERP, Atendimento"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="idiomas" class="mb-1.5 block text-sm font-medium text-text">
+                Idiomas (opcional)
+              </label>
+              <textarea
+                id="idiomas"
+                name="idiomas"
+                rows="2"
+                placeholder="Ex.: Português (Nativo), Inglês (Básico)"
+                class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta de Apresentação Opcional -->
+        <div class="space-y-4 border-t border-border pt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-heading text-base font-bold text-text">
+                4. Carta de apresentação (opcional)
+              </h3>
+              <p class="text-xs text-muted">Sai na página 2 do PDF e pode ser copiada para enviar por e-mail.</p>
+            </div>
+          </div>
+
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3.5">
+            <input
+              id="incluirCarta"
+              name="incluirCarta"
+              type="checkbox"
+              class="h-4 w-4 accent-brand"
+            />
+            <span class="text-sm font-medium text-text">
+              Incluir carta de apresentação profissional no PDF
+            </span>
+          </label>
+
+          <div id="campos-carta" class="hidden space-y-4 rounded-xl border border-border bg-bg p-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="cartaEmpresa" class="mb-1.5 block text-xs font-medium text-muted">
+                  Empresa / Vaga desejada
+                </label>
+                <input
+                  id="cartaEmpresa"
+                  name="cartaEmpresa"
+                  type="text"
+                  placeholder="Ex.: Empresa ABC — Vaga de Logística"
+                  class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="cartaDestinatario" class="mb-1.5 block text-xs font-medium text-muted">
+                  Destinatário (opcional)
+                </label>
+                <input
+                  id="cartaDestinatario"
+                  name="cartaDestinatario"
+                  type="text"
+                  placeholder="Ex.: À equipe de Recursos Humanos"
+                  class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                <label for="cartaTexto" class="text-xs font-medium text-muted">
+                  Corpo da carta
+                </label>
+                <div class="flex gap-3">
+                  <button
+                    type="button"
+                    id="btn-gerar-carta"
+                    class="text-xs font-semibold text-brand hover:underline"
+                  >
+                    Gerar modelo automático
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-copiar-carta"
+                    class="text-xs font-semibold text-accent hover:underline"
+                  >
+                    Copiar texto
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="cartaTexto"
+                name="cartaTexto"
+                rows="6"
+                placeholder="Clique em 'Gerar modelo automático' ou escreva sua carta de apresentação aqui..."
+                class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              ></textarea>
+              <p id="feedback-carta" role="status" class="mt-1 min-h-[1rem] text-xs font-medium text-accent"></p>
+            </div>
           </div>
         </div>
 
@@ -225,9 +400,9 @@ import InboundBanner from '../components/InboundBanner.astro';
       <div class="space-y-4 lg:sticky lg:top-6 lg:col-span-6">
         <div class="no-print flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p class="font-heading text-sm font-bold text-text">Prévia do currículo</p>
+            <p class="font-heading text-sm font-bold text-text">Prévia pronta para impressão</p>
             <p class="text-xs text-muted">
-              Na janela de impressão, escolha <strong class="text-text">Salvar como PDF</strong>.
+              Na janela do navegador, escolha <strong class="text-text">Salvar como PDF</strong>.
             </p>
           </div>
           <button
@@ -239,56 +414,107 @@ import InboundBanner from '../components/InboundBanner.astro';
           </button>
         </div>
 
-        <!-- Folha branca A4 para impressão -->
+        <!-- Folha 1: Currículo A4 -->
         <article
           id="curriculo-folha"
           aria-label="Visualização do currículo"
-          class="rounded-2xl border border-border bg-white p-6 text-neutral-900 shadow-lg sm:p-8"
+          class="folha-a4 rounded-2xl border border-border bg-white p-6 text-neutral-900 shadow-lg sm:p-8"
+          style="--doc-accent: #0f4c81;"
         >
-          <header class="border-b-2 border-neutral-900 pb-4">
+          <header id="prev-header" class="pb-4">
             <h2 id="prev-nome" class="font-heading text-2xl font-bold tracking-tight text-neutral-950">
               Seu Nome Completo
             </h2>
-            <p id="prev-objetivo" class="mt-1 text-base font-semibold text-sky-700">
+            <p id="prev-objetivo" class="mt-1 text-base font-semibold">
               Cargo ou Objetivo Profissional
             </p>
             <p id="prev-contato" class="mt-2 text-xs leading-relaxed text-neutral-600 sm:text-sm">
               Hortolândia - SP
             </p>
+            <p id="prev-extra-links" class="mt-1 hidden text-xs text-neutral-600"></p>
           </header>
 
           <div class="mt-5 space-y-5 text-sm leading-relaxed text-neutral-800">
             <section id="sec-prev-resumo" class="hidden">
-              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
+              <h3 class="sec-titulo pb-1 text-xs font-bold tracking-wider uppercase">
                 Resumo Profissional
               </h3>
               <p id="prev-resumo" class="mt-2 whitespace-pre-line"></p>
             </section>
 
             <section id="sec-prev-exp" class="hidden">
-              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
+              <h3 class="sec-titulo pb-1 text-xs font-bold tracking-wider uppercase">
                 Experiência Profissional
               </h3>
               <div id="prev-experiencias" class="mt-2.5 space-y-3.5"></div>
             </section>
 
             <section id="sec-prev-formacao" class="hidden">
-              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
-                Formação e Cursos
+              <h3 class="sec-titulo pb-1 text-xs font-bold tracking-wider uppercase">
+                Formação Acadêmica
               </h3>
               <ul id="prev-formacao" class="mt-2 list-disc space-y-1 pl-5"></ul>
             </section>
 
-            <section id="sec-prev-habilidades" class="hidden">
-              <h3 class="border-b border-neutral-300 pb-1 text-xs font-bold tracking-wider text-neutral-900 uppercase">
-                Habilidades e Diferenciais
+            <section id="sec-prev-cursos" class="hidden">
+              <h3 class="sec-titulo pb-1 text-xs font-bold tracking-wider uppercase">
+                Cursos e Certificações
               </h3>
-              <ul id="prev-habilidades" class="mt-2 flex flex-wrap gap-1.5"></ul>
+              <ul id="prev-cursos" class="mt-2 list-disc space-y-1 pl-5"></ul>
             </section>
 
+            <div id="prev-grid-rodape" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <section id="sec-prev-habilidades" class="hidden">
+                <h3 class="sec-titulo pb-1 text-xs font-bold tracking-wider uppercase">
+                  Competências
+                </h3>
+                <ul id="prev-habilidades" class="mt-2 flex flex-wrap gap-1.5"></ul>
+              </section>
+
+              <section id="sec-prev-idiomas" class="hidden">
+                <h3 class="sec-titulo pb-1 text-xs font-bold tracking-wider uppercase">
+                  Idiomas
+                </h3>
+                <ul id="prev-idiomas" class="mt-2 list-disc space-y-1 pl-5"></ul>
+              </section>
+            </div>
+
             <p id="prev-vazio" class="py-6 text-center text-sm text-neutral-400">
-              Comece a digitar seus dados ao lado para montar seu currículo automaticamente.
+              Preencha seus dados ao lado ou clique em “Preencher exemplo” para visualizar o currículo profissional.
             </p>
+          </div>
+        </article>
+
+        <!-- Folha 2: Carta de Apresentação Opcional -->
+        <article
+          id="carta-folha"
+          aria-label="Visualização da carta de apresentação"
+          class="folha-a4 hidden rounded-2xl border border-border bg-white p-6 text-neutral-900 shadow-lg sm:p-8"
+          style="--doc-accent: #0f4c81;"
+        >
+          <header class="border-b-2 pb-4" style="border-color: var(--doc-accent);">
+            <p class="text-[11px] font-bold tracking-wider text-neutral-500 uppercase">
+              Carta de Apresentação
+            </p>
+            <h2 id="prev-carta-nome" class="mt-1 font-heading text-xl font-bold text-neutral-950">
+              Seu Nome Completo
+            </h2>
+            <p id="prev-carta-contato" class="mt-1 text-xs text-neutral-600">
+              Hortolândia - SP
+            </p>
+          </header>
+
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-neutral-800">
+            <p id="prev-carta-data" class="text-xs text-neutral-500"></p>
+            <p id="prev-carta-destinatario" class="font-semibold text-neutral-900"></p>
+            <p id="prev-carta-assunto" class="hidden text-xs font-semibold text-neutral-700"></p>
+            <div id="prev-carta-corpo" class="space-y-3 whitespace-pre-line"></div>
+            <div class="pt-4">
+              <p>Atenciosamente,</p>
+              <p id="prev-carta-assinatura" class="mt-2 font-bold text-neutral-950">
+                Seu Nome Completo
+              </p>
+            </div>
           </div>
         </article>
       </div>
@@ -304,6 +530,41 @@ import InboundBanner from '../components/InboundBanner.astro';
   @page {
     size: A4;
     margin: 12mm;
+  }
+
+  .folha-a4[data-modelo='classico'] #prev-header {
+    border-bottom: 2px solid var(--doc-accent);
+  }
+  .folha-a4[data-modelo='classico'] #prev-objetivo,
+  .folha-a4[data-modelo='classico'] .sec-titulo {
+    color: var(--doc-accent);
+  }
+  .folha-a4[data-modelo='classico'] .sec-titulo {
+    border-bottom: 1px solid #d4d4d8;
+  }
+
+  .folha-a4[data-modelo='moderno'] #prev-header {
+    border-left: 5px solid var(--doc-accent);
+    padding-left: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .folha-a4[data-modelo='moderno'] #prev-objetivo {
+    color: var(--doc-accent);
+  }
+  .folha-a4[data-modelo='moderno'] .sec-titulo {
+    color: #111827;
+    border-bottom: 2px solid var(--doc-accent);
+  }
+
+  .folha-a4[data-modelo='ats'] #prev-header {
+    border-bottom: 1px solid #111827;
+  }
+  .folha-a4[data-modelo='ats'] #prev-objetivo,
+  .folha-a4[data-modelo='ats'] .sec-titulo {
+    color: #111827;
+  }
+  .folha-a4[data-modelo='ats'] .sec-titulo {
+    border-bottom: 1px solid #9ca3af;
   }
 
   @media print {
@@ -325,11 +586,16 @@ import InboundBanner from '../components/InboundBanner.astro';
       margin: 0 !important;
     }
 
-    #curriculo-folha {
+    .folha-a4 {
       border: none !important;
       border-radius: 0 !important;
       box-shadow: none !important;
       padding: 0 !important;
+    }
+
+    #carta-folha:not(.hidden) {
+      break-before: page;
+      page-break-before: always;
     }
   }
 </style>
@@ -342,65 +608,99 @@ import InboundBanner from '../components/InboundBanner.astro';
     atividades: string;
   }
 
+  type ModeloCurriculo = 'classico' | 'moderno' | 'ats';
+
   interface CurriculoData {
+    modelo: ModeloCurriculo;
+    corDestaque: string;
     nome: string;
     objetivo: string;
     cidade: string;
     infoExtra: string;
     telefone: string;
     email: string;
+    linkedin: string;
     resumo: string;
     formacao: string;
+    cursos: string;
     habilidades: string;
+    idiomas: string;
     experiencias: Experiencia[];
+    incluirCarta: boolean;
+    cartaEmpresa: string;
+    cartaDestinatario: string;
+    cartaTexto: string;
   }
 
-  const STORAGE_KEY = 'cfh_curriculo_v1';
+  const STORAGE_KEY = 'cfh_curriculo_v2';
+  const LEGACY_KEY = 'cfh_curriculo_v1';
 
   const estadoVazio = (): CurriculoData => ({
+    modelo: 'classico',
+    corDestaque: '#0f4c81',
     nome: '',
     objetivo: '',
     cidade: '',
     infoExtra: '',
     telefone: '',
     email: '',
+    linkedin: '',
     resumo: '',
     formacao: '',
+    cursos: '',
     habilidades: '',
+    idiomas: '',
     experiencias: [{ cargo: '', empresa: '', periodo: '', atividades: '' }],
+    incluirCarta: false,
+    cartaEmpresa: '',
+    cartaDestinatario: '',
+    cartaTexto: '',
   });
 
   const estadoExemplo = (): CurriculoData => ({
+    modelo: 'classico',
+    corDestaque: '#0f4c81',
     nome: 'Carlos Eduardo Ferreira',
-    objetivo: 'Auxiliar de Logística / Produção',
+    objetivo: 'Analista / Líder de Logística',
     cidade: 'Jardim Rosolen, Hortolândia - SP',
-    infoExtra: '29 anos • CNH B',
+    infoExtra: 'Início imediato • CNH B',
     telefone: '(19) 99000-0000',
-    email: 'carlos.exemplo@email.com',
+    email: 'carlos.ferreira@exemplo.com',
+    linkedin: 'linkedin.com/in/carlosferreira',
     resumo:
-      'Profissional dedicado com experiência em conferência de mercadorias, separação de pedidos e organização de estoque.',
+      'Profissional com mais de 5 anos de experiência em logística, expedição e controle de estoque. Foco em redução de erros de separação, cumprimento de prazos e organização de equipe.',
     formacao:
-      'Ensino Médio Completo — E.E. Jardim Rosolen (2016)\nCurso de Operador de Empilhadeira — SENAI Hortolândia (2022)',
-    habilidades: 'Conferência de notas, Organização de estoque, Excel básico, Trabalho em equipe',
+      'Tecnólogo em Logística — FATEC Sumaré (2022)\nEnsino Médio Completo — E.E. Jardim Rosolen (2017)',
+    cursos:
+      'Operador de Empilhadeira e NR-11 — SENAI Hortolândia (2023)\nExcel Intermediário e Controle de Estoque (2024)',
+    habilidades: 'Gestão de estoque, Conferência de NF-e, Excel intermediário, Sistema WMS/ERP, Liderança operacional',
+    idiomas: 'Português (Nativo)\nInglês (Leitura técnica)',
     experiencias: [
       {
-        cargo: 'Auxiliar de Logística',
-        empresa: 'Transportadora Modelo Ltda',
-        periodo: '03/2022 — 10/2025',
-        atividades: 'Carga e descarga de caminhões, separação por código de barras e inventário diário.',
+        cargo: 'Assistente de Logística Pleno',
+        empresa: 'Centro de Distribuição Modelo Ltda',
+        periodo: '03/2022 — Atual',
+        atividades:
+          'Conferência de cargas e notas fiscais, roteirização de entregas na região de Campinas e controle diário de inventário em sistema WMS.',
       },
       {
-        cargo: 'Repositor de Estoque',
-        empresa: 'Supermercado Bairro Novo',
+        cargo: 'Auxiliar de Almoxarifado',
+        empresa: 'Indústria Metalúrgica Paulista',
         periodo: '01/2020 — 02/2022',
-        atividades: 'Controle de validade, reposição de gôndolas e atendimento aos clientes.',
+        atividades:
+          'Recebimento de matéria-prima, organização por código de lote e atendimento às linhas de produção.',
       },
     ],
+    incluirCarta: true,
+    cartaEmpresa: 'Vaga de Líder de Logística',
+    cartaDestinatario: 'À equipe de Recrutamento e Seleção',
+    cartaTexto:
+      'Apresento meu currículo com interesse em contribuir na área de Logística. Nos últimos 5 anos atuei diretamente com recebimento, conferência de notas fiscais, controle de inventário em sistema WMS e coordenação de rotinas de expedição na região de Hortolândia.\n\nTenho facilidade para organizar fluxos de trabalho, cumprir metas de prazo com segurança e colaborar com a equipe para reduzir falhas operacionais.\n\nAgradeço pela atenção e coloco-me à disposição para uma entrevista.',
   });
 
   function carregarEstado(): CurriculoData {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_KEY);
       if (!raw) return estadoVazio();
       const parsed = JSON.parse(raw) as Partial<CurriculoData>;
       return {
@@ -418,36 +718,59 @@ import InboundBanner from '../components/InboundBanner.astro';
 
   let dados: CurriculoData = carregarEstado();
 
-  const camposSimples = [
+  const camposTexto = [
+    'modelo',
+    'corDestaque',
     'nome',
     'objetivo',
     'cidade',
     'infoExtra',
     'telefone',
     'email',
+    'linkedin',
     'resumo',
     'formacao',
+    'cursos',
     'habilidades',
+    'idiomas',
+    'cartaEmpresa',
+    'cartaDestinatario',
+    'cartaTexto',
   ] as const;
 
   const listaExpEl = document.getElementById('lista-experiencias') as HTMLDivElement;
+  const incluirCartaEl = document.getElementById('incluirCarta') as HTMLInputElement;
+  const camposCartaEl = document.getElementById('campos-carta')!;
+  const curriculoFolhaEl = document.getElementById('curriculo-folha')!;
+  const cartaFolhaEl = document.getElementById('carta-folha')!;
 
   function salvarLocal() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
     } catch {
-      // ignora se armazenamento privado bloquear
+      // ignora bloqueio em aba anônima
     }
   }
 
-  function preencherInputsSimples() {
-    for (const campo of camposSimples) {
-      const el = document.getElementById(campo) as HTMLInputElement | HTMLTextAreaElement | null;
+  function preencherInputs() {
+    for (const campo of camposTexto) {
+      const el = document.getElementById(campo) as
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | HTMLSelectElement
+        | null;
       if (el) el.value = dados[campo];
     }
+    incluirCartaEl.checked = Boolean(dados.incluirCarta);
+    camposCartaEl.classList.toggle('hidden', !dados.incluirCarta);
   }
 
-  function criarInputExperiencia(labelText: string, value: string, placeholder: string, onChange: (val: string) => void) {
+  function criarInputExperiencia(
+    labelText: string,
+    value: string,
+    placeholder: string,
+    onChange: (val: string) => void,
+  ) {
     const wrapper = document.createElement('div');
     const label = document.createElement('label');
     label.className = 'mb-1 block text-xs font-medium text-muted';
@@ -474,12 +797,31 @@ import InboundBanner from '../components/InboundBanner.astro';
       card.className = 'space-y-3 rounded-xl border border-border bg-bg p-4';
 
       const topRow = document.createElement('div');
-      topRow.className = 'flex items-center justify-between gap-2';
+      topRow.className = 'flex flex-wrap items-center justify-between gap-2';
 
       const titulo = document.createElement('span');
       titulo.className = 'text-xs font-semibold text-muted uppercase';
       titulo.textContent = `Experiência ${index + 1}`;
       topRow.appendChild(titulo);
+
+      const acoes = document.createElement('div');
+      acoes.className = 'flex items-center gap-2';
+
+      if (index > 0) {
+        const btnSubir = document.createElement('button');
+        btnSubir.type = 'button';
+        btnSubir.className = 'text-xs font-medium text-muted transition hover:text-brand';
+        btnSubir.textContent = 'Subir';
+        btnSubir.addEventListener('click', () => {
+          const atual = dados.experiencias[index];
+          dados.experiencias[index] = dados.experiencias[index - 1];
+          dados.experiencias[index - 1] = atual;
+          salvarLocal();
+          renderFormularioExperiencias();
+          atualizarPrevia();
+        });
+        acoes.appendChild(btnSubir);
+      }
 
       if (dados.experiencias.length > 1) {
         const btnRemover = document.createElement('button');
@@ -492,22 +834,23 @@ import InboundBanner from '../components/InboundBanner.astro';
           renderFormularioExperiencias();
           atualizarPrevia();
         });
-        topRow.appendChild(btnRemover);
+        acoes.appendChild(btnRemover);
       }
 
+      topRow.appendChild(acoes);
       card.appendChild(topRow);
 
       const grid = document.createElement('div');
       grid.className = 'grid grid-cols-1 gap-3 sm:grid-cols-2';
       grid.appendChild(
-        criarInputExperiencia('Cargo', exp.cargo, 'Ex.: Auxiliar Administrativo', (v) => {
+        criarInputExperiencia('Cargo', exp.cargo, 'Ex.: Assistente Administrativo', (v) => {
           dados.experiencias[index].cargo = v;
           salvarLocal();
           atualizarPrevia();
         }),
       );
       grid.appendChild(
-        criarInputExperiencia('Empresa', exp.empresa, 'Ex.: Empresa XYZ', (v) => {
+        criarInputExperiencia('Empresa', exp.empresa, 'Ex.: Empresa Modelo', (v) => {
           dados.experiencias[index].empresa = v;
           salvarLocal();
           atualizarPrevia();
@@ -516,7 +859,7 @@ import InboundBanner from '../components/InboundBanner.astro';
       card.appendChild(grid);
 
       card.appendChild(
-        criarInputExperiencia('Período', exp.periodo, 'Ex.: 01/2023 — Atual', (v) => {
+        criarInputExperiencia('Período', exp.periodo, 'Ex.: 02/2023 — Atual', (v) => {
           dados.experiencias[index].periodo = v;
           salvarLocal();
           atualizarPrevia();
@@ -526,11 +869,12 @@ import InboundBanner from '../components/InboundBanner.astro';
       const atvWrap = document.createElement('div');
       const atvLabel = document.createElement('label');
       atvLabel.className = 'mb-1 block text-xs font-medium text-muted';
-      atvLabel.textContent = 'O que você fazia lá';
+      atvLabel.textContent = 'Principais atividades e resultados';
       const atvArea = document.createElement('textarea');
       atvArea.rows = 2;
       atvArea.value = exp.atividades;
-      atvArea.placeholder = 'Ex.: Atendimento ao público, controle de estoque e emissão de notas.';
+      atvArea.placeholder =
+        'Ex.: Conferência de pedidos, controle de estoque em planilha e atendimento direto ao cliente.';
       atvArea.className =
         'w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none';
       atvArea.addEventListener('input', () => {
@@ -546,25 +890,54 @@ import InboundBanner from '../components/InboundBanner.astro';
     });
   }
 
+  function preencherListaLinhas(secaoId: string, ulId: string, texto: string) {
+    const sec = document.getElementById(secaoId)!;
+    const ul = document.getElementById(ulId)!;
+    ul.textContent = '';
+
+    const linhas = texto
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    sec.classList.toggle('hidden', linhas.length === 0);
+
+    for (const linha of linhas) {
+      const li = document.createElement('li');
+      li.textContent = linha;
+      ul.appendChild(li);
+    }
+
+    return linhas.length > 0;
+  }
+
   function atualizarPrevia() {
-    const prevNome = document.getElementById('prev-nome')!;
-    const prevObj = document.getElementById('prev-objetivo')!;
-    const prevContato = document.getElementById('prev-contato')!;
+    curriculoFolhaEl.setAttribute('data-modelo', dados.modelo);
+    curriculoFolhaEl.style.setProperty('--doc-accent', dados.corDestaque);
+    cartaFolhaEl.style.setProperty('--doc-accent', dados.corDestaque);
 
-    prevNome.textContent = dados.nome.trim() || 'Seu Nome Completo';
-    prevObj.textContent = dados.objetivo.trim() || 'Cargo ou Objetivo Profissional';
+    const nomeExibido = dados.nome.trim() || 'Seu Nome Completo';
+    const objetivoExibido = dados.objetivo.trim() || 'Cargo ou Objetivo Profissional';
 
-    const partesContato = [dados.cidade, dados.telefone, dados.email, dados.infoExtra]
+    document.getElementById('prev-nome')!.textContent = nomeExibido;
+    document.getElementById('prev-objetivo')!.textContent = objetivoExibido;
+
+    const partesContato = [dados.cidade, dados.telefone, dados.email]
       .map((item) => item.trim())
       .filter(Boolean);
-    prevContato.textContent = partesContato.length > 0 ? partesContato.join('  •  ') : 'Hortolândia - SP';
+    const contatoTexto =
+      partesContato.length > 0 ? partesContato.join('  •  ') : 'Hortolândia - SP';
+    document.getElementById('prev-contato')!.textContent = contatoTexto;
+
+    const extras = [dados.linkedin, dados.infoExtra].map((i) => i.trim()).filter(Boolean);
+    const extrasEl = document.getElementById('prev-extra-links')!;
+    extrasEl.classList.toggle('hidden', extras.length === 0);
+    extrasEl.textContent = extras.join('  •  ');
 
     // Resumo
     const secResumo = document.getElementById('sec-prev-resumo')!;
-    const prevResumo = document.getElementById('prev-resumo')!;
     const temResumo = Boolean(dados.resumo.trim());
     secResumo.classList.toggle('hidden', !temResumo);
-    prevResumo.textContent = dados.resumo.trim();
+    document.getElementById('prev-resumo')!.textContent = dados.resumo.trim();
 
     // Experiências
     const secExp = document.getElementById('sec-prev-exp')!;
@@ -605,23 +978,11 @@ import InboundBanner from '../components/InboundBanner.astro';
       prevExp.appendChild(item);
     }
 
-    // Formação
-    const secFormacao = document.getElementById('sec-prev-formacao')!;
-    const prevFormacao = document.getElementById('prev-formacao')!;
-    prevFormacao.textContent = '';
-    const linhasFormacao = dados.formacao
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .filter(Boolean);
-    secFormacao.classList.toggle('hidden', linhasFormacao.length === 0);
+    const temFormacao = preencherListaLinhas('sec-prev-formacao', 'prev-formacao', dados.formacao);
+    const temCursos = preencherListaLinhas('sec-prev-cursos', 'prev-cursos', dados.cursos);
+    const temIdiomas = preencherListaLinhas('sec-prev-idiomas', 'prev-idiomas', dados.idiomas);
 
-    for (const linha of linhasFormacao) {
-      const li = document.createElement('li');
-      li.textContent = linha;
-      prevFormacao.appendChild(li);
-    }
-
-    // Habilidades
+    // Competências
     const secHab = document.getElementById('sec-prev-habilidades')!;
     const prevHab = document.getElementById('prev-habilidades')!;
     prevHab.textContent = '';
@@ -633,24 +994,136 @@ import InboundBanner from '../components/InboundBanner.astro';
 
     for (const hab of listaHab) {
       const li = document.createElement('li');
-      li.className = 'rounded-md border border-neutral-300 bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-800';
+      li.className =
+        dados.modelo === 'ats'
+          ? 'text-xs text-neutral-800 after:content-[";"] last:after:content-[""]'
+          : 'rounded-md border border-neutral-300 bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-800';
       li.textContent = hab;
       prevHab.appendChild(li);
     }
 
     const algumConteudo =
-      temResumo || expsValidas.length > 0 || linhasFormacao.length > 0 || listaHab.length > 0;
+      temResumo ||
+      expsValidas.length > 0 ||
+      temFormacao ||
+      temCursos ||
+      listaHab.length > 0 ||
+      temIdiomas;
     document.getElementById('prev-vazio')!.classList.toggle('hidden', algumConteudo);
+
+    // Carta de Apresentação (Folha 2)
+    cartaFolhaEl.classList.toggle('hidden', !dados.incluirCarta);
+    if (dados.incluirCarta) {
+      document.getElementById('prev-carta-nome')!.textContent = nomeExibido;
+      document.getElementById('prev-carta-contato')!.textContent = contatoTexto;
+      document.getElementById('prev-carta-assinatura')!.textContent = nomeExibido;
+
+      const dataHoje = new Date().toLocaleDateString('pt-BR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+      const cidadeCurta = dados.cidade.trim() || 'Hortolândia - SP';
+      document.getElementById('prev-carta-data')!.textContent = `${cidadeCurta}, ${dataHoje}`;
+
+      document.getElementById('prev-carta-destinatario')!.textContent =
+        dados.cartaDestinatario.trim() || 'À equipe de Recrutamento e Seleção,';
+
+      const assuntoEl = document.getElementById('prev-carta-assunto')!;
+      const vaga = dados.cartaEmpresa.trim();
+      assuntoEl.classList.toggle('hidden', !vaga);
+      assuntoEl.textContent = vaga ? `Assunto: Candidatura — ${vaga}` : '';
+
+      const corpoTexto =
+        dados.cartaTexto.trim() ||
+        'Escreva sua carta ao lado ou clique em “Gerar modelo automático” para preencher um texto profissional.';
+      document.getElementById('prev-carta-corpo')!.textContent = corpoTexto;
+    }
   }
 
-  for (const campo of camposSimples) {
-    const el = document.getElementById(campo) as HTMLInputElement | HTMLTextAreaElement | null;
-    el?.addEventListener('input', () => {
-      dados[campo] = el.value;
+  function gerarSugestaoResumo(): string {
+    const cargo = dados.objetivo.trim() || 'a vaga pretendida';
+    const habs = dados.habilidades
+      .split(/[,\n]/)
+      .map((h) => h.trim())
+      .filter(Boolean)
+      .slice(0, 3)
+      .join(', ');
+    const baseHabs = habs ? ` com destaque em ${habs}` : '';
+    return `Profissional comprometido(a) buscando oportunidade como ${cargo}${baseHabs}. Facilidade de aprendizado, boa comunicação, pontualidade e foco em contribuir para os resultados da equipe.`;
+  }
+
+  function gerarModeloCarta(): string {
+    const cargo = dados.objetivo.trim() || 'esta oportunidade';
+    const vaga = dados.cartaEmpresa.trim();
+    const alvo = vaga ? `a vaga de ${vaga}` : `a posição de ${cargo}`;
+    const habs = dados.habilidades
+      .split(/[,\n]/)
+      .map((h) => h.trim())
+      .filter(Boolean)
+      .slice(0, 4)
+      .join(', ');
+    const resumoLinha = dados.resumo.trim()
+      ? dados.resumo.trim()
+      : `Tenho perfil prático, organizado e comprometido com entregas de qualidade.`;
+    const habLinha = habs
+      ? `\n\nEntre minhas principais competências destaco: ${habs}.`
+      : '';
+
+    return `Venho por meio desta apresentar meu interesse em participar do processo seletivo para ${alvo}.\n\n${resumoLinha}${habLinha}\n\nAgradeço pela atenção ao meu currículo e coloco-me à disposição para conversarmos em uma entrevista.`;
+  }
+
+  for (const campo of camposTexto) {
+    const el = document.getElementById(campo) as
+      | HTMLInputElement
+      | HTMLTextAreaElement
+      | HTMLSelectElement
+      | null;
+    const evento = el?.tagName === 'SELECT' ? 'change' : 'input';
+    el?.addEventListener(evento, () => {
+      (dados[campo] as string) = el.value;
       salvarLocal();
       atualizarPrevia();
     });
   }
+
+  incluirCartaEl.addEventListener('change', () => {
+    dados.incluirCarta = incluirCartaEl.checked;
+    camposCartaEl.classList.toggle('hidden', !dados.incluirCarta);
+    salvarLocal();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-sugerir-resumo')?.addEventListener('click', () => {
+    dados.resumo = gerarSugestaoResumo();
+    (document.getElementById('resumo') as HTMLTextAreaElement).value = dados.resumo;
+    salvarLocal();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-gerar-carta')?.addEventListener('click', () => {
+    dados.cartaTexto = gerarModeloCarta();
+    (document.getElementById('cartaTexto') as HTMLTextAreaElement).value = dados.cartaTexto;
+    salvarLocal();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-copiar-carta')?.addEventListener('click', async () => {
+    const feedback = document.getElementById('feedback-carta')!;
+    const destinatario = dados.cartaDestinatario.trim() || 'Prezada equipe de Recrutamento,';
+    const corpo = dados.cartaTexto.trim() || gerarModeloCarta();
+    const assinatura = dados.nome.trim() || '';
+    const textoCompleto = [destinatario, '', corpo, '', 'Atenciosamente,', assinatura]
+      .filter((l, i, arr) => !(l === '' && arr[i - 1] === ''))
+      .join('\n');
+
+    try {
+      await navigator.clipboard.writeText(textoCompleto);
+      feedback.textContent = 'Carta copiada! Pode colar direto no e-mail ou WhatsApp.';
+    } catch {
+      feedback.textContent = 'Selecione o texto acima e copie manualmente.';
+    }
+  });
 
   document.getElementById('btn-add-exp')?.addEventListener('click', () => {
     dados.experiencias.push({ cargo: '', empresa: '', periodo: '', atividades: '' });
@@ -661,7 +1134,7 @@ import InboundBanner from '../components/InboundBanner.astro';
   document.getElementById('btn-exemplo')?.addEventListener('click', () => {
     dados = estadoExemplo();
     salvarLocal();
-    preencherInputsSimples();
+    preencherInputs();
     renderFormularioExperiencias();
     atualizarPrevia();
   });
@@ -669,7 +1142,7 @@ import InboundBanner from '../components/InboundBanner.astro';
   document.getElementById('btn-limpar')?.addEventListener('click', () => {
     dados = estadoVazio();
     salvarLocal();
-    preencherInputsSimples();
+    preencherInputs();
     renderFormularioExperiencias();
     atualizarPrevia();
   });
@@ -678,7 +1151,7 @@ import InboundBanner from '../components/InboundBanner.astro';
     btn.addEventListener('click', () => window.print());
   });
 
-  preencherInputsSimples();
+  preencherInputs();
   renderFormularioExperiencias();
   atualizarPrevia();
 </script>
