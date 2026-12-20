@@ -20,10 +20,10 @@ const {
 const modo: FormatoAd = variante ?? formato ?? 'responsivo';
 
 const classePorFormato: Record<FormatoAd, string> = {
-  topo: 'mx-auto max-w-[320px] min-h-[50px] md:max-w-[728px] md:min-h-[90px] rounded-lg border-border/70 bg-surface/35 px-3 py-1.5 gap-0.5',
-  banner: 'min-h-[96px] rounded-xl border-border bg-surface/50 px-4 py-3 gap-1.5',
-  retangulo: 'min-h-[250px] rounded-xl border-border bg-surface/50 px-4 py-3 gap-1.5',
-  responsivo: 'min-h-[112px] sm:min-h-[100px] rounded-xl border-border bg-surface/50 px-4 py-3 gap-1.5',
+  topo: 'mx-auto max-w-[340px] min-h-[52px] md:max-w-[728px] md:min-h-[90px] flex-row flex-wrap justify-between gap-2 rounded-xl border-brand/40 bg-surface px-3.5 py-2 text-left md:px-5',
+  banner: 'min-h-[96px] flex-col justify-center gap-2 rounded-xl border-brand/40 bg-surface px-4 py-3 text-center',
+  retangulo: 'min-h-[250px] flex-col justify-center gap-2.5 rounded-xl border-brand/40 bg-surface px-4 py-4 text-center',
+  responsivo: 'min-h-[112px] sm:min-h-[100px] flex-col justify-center gap-2 rounded-xl border-brand/40 bg-surface px-4 py-3 text-center',
 };
 ---
 
@@ -31,27 +31,48 @@ const classePorFormato: Record<FormatoAd, string> = {
   id={id}
   aria-label="Espaço publicitário"
   class:list={[
-    'flex w-full flex-col items-center justify-center border border-dashed text-center',
+    'flex w-full items-center border border-dashed',
     classePorFormato[modo],
     className,
   ]}
 >
-  <span
-    class:list={[
-      'font-semibold tracking-wider text-muted uppercase',
-      modo === 'topo' ? 'text-[10px] leading-none' : 'text-[11px]',
-    ]}
-  >
-    {rotulo}
-  </span>
-  {/* TODO: dado real - inserir tag do AdSense ou banner de afiliado */}
-  <slot>
-    {
-      modo === 'topo' ? (
-        <p class="hidden text-xs text-muted/80 md:block">Espaço 728×90 (desktop) / 320×50 (celular)</p>
-      ) : (
-        <p class="text-xs text-muted">Espaço reservado para anunciante ou rede de anúncios</p>
-      )
-    }
-  </slot>
+  {
+    modo === 'topo' ? (
+      <>
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="shrink-0 rounded border border-border bg-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
+            {rotulo}
+          </span>
+          <slot>
+            <p class="truncate text-xs text-muted">
+              <span class="md:hidden">Espaço disponível</span>
+              <span class="hidden md:inline">Espaço publicitário disponível no topo do portal (728×90)</span>
+            </p>
+          </slot>
+        </div>
+        <a
+          href="/anuncie"
+          class="inline-flex shrink-0 items-center rounded-lg border border-brand/40 bg-brand/15 px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+        >
+          Anuncie aqui &rarr;
+        </a>
+      </>
+    ) : (
+      <>
+        <span class="rounded border border-border bg-bg px-2 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
+          {rotulo}
+        </span>
+        {/* TODO: dado real - inserir tag do AdSense ou banner de afiliado */}
+        <slot>
+          <p class="text-xs text-muted">Espaço disponível para divulgador ou parceiro local</p>
+        </slot>
+        <a
+          href="/anuncie"
+          class="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+        >
+          Anuncie aqui &rarr;
+        </a>
+      </>
+    )
+  }
 </aside>
