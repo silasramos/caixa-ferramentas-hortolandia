@@ -182,12 +182,24 @@ const jsonLd = {
 
     <footer class="mt-12 border-t border-border bg-surface/70">
       <div class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div class="space-y-2">
             <p class="font-heading text-base font-bold text-text">{site.nome}</p>
             <p class="text-xs leading-relaxed text-muted">
               {site.contato.endereco} — Utilidades gratuitas que rodam direto no navegador, sem cadastro.
             </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold tracking-wider text-text uppercase">Cidades (RMC)</p>
+            <ul class="space-y-1.5 text-xs">
+              <li><a href="/campinas" class="text-muted transition hover:text-brand">Campinas</a></li>
+              <li><a href="/hortolandia" class="text-muted transition hover:text-brand">Hortolândia</a></li>
+              <li><a href="/sumare" class="text-muted transition hover:text-brand">Sumaré</a></li>
+              <li><a href="/campinas/frete" class="text-muted transition hover:text-brand">Frete Campinas</a></li>
+              <li><a href="/hortolandia/frete" class="text-muted transition hover:text-brand">Frete Hortolândia</a></li>
+              <li><a href="/sumare/frete" class="text-muted transition hover:text-brand">Frete Sumaré</a></li>
+            </ul>
           </div>
 
           <div class="space-y-2.5">

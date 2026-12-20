@@ -29,7 +29,7 @@
 - [x] `sobre.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
-- [x] SEO: title/description únicos por página, JSON-LD, `robots.txt`, `sitemap.xml`, `og-image.jpg`
+- [x] SEO: title/description/H1 únicos validados nas 19 páginas, JSON-LD, `robots.txt`, `sitemap.xml`, `og-image.jpg` e links das 3 cidades no rodapé
 - [x] Acessibilidade (teclado, contraste, alt), FAQs locais e revisão visual
 
 ## Fase 5 — Publicação (somente quando o usuário pedir)
