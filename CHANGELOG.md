@@ -46,3 +46,4 @@
 - 2026-12-20 — Substituídas as ocorrências restantes do nome antigo `"RMC Util"` por `"Guia da RMC"` em `src/pages/[cidade]/index.astro` (botão voltar e compartilhamento no WhatsApp).
 - 2026-12-20 — Removido o segundo bloco de publicidade entre o subtítulo e a ferramenta em `obra.astro`, `curriculo.astro`, `churrasco.astro`, `frete.astro` e `calculadoras.astro`, mantendo apenas o banner discreto do topo global e o espaço lateral/abaixo.
 - 2026-12-20 — Adicionada prop `hideTopAd` em `src/layouts/Layout.astro` para ocultar o `AdSlot` global do topo e ativada em `src/pages/anuncie.astro`.
+- 2026-12-20 — Substituídos os caminhos técnicos por nomes legíveis para anunciantes nos cartões de `src/pages/anuncie.astro`.

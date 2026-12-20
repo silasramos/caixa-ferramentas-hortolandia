@@ -22,7 +22,7 @@
 - [x] Busca instantânea em JS puro na Home (`index.astro`) + hero compacto no mobile para subir busca e cards de cidades, ocultando seções sem correspondência
 - [x] `curriculo.astro` e `frete.astro` (integrado com `FreteCalculadora.astro`, seleção Cidade + Bairro na RMC e `src/utils/distancia.ts`)
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
-- [x] `anuncie.astro` atualizado com duas opções de anúncio passivo (`Destaque por Cidade` e `Destaque Regional`) e `hideTopAd={true}` via `Layout.astro`
+- [x] `anuncie.astro` atualizado com duas opções de anúncio passivo (`Destaque por Cidade` e `Destaque Regional`), linguagem legível sem rotas técnicas e `hideTopAd={true}` via `Layout.astro`
 
 ## Fase 3 — Páginas de apoio
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
