@@ -14,3 +14,4 @@
 - 2026-12-20 — Criada a Central de Calculadoras (`/calculadoras`) com 7 calculadoras (Hora Extra e 13º, Álcool ou Gasolina, Energia kWh, À Vista x Parcelado, Juros Compostos, Porcentagem/Regra de 3 e IMC/Água) e adicionada ao menu principal e à Home.
 - 2026-12-20 — Central `/calculadoras` ampliada de 7 para 14 calculadoras (incluindo Preço de Venda/Lucro, Financiamento Price, Comparador de Mercado, Consumo km/L, Dividir Conta, Datas/Prazos e Conversor de Medidas) com campo de busca rápida.
 - 2026-12-20 — `obra.astro` expandida para calculadora completa da casa inteira (9 etapas: fundação/concreto, alvenaria, reboco, laje, telhado, piso, forro, pintura e elétrica/hidráulica) + Orçamento Geral editável em R$ com mão de obra e exportação para PDF/WhatsApp.
+- 2026-12-20 — Adicionado guia passo a passo ("Como usar esta calculadora") em `obra.astro`.

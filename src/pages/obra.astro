@@ -34,6 +34,51 @@ import InboundBanner from '../components/InboundBanner.astro';
       <AdSlot id="ad-obra-topo" formato="banner" />
     </div>
 
+    <!-- Como usar esta calculadora -->
+    <section aria-labelledby="titulo-como-usar-obra" class="no-print rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <details open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+          <h2 id="titulo-como-usar-obra" class="font-heading text-base font-bold text-text sm:text-lg">
+            Como usar esta calculadora (passo a passo)
+          </h2>
+          <span class="rounded-lg border border-border bg-bg px-2.5 py-1 text-xs font-medium text-brand">
+            Mostrar / Ocultar
+          </span>
+        </summary>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+            <p class="text-xs font-bold text-brand uppercase">Passo 1 — Escolha a etapa</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Clique em uma das abas abaixo (ex.: <strong class="text-text">1. Fundação</strong>, <strong class="text-text">2. Paredes</strong>, <strong class="text-text">5. Telhado</strong>) e preencha as medidas em metros.
+            </p>
+          </div>
+          <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+            <p class="text-xs font-bold text-brand uppercase">Passo 2 — Some na obra</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Clique no botão verde <strong class="text-text">+ Somar no Orçamento Geral</strong> para guardar aquela etapa. Repita nas outras etapas que você vai fazer.
+            </p>
+          </div>
+          <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+            <p class="text-xs font-bold text-brand uppercase">Passo 3 — Coloque os preços</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Abra a aba verde <strong class="text-text">Orçamento Geral da Casa (R$)</strong>. Os materiais iguais se juntam sozinhos; basta digitar o preço da loja e a mão de obra.
+            </p>
+          </div>
+          <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+            <p class="text-xs font-bold text-brand uppercase">Passo 4 — Salve ou envie</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              Use <strong class="text-text">Copiar orçamento completo</strong> para mandar no WhatsApp do depósito/pedreiro ou clique em <strong class="text-text">Salvar em PDF</strong>.
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-3 text-xs text-muted">
+          <strong class="text-text">Dica:</strong> Seus dados ficam salvos apenas no seu aparelho. Os cálculos são estimativas de planejamento — sempre confira medidas e rendimentos com seu pedreiro antes da compra final.
+        </p>
+      </details>
+    </section>
+
     <!-- Barra de etapas -->
     <div class="no-print space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
