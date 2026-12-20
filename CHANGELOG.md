@@ -55,3 +55,4 @@
 - 2026-12-20 — Expandidas as listas de bairros de `hortolandia.ts` (38 bairros) e `sumare.ts` (35 bairros) com `nome`, `slug`, `lat` e `lng` únicos.
 - 2026-12-20 — Desmembrado `Jardim Amanda` em `Jardim Amanda I` e `Jardim Amanda II` em `src/data/cidades/hortolandia.ts` (totalizando 39 bairros).
 - 2026-12-20 — Verificados online os bairros oficiais e ampliadas as listas de `hortolandia.ts` (81 bairros) e `sumare.ts` (60 bairros) com `nome`, `slug`, `lat` e `lng` únicos.
+- 2026-12-20 — Verificados online e adicionados 27 bairros e distritos tradicionais em `src/data/cidades/campinas.ts` (`Bosque`, `Botafogo`, `Guanabara`, `Bonfim`, `Castelo`, `Jardim Chapadão`, `Mansões Santo Antônio`, `Joaquim Egídio`, `Nova Campinas`, `Parque Prado`, `Swift`, `Swiss Park`, `DIC I–VI` etc.), totalizando 93 bairros únicos.
