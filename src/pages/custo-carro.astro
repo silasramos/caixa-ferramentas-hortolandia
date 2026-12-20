@@ -1,0 +1,354 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqCarro = [
+  {
+    pergunta: 'Por que calcular o custo por km além da gasolina ou etanol?',
+    resposta:
+      'Muita gente olha só para o abastecimento, mas IPVA, licenciamento, seguro, revisões de óleo/filtros e troca de pneus também pesam em cada quilômetro rodado no mês.',
+  },
+  {
+    pergunta: 'Como estimar o custo anual de pneus e manutenção?',
+    resposta:
+      'Se um jogo de 4 pneus custa R$ 1.600 e dura cerca de 2 anos para a sua quilometragem, informe R$ 800/ano em pneus. Para manutenção, some trocas de óleo, filtros, pastilhas e revisões ao longo de 12 meses.',
+  },
+  {
+    pergunta: 'Esta conta ajuda quem trabalha com app ou entregas na RMC?',
+    resposta:
+      'Sim. Sabendo seu custo real por km (combustível + desgaste + despesas anuais), fica muito mais fácil avaliar se uma corrida, viagem ou entrega entre Campinas, Hortolândia e Sumaré realmente compensa.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Custo do Carro por Km (Combustível, IPVA, Seguro e Manutenção)"
+  description="Descubra quanto seu carro custa por mês e por km rodado: consumo km/L, combustível, km/mês, IPVA, seguro, manutenção e pneus estimados. Grátis no navegador."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-custo-carro">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Custo do Carro por Km
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Some combustível, IPVA, seguro, manutenção e pneus para descobrir quanto custa manter seu carro por mês e quanto sai cada quilômetro rodado.
+        </p>
+      </section>
+
+      <!-- Formulário e Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-carro"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Rodagem e combustível</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="car-consumo" class="mb-1.5 block text-sm font-medium text-text">
+                Consumo médio (km/L)
+              </label>
+              <input
+                id="car-consumo"
+                type="number"
+                inputmode="decimal"
+                min="1"
+                step="0.5"
+                value="10.5"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="car-preco-comb" class="mb-1.5 block text-sm font-medium text-text">
+                Preço do combustível (R$/L)
+              </label>
+              <input
+                id="car-preco-comb"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.05"
+                value="5.99"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="car-km-mes" class="mb-1.5 block text-sm font-medium text-text">
+                Quilômetros por mês (km)
+              </label>
+              <input
+                id="car-km-mes"
+                type="number"
+                inputmode="decimal"
+                min="1"
+                step="50"
+                value="1000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <h3 class="border-t border-border pt-4 font-heading text-base font-bold text-text">
+            2. Despesas anuais e desgaste (valores estimados por ano)
+          </h3>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label for="car-ipva" class="mb-1.5 block text-sm font-medium text-text">
+                IPVA + Licenc. (R$/ano)
+              </label>
+              <input
+                id="car-ipva"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="2200"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="car-seguro" class="mb-1.5 block text-sm font-medium text-text">
+                Seguro anual (R$/ano)
+              </label>
+              <input
+                id="car-seguro"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="2400"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="car-manut" class="mb-1.5 block text-sm font-medium text-text">
+                Manutenção / revisões (R$/ano)
+              </label>
+              <input
+                id="car-manut"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="1800"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="car-pneus" class="mb-1.5 block text-sm font-medium text-text">
+                Pneus estimados (R$/ano)
+              </label>
+              <input
+                id="car-pneus"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="800"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Painel de resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                3. Custo real estimado do veículo
+              </span>
+              <p id="res-carro-anual" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-carro"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Custo real por km rodado</p>
+              <p id="res-carro-km" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-carro-comb-km" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Custo total mensal</p>
+              <p id="res-carro-mes" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-carro-litros" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Combustível por mês</p>
+              <p id="res-carro-comb-mes" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">IPVA + Seguro (rateio/mês)</p>
+              <p id="res-carro-fixo-mes" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Manutenção + Pneus (rateio/mês)</p>
+              <p id="res-carro-manut-mes" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">
+              <strong class="text-text">Aviso de estimativa:</strong> considera os valores informados sem depreciação do veículo ou eventuais multas/pedágios.
+            </p>
+            <a
+              href="/combustivel"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Álcool ou Gasolina &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Custo do Carro por Km"
+        caminho="/custo-carro"
+        chamada="Achou útil? Mande esta calculadora para amigos, motoristas e grupos da região."
+      />
+
+      <ToolFaq itens={faqCarro} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const ids = [
+    'car-consumo',
+    'car-preco-comb',
+    'car-km-mes',
+    'car-ipva',
+    'car-seguro',
+    'car-manut',
+    'car-pneus',
+  ] as const;
+
+  const num = (id: string) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    return Math.max(0, Number(el?.value) || 0);
+  };
+
+  function calcularCarro() {
+    const consumo = Math.max(0.1, num('car-consumo'));
+    const precoComb = num('car-preco-comb');
+    const kmMes = num('car-km-mes');
+    const ipvaAno = num('car-ipva');
+    const seguroAno = num('car-seguro');
+    const manutAno = num('car-manut');
+    const pneusAno = num('car-pneus');
+
+    const litrosMes = kmMes / consumo;
+    const combMes = litrosMes * precoComb;
+    const fixoMes = (ipvaAno + seguroAno) / 12;
+    const manutMes = (manutAno + pneusAno) / 12;
+    const totalMes = combMes + fixoMes + manutMes;
+    const totalAno = totalMes * 12;
+    const custoPorKm = kmMes > 0 ? totalMes / kmMes : 0;
+    const combPorKm = precoComb / consumo;
+
+    return {
+      kmMes,
+      litrosMes,
+      combMes,
+      fixoMes,
+      manutMes,
+      totalMes,
+      totalAno,
+      custoPorKm,
+      combPorKm,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcularCarro();
+    document.getElementById('res-carro-anual')!.textContent =
+      `Projeção de ${brl(r.totalAno)} por ano (${r.kmMes.toLocaleString('pt-BR')} km/mês)`;
+    document.getElementById('res-carro-km')!.textContent = `${brl(r.custoPorKm)} / km`;
+    document.getElementById('res-carro-comb-km')!.textContent =
+      `Só combustível: ${brl(r.combPorKm)} / km`;
+    document.getElementById('res-carro-mes')!.textContent = brl(r.totalMes);
+    document.getElementById('res-carro-litros')!.textContent =
+      `~${r.litrosMes.toFixed(1).replace('.', ',')} litros de combustível/mês`;
+    document.getElementById('res-carro-comb-mes')!.textContent = brl(r.combMes);
+    document.getElementById('res-carro-fixo-mes')!.textContent = brl(r.fixoMes);
+    document.getElementById('res-carro-manut-mes')!.textContent = brl(r.manutMes);
+  }
+
+  ids.forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-carro') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcularCarro();
+    const linhas = [
+      `CUSTO REAL DO CARRO (${r.kmMes.toLocaleString('pt-BR')} km/mês):`,
+      `- Custo por km rodado: ${brl(r.custoPorKm)} / km (só combustível: ${brl(r.combPorKm)} / km)`,
+      `- Custo total mensal: ${brl(r.totalMes)} (${brl(r.totalAno)}/ano)`,
+      `- Combustível/mês: ${brl(r.combMes)}`,
+      `- IPVA + Seguro (mês): ${brl(r.fixoMes)}`,
+      `- Manutenção + Pneus (mês): ${brl(r.manutMes)}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

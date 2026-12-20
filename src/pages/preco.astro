@@ -1,0 +1,376 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqPreco = [
+  {
+    pergunta: 'Por que não basta somar a taxa da maquininha e o lucro em cima do custo?',
+    resposta:
+      'Porque a taxa do cartão ou marketplace e o imposto percentual são cobrados sobre o preço final de venda, e não sobre o custo. Usando o cálculo por dentro (markup divisor), você garante que sobra exatamente a margem de lucro desejada depois das taxas.',
+  },
+  {
+    pergunta: 'Como preencher o campo de imposto opcional se eu for MEI?',
+    resposta:
+      'O MEI paga uma guia mensal fixa (DAS) e não tem imposto percentual direto por nota, então você pode deixar 0% ou colocar uma pequena reserva percentual (ex.: 2% a 4%) se quiser diluir o DAS no preço dos produtos.',
+  },
+  {
+    pergunta: 'Posso simular venda no Pix, débito, crédito ou marketplace?',
+    resposta:
+      'Sim. Altere a taxa (%) conforme o canal de venda ou clique nos atalhos rápidos de taxa para ver imediatamente o preço sugerido para cada forma de recebimento.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Preço de Venda, Markup e Taxa de Maquininha"
+  description="Calcule o preço ideal de venda com custo do produto, embalagem, taxa de maquininha ou marketplace, imposto opcional e margem de lucro líquida em R$. Grátis no navegador."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-preco">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Para comércios e autônomos
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Preço de Venda, Markup e Taxa de Maquininha
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Descubra por quanto vender sem perder dinheiro nas taxas do cartão ou marketplace e garantindo seu lucro líquido real em reais.
+        </p>
+      </section>
+
+      <!-- Formulário e Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-preco"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Custos, taxas e margem</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="preco-custo" class="mb-1.5 block text-sm font-medium text-text">
+                Custo do produto / serviço (R$)
+              </label>
+              <input
+                id="preco-custo"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value="60"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="preco-extras" class="mb-1.5 block text-sm font-medium text-text">
+                Custos extras / embalagem / frete (R$)
+              </label>
+              <input
+                id="preco-extras"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value="6"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="preco-taxa" class="mb-1.5 block text-sm font-medium text-text">
+                Taxa cartão / marketplace (%)
+              </label>
+              <input
+                id="preco-taxa"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="95"
+                step="0.1"
+                value="4.5"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="preco-imposto" class="mb-1.5 block text-sm font-medium text-text">
+                Imposto sobre venda (% opc.)
+              </label>
+              <input
+                id="preco-imposto"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="95"
+                step="0.1"
+                value="0"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="preco-margem" class="mb-1.5 block text-sm font-medium text-text">
+                Margem de lucro desejada (%)
+              </label>
+              <input
+                id="preco-margem"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="95"
+                step="0.5"
+                value="30"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Atalhos rápidos de taxa -->
+          <div class="space-y-2 border-t border-border pt-4">
+            <p class="text-xs font-semibold tracking-wider text-muted uppercase">
+              Atalhos rápidos de taxa de recebimento
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-taxa-preset="0" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+                Pix / Dinheiro (0%)
+              </button>
+              <button type="button" data-taxa-preset="1.5" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+                Débito (~1,5%)
+              </button>
+              <button type="button" data-taxa-preset="4.5" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60">
+                Crédito à vista (~4,5%)
+              </button>
+              <button type="button" data-taxa-preset="12" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+                Parcelado (~12%)
+              </button>
+              <button type="button" data-taxa-preset="16" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+                Marketplace / App (~16%)
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Preço sugerido e detalhamento
+              </span>
+              <p class="mt-0.5 text-xs text-muted">
+                Cálculo por margem sobre o preço final (markup divisor)
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-preco"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div
+            id="alerta-preco-invalido"
+            role="alert"
+            class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200 sm:text-sm"
+          >
+            A soma de <strong>taxa + imposto + margem de lucro</strong> precisa ser menor que 100% para gerar um preço válido.
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Preço de venda sugerido</p>
+              <p id="res-preco-sugerido" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-markup" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Lucro líquido por venda</p>
+              <p id="res-lucro-liquido" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-lucro-pct" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Custo total (produto + extras)</p>
+              <p id="res-custo-total" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Desconto da taxa (cartão/app)</p>
+              <p id="res-valor-taxa" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Imposto estimado</p>
+              <p id="res-valor-imposto" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <p class="text-xs leading-relaxed text-muted">
+            <strong class="text-text">Aviso de estimativa:</strong> valores auxiliares para formação de preço. Considere também custos fixos mensais (aluguel, energia, DAS/contador) na definição final da sua margem.
+          </p>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Preço de Venda e Taxa de Maquininha"
+        caminho="/preco"
+        chamada="Achou útil? Mande esta calculadora gratuita para amigos empreendedores, lojistas e autônomos da região."
+      />
+
+      <ToolFaq itens={faqPreco} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const custoEl = document.getElementById('preco-custo') as HTMLInputElement;
+  const extrasEl = document.getElementById('preco-extras') as HTMLInputElement;
+  const taxaEl = document.getElementById('preco-taxa') as HTMLInputElement;
+  const impostoEl = document.getElementById('preco-imposto') as HTMLInputElement;
+  const margemEl = document.getElementById('preco-margem') as HTMLInputElement;
+  const alertaEl = document.getElementById('alerta-preco-invalido')!;
+
+  function calcularPreco() {
+    const custo = Math.max(0, Number(custoEl.value) || 0);
+    const extras = Math.max(0, Number(extrasEl.value) || 0);
+    const taxa = Math.max(0, Number(taxaEl.value) || 0);
+    const imposto = Math.max(0, Number(impostoEl.value) || 0);
+    const margem = Math.max(0, Number(margemEl.value) || 0);
+
+    const custoTotal = custo + extras;
+    const somaPct = taxa + imposto + margem;
+
+    if (somaPct >= 100) {
+      alertaEl.classList.remove('hidden');
+      return {
+        valido: false,
+        custoTotal,
+        precoSugerido: 0,
+        lucroLiquido: 0,
+        valorTaxa: 0,
+        valorImposto: 0,
+        markupMult: 0,
+        markupPct: 0,
+        margem,
+      };
+    }
+
+    alertaEl.classList.add('hidden');
+    const divisor = 1 - somaPct / 100;
+    const precoSugerido = custoTotal / divisor;
+    const valorTaxa = precoSugerido * (taxa / 100);
+    const valorImposto = precoSugerido * (imposto / 100);
+    const lucroLiquido = precoSugerido - custoTotal - valorTaxa - valorImposto;
+    const markupMult = custoTotal > 0 ? precoSugerido / custoTotal : 0;
+    const markupPct = custoTotal > 0 ? (markupMult - 1) * 100 : 0;
+
+    return {
+      valido: true,
+      custoTotal,
+      precoSugerido,
+      lucroLiquido,
+      valorTaxa,
+      valorImposto,
+      markupMult,
+      markupPct,
+      margem,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcularPreco();
+    document.getElementById('res-custo-total')!.textContent = brl(r.custoTotal);
+
+    if (!r.valido) {
+      document.getElementById('res-preco-sugerido')!.textContent = 'Ajuste os %';
+      document.getElementById('res-markup')!.textContent = 'Soma >= 100%';
+      document.getElementById('res-lucro-liquido')!.textContent = '—';
+      document.getElementById('res-lucro-pct')!.textContent = '—';
+      document.getElementById('res-valor-taxa')!.textContent = '—';
+      document.getElementById('res-valor-imposto')!.textContent = '—';
+      return;
+    }
+
+    document.getElementById('res-preco-sugerido')!.textContent = brl(r.precoSugerido);
+    document.getElementById('res-markup')!.textContent =
+      r.custoTotal > 0
+        ? `Markup sobre custo: ${r.markupMult.toFixed(2).replace('.', ',')}x (+${r.markupPct.toFixed(1).replace('.', ',')}%)`
+        : 'Informe o custo para ver o markup';
+    document.getElementById('res-lucro-liquido')!.textContent = brl(r.lucroLiquido);
+    document.getElementById('res-lucro-pct')!.textContent =
+      `${r.margem.toFixed(1).replace('.', ',')}% livre sobre a venda`;
+    document.getElementById('res-valor-taxa')!.textContent = brl(r.valorTaxa);
+    document.getElementById('res-valor-imposto')!.textContent = brl(r.valorImposto);
+  }
+
+  [custoEl, extrasEl, taxaEl, impostoEl, margemEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-taxa-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      taxaEl.value = btn.dataset.taxaPreset || '0';
+      atualizarTela();
+    });
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-preco') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcularPreco();
+    if (!r.valido) return;
+    const linhas = [
+      'PRECIFICAÇÃO DE VENDA:',
+      `- Custo total (produto + extras): ${brl(r.custoTotal)}`,
+      `- Preço de venda sugerido: ${brl(r.precoSugerido)}`,
+      `- Taxa cartão/marketplace: ${brl(r.valorTaxa)}`,
+      `- Imposto estimado: ${brl(r.valorImposto)}`,
+      `- Lucro líquido por venda: ${brl(r.lucroLiquido)} (${r.margem.toFixed(1).replace('.', ',')}%)`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>
