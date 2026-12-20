@@ -5,8 +5,8 @@ import InboundBanner from '../components/InboundBanner.astro';
 ---
 
 <Layout
-  title="Calculadora de Frete — Hortolândia e Cidades Vizinhas"
-  description="Calcule a distância aproximada entre bairros de Hortolândia-SP e cidades vizinhas (Sumaré, Campinas, Monte Mor, Paulínia e região) e monte o orçamento para WhatsApp."
+  title="Calculadora de Frete — Hortolândia e Região (Raio de 50 km)"
+  description="Calcule a distância aproximada entre bairros de Hortolândia-SP e cidades em um raio de 50 km (Campinas, Sumaré, Indaiatuba, Americana, Jundiaí, Limeira e região) e monte o orçamento para WhatsApp."
 >
   <div class="space-y-8">
     <section class="space-y-3">
@@ -18,7 +18,7 @@ import InboundBanner from '../components/InboundBanner.astro';
           &larr; Voltar para início
         </a>
         <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-          100% Gratuito • Hortolândia e região
+          100% Gratuito • Raio de 50 km
         </span>
       </div>
 
@@ -26,7 +26,7 @@ import InboundBanner from '../components/InboundBanner.astro';
         Calculadora de Frete — Hortolândia e Região
       </h1>
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Escolha o bairro de Hortolândia ou uma cidade vizinha (Sumaré, Campinas, Monte Mor, Paulínia e região) para ver a distância aproximada, montar a mensagem de orçamento para WhatsApp e simular o valor com o motorista.
+        Escolha um bairro de Hortolândia ou cidades em um raio de até 50 km (Sumaré, Campinas, Indaiatuba, Americana, Jundiaí, Limeira e região) para ver a distância aproximada, montar a mensagem de orçamento para WhatsApp e simular o valor com o motorista.
       </p>
     </section>
 
@@ -40,7 +40,7 @@ import InboundBanner from '../components/InboundBanner.astro';
         onsubmit="return false;"
       >
         <div class="space-y-4">
-          <h2 class="font-heading text-lg font-bold text-text">1. Trajeto (Hortolândia e cidades vizinhas)</h2>
+          <h2 class="font-heading text-lg font-bold text-text">1. Trajeto (Hortolândia e raio de 50 km)</h2>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
@@ -299,17 +299,39 @@ import InboundBanner from '../components/InboundBanner.astro';
     { nome: 'Remanso Campineiro', grupo: 'bairros', lat: -22.858, lon: -47.209 },
     { nome: 'Vila Real', grupo: 'bairros', lat: -22.85, lon: -47.224 },
 
-    // Cidades vizinhas (Região Metropolitana de Campinas)
+    // Cidades da região em um raio de até 50 km (ordem alfabética)
     { nome: 'Americana', grupo: 'vizinhas', lat: -22.7394, lon: -47.3314 },
+    { nome: 'Amparo', grupo: 'vizinhas', lat: -22.7011, lon: -46.7644 },
+    { nome: 'Artur Nogueira', grupo: 'vizinhas', lat: -22.5731, lon: -47.1728 },
     { nome: 'Campinas — Barão Geraldo', grupo: 'vizinhas', lat: -22.8208, lon: -47.0811 },
     { nome: 'Campinas — Centro', grupo: 'vizinhas', lat: -22.9056, lon: -47.0608 },
     { nome: 'Campinas — Ouro Verde / Campo Grande', grupo: 'vizinhas', lat: -22.9565, lon: -47.1525 },
+    { nome: 'Capivari', grupo: 'vizinhas', lat: -22.995, lon: -47.5078 },
+    { nome: 'Cordeirópolis', grupo: 'vizinhas', lat: -22.4819, lon: -47.4567 },
+    { nome: 'Cosmópolis', grupo: 'vizinhas', lat: -22.6458, lon: -47.1961 },
+    { nome: 'Elias Fausto', grupo: 'vizinhas', lat: -23.0425, lon: -47.3736 },
+    { nome: 'Engenheiro Coelho', grupo: 'vizinhas', lat: -22.4883, lon: -47.2117 },
+    { nome: 'Holambra', grupo: 'vizinhas', lat: -22.6331, lon: -47.0561 },
     { nome: 'Indaiatuba', grupo: 'vizinhas', lat: -23.0903, lon: -47.2181 },
+    { nome: 'Iracemápolis', grupo: 'vizinhas', lat: -22.5808, lon: -47.5189 },
+    { nome: 'Itatiba', grupo: 'vizinhas', lat: -23.0058, lon: -46.8389 },
+    { nome: 'Itu', grupo: 'vizinhas', lat: -23.2642, lon: -47.2992 },
+    { nome: 'Itupeva', grupo: 'vizinhas', lat: -23.1531, lon: -47.0578 },
     { nome: 'Jaguariúna', grupo: 'vizinhas', lat: -22.7056, lon: -46.9858 },
+    { nome: 'Jundiaí', grupo: 'vizinhas', lat: -23.1857, lon: -46.8978 },
+    { nome: 'Limeira', grupo: 'vizinhas', lat: -22.5647, lon: -47.4017 },
+    { nome: 'Louveira', grupo: 'vizinhas', lat: -23.0864, lon: -46.9506 },
+    { nome: 'Mombuca', grupo: 'vizinhas', lat: -22.9292, lon: -47.5664 },
     { nome: 'Monte Mor', grupo: 'vizinhas', lat: -22.9467, lon: -47.3158 },
+    { nome: 'Morungaba', grupo: 'vizinhas', lat: -22.88, lon: -46.7917 },
     { nome: 'Nova Odessa', grupo: 'vizinhas', lat: -22.7775, lon: -47.2958 },
     { nome: 'Paulínia', grupo: 'vizinhas', lat: -22.7611, lon: -47.1542 },
+    { nome: 'Pedreira', grupo: 'vizinhas', lat: -22.7419, lon: -46.9014 },
+    { nome: 'Rafard', grupo: 'vizinhas', lat: -23.0117, lon: -47.5269 },
+    { nome: 'Rio das Pedras', grupo: 'vizinhas', lat: -22.8431, lon: -47.6056 },
+    { nome: 'Salto', grupo: 'vizinhas', lat: -23.2008, lon: -47.2869 },
     { nome: "Santa Bárbara d'Oeste", grupo: 'vizinhas', lat: -22.7539, lon: -47.4136 },
+    { nome: 'Santo Antônio de Posse', grupo: 'vizinhas', lat: -22.6061, lon: -46.9194 },
     { nome: 'Sumaré', grupo: 'vizinhas', lat: -22.8219, lon: -47.2669 },
     { nome: 'Valinhos', grupo: 'vizinhas', lat: -22.9706, lon: -46.9958 },
     { nome: 'Vinhedo', grupo: 'vizinhas', lat: -23.0297, lon: -46.9753 },
@@ -342,7 +364,7 @@ import InboundBanner from '../components/InboundBanner.astro';
     grpBairros.label = 'Hortolândia — Bairros';
 
     const grpVizinhas = document.createElement('optgroup');
-    grpVizinhas.label = 'Cidades vizinhas (Região de Campinas)';
+    grpVizinhas.label = 'Cidades da região (raio de até 50 km)';
 
     LOCAIS.forEach((local, index) => {
       const opt = document.createElement('option');
