@@ -8,3 +8,4 @@
 - 2026-12-20 — Fase 5 (parte 1): repositório conectado e enviado para `github.com/silasramos/caixa-ferramentas-hortolandia` (branch `main`).
 - 2026-12-20 — Adicionado `wrangler.jsonc` na raiz para deploy no Cloudflare (`assets.directory: ./dist`).
 - 2026-12-20 — Site publicado no Cloudflare (`https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/`); URL oficial aplicada em `BRIEFING.md`, `site.ts` (canonical/OG/JSON-LD) e `robots.txt`.
+- 2026-12-20 — Adicionadas 13 opções de cidades vizinhas da região (Sumaré, Campinas, Monte Mor, Paulínia, Nova Odessa, Americana, Indaiatuba, Valinhos, Vinhedo, Santa Bárbara d'Oeste e Jaguariúna) em `frete.astro`.
