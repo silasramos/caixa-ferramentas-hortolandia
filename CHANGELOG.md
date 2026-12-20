@@ -38,3 +38,4 @@
 - 2026-12-20 — Adicionado campo de busca instantânea em JS puro na Home (`index.astro`) para filtrar cards de cidades e ferramentas em tempo real, com fallback para `/calculadoras`.
 - 2026-12-20 — Atualizada `sobre.astro` para o `Guia da RMC` (rapidez no celular e privacidade local), criada `faq.astro` com 6 perguntas e respostas, e adicionado `/faq` no rodapé (`Layout.astro`) e em `public/sitemap.xml`.
 - 2026-12-20 — Adicionada lista `servicosUteis` em `campinas.ts`, `hortolandia.ts` e `sumare.ts` (SAMU 192, Bombeiros 193, PM 190 e TODOs para números locais) e exibido bloco `Telefones e Serviços Úteis` com links `tel:` em `[cidade]/index.astro`.
+- 2026-12-20 — Confirmado `public/favicon.svg` (`#38BDF8` em `#111315`), atualizado `public/og-image.jpg` (1200x630) para `Guia da RMC`, e ajustadas tags Open Graph (`og:url` + `og:title/description/type/image`) e JSON-LD `WebSite` na Home em `Layout.astro`.

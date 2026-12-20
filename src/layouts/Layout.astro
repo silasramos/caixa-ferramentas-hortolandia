@@ -28,19 +28,35 @@ const pageTitle = title === site.nome ? title : `${title} | ${site.nomeCurto}`;
 const canonicalUrl = site.url ? new URL(Astro.url.pathname, site.url).toString() : null;
 const ogImageUrl = site.url ? new URL('/og-image.jpg', site.url).toString() : '/og-image.jpg';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = currentPath === '/';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: site.nome,
+  alternateName: 'Guia da RMC — Região Metropolitana de Campinas',
   description: site.descricao,
   inLanguage: 'pt-BR',
-  areaServed: {
-    '@type': 'City',
-    name: 'Hortolândia',
-    addressRegion: 'SP',
-    addressCountry: 'BR',
-  },
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Campinas',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+    {
+      '@type': 'City',
+      name: 'Hortolândia',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+    {
+      '@type': 'City',
+      name: 'Sumaré',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+  ],
   ...(site.url ? { url: site.url } : {}),
 };
 ---
@@ -60,6 +76,7 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nome} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -69,7 +86,7 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="flex min-h-dvh flex-col bg-bg text-text">
     <a
