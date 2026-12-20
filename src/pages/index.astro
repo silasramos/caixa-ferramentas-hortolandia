@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ToolCard from '../components/ToolCard.astro';
 import DestaquesLocais from '../components/DestaquesLocais.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
 ---
@@ -192,6 +193,13 @@ import { site } from '../data/site';
         </div>
       </div>
     </section>
+
+    <!-- Compartilhar portal no WhatsApp -->
+    <CompartilharWhatsApp
+      tituloFerramenta="Caixa de Ferramentas de Hortolândia"
+      caminho="/"
+      mensagem="Olha esse portal gratuito com várias ferramentas úteis para Hortolândia (currículo PDF, frete, churrasco, obra e 14 calculadoras): https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/"
+    />
 
     <!-- Seção comercial e captação receptiva -->
     <section aria-label="Espaços comerciais e divulgação" class="space-y-5">

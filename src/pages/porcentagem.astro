@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqPorcentagem = [
+  {
+    pergunta: 'Como calcular desconto rápido em lojas e mercados de Hortolândia?',
+    resposta:
+      'Digite a porcentagem do desconto (ex.: 15%) e o preço do produto no bloco de Porcentagem Rápida para ver o valor descontado e o preço final na hora.',
+  },
+  {
+    pergunta: 'Para que serve a Regra de 3 Simples no dia a dia?',
+    resposta:
+      'Ela ajuda a adaptar receitas, comparar quantidades diferentes no mercado ou calcular proporções de trabalho em bairros como Jardim Amanda, Jardim Rosolen, Remanso Campineiro e Jardim Novo Ângulo.',
+  },
+  {
+    pergunta: 'Como descobrir quantos % um preço subiu ou baixou entre dois valores?',
+    resposta:
+      'Use o terceiro bloco (Variação Percentual): digite o valor antigo e o valor novo para saber exatamente a porcentagem de aumento ou economia.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Porcentagem, Desconto e Regra de 3 Simples"
+  description="Calcule porcentagem, aumento, desconto à vista, variação percentual e regra de 3 simples direto no celular. Ferramenta gratuita da Caixa de Ferramentas de Hortolândia."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-porcentagem">
+    <div class="space-y-8">
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Ver todas as 14 calculadoras &rarr;
+          </a>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Porcentagem e Regra de 3
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Faça contas de desconto, acréscimo, diferença percentual e regra de 3 simples sem complicação.
+        </p>
+      </section>
+
+      <AdSlot id="ad-porcentagem-topo" formato="banner" />
+
+      <!-- 1. Porcentagem Rápida -->
+      <section class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 class="font-heading text-lg font-bold text-text">1. Porcentagem, Acréscimo e Desconto</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="pct-taxa" class="mb-1.5 block text-sm font-medium text-text">Porcentagem (%)</label>
+            <input id="pct-taxa" type="number" step="0.1" value="15" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="pct-valor" class="mb-1.5 block text-sm font-medium text-text">Sobre o valor</label>
+            <input id="pct-valor" type="number" step="1" value="200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Valor da porcentagem</p>
+            <p id="res-pct-parte" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Com acréscimo (+)</p>
+            <p id="res-pct-mais" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Com desconto (−)</p>
+            <p id="res-pct-menos" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Regra de 3 -->
+      <section class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 class="font-heading text-lg font-bold text-text">2. Regra de 3 Simples</h2>
+        <p class="text-xs text-muted">
+          Se <strong class="text-text">A</strong> equivale a <strong class="text-text">B</strong>, então <strong class="text-text">C</strong> equivale a <strong class="text-text">X</strong>:
+        </p>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div>
+            <label for="r3-a" class="mb-1 block text-xs font-medium text-muted">Valor A</label>
+            <input id="r3-a" type="number" step="0.1" value="10" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="r3-b" class="mb-1 block text-xs font-medium text-muted">Equivale a B</label>
+            <input id="r3-b" type="number" step="0.1" value="50" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="r3-c" class="mb-1 block text-xs font-medium text-muted">Valor C</label>
+            <input id="r3-c" type="number" step="0.1" value="25" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div class="rounded-xl border border-brand/30 bg-bg px-3 py-2">
+            <p class="text-xs text-muted">Resultado X</p>
+            <p id="res-r3-x" class="font-heading text-xl font-bold text-accent">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Variação Percentual -->
+      <section class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 class="font-heading text-lg font-bold text-text">3. Aumento ou Redução (%) entre dois valores</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="var-antes" class="mb-1.5 block text-sm font-medium text-text">Valor inicial</label>
+            <input id="var-antes" type="number" step="0.5" value="100" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="var-depois" class="mb-1.5 block text-sm font-medium text-text">Valor final</label>
+            <input id="var-depois" type="number" step="0.5" value="125" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Variação</p>
+            <p id="res-var-pct" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+          </div>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Porcentagem e Regra de 3"
+        caminho="/porcentagem"
+      />
+
+      <ToolFaq itens={faqPorcentagem} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+  const num = (id: string) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    const val = el ? Number(el.value) : 0;
+    return Number.isFinite(val) ? val : 0;
+  };
+
+  function atualizar() {
+    const taxa = num('pct-taxa');
+    const valor = num('pct-valor');
+    const parte = (valor * taxa) / 100;
+
+    document.getElementById('res-pct-parte')!.textContent = fmt(parte);
+    document.getElementById('res-pct-mais')!.textContent = fmt(valor + parte);
+    document.getElementById('res-pct-menos')!.textContent = fmt(valor - parte);
+
+    const a = num('r3-a');
+    const b = num('r3-b');
+    const c = num('r3-c');
+    document.getElementById('res-r3-x')!.textContent = a !== 0 ? fmt((b * c) / a) : '—';
+
+    const antes = num('var-antes');
+    const depois = num('var-depois');
+    const varEl = document.getElementById('res-var-pct')!;
+    if (antes === 0) {
+      varEl.textContent = '—';
+    } else {
+      const pct = ((depois - antes) / antes) * 100;
+      const sinal = pct > 0 ? '+' : '';
+      varEl.textContent = `${sinal}${fmt(pct)}%`;
+    }
+  }
+
+  document.querySelectorAll('input').forEach((el) => el.addEventListener('input', atualizar));
+  atualizar();
+</script>

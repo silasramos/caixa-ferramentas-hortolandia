@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqCombustivel = [
+  {
+    pergunta: 'Quando vale mais a pena abastecer com Álcool (Etanol) ou Gasolina em Hortolândia?',
+    resposta:
+      'Pela regra prática dos 70%, o etanol compensa quando custa até 70% do preço da gasolina. Se você souber quantos km/L seu carro faz na região (ex.: Jardim Amanda até Campinas ou Sumaré), informe os consumos para ter o custo real por quilômetro.',
+  },
+  {
+    pergunta: 'Como saber o consumo real (km/L) do meu carro ou moto?',
+    resposta:
+      'Encha o tanque, zere o hodômetro parcial, rode normalmente e na próxima parada divida os quilômetros rodados pelos litros que entraram na bomba usando o segundo bloco desta página.',
+  },
+  {
+    pergunta: 'Os preços dos postos ficam salvos no site?',
+    resposta:
+      'Não. Você digita o valor do posto na hora para comparar sem depender de tabelas desatualizadas.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Álcool ou Gasolina e Consumo Real (km/L)"
+  description="Descubra se compensa abastecer com álcool ou gasolina, estime o custo da viagem e calcule a média real de km/L do seu carro ou moto em Hortolândia e região."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-combustivel">
+    <div class="space-y-8">
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Ver todas as 14 calculadoras &rarr;
+          </a>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Álcool ou Gasolina e Consumo Real
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Compare o preço da bomba pela regra dos 70% ou pelo consumo real do seu carro e calcule quanto vai gastar no trajeto.
+        </p>
+      </section>
+
+      <AdSlot id="ad-combustivel-topo" formato="banner" />
+
+      <!-- Comparador Álcool x Gasolina -->
+      <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 class="font-heading text-lg font-bold text-text">1. Álcool ou Gasolina + Custo da Viagem</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="comb-alcool" class="mb-1.5 block text-sm font-medium text-text">
+              Preço do Álcool / Etanol (R$/L)
+            </label>
+            <input id="comb-alcool" type="number" min="0.1" step="0.01" placeholder="Ex.: 3.99" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="comb-gasolina" class="mb-1.5 block text-sm font-medium text-text">
+              Preço da Gasolina (R$/L)
+            </label>
+            <input id="comb-gasolina" type="number" min="0.1" step="0.01" placeholder="Ex.: 5.99" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="comb-km-alcool" class="mb-1.5 block text-xs font-medium text-muted">
+              Consumo Álcool (km/L, opc.)
+            </label>
+            <input id="comb-km-alcool" type="number" min="1" step="0.5" placeholder="Ex.: 8.5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="comb-km-gas" class="mb-1.5 block text-xs font-medium text-muted">
+              Consumo Gasolina (km/L, opc.)
+            </label>
+            <input id="comb-km-gas" type="number" min="1" step="0.5" placeholder="Ex.: 12" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="comb-distancia" class="mb-1.5 block text-xs font-medium text-muted">
+              Distância do trajeto (km)
+            </label>
+            <input id="comb-distancia" type="number" min="0" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-3 border-t border-border pt-4">
+          <div class="rounded-xl border border-brand/30 bg-bg p-4">
+            <p class="text-xs text-muted">Resultado no posto</p>
+            <p id="res-comb-melhor" class="mt-1 font-heading text-2xl font-bold text-accent">
+              Informe os dois preços
+            </p>
+            <p id="res-comb-detalhe" class="mt-1 text-xs text-muted">
+              Sem informar o consumo do carro, usamos a regra prática dos 70%.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Gasto no trajeto (Álcool)</p>
+              <p id="res-comb-viagem-alcool" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Gasto no trajeto (Gasolina)</p>
+              <p id="res-comb-viagem-gas" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Média real km/L -->
+      <section class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 class="font-heading text-lg font-bold text-text">2. Consumo Real do Veículo (km/L)</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="aut-km" class="mb-1.5 block text-sm font-medium text-text">Km rodados</label>
+            <input id="aut-km" type="number" min="1" step="1" value="380" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="aut-litros" class="mb-1.5 block text-sm font-medium text-text">Litros abastecidos</label>
+            <input id="aut-litros" type="number" min="0.5" step="0.5" value="32" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="aut-preco" class="mb-1.5 block text-sm font-medium text-text">Preço/L (R$, opc.)</label>
+            <input id="aut-preco" type="number" min="0" step="0.01" placeholder="Ex.: 5.89" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Média do carro / moto</p>
+            <p id="res-aut-media" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Custo por km rodado</p>
+            <p id="res-aut-custo" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+          </div>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Álcool ou Gasolina"
+        caminho="/combustivel"
+      />
+
+      <ToolFaq itens={faqCombustivel} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const optNum = (id: string) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    if (!el || !el.value.trim()) return null;
+    const val = Number(el.value);
+    return Number.isFinite(val) && val > 0 ? val : null;
+  };
+  const num = (id: string, fallback = 0) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    const val = el ? Number(el.value) : fallback;
+    return Number.isFinite(val) ? val : fallback;
+  };
+
+  function atualizar() {
+    const alcool = optNum('comb-alcool');
+    const gas = optNum('comb-gasolina');
+    const kmAlcool = optNum('comb-km-alcool');
+    const kmGas = optNum('comb-km-gas');
+    const dist = Math.max(0, num('comb-distancia'));
+
+    const melhorEl = document.getElementById('res-comb-melhor')!;
+    const detalheEl = document.getElementById('res-comb-detalhe')!;
+
+    if (alcool && gas) {
+      if (kmAlcool && kmGas) {
+        const cA = alcool / kmAlcool;
+        const cG = gas / kmGas;
+        melhorEl.textContent = cA <= cG ? 'Compensa Álcool (Etanol)' : 'Compensa Gasolina';
+        detalheEl.textContent = `Custo real por km: Álcool ${brl(cA)}/km × Gasolina ${brl(cG)}/km.`;
+      } else {
+        const razao = alcool / gas;
+        melhorEl.textContent = razao <= 0.7 ? 'Compensa Álcool (Etanol)' : 'Compensa Gasolina';
+        detalheEl.textContent = `Álcool está em ${(razao * 100).toFixed(0)}% do preço da gasolina (regra dos 70%).`;
+      }
+    } else {
+      melhorEl.textContent = 'Informe os dois preços';
+      detalheEl.textContent = 'Sem informar o consumo do carro, usamos a regra prática dos 70%.';
+    }
+
+    document.getElementById('res-comb-viagem-alcool')!.textContent =
+      alcool && kmAlcool && dist > 0 ? brl((dist / kmAlcool) * alcool) : '—';
+    document.getElementById('res-comb-viagem-gas')!.textContent =
+      gas && kmGas && dist > 0 ? brl((dist / kmGas) * gas) : '—';
+
+    const km = Math.max(0, num('aut-km'));
+    const litros = Math.max(0.1, num('aut-litros', 1));
+    const preco = optNum('aut-preco');
+    const media = km / litros;
+
+    document.getElementById('res-aut-media')!.textContent = `${media.toFixed(1).replace('.', ',')} km/L`;
+    document.getElementById('res-aut-custo')!.textContent =
+      preco && media > 0 ? `${brl(preco / media)} / km` : 'Informe R$/L';
+  }
+
+  document.querySelectorAll('input').forEach((el) => el.addEventListener('input', atualizar));
+  atualizar();
+</script>
