@@ -1,0 +1,425 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqPromocao = [
+  {
+    pergunta: 'Qual é o desconto real de uma promoção "Leve 3, Pague 2"?',
+    resposta:
+      'Quando o cliente leva 3 unidades pagando por 2, o desconto real aplicado sobre o preço normal é de 33,3%. A calculadora mostra exatamente quanto isso reduz da sua margem de lucro.',
+  },
+  {
+    pergunta: 'Como saber se a promoção vai dar prejuízo para a loja?',
+    resposta:
+      'Informe o custo unitário do produto, o preço normal e eventual taxa da maquininha. Se o lucro líquido restante ficar negativo ou muito baixo, a ferramenta exibe um alerta automático antes de você anunciar a campanha.',
+  },
+  {
+    pergunta: 'Posso simular desconto progressivo na compra de kits (ex.: 2 ou 3 peças)?',
+    resposta:
+      'Sim. Selecione o modo "Desconto % no kit" e defina a quantidade de unidades e o percentual de desconto para ver o preço do kit, o desconto ao cliente e a margem restante.',
+  },
+];
+---
+
+<Layout
+  title="Simulador de Promoção: Desconto Progressivo e Leve X Pague Y"
+  description="Calcule o desconto real ao cliente e a margem restante do lojista em promoções Leve X Pague Y ou desconto progressivo por kit. Grátis no navegador."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-promocao">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Para lojistas e comércios
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Simulador de Desconto Progressivo e "Leve X, Pague Y"
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Antes de lançar uma promoção, veja o desconto real percebido pelo cliente e quanto ainda sobra de margem líquida para a sua loja.
+        </p>
+      </section>
+
+      <!-- Formulário e Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-promocao"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Produto e tipo de promoção</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="promo-custo" class="mb-1.5 block text-sm font-medium text-text">
+                Custo unitário (R$)
+              </label>
+              <input
+                id="promo-custo"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value="25"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="promo-preco" class="mb-1.5 block text-sm font-medium text-text">
+                Preço normal de venda (R$)
+              </label>
+              <input
+                id="promo-preco"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value="50"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="promo-taxa" class="mb-1.5 block text-sm font-medium text-text">
+                Taxa cartão / imposto (% opc.)
+              </label>
+              <input
+                id="promo-taxa"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="60"
+                step="0.5"
+                value="4"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Tipo de promoção -->
+          <div class="space-y-4 border-t border-border pt-4">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3 text-sm font-semibold text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+                <input type="radio" name="tipoPromo" value="leve_pague" checked class="accent-brand" />
+                <span>Leve X, Pague Y (ex.: Leve 3, Pague 2)</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3 text-sm font-semibold text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+                <input type="radio" name="tipoPromo" value="progressivo" class="accent-brand" />
+                <span>Desconto progressivo % no kit</span>
+              </label>
+            </div>
+
+            <div id="wrap-leve-pague" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="promo-leva" class="mb-1.5 block text-sm font-medium text-text">
+                  Cliente leva quantas unidades (X)
+                </label>
+                <input
+                  id="promo-leva"
+                  type="number"
+                  min="2"
+                  max="50"
+                  step="1"
+                  value="3"
+                  class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="promo-paga" class="mb-1.5 block text-sm font-medium text-text">
+                  Cliente paga quantas unidades (Y)
+                </label>
+                <input
+                  id="promo-paga"
+                  type="number"
+                  min="1"
+                  max="49"
+                  step="1"
+                  value="2"
+                  class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div id="wrap-progressivo" class="hidden grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="promo-kit-qtd" class="mb-1.5 block text-sm font-medium text-text">
+                  Quantidade mínima no kit
+                </label>
+                <input
+                  id="promo-kit-qtd"
+                  type="number"
+                  min="1"
+                  max="50"
+                  step="1"
+                  value="3"
+                  class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="promo-kit-desc" class="mb-1.5 block text-sm font-medium text-text">
+                  Desconto aplicado no kit (%)
+                </label>
+                <input
+                  id="promo-kit-desc"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="90"
+                  step="1"
+                  value="20"
+                  class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Impacto para o cliente e para a loja
+              </span>
+              <p id="res-promo-titulo" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-promo"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div id="alerta-margem-promo" class="hidden rounded-xl border p-3.5 text-xs leading-relaxed sm:text-sm"></div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Desconto real ao cliente</p>
+              <p id="res-promo-desc-pct" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-promo-econ-cliente" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Margem líquida restante da loja</p>
+              <p id="res-promo-margem-pct" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-promo-lucro-kit" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Preço final do pacote/kit</p>
+              <p id="res-promo-total-kit" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Preço médio por unidade</p>
+              <p id="res-promo-unit-efetivo" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Lucro normal sem promoção</p>
+              <p id="res-promo-lucro-normal" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-muted">
+              Quer conferir quantas vendas precisa fazer por mês para pagar os custos da loja?
+            </p>
+            <a
+              href="/equilibrio"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Ponto de Equilíbrio &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Simulador de Desconto Progressivo e Leve X Pague Y"
+        caminho="/promocao"
+        chamada="Achou útil? Mande este simulador gratuito para outros lojistas e empreendedores da região."
+      />
+
+      <ToolFaq itens={faqPromocao} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const custoEl = document.getElementById('promo-custo') as HTMLInputElement;
+  const precoEl = document.getElementById('promo-preco') as HTMLInputElement;
+  const taxaEl = document.getElementById('promo-taxa') as HTMLInputElement;
+  const levaEl = document.getElementById('promo-leva') as HTMLInputElement;
+  const pagaEl = document.getElementById('promo-paga') as HTMLInputElement;
+  const kitQtdEl = document.getElementById('promo-kit-qtd') as HTMLInputElement;
+  const kitDescEl = document.getElementById('promo-kit-desc') as HTMLInputElement;
+  const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="tipoPromo"]'));
+  const wrapLeve = document.getElementById('wrap-leve-pague')!;
+  const wrapProg = document.getElementById('wrap-progressivo')!;
+
+  function modo(): 'leve_pague' | 'progressivo' {
+    return radios.find((r) => r.checked)?.value === 'progressivo' ? 'progressivo' : 'leve_pague';
+  }
+
+  function calcular() {
+    const custo = Math.max(0, Number(custoEl.value) || 0);
+    const preco = Math.max(0, Number(precoEl.value) || 0);
+    const taxaPct = Math.max(0, Number(taxaEl.value) || 0);
+    const m = modo();
+
+    let qtdLevada = 1;
+    let totalNormal = 0;
+    let totalPromo = 0;
+    let descPct = 0;
+    let titulo = '';
+
+    if (m === 'leve_pague') {
+      const leva = Math.max(1, Math.floor(Number(levaEl.value) || 3));
+      const paga = Math.max(1, Math.min(leva, Math.floor(Number(pagaEl.value) || 2)));
+      qtdLevada = leva;
+      totalNormal = preco * leva;
+      totalPromo = preco * paga;
+      descPct = totalNormal > 0 ? ((totalNormal - totalPromo) / totalNormal) * 100 : 0;
+      titulo = `Promoção Leve ${leva}, Pague ${paga}`;
+    } else {
+      const qtd = Math.max(1, Math.floor(Number(kitQtdEl.value) || 3));
+      const desc = Math.max(0, Math.min(95, Number(kitDescEl.value) || 0));
+      qtdLevada = qtd;
+      totalNormal = preco * qtd;
+      totalPromo = totalNormal * (1 - desc / 100);
+      descPct = desc;
+      titulo = `Kit com ${qtd} ${qtd === 1 ? 'unidade' : 'unidades'} e ${desc}% de desconto`;
+    }
+
+    const econCliente = Math.max(0, totalNormal - totalPromo);
+    const unitEfetivo = qtdLevada > 0 ? totalPromo / qtdLevada : 0;
+    const custoTotalKit = custo * qtdLevada;
+    const taxaPromo = totalPromo * (taxaPct / 100);
+    const lucroKit = totalPromo - custoTotalKit - taxaPromo;
+    const margemRestantePct = totalPromo > 0 ? (lucroKit / totalPromo) * 100 : 0;
+
+    const taxaNormal = preco * (taxaPct / 100);
+    const lucroNormalUnit = preco - custo - taxaNormal;
+    const margemNormalPct = preco > 0 ? (lucroNormalUnit / preco) * 100 : 0;
+
+    return {
+      titulo,
+      qtdLevada,
+      totalNormal,
+      totalPromo,
+      descPct,
+      econCliente,
+      unitEfetivo,
+      lucroKit,
+      margemRestantePct,
+      lucroNormalUnit,
+      margemNormalPct,
+    };
+  }
+
+  function atualizarTela() {
+    const m = modo();
+    wrapLeve.classList.toggle('hidden', m === 'progressivo');
+    wrapLeve.classList.toggle('grid', m === 'leve_pague');
+    wrapProg.classList.toggle('hidden', m === 'leve_pague');
+    wrapProg.classList.toggle('grid', m === 'progressivo');
+
+    const r = calcular();
+    document.getElementById('res-promo-titulo')!.textContent = r.titulo;
+    document.getElementById('res-promo-desc-pct')!.textContent =
+      `${r.descPct.toFixed(1).replace('.', ',')}% OFF`;
+    document.getElementById('res-promo-econ-cliente')!.textContent =
+      `Cliente economiza ${brl(r.econCliente)} (de ${brl(r.totalNormal)} por ${brl(r.totalPromo)})`;
+
+    const margemEl = document.getElementById('res-promo-margem-pct')!;
+    margemEl.textContent = `${r.margemRestantePct.toFixed(1).replace('.', ',')}%`;
+    margemEl.className =
+      r.lucroKit <= 0
+        ? 'mt-1 font-heading text-3xl font-bold text-red-400'
+        : r.margemRestantePct < 10
+          ? 'mt-1 font-heading text-3xl font-bold text-amber-300'
+          : 'mt-1 font-heading text-3xl font-bold text-accent';
+
+    document.getElementById('res-promo-lucro-kit')!.textContent =
+      `Lucro de ${brl(r.lucroKit)} no pacote (${brl(r.lucroKit / r.qtdLevada)}/un)`;
+    document.getElementById('res-promo-total-kit')!.textContent = brl(r.totalPromo);
+    document.getElementById('res-promo-unit-efetivo')!.textContent = `${brl(r.unitEfetivo)} / un`;
+    document.getElementById('res-promo-lucro-normal')!.textContent =
+      `${brl(r.lucroNormalUnit)}/un (${r.margemNormalPct.toFixed(1).replace('.', ',')}%)`;
+
+    const alertaEl = document.getElementById('alerta-margem-promo')!;
+    if (r.lucroKit <= 0) {
+      alertaEl.className =
+        'rounded-xl border border-red-500/45 bg-red-500/10 p-3.5 text-xs leading-relaxed text-red-200 sm:text-sm';
+      alertaEl.textContent =
+        'Atenção: nesta configuração a promoção gera prejuízo (lucro menor ou igual a zero). Reduza o desconto ou ajuste o preço.';
+      alertaEl.classList.remove('hidden');
+    } else if (r.margemRestantePct < 10) {
+      alertaEl.className =
+        'rounded-xl border border-amber-500/45 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-100 sm:text-sm';
+      alertaEl.textContent =
+        'Atenção: margem restante abaixo de 10%. Só vale a pena se a promoção gerar grande giro de estoque ou atrair compras de outros itens.';
+      alertaEl.classList.remove('hidden');
+    } else {
+      alertaEl.classList.add('hidden');
+    }
+  }
+
+  radios.forEach((r) => r.addEventListener('change', atualizarTela));
+  [custoEl, precoEl, taxaEl, levaEl, pagaEl, kitQtdEl, kitDescEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-promo') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcular();
+    const linhas = [
+      `SIMULAÇÃO DE PROMOÇÃO — ${r.titulo}:`,
+      `- Preço total do kit: ${brl(r.totalPromo)} (${brl(r.unitEfetivo)}/un)`,
+      `- Desconto real ao cliente: ${r.descPct.toFixed(1).replace('.', ',')}% (economia de ${brl(r.econCliente)})`,
+      `- Lucro líquido da loja no kit: ${brl(r.lucroKit)} (${r.margemRestantePct.toFixed(1).replace('.', ',')}% de margem)`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

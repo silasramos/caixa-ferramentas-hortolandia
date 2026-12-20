@@ -1,0 +1,313 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqEquilibrio = [
+  {
+    pergunta: 'O que entra nos custos fixos mensais de um pequeno negócio?',
+    resposta:
+      'São despesas que existem mesmo se você não vender nada no mês: aluguel, energia, internet, água, DAS do MEI ou honorários do contador, sistema e salários fixos.',
+  },
+  {
+    pergunta: 'O que é custo variável por unidade?',
+    resposta:
+      'É tudo o que você só gasta quando realiza uma venda ou atendimento: preço de compra ou matéria-prima do produto, embalagem, comissão e taxa da maquininha ou aplicativo.',
+  },
+  {
+    pergunta: 'O que significa atingir o ponto de equilíbrio?',
+    resposta:
+      'É o número mínimo de vendas ou faturamento no mês para pagar 100% dos custos fixos e variáveis (lucro zero, sem prejuízo). Tudo o que vender acima desse ponto começa a gerar lucro líquido real.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Ponto de Equilíbrio (Quantas Vendas Para Empatar)"
+  description="Descubra quantas vendas ou unidades precisa fazer no mês para pagar todos os custos fixos e variáveis do seu negócio. Grátis no navegador."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-equilibrio">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Gestão comercial
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Ponto de Equilíbrio
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Saiba exatamente quantas vendas ou atendimentos você precisa fazer no mês para empatar as contas da loja ou prestação de serviço e começar a ter lucro.
+        </p>
+      </section>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-equilibrio"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Custos e preço médio</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label for="eq-fixos" class="mb-1.5 block text-sm font-medium text-text">
+                Custos fixos mensais (R$)
+              </label>
+              <input
+                id="eq-fixos"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="100"
+                value="4500"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="eq-preco" class="mb-1.5 block text-sm font-medium text-text">
+                Preço médio de venda (R$)
+              </label>
+              <input
+                id="eq-preco"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="1"
+                value="85"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="eq-variavel" class="mb-1.5 block text-sm font-medium text-text">
+                Custo variável por un. (R$)
+              </label>
+              <input
+                id="eq-variavel"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="1"
+                value="40"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="eq-dias" class="mb-1.5 block text-sm font-medium text-text">
+                Dias de atendimento/mês
+              </label>
+              <input
+                id="eq-dias"
+                type="number"
+                min="1"
+                max="31"
+                step="1"
+                value="24"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Meta mínima para empatar (lucro zero)
+              </span>
+              <p class="mt-0.5 text-xs text-muted">
+                Acima dessa quantidade, cada venda passa a gerar lucro líquido.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-eq"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div
+            id="alerta-eq-invalido"
+            role="alert"
+            class="hidden rounded-xl border border-red-500/45 bg-red-500/10 p-4 text-xs leading-relaxed text-red-200 sm:text-sm"
+          >
+            O <strong>preço médio de venda</strong> precisa ser maior que o <strong>custo variável</strong> para haver margem de contribuição positiva.
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Vendas / unidades para empatar no mês</p>
+              <p id="res-eq-unidades" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-eq-por-dia" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Faturamento mínimo de equilíbrio</p>
+              <p id="res-eq-faturamento" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-eq-margem-contrib" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-muted">
+              Quer revisar seu preço de venda considerando taxas de maquininha e lucro desejado?
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <a
+                href="/preco"
+                class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+              >
+                Preço de Venda &rarr;
+              </a>
+              <a
+                href="/mei"
+                class="inline-flex shrink-0 items-center justify-center rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+              >
+                Limite MEI &rarr;
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Ponto de Equilíbrio"
+        caminho="/equilibrio"
+        chamada="Achou útil? Mande esta calculadora gratuita para empreendedores e lojistas da região."
+      />
+
+      <ToolFaq itens={faqEquilibrio} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const fixosEl = document.getElementById('eq-fixos') as HTMLInputElement;
+  const precoEl = document.getElementById('eq-preco') as HTMLInputElement;
+  const varEl = document.getElementById('eq-variavel') as HTMLInputElement;
+  const diasEl = document.getElementById('eq-dias') as HTMLInputElement;
+  const alertaEl = document.getElementById('alerta-eq-invalido')!;
+
+  function calcular() {
+    const fixos = Math.max(0, Number(fixosEl.value) || 0);
+    const preco = Math.max(0, Number(precoEl.value) || 0);
+    const variavel = Math.max(0, Number(varEl.value) || 0);
+    const dias = Math.max(1, Math.min(31, Math.floor(Number(diasEl.value) || 24)));
+
+    const margemContrib = preco - variavel;
+    const margemPct = preco > 0 ? (margemContrib / preco) * 100 : 0;
+
+    if (margemContrib <= 0) {
+      return {
+        valido: false,
+        fixos,
+        preco,
+        variavel,
+        dias,
+        margemContrib,
+        margemPct,
+        unidades: 0,
+        faturamento: 0,
+        porDia: 0,
+      };
+    }
+
+    const unidades = Math.ceil(fixos / margemContrib);
+    const faturamento = unidades * preco;
+    const porDia = unidades / dias;
+
+    return {
+      valido: true,
+      fixos,
+      preco,
+      variavel,
+      dias,
+      margemContrib,
+      margemPct,
+      unidades,
+      faturamento,
+      porDia,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcular();
+    alertaEl.classList.toggle('hidden', r.valido);
+
+    if (!r.valido) {
+      document.getElementById('res-eq-unidades')!.textContent = 'Ajuste preço/custo';
+      document.getElementById('res-eq-por-dia')!.textContent = 'Margem de contribuição <= R$ 0';
+      document.getElementById('res-eq-faturamento')!.textContent = '—';
+      document.getElementById('res-eq-margem-contrib')!.textContent = '—';
+      return;
+    }
+
+    document.getElementById('res-eq-unidades')!.textContent =
+      `${r.unidades.toLocaleString('pt-BR')} ${r.unidades === 1 ? 'venda' : 'vendas'}/mês`;
+    document.getElementById('res-eq-por-dia')!.textContent =
+      `Média de ${r.porDia.toFixed(1).replace('.', ',')} vendas por dia (${r.dias} dias)`;
+    document.getElementById('res-eq-faturamento')!.textContent = brl(r.faturamento);
+    document.getElementById('res-eq-margem-contrib')!.textContent =
+      `Margem de contribuição: ${brl(r.margemContrib)}/un (${r.margemPct.toFixed(1).replace('.', ',')}%)`;
+  }
+
+  [fixosEl, precoEl, varEl, diasEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-eq') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcular();
+    if (!r.valido) return;
+    const linhas = [
+      'PONTO DE EQUILÍBRIO MENSAL:',
+      `- Custos fixos: ${brl(r.fixos)}`,
+      `- Preço médio: ${brl(r.preco)} | Custo variável: ${brl(r.variavel)}`,
+      `- Margem de contribuição: ${brl(r.margemContrib)}/un (${r.margemPct.toFixed(1).replace('.', ',')}%)`,
+      `- Meta mínima para empatar: ${r.unidades} vendas/mês (~${r.porDia.toFixed(1).replace('.', ',')}/dia)`,
+      `- Faturamento de equilíbrio: ${brl(r.faturamento)}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>
