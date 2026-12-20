@@ -43,3 +43,4 @@
 - 2026-12-20 — Adicionadas coordenadas (`lat`/`lng`) dos bairros em `campinas.ts`, `hortolandia.ts` e `sumare.ts`, criada lista regional `src/data/cidades/outras-cidades.ts` e criado helper Haversine (`× 1,28`, mínimo `2 km`) em `src/utils/distancia.ts`.
 - 2026-12-20 — Criado componente compartilhado `FreteCalculadora.astro` e atualizadas `frete.astro` e `[cidade]/frete.astro` para seleção de Cidade + Bairro de origem e destino na RMC com cálculo automático via `src/utils/distancia.ts`, aviso de estimativa, compartilhamento no WhatsApp e resumo para copiar.
 - 2026-12-20 — Hero de `index.astro` compactado no mobile (H1 `text-2xl sm:text-3xl lg:text-4xl` e badges menores) e refinado filtro da busca instantânea para ocultar seções sem resultados (ex.: `"frete"`).
+- 2026-12-20 — Substituídas as ocorrências restantes do nome antigo `"RMC Util"` por `"Guia da RMC"` em `src/pages/[cidade]/index.astro` (botão voltar e compartilhamento no WhatsApp).
