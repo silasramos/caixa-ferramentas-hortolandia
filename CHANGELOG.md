@@ -12,3 +12,4 @@
 - 2026-12-20 — Lista de `frete.astro` ampliada para 35 opções de cidades/regiões em um raio de até 50 km de Hortolândia-SP.
 - 2026-12-20 — `curriculo.astro` atualizado para gerador profissional: 3 modelos (Clássico, Moderno e ATS), cor personalizável, LinkedIn, cursos, idiomas, sugestão de resumo e carta de apresentação opcional na página 2 do PDF.
 - 2026-12-20 — Criada a Central de Calculadoras (`/calculadoras`) com 7 calculadoras (Hora Extra e 13º, Álcool ou Gasolina, Energia kWh, À Vista x Parcelado, Juros Compostos, Porcentagem/Regra de 3 e IMC/Água) e adicionada ao menu principal e à Home.
+- 2026-12-20 — Central `/calculadoras` ampliada de 7 para 14 calculadoras (incluindo Preço de Venda/Lucro, Financiamento Price, Comparador de Mercado, Consumo km/L, Dividir Conta, Datas/Prazos e Conversor de Medidas) com campo de busca rápida.
