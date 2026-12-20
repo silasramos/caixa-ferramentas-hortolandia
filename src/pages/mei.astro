@@ -1,0 +1,346 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqMei = [
+  {
+    pergunta: 'Como funciona o limite anual proporcional se eu abri o MEI no meio do ano?',
+    resposta:
+      'No ano de abertura, o teto do MEI é proporcional aos meses de atividade (limite anual ÷ 12 × meses ativos). Por isso, se você abriu em julho (6 meses no ano), o limite proporcional desse ano é metade do teto anual.',
+  },
+  {
+    pergunta: 'Por que o campo de limite anual do MEI pode ser editado?',
+    resposta:
+      'Regras e valores de teto ou guia DAS podem mudar por atualização da legislação. Deixando o teto e o valor do DAS editáveis, a calculadora nunca fica desatualizada e você ajusta conforme a regra vigente.',
+  },
+  {
+    pergunta: 'O que acontece se o faturamento passar do teto do MEI?',
+    resposta:
+      'Ao ultrapassar o limite anual (ou passar de 20% além do teto), o CNPJ precisa migrar para Microempresa (ME) e recolher impostos conforme o Simples Nacional. Procure um contador assim que chegar perto dos 80% do limite.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora MEI e Limite Anual (Teto, DAS e Lucro Líquido)"
+  description="Controle seu faturamento MEI no navegador: faturamento médio mensal, meses ativos, alerta visual de proximidade do teto anual editável, reserva mensal do DAS e lucro líquido."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-mei">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Para MEI e autônomos
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora MEI e Limite Anual
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Acompanhe se o faturamento do seu MEI está dentro do limite anual, veja quanto reservar para o imposto mensal (DAS) e estime seu lucro líquido real.
+        </p>
+      </section>
+
+      <!-- Formulário e Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-mei"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Faturamento, teto de referência e custos</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="mei-fat-mensal" class="mb-1.5 block text-sm font-medium text-text">
+                Faturamento médio mensal (R$)
+              </label>
+              <input
+                id="mei-fat-mensal"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="100"
+                value="5200"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mei-meses" class="mb-1.5 block text-sm font-medium text-text">
+                Meses de atividade no ano (1 a 12)
+              </label>
+              <input
+                id="mei-meses"
+                type="number"
+                min="1"
+                max="12"
+                step="1"
+                value="12"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mei-teto" class="mb-1.5 block text-sm font-medium text-text">
+                Teto anual de referência (R$ editável)
+              </label>
+              <input
+                id="mei-teto"
+                type="number"
+                inputmode="decimal"
+                min="1000"
+                step="1000"
+                value="81000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2">
+            <div>
+              <label for="mei-das" class="mb-1.5 block text-sm font-medium text-text">
+                Reserva mensal do DAS MEI (R$ editável)
+              </label>
+              <input
+                id="mei-das"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="1"
+                value="80"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="mei-despesas" class="mb-1.5 block text-sm font-medium text-text">
+                Custos e despesas mensais do negócio (R$ opc.)
+              </label>
+              <input
+                id="mei-despesas"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="1200"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado e Alerta de Teto -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Situação frente ao limite e lucro
+              </span>
+              <p id="res-mei-limite-prop" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-mei"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <!-- Alerta visual de proximidade do teto -->
+          <div id="box-alerta-mei" class="space-y-3 rounded-xl border border-accent/35 bg-accent/10 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="res-mei-status-titulo" class="font-heading text-base font-bold text-accent">
+                Dentro do limite
+              </p>
+              <span id="res-mei-pct" class="font-heading text-lg font-bold text-text">
+                0% do teto
+              </span>
+            </div>
+
+            <div class="h-3 w-full overflow-hidden rounded-full bg-bg">
+              <div id="res-mei-barra" class="h-full w-0 rounded-full bg-accent transition-all duration-300"></div>
+            </div>
+
+            <p id="res-mei-status-desc" class="text-xs leading-relaxed text-muted">—</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Faturamento anual projetado</p>
+              <p id="res-mei-fat-anual" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Reserva anual do DAS</p>
+              <p id="res-mei-das-anual" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Lucro líquido mensal</p>
+              <p id="res-mei-lucro-mes" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Lucro líquido anual</p>
+              <p id="res-mei-lucro-ano" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">
+              <strong class="text-text">Aviso de referência:</strong> o limite anual e a guia DAS variam conforme atividade (comércio, serviços ou ambos) e atualizações legais. Confirme sempre no Portal do Empreendedor ou com um contador.
+            </p>
+            <a
+              href="/preco"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Calcular preço de venda &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora MEI e Limite Anual"
+        caminho="/mei"
+        chamada="Achou útil? Mande esta calculadora gratuita para amigos que são MEI ou autônomos na região."
+      />
+
+      <ToolFaq itens={faqMei} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const fatEl = document.getElementById('mei-fat-mensal') as HTMLInputElement;
+  const mesesEl = document.getElementById('mei-meses') as HTMLInputElement;
+  const tetoEl = document.getElementById('mei-teto') as HTMLInputElement;
+  const dasEl = document.getElementById('mei-das') as HTMLInputElement;
+  const despEl = document.getElementById('mei-despesas') as HTMLInputElement;
+
+  function calcularMei() {
+    const fatMensal = Math.max(0, Number(fatEl.value) || 0);
+    const meses = Math.max(1, Math.min(12, Math.floor(Number(mesesEl.value) || 12)));
+    const tetoRef = Math.max(1, Number(tetoEl.value) || 81000);
+    const dasMensal = Math.max(0, Number(dasEl.value) || 0);
+    const despMensal = Math.max(0, Number(despEl.value) || 0);
+
+    const tetoProporcional = (tetoRef / 12) * meses;
+    const fatAnual = fatMensal * meses;
+    const pctTeto = tetoProporcional > 0 ? (fatAnual / tetoProporcional) * 100 : 0;
+    const saldoRestante = tetoProporcional - fatAnual;
+    const mediaMaximaMensal = tetoProporcional / meses;
+
+    const dasAnual = dasMensal * meses;
+    const lucroMensal = fatMensal - dasMensal - despMensal;
+    const lucroAnual = lucroMensal * meses;
+
+    return {
+      fatMensal,
+      meses,
+      tetoRef,
+      tetoProporcional,
+      fatAnual,
+      pctTeto,
+      saldoRestante,
+      mediaMaximaMensal,
+      dasMensal,
+      dasAnual,
+      despMensal,
+      lucroMensal,
+      lucroAnual,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcularMei();
+
+    document.getElementById('res-mei-limite-prop')!.textContent =
+      `Limite considerado para ${r.meses} ${r.meses === 1 ? 'mês' : 'meses'}: ${brl(r.tetoProporcional)} (média de até ${brl(r.mediaMaximaMensal)}/mês)`;
+    document.getElementById('res-mei-pct')!.textContent = `${r.pctTeto.toFixed(1).replace('.', ',')}% do teto`;
+    document.getElementById('res-mei-fat-anual')!.textContent = brl(r.fatAnual);
+    document.getElementById('res-mei-das-anual')!.textContent = brl(r.dasAnual);
+    document.getElementById('res-mei-lucro-mes')!.textContent = brl(r.lucroMensal);
+    document.getElementById('res-mei-lucro-ano')!.textContent = brl(r.lucroAnual);
+
+    const box = document.getElementById('box-alerta-mei')!;
+    const titulo = document.getElementById('res-mei-status-titulo')!;
+    const desc = document.getElementById('res-mei-status-desc')!;
+    const barra = document.getElementById('res-mei-barra') as HTMLDivElement;
+
+    barra.style.width = `${Math.min(100, Math.max(0, r.pctTeto))}%`;
+
+    if (r.pctTeto >= 100) {
+      box.className = 'space-y-3 rounded-xl border border-red-500/45 bg-red-500/10 p-4';
+      titulo.className = 'font-heading text-base font-bold text-red-400';
+      titulo.textContent = 'Atenção: ultrapassou o teto anual informado';
+      barra.className = 'h-full rounded-full bg-red-500 transition-all duration-300';
+      desc.textContent = `O faturamento projetado (${brl(r.fatAnual)}) excede o limite considerado em ${brl(Math.abs(r.saldoRestante))}. Procure um contador para avaliar o desenquadramento para ME.`;
+    } else if (r.pctTeto >= 80) {
+      box.className = 'space-y-3 rounded-xl border border-amber-500/45 bg-amber-500/10 p-4';
+      titulo.className = 'font-heading text-base font-bold text-amber-300';
+      titulo.textContent = 'Alerta: próximo do limite do MEI (acima de 80%)';
+      barra.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+      desc.textContent = `Restam ${brl(r.saldoRestante)} de margem antes de atingir o teto considerado. Acompanhe suas notas e vendas mês a mês.`;
+    } else {
+      box.className = 'space-y-3 rounded-xl border border-accent/35 bg-accent/10 p-4';
+      titulo.className = 'font-heading text-base font-bold text-accent';
+      titulo.textContent = 'Dentro do limite com folga';
+      barra.className = 'h-full rounded-full bg-accent transition-all duration-300';
+      desc.textContent = `Você ainda tem ${brl(r.saldoRestante)} de margem disponível dentro do teto considerado para ${r.meses} ${r.meses === 1 ? 'mês' : 'meses'}.`;
+    }
+  }
+
+  [fatEl, mesesEl, tetoEl, dasEl, despEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-mei') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcularMei();
+    const linhas = [
+      `RESUMO MEI (${r.meses} meses / Teto ref.: ${brl(r.tetoProporcional)}):`,
+      `- Faturamento médio mensal: ${brl(r.fatMensal)}`,
+      `- Faturamento projetado no período: ${brl(r.fatAnual)} (${r.pctTeto.toFixed(1).replace('.', ',')}% do teto)`,
+      `- Reserva mensal de DAS: ${brl(r.dasMensal)} (${brl(r.dasAnual)} no período)`,
+      `- Lucro líquido estimado: ${brl(r.lucroMensal)}/mês (${brl(r.lucroAnual)} no período)`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

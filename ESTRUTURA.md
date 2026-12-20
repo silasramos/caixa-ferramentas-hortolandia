@@ -35,6 +35,7 @@
 - [x] `rescisao.astro` e `energia.astro` (Calculadoras de Rescisão CLT estimada e Consumo/Conta de Luz por Aparelho, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 - [x] `preco.astro` e `custo-carro.astro` (Calculadoras de Preço de Venda/Markup/Maquininha e Custo do Carro por Km, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 - [x] `orcamento.astro` e `contrato.astro` (Gerador de Orçamento Simples PDF/WhatsApp e Gerador de Contrato Simples com aviso jurídico, adicionados em `public/sitemap.xml` e com links em `/calculadoras`)
+- [x] `mei.astro` e `ferias.astro` (Calculadora MEI/Limite Anual editável e Calculadora de Férias/Abono 10 dias + 13º, adicionadas em `public/sitemap.xml` e com links em `/calculadoras`)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé

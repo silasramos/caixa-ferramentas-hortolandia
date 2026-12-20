@@ -1,0 +1,286 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqFerias = [
+  {
+    pergunta: 'Como funciona a venda de 10 dias de férias (abono pecuniário)?',
+    resposta:
+      'Pela CLT, você pode optar por descansar 20 dias e "vender" 10 dias (abono pecuniário), recebendo o valor desses 10 dias acrescido de 1/3 constitucional, além dos 20 dias descansados com 1/3.',
+  },
+  {
+    pergunta: 'Sobre o abono pecuniário também incide o adicional de 1/3?',
+    resposta:
+      'Sim. Tanto os dias de férias descansados quanto os 10 dias vendidos no abono pecuniário recebem o acréscimo de 1/3 constitucional.',
+  },
+  {
+    pergunta: 'O valor mostrado já tem desconto de INSS e Imposto de Renda?',
+    resposta:
+      'Não. O resultado exibe uma estimativa bruta de referência. Na folha oficial (recibo de férias), incidem descontos legais de INSS e eventual IRRF conforme a faixa salarial, além de médias de horas extras/comissões se houver.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Férias e Abono Pecuniário (20 ou 30 Dias + 1/3 + 13º)"
+  description="Simule suas férias CLT gratuitamente: salário bruto, 20 ou 30 dias de descanso, venda de 10 dias (abono pecuniário) e adiantamento da 1ª parcela do 13º salário."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-ferias">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Férias e Abono Pecuniário
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Estime quanto vai receber bruto antes de sair de férias, incluindo adicional de 1/3, opção de vender 10 dias e adiantamento da 1ª parcela do 13º.
+        </p>
+      </section>
+
+      <!-- Aviso de referência -->
+      <div
+        role="note"
+        class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm"
+      >
+        <strong class="font-semibold text-amber-300">Aviso de referência:</strong> os valores são uma <strong class="text-white">estimativa bruta simplificada</strong> (sem descontos de INSS/IRRF ou médias de horas extras e adicionais). Confira o recibo oficial emitido pelo RH ou contador.
+      </div>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-ferias"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Dados das férias</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="fer-salario" class="mb-1.5 block text-sm font-medium text-text">
+                Salário bruto mensal (R$)
+              </label>
+              <input
+                id="fer-salario"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="50"
+                value="2800"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="fer-dias" class="mb-1.5 block text-sm font-medium text-text">
+                Dias de descanso
+              </label>
+              <select
+                id="fer-dias"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                <option value="30">30 dias de férias</option>
+                <option value="20">20 dias de férias</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-bg p-3.5 text-sm text-text has-[:checked]:border-brand/60">
+              <input id="fer-abono" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
+              <span>
+                <strong class="block font-semibold">Vender 10 dias (abono pecuniário)</strong>
+                <span class="text-xs text-muted">Você descansa 20 dias e recebe os 10 dias vendidos + 1/3.</span>
+              </span>
+            </label>
+
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-bg p-3.5 text-sm text-text has-[:checked]:border-brand/60">
+              <input id="fer-13" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
+              <span>
+                <strong class="block font-semibold">Adiantar 1ª parcela do 13º salário</strong>
+                <span class="text-xs text-muted">Soma 50% do salário bruto no pagamento das férias.</span>
+              </span>
+            </label>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Detalhamento bruto estimado
+              </span>
+              <p id="res-fer-sub" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-ferias"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Férias (<span id="res-fer-dias-lbl">30</span> dias)</p>
+              <p id="res-fer-base" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Adicional de 1/3</p>
+              <p id="res-fer-terco" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Abono 10 dias + 1/3</p>
+              <p id="res-fer-abono" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-3.5">
+              <p class="text-xs text-muted">Adiantamento 13º (50%)</p>
+              <p id="res-fer-13" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+            <p class="text-xs text-muted">Total bruto estimado a receber</p>
+            <p id="res-fer-total" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+            <p class="mt-1 text-xs text-muted">
+              Lembrete: no mês seguinte às férias, você recebe apenas pelos dias trabalhados após o retorno.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-muted">
+              Também precisa simular desligamento, hora extra ou 13º integral?
+            </p>
+            <a
+              href="/rescisao"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Calculadora de Rescisão &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Férias e Abono Pecuniário"
+        caminho="/ferias"
+        chamada="Achou útil? Mande esta calculadora gratuita para colegas de trabalho e amigos."
+      />
+
+      <ToolFaq itens={faqFerias} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const salarioEl = document.getElementById('fer-salario') as HTMLInputElement;
+  const diasEl = document.getElementById('fer-dias') as HTMLSelectElement;
+  const abonoEl = document.getElementById('fer-abono') as HTMLInputElement;
+  const adiant13El = document.getElementById('fer-13') as HTMLInputElement;
+
+  function calcularFerias() {
+    const salario = Math.max(0, Number(salarioEl.value) || 0);
+    const dias = Number(diasEl.value) === 20 ? 20 : 30;
+    const vende10 = abonoEl.checked;
+    const adianta13 = adiant13El.checked;
+
+    const valorFerias = (salario / 30) * dias;
+    const tercoFerias = valorFerias / 3;
+    const abonoValor = vende10 ? ((salario / 30) * 10) * (4 / 3) : 0;
+    const valor13 = adianta13 ? salario * 0.5 : 0;
+    const totalBruto = valorFerias + tercoFerias + abonoValor + valor13;
+
+    return {
+      salario,
+      dias,
+      vende10,
+      adianta13,
+      valorFerias,
+      tercoFerias,
+      abonoValor,
+      valor13,
+      totalBruto,
+    };
+  }
+
+  function atualizarTela() {
+    const r = calcularFerias();
+    document.getElementById('res-fer-dias-lbl')!.textContent = String(r.dias);
+    document.getElementById('res-fer-sub')!.textContent =
+      `${r.dias} dias de descanso${r.vende10 ? ' + venda de 10 dias' : ''}${r.adianta13 ? ' + 50% do 13º' : ''}`;
+    document.getElementById('res-fer-base')!.textContent = brl(r.valorFerias);
+    document.getElementById('res-fer-terco')!.textContent = brl(r.tercoFerias);
+    document.getElementById('res-fer-abono')!.textContent = r.vende10 ? brl(r.abonoValor) : 'Não incluído';
+    document.getElementById('res-fer-13')!.textContent = r.adianta13 ? brl(r.valor13) : 'Não incluído';
+    document.getElementById('res-fer-total')!.textContent = brl(r.totalBruto);
+  }
+
+  abonoEl.addEventListener('change', () => {
+    if (abonoEl.checked && diasEl.value === '30') {
+      diasEl.value = '20';
+    }
+    atualizarTela();
+  });
+
+  diasEl.addEventListener('change', atualizarTela);
+  salarioEl.addEventListener('input', atualizarTela);
+  adiant13El.addEventListener('change', atualizarTela);
+
+  const btnCopiar = document.getElementById('btn-copiar-ferias') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcularFerias();
+    const linhas = [
+      `FÉRIAS ESTIMADAS (Salário bruto ${brl(r.salario)}):`,
+      `- Férias (${r.dias} dias): ${brl(r.valorFerias)}`,
+      `- Adicional de 1/3: ${brl(r.tercoFerias)}`,
+      r.vende10 ? `- Abono pecuniário (10 dias + 1/3): ${brl(r.abonoValor)}` : '',
+      r.adianta13 ? `- Adiantamento 1ª parcela 13º (50%): ${brl(r.valor13)}` : '',
+      `- Total bruto estimado: ${brl(r.totalBruto)}`,
+      '',
+      'Aviso: estimativa bruta de referência (sem descontos de INSS/IRRF).',
+    ].filter(Boolean);
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>
