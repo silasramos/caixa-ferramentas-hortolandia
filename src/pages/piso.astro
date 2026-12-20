@@ -1,0 +1,358 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqPiso = [
+  {
+    pergunta: 'Por que devo acrescentar 10% de perda na compra do piso ou azulejo?',
+    resposta:
+      'Sempre há recortes nos cantos, rodapés e eventuais quebras no transporte ou instalação. Para assentamento reto, 10% costuma ser suficiente; para colocação na diagonal ou com muitos recortes, use 15%.',
+  },
+  {
+    pergunta: 'Quantos m² rende um saco de argamassa colante de 20 kg?',
+    resposta:
+      'Em média, um saco de 20 kg rende entre 4 e 5 m² em colagem simples de pisos médios. Para porcelanatos grandes (acima de 60×60 cm) que exigem dupla colagem (massa no piso e na peça), o rendimento cai para cerca de 3 a 3,5 m² por saco.',
+  },
+  {
+    pergunta: 'Posso usar esta conta tanto para piso no chão quanto para azulejo na parede?',
+    resposta:
+      'Sim. Basta informar a largura e a altura da parede (ou a área direta em m² já descontando portas e janelas) para calcular as caixas, argamassa e rejunte.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Piso, Azulejo, Argamassa e Rejunte (com % de Perda)"
+  description="Calcule quantas caixas de piso ou azulejo, sacos de argamassa e kg de rejunte vai precisar. Informe largura e comprimento ou m² direto com margem de perda."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-piso">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/obra"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Calculadora de Obra Completa &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Piso, Azulejo e Argamassa
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Calcule rápido a quantidade exata de caixas de piso ou revestimento, sacos de argamassa (20 kg) e rejunte, já contando a margem de perda para recortes.
+        </p>
+      </section>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-piso"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <h2 class="font-heading text-lg font-bold text-text">1. Medidas e rendimento</h2>
+            <div class="flex gap-2">
+              <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+                <input type="radio" name="modoArea" value="dimensoes" checked class="accent-brand" />
+                <span>Largura × Comprimento</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+                <input type="radio" name="modoArea" value="direto" class="accent-brand" />
+                <span>m² direto</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Entrada de área -->
+          <div id="wrap-dimensoes" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="piso-largura" class="mb-1.5 block text-sm font-medium text-text">
+                Largura do ambiente / parede (m)
+              </label>
+              <input
+                id="piso-largura"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.1"
+                value="4"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="piso-comprimento" class="mb-1.5 block text-sm font-medium text-text">
+                Comprimento / altura (m)
+              </label>
+              <input
+                id="piso-comprimento"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.1"
+                value="5"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div id="wrap-m2-direto" class="hidden">
+            <label for="piso-m2-direto" class="mb-1.5 block text-sm font-medium text-text">
+              Área total do ambiente (m²)
+            </label>
+            <input
+              id="piso-m2-direto"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.5"
+              value="20"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none sm:max-w-xs"
+            />
+          </div>
+
+          <!-- Perda, m2 por caixa, rendimento argamassa e rejunte -->
+          <div class="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label for="piso-perda" class="mb-1.5 block text-sm font-medium text-text">
+                Margem de perda (%)
+              </label>
+              <input
+                id="piso-perda"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="50"
+                step="1"
+                value="10"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="piso-caixa-m2" class="mb-1.5 block text-sm font-medium text-text">
+                m² por caixa de piso
+              </label>
+              <input
+                id="piso-caixa-m2"
+                type="number"
+                inputmode="decimal"
+                min="0.1"
+                step="0.05"
+                value="2.0"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="piso-rend-arg" class="mb-1.5 block text-sm font-medium text-text">
+                Argamassa (m²/saco 20kg)
+              </label>
+              <input
+                id="piso-rend-arg"
+                type="number"
+                inputmode="decimal"
+                min="0.5"
+                step="0.5"
+                value="4.5"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="piso-rend-rej" class="mb-1.5 block text-sm font-medium text-text">
+                Rejunte (m² por kg)
+              </label>
+              <input
+                id="piso-rend-rej"
+                type="number"
+                inputmode="decimal"
+                min="0.5"
+                step="0.5"
+                value="3.5"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Painel de resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+                2. Materiais estimados para compra
+              </span>
+              <p id="res-piso-area-info" class="mt-0.5 text-xs text-muted">—</p>
+            </div>
+            <button
+              type="button"
+              id="btn-copiar-piso"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar lista de materiais
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Caixas de piso / azulejo</p>
+              <p id="res-piso-caixas" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-piso-cobertura" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Argamassa (sacos 20 kg)</p>
+              <p id="res-piso-argamassa" class="mt-1 font-heading text-3xl font-bold text-brand">—</p>
+              <p id="res-piso-arg-det" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-4">
+              <p class="text-xs text-muted">Rejunte estimado</p>
+              <p id="res-piso-rejunte" class="mt-1 font-heading text-3xl font-bold text-text">—</p>
+              <p id="res-piso-rej-det" class="mt-1 text-xs text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 rounded-xl border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">
+              <strong class="text-text">Dica:</strong> compre todas as caixas do mesmo lote na loja para evitar diferença de tonalidade, e confira o rendimento na embalagem da argamassa escolhida (AC-I, AC-II ou AC-III).
+            </p>
+            <a
+              href="/cubagem"
+              class="inline-flex shrink-0 items-center justify-center rounded-xl border border-brand/50 bg-brand/15 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              Calcular volume/frete &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Piso, Azulejo e Argamassa"
+        caminho="/piso"
+        chamada="Achou útil? Mande esta calculadora gratuita para quem está reformando ou construindo."
+      />
+
+      <ToolFaq itens={faqPiso} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const radiosModo = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="modoArea"]'));
+  const wrapDim = document.getElementById('wrap-dimensoes')!;
+  const wrapDir = document.getElementById('wrap-m2-direto')!;
+
+  const largEl = document.getElementById('piso-largura') as HTMLInputElement;
+  const compEl = document.getElementById('piso-comprimento') as HTMLInputElement;
+  const diretoEl = document.getElementById('piso-m2-direto') as HTMLInputElement;
+  const perdaEl = document.getElementById('piso-perda') as HTMLInputElement;
+  const caixaM2El = document.getElementById('piso-caixa-m2') as HTMLInputElement;
+  const rendArgEl = document.getElementById('piso-rend-arg') as HTMLInputElement;
+  const rendRejEl = document.getElementById('piso-rend-rej') as HTMLInputElement;
+
+  function modoAtual(): 'dimensoes' | 'direto' {
+    const marcado = radiosModo.find((r) => r.checked);
+    return marcado?.value === 'direto' ? 'direto' : 'dimensoes';
+  }
+
+  function calcularPiso() {
+    const modo = modoAtual();
+    const areaLiquida =
+      modo === 'direto'
+        ? Math.max(0, Number(diretoEl.value) || 0)
+        : Math.max(0, Number(largEl.value) || 0) * Math.max(0, Number(compEl.value) || 0);
+
+    const perdaPct = Math.max(0, Number(perdaEl.value) || 0);
+    const m2PorCaixa = Math.max(0.1, Number(caixaM2El.value) || 2);
+    const rendArg = Math.max(0.5, Number(rendArgEl.value) || 4.5);
+    const rendRej = Math.max(0.5, Number(rendRejEl.value) || 3.5);
+
+    const areaComPerda = areaLiquida * (1 + perdaPct / 100);
+    const caixas = areaComPerda > 0 ? Math.ceil(areaComPerda / m2PorCaixa) : 0;
+    const coberturaCaixas = caixas * m2PorCaixa;
+    const sacosArg = areaComPerda > 0 ? Math.ceil(areaComPerda / rendArg) : 0;
+    const kgRejunte = areaComPerda > 0 ? Math.ceil(areaComPerda / rendRej) : 0;
+
+    return {
+      areaLiquida,
+      perdaPct,
+      areaComPerda,
+      m2PorCaixa,
+      caixas,
+      coberturaCaixas,
+      rendArg,
+      sacosArg,
+      rendRej,
+      kgRejunte,
+    };
+  }
+
+  function atualizarTela() {
+    const modo = modoAtual();
+    wrapDim.classList.toggle('hidden', modo === 'direto');
+    wrapDir.classList.toggle('hidden', modo !== 'direto');
+
+    const r = calcularPiso();
+    document.getElementById('res-piso-area-info')!.textContent =
+      `Área líquida: ${r.areaLiquida.toFixed(2).replace('.', ',')} m² • Com +${r.perdaPct}% de perda: ${r.areaComPerda.toFixed(2).replace('.', ',')} m²`;
+    document.getElementById('res-piso-caixas')!.textContent =
+      `${r.caixas} ${r.caixas === 1 ? 'caixa' : 'caixas'}`;
+    document.getElementById('res-piso-cobertura')!.textContent =
+      `Cobre ${r.coberturaCaixas.toFixed(2).replace('.', ',')} m² (${r.m2PorCaixa.toFixed(2).replace('.', ',')} m²/cx)`;
+    document.getElementById('res-piso-argamassa')!.textContent =
+      `${r.sacosArg} ${r.sacosArg === 1 ? 'saco' : 'sacos'}`;
+    document.getElementById('res-piso-arg-det')!.textContent =
+      `Rendimento base de ${r.rendArg.toFixed(1).replace('.', ',')} m²/saco`;
+    document.getElementById('res-piso-rejunte')!.textContent = `${r.kgRejunte} kg`;
+    document.getElementById('res-piso-rej-det')!.textContent =
+      `Rendimento base de ${r.rendRej.toFixed(1).replace('.', ',')} m²/kg`;
+  }
+
+  radiosModo.forEach((r) => r.addEventListener('change', atualizarTela));
+  [largEl, compEl, diretoEl, perdaEl, caixaM2El, rendArgEl, rendRejEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-piso') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const r = calcularPiso();
+    const linhas = [
+      `LISTA DE PISO / AZULEJO (${r.areaLiquida.toFixed(2).replace('.', ',')} m² + ${r.perdaPct}% perda):`,
+      `- Piso/Azulejo: ${r.caixas} caixas (cobre ${r.coberturaCaixas.toFixed(2).replace('.', ',')} m²)`,
+      `- Argamassa colante (20 kg): ${r.sacosArg} sacos`,
+      `- Rejunte: ${r.kgRejunte} kg`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Lista copiada!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar lista de materiais';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

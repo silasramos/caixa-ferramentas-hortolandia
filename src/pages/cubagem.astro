@@ -1,0 +1,513 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqCubagem = [
+  {
+    pergunta: 'Como calcular o volume em m³ de caixas e móveis?',
+    resposta:
+      'Multiplique comprimento × largura × altura em metros (ou em centímetros e divida por 1.000.000) e depois multiplique pela quantidade de volumes iguais.',
+  },
+  {
+    pergunta: 'O que é peso cubado na transportadora?',
+    resposta:
+      'É o peso equivalente ao espaço que a carga ocupa no veículo. No transporte rodoviário brasileiro, o fator padrão mais usado é 300 kg por metro cúbico (m³). Se a carga for muito volumosa e leve, o frete costuma usar o peso cubado.',
+  },
+  {
+    pergunta: 'O veículo sugerido considera espaço para encaixar os móveis?',
+    resposta:
+      'Sim. Como móveis não se encaixam sem folgas entre si, a recomendação já considera uma margem prática de acomodação antes de partir para o cálculo de distância no nosso simulador de frete.',
+  },
+];
+---
+
+<Layout
+  title="Calculadora de Peso Cubado e Volume de Carga (m³ e Veículo Ideal)"
+  description="Calcule o volume total em m³ e o peso cubado de caixas e móveis (cm × cm × cm). Receba recomendação de veículo (carro, utilitário, van ou caminhão baú) e simule o frete."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-cubagem">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/frete"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Calculadora de Frete &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Peso Cubado e Volume de Carga
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Adicione suas caixas e móveis em centímetros, veja a cubagem total em <strong class="text-text">m³</strong>, o peso cubado estimado e qual veículo comporta o transporte.
+        </p>
+      </section>
+
+      <!-- Lista dinâmica + Resumo -->
+      <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <div class="flex flex-col gap-4 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="w-full sm:max-w-xs">
+            <label for="fator-cubagem" class="mb-1.5 block text-sm font-medium text-text">
+              Fator de peso cubado (kg/m³)
+            </label>
+            <select
+              id="fator-cubagem"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="300">Rodoviário padrão (300 kg/m³)</option>
+              <option value="250">Rodoviário fracionado (250 kg/m³)</option>
+              <option value="167">Aéreo padrão (167 kg/m³)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-cub-exemplo"
+              class="rounded-lg border border-border bg-bg px-3 py-2 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Carregar exemplo de mudança
+            </button>
+            <button
+              type="button"
+              id="btn-cub-limpar"
+              class="rounded-lg border border-border bg-bg px-3 py-2 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Limpar lista
+            </button>
+          </div>
+        </div>
+
+        <!-- Atalhos rápidos -->
+        <div class="space-y-2">
+          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
+            Adicionar item comum com 1 clique (medidas aproximadas em cm)
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-add-vol="Caixa média mudança|50|40|40|5" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + 5 Caixas médias
+            </button>
+            <button type="button" data-add-vol="Geladeira duplex|70|70|175|1" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Geladeira
+            </button>
+            <button type="button" data-add-vol="Máquina de lavar|65|65|105|1" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Máquina de lavar
+            </button>
+            <button type="button" data-add-vol="Sofá 3 lugares|210|90|85|1" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Sofá 3 lugares
+            </button>
+            <button type="button" data-add-vol="Colchão + Base Casal|190|140|55|1" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Cama Casal
+            </button>
+            <button type="button" data-add-vol="Guarda-roupa desmontado|220|60|40|1" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+              + Guarda-roupa desmontado
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulário personalizado -->
+        <form
+          id="form-add-volume"
+          class="grid grid-cols-2 gap-3 rounded-xl border border-border bg-bg p-4 sm:grid-cols-6"
+          onsubmit="return false;"
+        >
+          <div class="col-span-2">
+            <label for="vol-nome" class="mb-1 block text-xs font-medium text-muted">Caixa / Móvel</label>
+            <input
+              id="vol-nome"
+              type="text"
+              placeholder="Ex.: Caixa de livros"
+              class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="vol-c" class="mb-1 block text-xs font-medium text-muted">Comp. (cm)</label>
+            <input id="vol-c" type="number" min="1" step="1" value="60" class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="vol-l" class="mb-1 block text-xs font-medium text-muted">Larg. (cm)</label>
+            <input id="vol-l" type="number" min="1" step="1" value="40" class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="vol-a" class="mb-1 block text-xs font-medium text-muted">Alt. (cm)</label>
+            <input id="vol-a" type="number" min="1" step="1" value="40" class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div class="flex items-end gap-2">
+            <div class="flex-1">
+              <label for="vol-qtd" class="mb-1 block text-xs font-medium text-muted">Qtd</label>
+              <input id="vol-qtd" type="number" min="1" step="1" value="1" class="w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <button
+              type="submit"
+              class="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-lg bg-brand px-3 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              + Incluir
+            </button>
+          </div>
+        </form>
+
+        <!-- Lista dinâmica -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-base font-bold text-text">Itens na carga</h2>
+            <span id="cub-qtd-total" class="text-xs text-muted">0 volumes</span>
+          </div>
+
+          <div id="lista-volumes" class="space-y-2.5"></div>
+
+          <p id="cub-vazio" class="hidden rounded-xl border border-dashed border-border bg-bg p-5 text-center text-xs text-muted">
+            Nenhum item na lista. Use os atalhos rápidos ou adicione medidas personalizadas acima.
+          </p>
+        </div>
+
+        <!-- Resultado total + recomendação de veículo + CTA /frete -->
+        <div class="space-y-4 rounded-2xl border border-brand/35 bg-bg p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+              Cubagem total e recomendação de veículo
+            </span>
+            <button
+              type="button"
+              id="btn-copiar-cubagem"
+              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Volume total da carga</p>
+              <p id="res-cub-m3" class="mt-1 font-heading text-2xl font-bold text-accent">0,00 m³</p>
+              <p id="res-cub-vols" class="mt-0.5 text-[11px] text-muted">0 volumes</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-surface p-4">
+              <p class="text-xs text-muted">Peso cubado estimado</p>
+              <p id="res-cub-peso" class="mt-1 font-heading text-2xl font-bold text-brand">0 kg</p>
+              <p id="res-cub-fator-lbl" class="mt-0.5 text-[11px] text-muted">Base 300 kg/m³</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-surface p-4">
+              <p class="text-xs text-muted">Veículo recomendado</p>
+              <p id="res-cub-veiculo" class="mt-1 font-heading text-lg font-bold text-text">—</p>
+              <p id="res-cub-veiculo-det" class="mt-0.5 text-[11px] text-muted">—</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 border-t border-border/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">
+              Já sabe o volume e o porte do veículo? Estime o trajeto entre bairros e cidades da RMC.
+            </p>
+            <a
+              href="/frete"
+              class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              <span>Calcular valor do frete</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Peso Cubado e Volume de Carga"
+        caminho="/cubagem"
+        chamada="Achou útil? Mande esta calculadora de cubagem para quem vai fazer frete ou mudança."
+      />
+
+      <ToolFaq itens={faqCubagem} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  interface ItemVolume {
+    id: string;
+    nome: string;
+    c: number;
+    l: number;
+    a: number;
+    qtd: number;
+  }
+
+  const STORAGE_KEY = 'cfh_cubagem_v1';
+
+  const listaExemplo = (): ItemVolume[] => [
+    { id: 'v1', nome: 'Caixas médias de mudança', c: 50, l: 40, a: 40, qtd: 8 },
+    { id: 'v2', nome: 'Geladeira duplex', c: 70, l: 70, a: 175, qtd: 1 },
+    { id: 'v3', nome: 'Sofá 3 lugares', c: 210, l: 90, a: 85, qtd: 1 },
+    { id: 'v4', nome: 'Máquina de lavar', c: 65, l: 65, a: 105, qtd: 1 },
+  ];
+
+  let itens: ItemVolume[] = (() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return listaExemplo();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : listaExemplo();
+    } catch {
+      return listaExemplo();
+    }
+  })();
+
+  const fatorEl = document.getElementById('fator-cubagem') as HTMLSelectElement;
+  const listaEl = document.getElementById('lista-volumes')!;
+  const vazioEl = document.getElementById('cub-vazio')!;
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
+    } catch {
+      // ignora em navegação privada
+    }
+  }
+
+  function volumeItemM3(v: ItemVolume): number {
+    return ((Math.max(0, v.c) * Math.max(0, v.l) * Math.max(0, v.a)) / 1_000_000) * Math.max(0, v.qtd);
+  }
+
+  function recomendarVeiculo(m3: number): { titulo: string; detalhe: string } {
+    if (m3 <= 0) {
+      return { titulo: 'Adicione itens', detalhe: 'Informe caixas ou móveis acima' };
+    }
+    if (m3 <= 0.8) {
+      return {
+        titulo: 'Carro de passeio',
+        detalhe: 'Cabe no porta-malas / banco traseiro (até ~0,8 m³)',
+      };
+    }
+    if (m3 <= 3.0) {
+      return {
+        titulo: 'Utilitário (Fiorino / Picape)',
+        detalhe: 'Ideal para cargas pequenas entre 0,8 m³ e 3 m³',
+      };
+    }
+    if (m3 <= 9.0) {
+      return {
+        titulo: 'Van / Furgão / HR Baú',
+        detalhe: 'Indicado para mudanças compactas entre 3 m³ e 9 m³',
+      };
+    }
+    return {
+      titulo: 'Caminhão Baú',
+      detalhe: 'Acima de 9 m³ — ideal para mudança completa de casa/apto',
+    };
+  }
+
+  function atualizarTotais() {
+    let totalM3 = 0;
+    let totalVols = 0;
+    const fator = Math.max(1, Number(fatorEl.value) || 300);
+
+    for (const item of itens) {
+      const m3 = volumeItemM3(item);
+      totalM3 += m3;
+      totalVols += Math.max(0, item.qtd);
+      const m3El = document.getElementById(`vol-m3-${item.id}`);
+      if (m3El) m3El.textContent = `${m3.toFixed(3).replace('.', ',')} m³`;
+    }
+
+    const pesoCubado = totalM3 * fator;
+    const veic = recomendarVeiculo(totalM3);
+
+    document.getElementById('cub-qtd-total')!.textContent =
+      `${totalVols} ${totalVols === 1 ? 'volume' : 'volumes'}`;
+    document.getElementById('res-cub-m3')!.textContent =
+      `${totalM3.toFixed(2).replace('.', ',')} m³`;
+    document.getElementById('res-cub-vols')!.textContent =
+      `${totalVols} ${totalVols === 1 ? 'volume' : 'volumes'} no total`;
+    document.getElementById('res-cub-peso')!.textContent =
+      `${Math.round(pesoCubado).toLocaleString('pt-BR')} kg`;
+    document.getElementById('res-cub-fator-lbl')!.textContent = `Base ${fator} kg/m³`;
+    document.getElementById('res-cub-veiculo')!.textContent = veic.titulo;
+    document.getElementById('res-cub-veiculo-det')!.textContent = veic.detalhe;
+  }
+
+  function renderLista() {
+    listaEl.textContent = '';
+    vazioEl.classList.toggle('hidden', itens.length > 0);
+
+    itens.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'space-y-3 rounded-xl border border-border bg-bg p-3.5 sm:p-4';
+
+      const topo = document.createElement('div');
+      topo.className = 'flex flex-wrap items-center justify-between gap-2';
+
+      const nomeInp = document.createElement('input');
+      nomeInp.type = 'text';
+      nomeInp.value = item.nome;
+      nomeInp.ariaLabel = 'Nome do volume';
+      nomeInp.className =
+        'min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-text focus:border-brand focus:outline-none';
+      nomeInp.addEventListener('input', () => {
+        item.nome = nomeInp.value;
+        salvar();
+      });
+
+      const direita = document.createElement('div');
+      direita.className = 'flex items-center gap-3';
+
+      const m3Span = document.createElement('span');
+      m3Span.id = `vol-m3-${item.id}`;
+      m3Span.className = 'font-heading text-sm font-bold text-accent';
+
+      const btnRem = document.createElement('button');
+      btnRem.type = 'button';
+      btnRem.className =
+        'rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition hover:text-red-400';
+      btnRem.textContent = 'Remover';
+      btnRem.addEventListener('click', () => {
+        itens = itens.filter((x) => x.id !== item.id);
+        salvar();
+        renderLista();
+      });
+
+      direita.appendChild(m3Span);
+      direita.appendChild(btnRem);
+
+      topo.appendChild(nomeInp);
+      topo.appendChild(direita);
+      card.appendChild(topo);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-2 gap-2.5 sm:grid-cols-4';
+
+      const criarCampo = (lblTxt: string, val: number, onChange: (n: number) => void) => {
+        const w = document.createElement('div');
+        const l = document.createElement('label');
+        l.className = 'mb-1 block text-[11px] font-medium text-muted';
+        l.textContent = lblTxt;
+        const i = document.createElement('input');
+        i.type = 'number';
+        i.min = '1';
+        i.step = '1';
+        i.value = String(val);
+        i.className =
+          'w-full min-w-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-sm text-text focus:border-brand focus:outline-none';
+        i.addEventListener('input', () => {
+          onChange(Math.max(0, Number(i.value) || 0));
+          salvar();
+          atualizarTotais();
+        });
+        w.appendChild(l);
+        w.appendChild(i);
+        return w;
+      };
+
+      grid.appendChild(criarCampo('Comp. (cm)', item.c, (n) => { item.c = n; }));
+      grid.appendChild(criarCampo('Larg. (cm)', item.l, (n) => { item.l = n; }));
+      grid.appendChild(criarCampo('Alt. (cm)', item.a, (n) => { item.a = n; }));
+      grid.appendChild(criarCampo('Quantidade', item.qtd, (n) => { item.qtd = Math.floor(n); }));
+
+      card.appendChild(grid);
+      listaEl.appendChild(card);
+    });
+
+    atualizarTotais();
+  }
+
+  fatorEl.addEventListener('change', atualizarTotais);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-add-vol]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [nome, c, l, a, qtd] = (btn.dataset.addVol || '').split('|');
+      itens.push({
+        id: `v-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        nome,
+        c: Number(c) || 50,
+        l: Number(l) || 40,
+        a: Number(a) || 40,
+        qtd: Number(qtd) || 1,
+      });
+      salvar();
+      renderLista();
+    });
+  });
+
+  document.getElementById('form-add-volume')?.addEventListener('submit', () => {
+    const nomeInp = document.getElementById('vol-nome') as HTMLInputElement;
+    const cInp = document.getElementById('vol-c') as HTMLInputElement;
+    const lInp = document.getElementById('vol-l') as HTMLInputElement;
+    const aInp = document.getElementById('vol-a') as HTMLInputElement;
+    const qtdInp = document.getElementById('vol-qtd') as HTMLInputElement;
+
+    itens.push({
+      id: `v-${Date.now()}`,
+      nome: nomeInp.value.trim() || 'Volume personalizado',
+      c: Math.max(1, Number(cInp.value) || 50),
+      l: Math.max(1, Number(lInp.value) || 40),
+      a: Math.max(1, Number(aInp.value) || 40),
+      qtd: Math.max(1, Math.floor(Number(qtdInp.value) || 1)),
+    });
+    nomeInp.value = '';
+    salvar();
+    renderLista();
+  });
+
+  document.getElementById('btn-cub-exemplo')?.addEventListener('click', () => {
+    itens = listaExemplo();
+    salvar();
+    renderLista();
+  });
+
+  document.getElementById('btn-cub-limpar')?.addEventListener('click', () => {
+    itens = [];
+    salvar();
+    renderLista();
+  });
+
+  const btnCopiar = document.getElementById('btn-copiar-cubagem') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    let totalM3 = 0;
+    let totalVols = 0;
+    const fator = Math.max(1, Number(fatorEl.value) || 300);
+    const linhas = itens.map((item) => {
+      const m3 = volumeItemM3(item);
+      totalM3 += m3;
+      totalVols += item.qtd;
+      return `- ${item.qtd}x ${item.nome} (${item.c}×${item.l}×${item.a} cm): ${m3.toFixed(3).replace('.', ',')} m³`;
+    });
+    const veic = recomendarVeiculo(totalM3);
+    const texto = [
+      'CUBAGEM E VOLUME DA CARGA:',
+      ...linhas,
+      '',
+      `Total: ${totalVols} volumes • ${totalM3.toFixed(2).replace('.', ',')} m³`,
+      `Peso cubado (${fator} kg/m³): ${Math.round(totalM3 * fator)} kg`,
+      `Veículo indicado: ${veic.titulo}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar resumo';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  renderLista();
+</script>
