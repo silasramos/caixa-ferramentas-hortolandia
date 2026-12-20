@@ -25,6 +25,7 @@
 - [x] `404.astro` e navegação final sincronizada em `src/data/site.ts`
 - [x] `calculadoras.astro`, `combustivel.astro` e `porcentagem.astro` (Central de Calculadoras + rotas SEO dedicadas)
 - [x] `[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare` via `getStaticPaths`)
+- [x] `[cidade]/frete.astro` (`/campinas/frete`, `/hortolandia/frete` e `/sumare/frete` com bairros reais de cada cidade)
 - [x] `sobre.astro`, `privacidade.astro` e `termos.astro` (rodapé institucional e AdSense)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
