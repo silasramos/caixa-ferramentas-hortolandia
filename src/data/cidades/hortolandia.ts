@@ -24,6 +24,7 @@ export interface CidadeServicoUtil {
 
 export interface BairroCoordenada {
   nome: string;
+  slug?: string;
   lat: number;
   lng: number;
 }
@@ -46,25 +47,30 @@ export const slug = 'hortolandia';
 export const descricaoCurta =
   'Utilidades gratuitas no navegador para moradores, trabalhadores e comércios de Hortolândia-SP.';
 
-export const bairros: string[] = [
-  'Jardim Amanda',
-  'Jardim Novo Ângulo',
-  'Remanso Campineiro',
-  'Rosolem',
-  'Campos Verdes',
-  'Santa Clara',
-  'Parque Gabriel',
+export const bairrosCoordenadas: BairroCoordenada[] = [
+  { nome: 'Centro', slug: 'centro', lat: -22.8583, lng: -47.22 },
+  { nome: 'Jardim Amanda', slug: 'jardim-amanda', lat: -22.893, lng: -47.228 },
+  { nome: 'Jardim Novo Ângulo', slug: 'jardim-novo-angulo', lat: -22.864, lng: -47.191 },
+  { nome: 'Remanso Campineiro', slug: 'remanso-campineiro', lat: -22.858, lng: -47.209 },
+  { nome: 'Rosolem', slug: 'rosolem', lat: -22.878, lng: -47.202 },
+  { nome: 'Campos Verdes', slug: 'campos-verdes', lat: -22.889, lng: -47.212 },
+  { nome: 'Santa Clara', slug: 'santa-clara', lat: -22.883, lng: -47.226 },
+  { nome: 'Parque Gabriel', slug: 'parque-gabriel', lat: -22.851, lng: -47.235 },
+  { nome: 'Jardim São Bento', slug: 'jardim-sao-bento', lat: -22.845, lng: -47.198 },
+  { nome: 'Jardim Mirante', slug: 'jardim-mirante', lat: -22.869, lng: -47.204 },
+  { nome: 'Jardim Santa Esmeralda', slug: 'jardim-santa-esmeralda', lat: -22.882, lng: -47.185 },
+  { nome: 'Jardim Boa Esperança', slug: 'jardim-boa-esperanca', lat: -22.832, lng: -47.215 },
+  { nome: 'Jardim Sumarezinho', slug: 'jardim-sumarezinho', lat: -22.838, lng: -47.201 },
+  { nome: 'Vila Real', slug: 'vila-real', lat: -22.85, lng: -47.224 },
+  { nome: 'Parque Ortolândia', slug: 'parque-ortolandia', lat: -22.863, lng: -47.221 },
+  { nome: 'Jardim Adelaide', slug: 'jardim-adelaide', lat: -22.874, lng: -47.239 },
+  { nome: 'Jardim Nova Hortolândia', slug: 'jardim-nova-hortolandia', lat: -22.876, lng: -47.222 },
+  { nome: 'Jardim Conceição', slug: 'jardim-conceicao', lat: -22.844, lng: -47.229 },
+  { nome: 'Jardim Primavera', slug: 'jardim-primavera', lat: -22.867, lng: -47.216 },
+  { nome: 'Jardim Terras de Santo Antônio', slug: 'jardim-terras-de-santo-antonio', lat: -22.886, lng: -47.182 },
 ];
 
-export const bairrosCoordenadas: BairroCoordenada[] = [
-  { nome: 'Jardim Amanda', lat: -22.893, lng: -47.228 },
-  { nome: 'Jardim Novo Ângulo', lat: -22.864, lng: -47.191 },
-  { nome: 'Remanso Campineiro', lat: -22.858, lng: -47.209 },
-  { nome: 'Rosolem', lat: -22.878, lng: -47.202 },
-  { nome: 'Campos Verdes', lat: -22.889, lng: -47.212 },
-  { nome: 'Santa Clara', lat: -22.883, lng: -47.226 },
-  { nome: 'Parque Gabriel', lat: -22.851, lng: -47.235 },
-];
+export const bairros: string[] = bairrosCoordenadas.map((bairro) => bairro.nome);
 
 export const referenciasLocais: string[] = [
   'SP-101',
