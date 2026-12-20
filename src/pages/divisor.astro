@@ -1,0 +1,271 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqDivisor = [
+  {
+    pergunta: 'Como calcular rápido os 10% ou 12% do garçom no restaurante?',
+    resposta:
+      'Informe o valor total da conta, escolha 10% ou 12% (ou digite outro percentual personalizado) e informe quantas pessoas vão dividir. O sistema já mostra o total e a parte exata de cada um.',
+  },
+  {
+    pergunta: 'Posso mandar a divisão pronta no grupo do WhatsApp?',
+    resposta:
+      'Sim. Clique em "Copiar para WhatsApp" para copiar o resumo formatado com o total, gorjeta e valor por pessoa, ou use o botão direto de envio no WhatsApp.',
+  },
+  {
+    pergunta: 'O pagamento da taxa de serviço (10%) é obrigatório?',
+    resposta:
+      'Não. A taxa de serviço em bares e restaurantes é opcional para o cliente; por isso também incluímos o botão de 0% caso queira dividir apenas o consumo.',
+  },
+];
+---
+
+<Layout
+  title="Divisor de Conta com Gorjeta (Bar, Restaurante e Churrasco)"
+  description="Divida a conta do restaurante, bar ou churrasco entre amigos: total da conta, gorjeta (0%, 10%, 12% ou personalizada) e valor por pessoa pronto para copiar no WhatsApp."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-divisor">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No celular
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Divisor de Conta com Gorjeta
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Calcule quanto dá por pessoa em bares, restaurantes, pizzarias ou rateios de churrasco e copie o resumo pronto para o grupo do WhatsApp.
+        </p>
+      </section>
+
+      <!-- Formulário + Resultado -->
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form
+          id="form-divisor"
+          class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          onsubmit="return false;"
+        >
+          <h2 class="font-heading text-lg font-bold text-text">1. Valor e participantes</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="div-conta" class="mb-1.5 block text-sm font-medium text-text">
+                Valor total da conta (R$)
+              </label>
+              <input
+                id="div-conta"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="5"
+                value="280"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="div-pessoas" class="mb-1.5 block text-sm font-medium text-text">
+                Número de pessoas
+              </label>
+              <input
+                id="div-pessoas"
+                type="number"
+                min="1"
+                max="100"
+                step="1"
+                value="4"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Gorjeta -->
+          <div class="space-y-2.5 border-t border-border pt-4">
+            <label for="div-gorjeta" class="block text-sm font-medium text-text">
+              Gorjeta / Taxa de serviço (%)
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-gorj="0" class="btn-gorjeta rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+                Sem gorjeta (0%)
+              </button>
+              <button type="button" data-gorj="10" class="btn-gorjeta rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition">
+                Padrão (10%)
+              </button>
+              <button type="button" data-gorj="12" class="btn-gorjeta rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+                12%
+              </button>
+              <div class="w-28">
+                <input
+                  id="div-gorjeta"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="10"
+                  aria-label="Porcentagem personalizada de gorjeta"
+                  class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-xs font-semibold text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Resultado -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+              2. Valor dividido
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="btn-copiar-divisor"
+                class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+              >
+                Copiar para WhatsApp
+              </button>
+              <a
+                id="btn-whats-divisor"
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+              >
+                Abrir WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Valor por pessoa</p>
+              <p id="res-div-pessoa" class="mt-1 font-heading text-3xl font-bold text-accent">—</p>
+              <p id="res-div-pessoas-lbl" class="mt-1 text-xs text-muted">—</p>
+            </div>
+
+            <div class="rounded-xl border border-brand/30 bg-bg p-4">
+              <p class="text-xs text-muted">Total com gorjeta</p>
+              <p id="res-div-total" class="mt-1 font-heading text-2xl font-bold text-brand">—</p>
+            </div>
+
+            <div class="rounded-xl border border-border bg-bg p-4">
+              <p class="text-xs text-muted">Valor só da gorjeta</p>
+              <p id="res-div-gorjeta" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Divisor de Conta com Gorjeta"
+        caminho="/divisor"
+        chamada="Achou útil? Mande este divisor de conta para os amigos no WhatsApp."
+      />
+
+      <ToolFaq itens={faqDivisor} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const contaEl = document.getElementById('div-conta') as HTMLInputElement;
+  const pessoasEl = document.getElementById('div-pessoas') as HTMLInputElement;
+  const gorjetaEl = document.getElementById('div-gorjeta') as HTMLInputElement;
+  const btnsGorj = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-gorjeta'));
+  const btnCopiar = document.getElementById('btn-copiar-divisor') as HTMLButtonElement;
+  const btnWhats = document.getElementById('btn-whats-divisor') as HTMLAnchorElement;
+
+  function calcular() {
+    const conta = Math.max(0, Number(contaEl.value) || 0);
+    const pessoas = Math.max(1, Math.floor(Number(pessoasEl.value) || 1));
+    const pct = Math.max(0, Number(gorjetaEl.value) || 0);
+
+    const gorjeta = conta * (pct / 100);
+    const total = conta + gorjeta;
+    const porPessoa = total / pessoas;
+
+    return { conta, pessoas, pct, gorjeta, total, porPessoa };
+  }
+
+  function gerarMensagem() {
+    const r = calcular();
+    return [
+      'DIVISÃO DA CONTA:',
+      `- Conta: ${brl(r.conta)}`,
+      `- Gorjeta (${r.pct}%): ${brl(r.gorjeta)}`,
+      `- Total: ${brl(r.total)}`,
+      `- Dividido por ${r.pessoas} ${r.pessoas === 1 ? 'pessoa' : 'pessoas'}: *${brl(r.porPessoa)} cada*`,
+    ].join('\n');
+  }
+
+  function atualizarTela() {
+    const r = calcular();
+    document.getElementById('res-div-pessoa')!.textContent = brl(r.porPessoa);
+    document.getElementById('res-div-pessoas-lbl')!.textContent =
+      `Para ${r.pessoas} ${r.pessoas === 1 ? 'pessoa' : 'pessoas'}`;
+    document.getElementById('res-div-total')!.textContent = brl(r.total);
+    document.getElementById('res-div-gorjeta')!.textContent = brl(r.gorjeta);
+
+    btnsGorj.forEach((btn) => {
+      const ativo = Number(btn.dataset.gorj) === r.pct;
+      btn.className = ativo
+        ? 'btn-gorjeta rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition'
+        : 'btn-gorjeta rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-text transition hover:border-brand/60';
+    });
+
+    btnWhats.href = `https://wa.me/?text=${encodeURIComponent(gerarMensagem())}`;
+  }
+
+  btnsGorj.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      gorjetaEl.value = btn.dataset.gorj || '0';
+      atualizarTela();
+    });
+  });
+
+  [contaEl, pessoasEl, gorjetaEl].forEach((el) => {
+    el.addEventListener('input', atualizarTela);
+  });
+
+  btnCopiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(gerarMensagem());
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar para WhatsApp';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  atualizarTela();
+</script>

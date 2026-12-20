@@ -1,0 +1,436 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqMercado = [
+  {
+    pergunta: 'A lista de compras continua salva se eu fechar o navegador no supermercado?',
+    resposta:
+      'Sim. Todos os itens, quantidades, preços estimados e marcações de "pego" ficam salvos automaticamente no localStorage do seu aparelho.',
+  },
+  {
+    pergunta: 'Como saber quanto já deu no carrinho antes de chegar ao caixa?',
+    resposta:
+      'À medida que você marca os itens já colocados no carrinho, o painel mostra separadamente o valor já pego e o total previsto da lista inteira.',
+  },
+  {
+    pergunta: 'Posso comparar dois tamanhos de embalagem antes de colocar no carrinho?',
+    resposta:
+      'Sim. Use o link direto para o Comparador de Embalagens e Atacado para conferir qual tamanho tem menor preço por kg ou litro.',
+  },
+];
+---
+
+<Layout
+  title="Lista de Compras de Mercado (Com Soma em Tempo Real)"
+  description="Monte sua lista de compras do mercado grátis no navegador: adicione itens com quantidade e preço estimado, marque como pego, salve no localStorage e some o carrinho na hora."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-lista-mercado">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/atacado"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Comparador de Embalagens &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Salvo no celular
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Lista de Compras de Mercado
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Anote os itens com quantidade e preço estimado, vá marcando o que já colocou no carrinho e acompanhe o gasto em tempo real sem surpresas no caixa.
+        </p>
+      </section>
+
+      <!-- Resumo do Carrinho -->
+      <section class="grid grid-cols-1 gap-3 rounded-2xl border border-brand/35 bg-surface p-4 sm:grid-cols-3 sm:p-5">
+        <div class="rounded-xl border border-accent/35 bg-accent/10 p-3.5">
+          <p class="text-xs text-muted">Total já no carrinho (pegos)</p>
+          <p id="res-merc-carrinho" class="mt-1 font-heading text-2xl font-bold text-accent">R$ 0,00</p>
+          <p id="res-merc-pegos-qtd" class="mt-0.5 text-[11px] text-muted">0 itens pegos</p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-bg p-3.5">
+          <p class="text-xs text-muted">Total estimado da lista</p>
+          <p id="res-merc-total" class="mt-1 font-heading text-2xl font-bold text-brand">R$ 0,00</p>
+          <p id="res-merc-total-qtd" class="mt-0.5 text-[11px] text-muted">0 itens na lista</p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-bg p-3.5">
+          <p class="text-xs text-muted">Falta pegar</p>
+          <p id="res-merc-falta" class="mt-1 font-heading text-2xl font-bold text-text">R$ 0,00</p>
+          <p id="res-merc-falta-qtd" class="mt-0.5 text-[11px] text-muted">0 itens pendentes</p>
+        </div>
+      </section>
+
+      <!-- Adicionar + Lista -->
+      <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <!-- Formulário adicionar -->
+        <form id="form-add-mercado" class="grid grid-cols-2 gap-3 sm:grid-cols-12" onsubmit="return false;">
+          <div class="col-span-2 sm:col-span-6">
+            <label for="merc-nome" class="mb-1 block text-xs font-medium text-muted">Item</label>
+            <input
+              id="merc-nome"
+              type="text"
+              placeholder="Ex.: Arroz 5kg / Leite / Café"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="merc-qtd" class="mb-1 block text-xs font-medium text-muted">Qtd</label>
+            <input
+              id="merc-qtd"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="merc-preco" class="mb-1 block text-xs font-medium text-muted">Preço unit. (R$)</label>
+            <input
+              id="merc-preco"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.5"
+              placeholder="0.00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div class="col-span-2 flex items-end sm:col-span-2">
+            <button
+              type="submit"
+              class="inline-flex min-h-[42px] w-full items-center justify-center rounded-xl bg-brand px-4 py-2 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              + Adicionar
+            </button>
+          </div>
+        </form>
+
+        <!-- Itens rápidos -->
+        <div class="space-y-2 border-b border-border pb-4">
+          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
+            Atalhos rápidos
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-quick-item="Arroz 5kg|1|26.9" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Arroz 5kg</button>
+            <button type="button" data-quick-item="Feijão 1kg|2|7.5" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Feijão 1kg</button>
+            <button type="button" data-quick-item="Leite 1L|6|4.9" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Leite 1L</button>
+            <button type="button" data-quick-item="Café 500g|1|21.9" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Café</button>
+            <button type="button" data-quick-item="Óleo de soja|2|7.2" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Óleo</button>
+            <button type="button" data-quick-item="Ovos (dúzia)|1|12.0" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Ovos</button>
+            <button type="button" data-quick-item="Sabão em pó|1|19.9" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text transition hover:border-brand/60">+ Sabão em pó</button>
+          </div>
+        </div>
+
+        <!-- Ações da lista -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-heading text-base font-bold text-text">Itens da sua lista</h2>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-merc-copiar"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-semibold text-brand transition hover:border-brand/60"
+            >
+              Copiar lista
+            </button>
+            <button
+              type="button"
+              id="btn-merc-limpar-pegos"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Remover pegos
+            </button>
+            <button
+              type="button"
+              id="btn-merc-limpar-tudo"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-red-400"
+            >
+              Limpar tudo
+            </button>
+          </div>
+        </div>
+
+        <div id="lista-mercado-itens" class="space-y-2.5"></div>
+
+        <p id="lista-mercado-vazia" class="hidden rounded-xl border border-dashed border-border bg-bg p-6 text-center text-xs text-muted">
+          Sua lista está vazia. Adicione um item acima ou clique em um dos atalhos rápidos.
+        </p>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Lista de Compras de Mercado"
+        caminho="/lista-mercado"
+        chamada="Achou útil? Mande esta lista de mercado com soma em tempo real para a família."
+      />
+
+      <ToolFaq itens={faqMercado} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  interface ItemMercado {
+    id: string;
+    nome: string;
+    qtd: number;
+    preco: number;
+    pego: boolean;
+  }
+
+  const STORAGE_KEY = 'cfh_lista_mercado_v1';
+
+  const listaPadrao = (): ItemMercado[] => [
+    { id: 'm1', nome: 'Arroz 5kg', qtd: 1, preco: 26.9, pego: false },
+    { id: 'm2', nome: 'Feijão carioca 1kg', qtd: 2, preco: 7.5, pego: false },
+    { id: 'm3', nome: 'Leite integral 1L', qtd: 4, preco: 4.9, pego: true },
+  ];
+
+  let itens: ItemMercado[] = (() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return listaPadrao();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : listaPadrao();
+    } catch {
+      return listaPadrao();
+    }
+  })();
+
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const listaEl = document.getElementById('lista-mercado-itens')!;
+  const vaziaEl = document.getElementById('lista-mercado-vazia')!;
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
+    } catch {
+      // ignora em navegação privada
+    }
+  }
+
+  function atualizarResumo() {
+    let totalLista = 0;
+    let totalCarrinho = 0;
+    let qtdPegos = 0;
+
+    for (const it of itens) {
+      const sub = Math.max(0, it.qtd) * Math.max(0, it.preco);
+      totalLista += sub;
+      if (it.pego) {
+        totalCarrinho += sub;
+        qtdPegos += 1;
+      }
+      const subEl = document.getElementById(`sub-merc-${it.id}`);
+      if (subEl) subEl.textContent = brl(sub);
+    }
+
+    const pendentes = itens.length - qtdPegos;
+    const faltaValor = Math.max(0, totalLista - totalCarrinho);
+
+    document.getElementById('res-merc-carrinho')!.textContent = brl(totalCarrinho);
+    document.getElementById('res-merc-pegos-qtd')!.textContent =
+      `${qtdPegos} ${qtdPegos === 1 ? 'item pego' : 'itens pegos'}`;
+    document.getElementById('res-merc-total')!.textContent = brl(totalLista);
+    document.getElementById('res-merc-total-qtd')!.textContent =
+      `${itens.length} ${itens.length === 1 ? 'item na lista' : 'itens na lista'}`;
+    document.getElementById('res-merc-falta')!.textContent = brl(faltaValor);
+    document.getElementById('res-merc-falta-qtd')!.textContent =
+      `${pendentes} ${pendentes === 1 ? 'item pendente' : 'itens pendentes'}`;
+  }
+
+  function renderLista() {
+    listaEl.textContent = '';
+    vaziaEl.classList.toggle('hidden', itens.length > 0);
+
+    // Pendentes primeiro, pegos depois
+    const ordenados = [...itens].sort((a, b) => Number(a.pego) - Number(b.pego));
+
+    ordenados.forEach((it) => {
+      const row = document.createElement('div');
+      row.className = it.pego
+        ? 'flex flex-col gap-3 rounded-xl border border-accent/35 bg-accent/5 p-3 sm:flex-row sm:items-center sm:justify-between'
+        : 'flex flex-col gap-3 rounded-xl border border-border bg-bg p-3 sm:flex-row sm:items-center sm:justify-between';
+
+      const esq = document.createElement('label');
+      esq.className = 'flex flex-1 cursor-pointer items-center gap-3 min-w-0';
+
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = it.pego;
+      chk.className = 'h-4 w-4 shrink-0 accent-accent';
+      chk.addEventListener('change', () => {
+        it.pego = chk.checked;
+        salvar();
+        renderLista();
+      });
+
+      const nomeSpan = document.createElement('span');
+      nomeSpan.textContent = it.nome;
+      nomeSpan.className = it.pego
+        ? 'truncate text-sm font-medium text-muted line-through'
+        : 'truncate text-sm font-semibold text-text';
+
+      esq.appendChild(chk);
+      esq.appendChild(nomeSpan);
+
+      const dir = document.createElement('div');
+      dir.className = 'flex flex-wrap items-center gap-2';
+
+      const qtdInp = document.createElement('input');
+      qtdInp.type = 'number';
+      qtdInp.min = '1';
+      qtdInp.step = '1';
+      qtdInp.value = String(it.qtd);
+      qtdInp.ariaLabel = `Quantidade de ${it.nome}`;
+      qtdInp.className =
+        'w-16 rounded-lg border border-border bg-surface px-2 py-1 text-center text-xs text-text focus:border-brand focus:outline-none';
+      qtdInp.addEventListener('input', () => {
+        it.qtd = Math.max(1, Math.floor(Number(qtdInp.value) || 1));
+        salvar();
+        atualizarResumo();
+      });
+
+      const precoInp = document.createElement('input');
+      precoInp.type = 'number';
+      precoInp.min = '0';
+      precoInp.step = '0.5';
+      precoInp.value = String(it.preco);
+      precoInp.ariaLabel = `Preço unitário de ${it.nome}`;
+      precoInp.className =
+        'w-22 rounded-lg border border-border bg-surface px-2 py-1 text-right text-xs text-text focus:border-brand focus:outline-none';
+      precoInp.addEventListener('input', () => {
+        it.preco = Math.max(0, Number(precoInp.value) || 0);
+        salvar();
+        atualizarResumo();
+      });
+
+      const subSpan = document.createElement('span');
+      subSpan.id = `sub-merc-${it.id}`;
+      subSpan.className = 'min-w-[74px] text-right font-heading text-sm font-bold text-text';
+
+      const btnRem = document.createElement('button');
+      btnRem.type = 'button';
+      btnRem.className = 'rounded-lg border border-border bg-surface px-2.5 py-1 text-xs text-muted transition hover:text-red-400';
+      btnRem.textContent = '×';
+      btnRem.title = 'Remover item';
+      btnRem.addEventListener('click', () => {
+        itens = itens.filter((x) => x.id !== it.id);
+        salvar();
+        renderLista();
+      });
+
+      dir.appendChild(qtdInp);
+      dir.appendChild(precoInp);
+      dir.appendChild(subSpan);
+      dir.appendChild(btnRem);
+
+      row.appendChild(esq);
+      row.appendChild(dir);
+      listaEl.appendChild(row);
+    });
+
+    atualizarResumo();
+  }
+
+  document.getElementById('form-add-mercado')?.addEventListener('submit', () => {
+    const nomeInp = document.getElementById('merc-nome') as HTMLInputElement;
+    const qtdInp = document.getElementById('merc-qtd') as HTMLInputElement;
+    const precoInp = document.getElementById('merc-preco') as HTMLInputElement;
+
+    const nome = nomeInp.value.trim();
+    if (!nome) return;
+
+    itens.unshift({
+      id: `m-${Date.now()}`,
+      nome,
+      qtd: Math.max(1, Math.floor(Number(qtdInp.value) || 1)),
+      preco: Math.max(0, Number(precoInp.value) || 0),
+      pego: false,
+    });
+
+    nomeInp.value = '';
+    qtdInp.value = '1';
+    precoInp.value = '';
+    salvar();
+    renderLista();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-quick-item]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [nome, qtd, preco] = (btn.dataset.quickItem || '').split('|');
+      itens.unshift({
+        id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        nome,
+        qtd: Number(qtd) || 1,
+        preco: Number(preco) || 0,
+        pego: false,
+      });
+      salvar();
+      renderLista();
+    });
+  });
+
+  document.getElementById('btn-merc-limpar-pegos')?.addEventListener('click', () => {
+    itens = itens.filter((it) => !it.pego);
+    salvar();
+    renderLista();
+  });
+
+  document.getElementById('btn-merc-limpar-tudo')?.addEventListener('click', () => {
+    itens = [];
+    salvar();
+    renderLista();
+  });
+
+  const btnCopiar = document.getElementById('btn-merc-copiar') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    let total = 0;
+    const linhas = itens.map((it) => {
+      const sub = it.qtd * it.preco;
+      total += sub;
+      return `${it.pego ? '[x]' : '[ ]'} ${it.qtd}x ${it.nome} (${brl(sub)})`;
+    });
+    const texto = [
+      'LISTA DE MERCADO:',
+      ...linhas,
+      '',
+      `Total estimado: ${brl(total)}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(texto);
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Lista copiada!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar lista';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  renderLista();
+</script>

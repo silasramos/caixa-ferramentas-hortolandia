@@ -181,6 +181,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/pix/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/divisor/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/lista-mercado/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/dias/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/anuncie/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

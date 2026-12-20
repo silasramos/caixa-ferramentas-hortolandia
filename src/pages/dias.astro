@@ -1,0 +1,308 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqDias = [
+  {
+    pergunta: 'Como saber quantos dias corridos existem entre duas datas?',
+    resposta:
+      'Escolha a data inicial e a data final no primeiro bloco. A calculadora exibe o total exato de dias corridos, a quantidade em semanas e uma estimativa de dias úteis (segunda a sexta).',
+  },
+  {
+    pergunta: 'Como calcular a data de vencimento de um prazo de 30, 45 ou 90 dias?',
+    resposta:
+      'Use o segundo bloco ("Somar ou subtrair dias de uma data"): informe a data de início, selecione Somar e digite o número de dias para ver o dia exato da semana e o mês de vencimento.',
+  },
+  {
+    pergunta: 'Os feriados locais entram no cálculo de dias úteis?',
+    resposta:
+      'A estimativa de dias úteis considera apenas a exclusão de sábados e domingos. Para prazos legais ou bancários, confira sempre feriados nacionais e municipais da sua cidade.',
+  },
+];
+---
+
+<Layout
+  title="Contador de Dias e Prazos (Entre Datas, Somar Dias e Fim do Ano)"
+  description="Calcule a diferença de dias entre duas datas, some ou subtraia dias corridos de qualquer data e veja quantos dias faltam até o fim do ano. Grátis no navegador."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-dias">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Contador de Dias e Prazos
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Descubra quantos dias existem entre duas datas, projete prazos de boletos/contratos e acompanhe quantos dias faltam para acabar o ano.
+        </p>
+      </section>
+
+      <!-- Bloco 1: Diferença entre duas datas -->
+      <section aria-labelledby="titulo-dif-datas" class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 id="titulo-dif-datas" class="border-b border-border pb-3 font-heading text-lg font-bold text-text">
+          1. Diferença entre duas datas
+        </h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="dias-inicio" class="mb-1.5 block text-sm font-medium text-text">
+              Data inicial
+            </label>
+            <input
+              id="dias-inicio"
+              type="date"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="dias-fim" class="mb-1.5 block text-sm font-medium text-text">
+              Data final
+            </label>
+            <input
+              id="dias-fim"
+              type="date"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 rounded-2xl border border-brand/35 bg-bg p-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-3.5">
+            <p class="text-xs text-muted">Dias corridos</p>
+            <p id="res-dias-corridos" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Em semanas</p>
+            <p id="res-dias-semanas" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-surface p-3.5">
+            <p class="text-xs text-muted">Dias úteis (seg–sex aprox.)</p>
+            <p id="res-dias-uteis" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloco 2: Somar / subtrair dias -->
+      <section aria-labelledby="titulo-somar-dias" class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 id="titulo-somar-dias" class="border-b border-border pb-3 font-heading text-lg font-bold text-text">
+          2. Somar ou subtrair dias corridos de uma data
+        </h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label for="prazo-base" class="mb-1.5 block text-sm font-medium text-text">
+              Data base
+            </label>
+            <input
+              id="prazo-base"
+              type="date"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="prazo-op" class="mb-1.5 block text-sm font-medium text-text">
+              Operação
+            </label>
+            <select
+              id="prazo-op"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="somar">Somar (+ dias)</option>
+              <option value="subtrair">Subtrair (− dias)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="prazo-qtd" class="mb-1.5 block text-sm font-medium text-text">
+              Quantidade de dias corridos
+            </label>
+            <input
+              id="prazo-qtd"
+              type="number"
+              min="0"
+              max="36500"
+              step="1"
+              value="30"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="self-center text-xs text-muted">Atalhos:</span>
+          <button type="button" data-prazo-dias="7" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">7 dias</button>
+          <button type="button" data-prazo-dias="15" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">15 dias</button>
+          <button type="button" data-prazo-dias="30" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60">30 dias</button>
+          <button type="button" data-prazo-dias="45" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">45 dias</button>
+          <button type="button" data-prazo-dias="90" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">90 dias</button>
+        </div>
+
+        <div class="rounded-2xl border border-brand/35 bg-bg p-4">
+          <p class="text-xs text-muted">Data resultante</p>
+          <p id="res-prazo-data" class="mt-1 font-heading text-xl font-bold text-accent sm:text-2xl">—</p>
+        </div>
+      </section>
+
+      <!-- Bloco 3: Dias até o fim do ano -->
+      <section aria-labelledby="titulo-fim-ano" class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 id="titulo-fim-ano" class="border-b border-border pb-3 font-heading text-lg font-bold text-text">
+          3. Dias até o fim do ano
+        </h2>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+            <p class="text-xs text-muted">Faltam para 31/12</p>
+            <p id="res-ano-faltam" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Dias já passados no ano</p>
+            <p id="res-ano-passados" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+          </div>
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Progresso do ano</p>
+            <p id="res-ano-pct" class="mt-1 font-heading text-2xl font-bold text-brand">—</p>
+          </div>
+        </div>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Contador de Dias e Prazos"
+        caminho="/dias"
+        chamada="Achou útil? Mande este contador de dias e prazos para colegas e amigos."
+      />
+
+      <ToolFaq itens={faqDias} />
+
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const isoLocal = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  function parseIso(iso: string): Date | null {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const [a, m, d] = iso.split('-').map(Number);
+    return new Date(a, m - 1, d);
+  }
+
+  const hoje = new Date();
+  const hojeLimpo = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const daqui30 = new Date(hojeLimpo);
+  daqui30.setDate(daqui30.getDate() + 30);
+
+  const iniEl = document.getElementById('dias-inicio') as HTMLInputElement;
+  const fimEl = document.getElementById('dias-fim') as HTMLInputElement;
+  const baseEl = document.getElementById('prazo-base') as HTMLInputElement;
+  const opEl = document.getElementById('prazo-op') as HTMLSelectElement;
+  const qtdEl = document.getElementById('prazo-qtd') as HTMLInputElement;
+
+  iniEl.value = isoLocal(hojeLimpo);
+  fimEl.value = isoLocal(daqui30);
+  baseEl.value = isoLocal(hojeLimpo);
+
+  function atualizarDiferenca() {
+    const d1 = parseIso(iniEl.value);
+    const d2 = parseIso(fimEl.value);
+    if (!d1 || !d2) return;
+
+    const msDia = 86_400_000;
+    const diffDias = Math.round((d2.getTime() - d1.getTime()) / msDia);
+    const absDias = Math.abs(diffDias);
+    const semanas = Math.floor(absDias / 7);
+    const resto = absDias % 7;
+
+    // Conta dias úteis (seg-sex) no intervalo
+    const inicio = d1 <= d2 ? new Date(d1) : new Date(d2);
+    const fim = d1 <= d2 ? new Date(d2) : new Date(d1);
+    let uteis = 0;
+    const cur = new Date(inicio);
+    while (cur < fim) {
+      const dow = cur.getDay();
+      if (dow !== 0 && dow !== 6) uteis += 1;
+      cur.setDate(cur.getDate() + 1);
+    }
+
+    document.getElementById('res-dias-corridos')!.textContent =
+      `${absDias} ${absDias === 1 ? 'dia' : 'dias'}${diffDias < 0 ? ' (data final anterior)' : ''}`;
+    document.getElementById('res-dias-semanas')!.textContent =
+      `${semanas} ${semanas === 1 ? 'semana' : 'semanas'} e ${resto} ${resto === 1 ? 'dia' : 'dias'}`;
+    document.getElementById('res-dias-uteis')!.textContent =
+      `${uteis} ${uteis === 1 ? 'dia útil' : 'dias úteis'}`;
+  }
+
+  function atualizarPrazo() {
+    const base = parseIso(baseEl.value);
+    if (!base) return;
+    const qtd = Math.max(0, Math.floor(Number(qtdEl.value) || 0));
+    const sinal = opEl.value === 'subtrair' ? -1 : 1;
+
+    const res = new Date(base);
+    res.setDate(res.getDate() + sinal * qtd);
+
+    document.getElementById('res-prazo-data')!.textContent = res.toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    });
+  }
+
+  function atualizarFimDeAno() {
+    const ano = hojeLimpo.getFullYear();
+    const inicioAno = new Date(ano, 0, 1);
+    const fimAno = new Date(ano, 11, 31);
+    const msDia = 86_400_000;
+
+    const totalAno = Math.round((fimAno.getTime() - inicioAno.getTime()) / msDia) + 1;
+    const passados = Math.round((hojeLimpo.getTime() - inicioAno.getTime()) / msDia) + 1;
+    const faltam = Math.max(0, Math.round((fimAno.getTime() - hojeLimpo.getTime()) / msDia));
+    const pct = Math.min(100, Math.max(0, (passados / totalAno) * 100));
+
+    document.getElementById('res-ano-faltam')!.textContent =
+      `${faltam} ${faltam === 1 ? 'dia' : 'dias'}`;
+    document.getElementById('res-ano-passados')!.textContent = `${passados} de ${totalAno} dias`;
+    document.getElementById('res-ano-pct')!.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+  }
+
+  [iniEl, fimEl].forEach((el) => el.addEventListener('change', atualizarDiferenca));
+  [baseEl, opEl].forEach((el) => el.addEventListener('change', atualizarPrazo));
+  qtdEl.addEventListener('input', atualizarPrazo);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-prazo-dias]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      qtdEl.value = btn.dataset.prazoDias || '30';
+      atualizarPrazo();
+    });
+  });
+
+  atualizarDiferenca();
+  atualizarPrazo();
+  atualizarFimDeAno();
+</script>
