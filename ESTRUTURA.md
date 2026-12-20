@@ -8,7 +8,7 @@
 - [x] Executar `SETUP.md` completo (pacotes, estrutura, layout, header, footer, `site.ts`, build e primeiro commit)
 - [x] Entrevista concluída e `BRIEFING.md` confirmado
 - [x] Identidade visual aplicada (cores, fontes, favicon e `site.ts` — marca `Guia da RMC`)
-- [x] Base de dados regional criada em `src/data/cidades/` (`hortolandia.ts`, `campinas.ts`, `sumare.ts`)
+- [x] Base de dados regional criada em `src/data/cidades/` (`hortolandia.ts`, `campinas.ts`, `sumare.ts`, `outras-cidades.ts`) com coordenadas `lat`/`lng` por bairro + helper Haversine em `src/utils/distancia.ts`
 
 ## Fase 1 — Componentes-base (executar em bloco)
 - [x] `ToolCard.astro` (cards grandes com dor resolvida e selo gratuito)

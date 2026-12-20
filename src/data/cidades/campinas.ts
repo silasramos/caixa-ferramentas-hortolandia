@@ -1,4 +1,10 @@
-import type { CidadeDados, CidadeDestaque, CidadeFaq, CidadeServicoUtil } from './hortolandia';
+import type {
+  BairroCoordenada,
+  CidadeDados,
+  CidadeDestaque,
+  CidadeFaq,
+  CidadeServicoUtil,
+} from './hortolandia';
 
 export const nome = 'Campinas-SP';
 export const slug = 'campinas';
@@ -14,6 +20,17 @@ export const bairros: string[] = [
   'Sousas',
   'Viracopos',
   'Centro',
+];
+
+export const bairrosCoordenadas: BairroCoordenada[] = [
+  { nome: 'Ouro Verde', lat: -22.956, lng: -47.152 },
+  { nome: 'Campo Grande', lat: -22.948, lng: -47.202 },
+  { nome: 'Barão Geraldo', lat: -22.821, lng: -47.081 },
+  { nome: 'Taquaral', lat: -22.875, lng: -47.049 },
+  { nome: 'Cambuí', lat: -22.896, lng: -47.051 },
+  { nome: 'Sousas', lat: -22.883, lng: -46.968 },
+  { nome: 'Viracopos', lat: -23.007, lng: -47.134 },
+  { nome: 'Centro', lat: -22.906, lng: -47.061 },
 ];
 
 export const referenciasLocais: string[] = [
@@ -108,6 +125,7 @@ export const campinas: CidadeDados = {
   slug,
   descricaoCurta,
   bairros,
+  bairrosCoordenadas,
   referenciasLocais,
   servicosUteis,
   faq,

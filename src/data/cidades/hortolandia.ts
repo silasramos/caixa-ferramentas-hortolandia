@@ -22,11 +22,18 @@ export interface CidadeServicoUtil {
   observacao: string;
 }
 
+export interface BairroCoordenada {
+  nome: string;
+  lat: number;
+  lng: number;
+}
+
 export interface CidadeDados {
   nome: string;
   slug: string;
   descricaoCurta: string;
   bairros: string[];
+  bairrosCoordenadas: BairroCoordenada[];
   referenciasLocais: string[];
   telefonesUteis?: CidadeTelefone[];
   servicosUteis: CidadeServicoUtil[];
@@ -47,6 +54,16 @@ export const bairros: string[] = [
   'Campos Verdes',
   'Santa Clara',
   'Parque Gabriel',
+];
+
+export const bairrosCoordenadas: BairroCoordenada[] = [
+  { nome: 'Jardim Amanda', lat: -22.893, lng: -47.228 },
+  { nome: 'Jardim Novo Ângulo', lat: -22.864, lng: -47.191 },
+  { nome: 'Remanso Campineiro', lat: -22.858, lng: -47.209 },
+  { nome: 'Rosolem', lat: -22.878, lng: -47.202 },
+  { nome: 'Campos Verdes', lat: -22.889, lng: -47.212 },
+  { nome: 'Santa Clara', lat: -22.883, lng: -47.226 },
+  { nome: 'Parque Gabriel', lat: -22.851, lng: -47.235 },
 ];
 
 export const referenciasLocais: string[] = [
@@ -151,6 +168,7 @@ export const hortolandia: CidadeDados = {
   slug,
   descricaoCurta,
   bairros,
+  bairrosCoordenadas,
   referenciasLocais,
   telefonesUteis,
   servicosUteis,

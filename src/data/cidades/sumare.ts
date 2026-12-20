@@ -1,4 +1,10 @@
-import type { CidadeDados, CidadeDestaque, CidadeFaq, CidadeServicoUtil } from './hortolandia';
+import type {
+  BairroCoordenada,
+  CidadeDados,
+  CidadeDestaque,
+  CidadeFaq,
+  CidadeServicoUtil,
+} from './hortolandia';
 
 export const nome = 'Sumaré-SP';
 export const slug = 'sumare';
@@ -13,6 +19,16 @@ export const bairros: string[] = [
   'Centro',
   'Bom Retiro',
   "Jardim Dal'Orto",
+];
+
+export const bairrosCoordenadas: BairroCoordenada[] = [
+  { nome: 'Matão', lat: -22.801, lng: -47.209 },
+  { nome: 'Nova Veneza', lat: -22.827, lng: -47.218 },
+  { nome: 'Maria Antônia', lat: -22.838, lng: -47.239 },
+  { nome: 'Picerno', lat: -22.809, lng: -47.283 },
+  { nome: 'Centro', lat: -22.822, lng: -47.267 },
+  { nome: 'Bom Retiro', lat: -22.813, lng: -47.248 },
+  { nome: "Jardim Dal'Orto", lat: -22.842, lng: -47.23 },
 ];
 
 export const referenciasLocais: string[] = [
@@ -106,6 +122,7 @@ export const sumare: CidadeDados = {
   slug,
   descricaoCurta,
   bairros,
+  bairrosCoordenadas,
   referenciasLocais,
   servicosUteis,
   faq,
