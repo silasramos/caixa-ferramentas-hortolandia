@@ -1,0 +1,683 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
+
+const cidadesRmc = [
+  'Hortolândia',
+  'Campinas',
+  'Sumaré',
+  ...outrasCidadesRmc.map((c) => c.nome),
+].map((nome) => `${nome} - SP`);
+
+const faqContrato = [
+  {
+    pergunta: 'Este contrato simples tem validade ou substitui um advogado?',
+    resposta:
+      'Ele serve como um modelo básico e organizado para acordos cotidianos de pequeno porte, mas NÃO substitui orientação jurídica profissional. Em imóveis de alto valor, contratos comerciais ou serviços complexos, consulte um advogado.',
+  },
+  {
+    pergunta: 'Como imprimir ou salvar o contrato em PDF?',
+    resposta:
+      'Preencha os campos, revise as cláusulas geradas na prévia e clique em "Imprimir / Salvar PDF". Você também pode clicar em "Copiar texto" para colar no Word ou Google Docs e ajustar detalhes.',
+  },
+  {
+    pergunta: 'O que escolher entre Prestação de Serviço e Aluguel Residencial Simples?',
+    resposta:
+      'Escolha "Prestação de Serviço" para reformas, frete, aulas, design, manutenção ou serviços autônomos. Escolha "Aluguel Residencial Simples" para locação básica de casa, quarto ou edícula.',
+  },
+];
+---
+
+<Layout
+  title="Gerador de Contrato Simples (Prestação de Serviço ou Aluguel Residencial)"
+  description="Gere um modelo básico de contrato de prestação de serviço ou aluguel residencial simples direto no navegador, pronto para copiar ou salvar em PDF."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-contrato">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="no-print space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Gerador de Contrato Simples
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Escolha entre <strong class="text-text">Prestação de Serviço</strong> ou <strong class="text-text">Aluguel Residencial Simples</strong>, preencha as partes e gere o texto pronto para copiar ou imprimir em PDF.
+        </p>
+      </section>
+
+      <!-- Aviso jurídico obrigatório destacado -->
+      <div
+        role="note"
+        class="no-print rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100 sm:text-sm"
+      >
+        <strong class="font-semibold text-amber-300">Aviso importante:</strong> este gerador entrega apenas um <strong class="text-white">modelo básico de referência e não substitui orientação jurídica</strong>. Para situações específicas, garantias locatícias ou contratos de maior valor, consulte um advogado.
+      </div>
+
+      <!-- Formulário -->
+      <form
+        id="form-contrato"
+        class="no-print space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+        onsubmit="return false;"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <h2 class="font-heading text-lg font-bold text-text">1. Tipo e dados do contrato</h2>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-cont-exemplo"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Preencher exemplo
+            </button>
+            <button
+              type="button"
+              id="btn-cont-limpar"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Limpar tudo
+            </button>
+          </div>
+        </div>
+
+        <!-- Seletor de tipo -->
+        <div>
+          <span class="mb-2 block text-sm font-medium text-text">Modelo do contrato</span>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3.5 text-sm font-semibold text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+              <input type="radio" name="tipoContrato" value="servico" checked class="accent-brand" />
+              <span>Prestação de Serviço</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-bg p-3.5 text-sm font-semibold text-text has-[:checked]:border-brand has-[:checked]:bg-brand/15 has-[:checked]:text-brand">
+              <input type="radio" name="tipoContrato" value="aluguel" class="accent-brand" />
+              <span>Aluguel Residencial Simples</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Contratante / Locador -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label id="lbl-contratante" for="cont-parte1" class="mb-1.5 block text-sm font-medium text-text">
+              Contratante (quem contrata)
+            </label>
+            <input
+              id="cont-parte1"
+              type="text"
+              placeholder="Nome completo ou razão social"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="cont-parte1-doc" class="mb-1.5 block text-sm font-medium text-text">
+              CPF ou CNPJ
+            </label>
+            <input
+              id="cont-parte1-doc"
+              type="text"
+              placeholder="000.000.000-00 ou 00.000.000/0001-00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Contratado / Locatário -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label id="lbl-contratado" for="cont-parte2" class="mb-1.5 block text-sm font-medium text-text">
+              Contratado (prestador do serviço)
+            </label>
+            <input
+              id="cont-parte2"
+              type="text"
+              placeholder="Nome completo ou razão social"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="cont-parte2-doc" class="mb-1.5 block text-sm font-medium text-text">
+              CPF ou CNPJ
+            </label>
+            <input
+              id="cont-parte2-doc"
+              type="text"
+              placeholder="000.000.000-00 ou 00.000.000/0001-00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Objeto -->
+        <div>
+          <label id="lbl-objeto" for="cont-objeto" class="mb-1.5 block text-sm font-medium text-text">
+            Objeto do contrato (descrição do serviço)
+          </label>
+          <textarea
+            id="cont-objeto"
+            rows="3"
+            placeholder="Descreva claramente o serviço a ser executado (ou o endereço e características do imóvel no aluguel)"
+            class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Valor, Prazo, Cidade RMC e Data -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label id="lbl-valor" for="cont-valor" class="mb-1.5 block text-sm font-medium text-text">
+              Valor combinado (R$)
+            </label>
+            <input
+              id="cont-valor"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="10"
+              placeholder="Ex.: 1200.00"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="cont-prazo" class="mb-1.5 block text-sm font-medium text-text">
+              Prazo / Vigência
+            </label>
+            <input
+              id="cont-prazo"
+              type="text"
+              placeholder="Ex.: 15 dias ou 12 meses"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="cont-cidade" class="mb-1.5 block text-sm font-medium text-text">
+              Cidade (RMC / Foro)
+            </label>
+            <select
+              id="cont-cidade"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              {cidadesRmc.map((c) => <option value={c}>{c}</option>)}
+              <option value="__outra__">Outra cidade</option>
+            </select>
+            <input
+              id="cont-cidade-outra"
+              type="text"
+              placeholder="Digite cidade e UF"
+              class="mt-2 hidden w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="cont-data" class="mb-1.5 block text-sm font-medium text-text">
+              Data
+            </label>
+            <input
+              id="cont-data"
+              type="date"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Botões principais -->
+        <div class="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-muted">
+            Copie o texto para editar no Word/Docs ou salve direto em PDF.
+          </p>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              id="btn-cont-copiar"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2.5 text-sm font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar texto
+            </button>
+            <button
+              type="button"
+              id="btn-cont-imprimir"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Prévia do Contrato -->
+      <section aria-label="Prévia do contrato" class="space-y-3">
+        <div class="no-print flex items-center justify-between gap-2">
+          <h2 class="font-heading text-lg font-bold text-text">2. Documento gerado</h2>
+        </div>
+
+        <article
+          id="contrato-folha"
+          class="folha-contrato rounded-2xl border border-border bg-white p-6 text-neutral-900 shadow-lg sm:p-10"
+        >
+          <h3 id="prev-cont-titulo" class="border-b-2 border-neutral-800 pb-3 text-center font-heading text-lg font-bold tracking-wide text-neutral-950 uppercase sm:text-xl">
+            CONTRATO DE PRESTAÇÃO DE SERVIÇO
+          </h3>
+
+          <div id="prev-cont-corpo" class="mt-5 space-y-4 text-sm leading-relaxed text-neutral-800"></div>
+
+          <p id="prev-cont-local-data" class="mt-6 text-sm font-medium text-neutral-900"></p>
+
+          <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div class="text-center">
+              <div class="border-t border-neutral-800 pt-2">
+                <p id="prev-cont-ass1-nome" class="text-sm font-bold text-neutral-950">Contratante</p>
+                <p id="prev-cont-ass1-papel" class="text-xs text-neutral-600">CONTRATANTE</p>
+              </div>
+            </div>
+            <div class="text-center">
+              <div class="border-t border-neutral-800 pt-2">
+                <p id="prev-cont-ass2-nome" class="text-sm font-bold text-neutral-950">Contratado</p>
+                <p id="prev-cont-ass2-papel" class="text-xs text-neutral-600">CONTRATADO</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-8 border-t border-neutral-200 pt-3 text-[11px] text-neutral-500">
+            Modelo básico informativo — não substitui orientação jurídica profissional.
+          </p>
+        </article>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Gerador de Contrato Simples"
+        caminho="/contrato"
+        chamada="Achou útil? Compartilhe este gerador gratuito de contrato simples."
+      />
+
+      <ToolFaq itens={faqContrato} />
+
+      <div class="no-print">
+        <InboundBanner />
+      </div>
+    </div>
+  </ToolShell>
+</Layout>
+
+<style>
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    :global(body > header),
+    :global(body > footer),
+    .no-print {
+      display: none !important;
+    }
+
+    :global(main) {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .folha-contrato {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+  }
+</style>
+
+<script>
+  type TipoContrato = 'servico' | 'aluguel';
+
+  interface ContratoState {
+    tipo: TipoContrato;
+    parte1: string;
+    parte1Doc: string;
+    parte2: string;
+    parte2Doc: string;
+    objeto: string;
+    valor: string;
+    prazo: string;
+    cidade: string;
+    cidadeOutra: string;
+    data: string;
+  }
+
+  const STORAGE_KEY = 'cfh_contrato_v1';
+
+  const hojeIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const estadoPadrao = (): ContratoState => ({
+    tipo: 'servico',
+    parte1: '',
+    parte1Doc: '',
+    parte2: '',
+    parte2Doc: '',
+    objeto: '',
+    valor: '',
+    prazo: '',
+    cidade: 'Hortolândia - SP',
+    cidadeOutra: '',
+    data: hojeIso(),
+  });
+
+  const estadoExemplo = (tipo: TipoContrato): ContratoState =>
+    tipo === 'aluguel'
+      ? {
+          tipo: 'aluguel',
+          parte1: 'Roberto Carlos Mendes',
+          parte1Doc: '111.222.333-44',
+          parte2: 'Camila Aparecida Souza',
+          parte2Doc: '555.666.777-88',
+          objeto:
+            'Imóvel residencial localizado na Rua das Palmeiras, nº 120, Jardim Amanda I, Hortolândia-SP, composto por 2 dormitórios, sala, cozinha, banheiro e garagem',
+          valor: '1400',
+          prazo: '12 meses',
+          cidade: 'Hortolândia - SP',
+          cidadeOutra: '',
+          data: hojeIso(),
+        }
+      : {
+          tipo: 'servico',
+          parte1: 'Fernanda Lima Comércio Ltda',
+          parte1Doc: '12.345.678/0001-90',
+          parte2: 'Lucas Henrique Rocha',
+          parte2Doc: '222.333.444-55',
+          objeto:
+            'Pintura interna completa de sala comercial (aprox. 60 m²), incluindo lixamento, massa corrida e aplicação de 2 demãos de tinta acrílica',
+          valor: '1850',
+          prazo: '5 dias úteis',
+          cidade: 'Campinas - SP',
+          cidadeOutra: '',
+          data: hojeIso(),
+        };
+
+  function carregar(): ContratoState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return estadoPadrao();
+      const parsed = JSON.parse(raw) as Partial<ContratoState>;
+      return {
+        ...estadoPadrao(),
+        ...parsed,
+        tipo: parsed.tipo === 'aluguel' ? 'aluguel' : 'servico',
+        data: parsed.data || hojeIso(),
+      };
+    } catch {
+      return estadoPadrao();
+    }
+  }
+
+  let estado: ContratoState = carregar();
+
+  const radiosTipo = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="tipoContrato"]'));
+  const cidadeEl = document.getElementById('cont-cidade') as HTMLSelectElement;
+  const cidadeOutraEl = document.getElementById('cont-cidade-outra') as HTMLInputElement;
+
+  const campos: Array<[keyof Omit<ContratoState, 'tipo'>, string]> = [
+    ['parte1', 'cont-parte1'],
+    ['parte1Doc', 'cont-parte1-doc'],
+    ['parte2', 'cont-parte2'],
+    ['parte2Doc', 'cont-parte2-doc'],
+    ['objeto', 'cont-objeto'],
+    ['valor', 'cont-valor'],
+    ['prazo', 'cont-prazo'],
+    ['cidade', 'cont-cidade'],
+    ['cidadeOutra', 'cont-cidade-outra'],
+    ['data', 'cont-data'],
+  ];
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    } catch {
+      // ignora em navegação privada
+    }
+  }
+
+  function atualizarLabels() {
+    const aluguel = estado.tipo === 'aluguel';
+    document.getElementById('lbl-contratante')!.textContent = aluguel
+      ? 'Locador (proprietário do imóvel)'
+      : 'Contratante (quem contrata)';
+    document.getElementById('lbl-contratado')!.textContent = aluguel
+      ? 'Locatário (quem vai morar/alugar)'
+      : 'Contratado (prestador do serviço)';
+    document.getElementById('lbl-objeto')!.textContent = aluguel
+      ? 'Imóvel objeto da locação (endereço e descrição)'
+      : 'Objeto do contrato (descrição do serviço)';
+    document.getElementById('lbl-valor')!.textContent = aluguel
+      ? 'Valor mensal do aluguel (R$)'
+      : 'Valor combinado (R$)';
+  }
+
+  function preencherInputs() {
+    radiosTipo.forEach((r) => {
+      r.checked = r.value === estado.tipo;
+    });
+    for (const [chave, id] of campos) {
+      const el = document.getElementById(id) as
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | HTMLSelectElement
+        | null;
+      if (el) el.value = String(estado[chave]);
+    }
+    cidadeOutraEl.classList.toggle('hidden', estado.cidade !== '__outra__');
+    atualizarLabels();
+  }
+
+  function formatarDataBr(iso: string): string {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      return new Date().toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      });
+    }
+    const [a, m, d] = iso.split('-').map(Number);
+    return new Date(a, m - 1, d).toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    });
+  }
+
+  function gerarClausulas(): {
+    titulo: string;
+    paragrafos: string[];
+    localData: string;
+    ass1Nome: string;
+    ass1Papel: string;
+    ass2Nome: string;
+    ass2Papel: string;
+  } {
+    const aluguel = estado.tipo === 'aluguel';
+    const cidadeFinal =
+      estado.cidade === '__outra__'
+        ? estado.cidadeOutra.trim() || 'Cidade - UF'
+        : estado.cidade;
+
+    const p1 = estado.parte1.trim() || (aluguel ? '[Nome do Locador]' : '[Nome do Contratante]');
+    const p1Doc = estado.parte1Doc.trim() || '[CPF/CNPJ]';
+    const p2 = estado.parte2.trim() || (aluguel ? '[Nome do Locatário]' : '[Nome do Contratado]');
+    const p2Doc = estado.parte2Doc.trim() || '[CPF/CNPJ]';
+    const objeto =
+      estado.objeto.trim() ||
+      (aluguel
+        ? '[endereço completo e descrição do imóvel residencial]'
+        : '[descrição detalhada do serviço a ser prestado]');
+
+    const valNum = Number(estado.valor) || 0;
+    const valStr =
+      valNum > 0
+        ? valNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+        : 'R$ [valor]';
+    const prazo = estado.prazo.trim() || (aluguel ? '12 meses' : '[prazo combinado]');
+    const localData = `${cidadeFinal}, ${formatarDataBr(estado.data)}.`;
+
+    if (aluguel) {
+      return {
+        titulo: 'CONTRATO SIMPLES DE LOCAÇÃO RESIDENCIAL',
+        paragrafos: [
+          `Pelo presente instrumento particular, de um lado ${p1}, inscrito(a) no CPF/CNPJ sob nº ${p1Doc}, doravante denominado(a) LOCADOR(A), e de outro lado ${p2}, inscrito(a) no CPF/CNPJ sob nº ${p2Doc}, doravante denominado(a) LOCATÁRIO(A), têm entre si justo e contratado o que segue:`,
+          `CLÁUSULA 1ª — DO OBJETO: O(A) LOCADOR(A) dá em locação exclusivamente residencial ao(à) LOCATÁRIO(A) o seguinte imóvel: ${objeto}.`,
+          `CLÁUSULA 2ª — DO PRAZO: O prazo de vigência da locação é de ${prazo}, iniciando-se na data de assinatura deste documento.`,
+          `CLÁUSULA 3ª — DO VALOR E ENCARGOS: O valor mensal do aluguel é de ${valStr}, a ser pago na data e forma acordadas entre as partes. Despesas de consumo individual (água, energia elétrica e internet, quando aplicável) serão de responsabilidade do(a) LOCATÁRIO(A) durante o período de ocupação.`,
+          `CLÁUSULA 4ª — DA CONSERVAÇÃO: O(A) LOCATÁRIO(A) obriga-se a zelar pela conservação do imóvel, devolvendo-o ao término da locação nas mesmas condições em que o recebeu, salvo desgaste natural de uso.`,
+          `CLÁUSULA 5ª — DO FORO: Fica eleito o foro da comarca de ${cidadeFinal} para dirimir eventuais dúvidas oriundas deste contrato.`,
+        ],
+        localData,
+        ass1Nome: p1,
+        ass1Papel: `LOCADOR(A) • ${p1Doc}`,
+        ass2Nome: p2,
+        ass2Papel: `LOCATÁRIO(A) • ${p2Doc}`,
+      };
+    }
+
+    return {
+      titulo: 'CONTRATO SIMPLES DE PRESTAÇÃO DE SERVIÇO',
+      paragrafos: [
+        `Pelo presente instrumento particular, de um lado ${p1}, inscrito(a) no CPF/CNPJ sob nº ${p1Doc}, doravante denominado(a) CONTRATANTE, e de outro lado ${p2}, inscrito(a) no CPF/CNPJ sob nº ${p2Doc}, doravante denominado(a) CONTRATADO(A), ajustam o presente contrato mediante as cláusulas abaixo:`,
+        `CLÁUSULA 1ª — DO OBJETO: O(A) CONTRATADO(A) compromete-se a executar ao(à) CONTRATANTE o seguinte serviço: ${objeto}.`,
+        `CLÁUSULA 2ª — DO VALOR E PAGAMENTO: Pelos serviços descritos, o(a) CONTRATANTE pagará ao(à) CONTRATADO(A) a importância total de ${valStr}, conforme forma e condições combinadas entre as partes.`,
+        `CLÁUSULA 3ª — DO PRAZO: O prazo estimado para execução e entrega do serviço é de ${prazo}, podendo ser ajustado mediante acordo mútuo caso ocorram imprevistos.`,
+        `CLÁUSULA 4ª — DAS RESPONSABILIDADES: O(A) CONTRATADO(A) executará o trabalho com zelo e segurança técnica, enquanto o(a) CONTRATANTE garantirá o acesso ao local e informações necessárias para execução.`,
+        `CLÁUSULA 5ª — DO FORO: As partes elegem o foro da comarca de ${cidadeFinal} para resolver eventuais questões decorrentes deste instrumento.`,
+      ],
+      localData,
+      ass1Nome: p1,
+      ass1Papel: `CONTRATANTE • ${p1Doc}`,
+      ass2Nome: p2,
+      ass2Papel: `CONTRATADO(A) • ${p2Doc}`,
+    };
+  }
+
+  function atualizarPrevia() {
+    const doc = gerarClausulas();
+    document.getElementById('prev-cont-titulo')!.textContent = doc.titulo;
+
+    const corpoEl = document.getElementById('prev-cont-corpo')!;
+    corpoEl.textContent = '';
+    doc.paragrafos.forEach((texto) => {
+      const p = document.createElement('p');
+      p.textContent = texto;
+      corpoEl.appendChild(p);
+    });
+
+    document.getElementById('prev-cont-local-data')!.textContent = doc.localData;
+    document.getElementById('prev-cont-ass1-nome')!.textContent = doc.ass1Nome;
+    document.getElementById('prev-cont-ass1-papel')!.textContent = doc.ass1Papel;
+    document.getElementById('prev-cont-ass2-nome')!.textContent = doc.ass2Nome;
+    document.getElementById('prev-cont-ass2-papel')!.textContent = doc.ass2Papel;
+  }
+
+  radiosTipo.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) {
+        estado.tipo = radio.value === 'aluguel' ? 'aluguel' : 'servico';
+        salvar();
+        atualizarLabels();
+        atualizarPrevia();
+      }
+    });
+  });
+
+  for (const [chave, id] of campos) {
+    const el = document.getElementById(id) as
+      | HTMLInputElement
+      | HTMLTextAreaElement
+      | HTMLSelectElement
+      | null;
+    if (!el) continue;
+    const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      (estado[chave] as string) = el.value;
+      if (chave === 'cidade') {
+        cidadeOutraEl.classList.toggle('hidden', cidadeEl.value !== '__outra__');
+      }
+      salvar();
+      atualizarPrevia();
+    });
+  }
+
+  document.getElementById('btn-cont-exemplo')?.addEventListener('click', () => {
+    estado = estadoExemplo(estado.tipo);
+    salvar();
+    preencherInputs();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-cont-limpar')?.addEventListener('click', () => {
+    const tipoAtual = estado.tipo;
+    estado = { ...estadoPadrao(), tipo: tipoAtual };
+    salvar();
+    preencherInputs();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-cont-imprimir')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  const btnCopiar = document.getElementById('btn-cont-copiar') as HTMLButtonElement | null;
+  btnCopiar?.addEventListener('click', async () => {
+    const doc = gerarClausulas();
+    const texto = [
+      doc.titulo,
+      '',
+      ...doc.paragrafos,
+      '',
+      doc.localData,
+      '',
+      `${doc.ass1Nome} (${doc.ass1Papel})`,
+      `${doc.ass2Nome} (${doc.ass2Papel})`,
+      '',
+      'Aviso: modelo básico informativo — não substitui orientação jurídica profissional.',
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      const orig = btnCopiar.textContent;
+      btnCopiar.textContent = 'Texto copiado!';
+      setTimeout(() => {
+        btnCopiar.textContent = orig || 'Copiar texto';
+      }, 2200);
+    } catch {
+      // ignora se clipboard estiver bloqueado
+    }
+  });
+
+  preencherInputs();
+  atualizarPrevia();
+</script>

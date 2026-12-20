@@ -101,6 +101,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/orcamento/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/contrato/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/anuncie/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

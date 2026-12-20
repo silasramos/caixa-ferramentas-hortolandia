@@ -1,0 +1,826 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
+
+const cidadesRmc = [
+  'Hortolândia',
+  'Campinas',
+  'Sumaré',
+  ...outrasCidadesRmc.map((c) => c.nome),
+].map((nome) => `${nome} - SP`);
+
+const faqOrcamento = [
+  {
+    pergunta: 'Como salvar este orçamento em PDF para enviar ao cliente?',
+    resposta:
+      'Preencha seus dados, os itens do orçamento e clique em "Imprimir / Salvar PDF". Na janela de impressão do celular ou computador, escolha "Salvar como PDF".',
+  },
+  {
+    pergunta: 'Posso mandar o resumo direto no WhatsApp do cliente?',
+    resposta:
+      'Sim. O botão "Enviar resumo no WhatsApp" monta automaticamente a mensagem com os itens, desconto (se houver), total, validade e forma de pagamento para você escolher o contato.',
+  },
+  {
+    pergunta: 'Os dados da minha loja ou dos clientes ficam salvos no site?',
+    resposta:
+      'Não. Tudo funciona 100% no seu navegador e fica salvo apenas na memória local do aparelho para facilitar próximos orçamentos.',
+  },
+];
+---
+
+<Layout
+  title="Gerador de Orçamento Simples em PDF e WhatsApp"
+  description="Crie orçamentos profissionais em PDF ou para enviar no WhatsApp: dados da loja ou prestador, cliente, lista de itens com quantidade e valor, desconto, validade e pagamento."
+  largura="larga"
+>
+  <ToolShell adId="ad-lateral-orcamento">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="no-print space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/calculadoras"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Central de Calculadoras &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • PDF + WhatsApp
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Gerador de Orçamento Simples em PDF
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Monte orçamentos organizados para serviços ou vendas, salve em PDF direto no navegador ou envie o resumo pronto no WhatsApp do cliente.
+        </p>
+      </section>
+
+      <!-- Formulário -->
+      <form
+        id="form-orcamento"
+        class="no-print space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+        onsubmit="return false;"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <h2 class="font-heading text-lg font-bold text-text">1. Dados do orçamento</h2>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-orc-exemplo"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-brand transition hover:border-brand/60"
+            >
+              Preencher exemplo
+            </button>
+            <button
+              type="button"
+              id="btn-orc-limpar"
+              class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:text-text"
+            >
+              Limpar tudo
+            </button>
+          </div>
+        </div>
+
+        <!-- Prestador / Loja -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold tracking-wider text-brand uppercase">
+            Prestador / Loja (quem emite)
+          </h3>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="orc-prestador" class="mb-1.5 block text-sm font-medium text-text">
+                Nome ou nome da empresa
+              </label>
+              <input
+                id="orc-prestador"
+                type="text"
+                placeholder="Ex.: Silva Instalações & Manutenção"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="orc-prestador-doc" class="mb-1.5 block text-sm font-medium text-text">
+                CPF ou CNPJ (opcional)
+              </label>
+              <input
+                id="orc-prestador-doc"
+                type="text"
+                placeholder="00.000.000/0001-00"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="orc-prestador-tel" class="mb-1.5 block text-sm font-medium text-text">
+                Telefone / WhatsApp
+              </label>
+              <input
+                id="orc-prestador-tel"
+                type="text"
+                placeholder="(19) 99000-0000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="orc-cidade" class="mb-1.5 block text-sm font-medium text-text">
+                Cidade (RMC)
+              </label>
+              <select
+                id="orc-cidade"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+              >
+                {cidadesRmc.map((c) => <option value={c}>{c}</option>)}
+                <option value="__outra__">Outra cidade</option>
+              </select>
+              <input
+                id="orc-cidade-outra"
+                type="text"
+                placeholder="Digite cidade e UF"
+                class="mt-2 hidden w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Cliente -->
+        <div class="space-y-3 border-t border-border pt-4">
+          <h3 class="text-xs font-bold tracking-wider text-brand uppercase">
+            Cliente
+          </h3>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="orc-cliente" class="mb-1.5 block text-sm font-medium text-text">
+                Nome do cliente
+              </label>
+              <input
+                id="orc-cliente"
+                type="text"
+                placeholder="Ex.: Ana Paula Ferreira"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="orc-cliente-contato" class="mb-1.5 block text-sm font-medium text-text">
+                Contato do cliente (opcional)
+              </label>
+              <input
+                id="orc-cliente-contato"
+                type="text"
+                placeholder="(19) 98000-0000 / Bairro"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="orc-numero" class="mb-1.5 block text-sm font-medium text-text">
+                Nº do orçamento (opcional)
+              </label>
+              <input
+                id="orc-numero"
+                type="text"
+                placeholder="Ex.: 045/2026"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Itens dinâmicos -->
+        <div class="space-y-3 border-t border-border pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold tracking-wider text-brand uppercase">
+              Itens e serviços
+            </h3>
+            <button
+              type="button"
+              id="btn-orc-add-item"
+              class="rounded-lg border border-brand/50 bg-brand/15 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand/25"
+            >
+              + Adicionar item
+            </button>
+          </div>
+
+          <div id="lista-itens-orc" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Condições comerciais -->
+        <div class="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-4">
+          <div>
+            <label for="orc-desconto" class="mb-1.5 block text-sm font-medium text-text">
+              Desconto (R$ opcional)
+            </label>
+            <input
+              id="orc-desconto"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              value="0"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="orc-validade" class="mb-1.5 block text-sm font-medium text-text">
+              Prazo de validade
+            </label>
+            <input
+              id="orc-validade"
+              type="text"
+              value="15 dias"
+              placeholder="Ex.: 15 dias"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="orc-pagamento" class="mb-1.5 block text-sm font-medium text-text">
+              Forma de pagamento
+            </label>
+            <select
+              id="orc-pagamento"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            >
+              <option value="Pix ou Dinheiro">Pix ou Dinheiro</option>
+              <option value="50% na aprovação e 50% na entrega">50% na aprovação + 50% na entrega</option>
+              <option value="Cartão de Crédito (até 3x)">Cartão de Crédito (até 3x)</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Transferência bancária / Boleto">Transferência bancária / Boleto</option>
+              <option value="À combinar">À combinar</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="orc-data" class="mb-1.5 block text-sm font-medium text-text">
+              Data
+            </label>
+            <input
+              id="orc-data"
+              type="date"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="orc-obs" class="mb-1.5 block text-sm font-medium text-text">
+            Observações / prazo de execução (opcional)
+          </label>
+          <textarea
+            id="orc-obs"
+            rows="2"
+            placeholder="Ex.: Prazo de entrega/execução em até 3 dias úteis após aprovação."
+            class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Botões principais -->
+        <div class="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-muted">
+            Confira a prévia limpa abaixo antes de salvar em PDF ou mandar no WhatsApp.
+          </p>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <a
+              id="btn-orc-whatsapp"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              <span>Enviar resumo no WhatsApp</span>
+            </a>
+            <button
+              type="button"
+              id="btn-orc-imprimir"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Prévia A4 limpa -->
+      <section aria-label="Prévia do orçamento" class="space-y-3">
+        <div class="no-print flex items-center justify-between gap-2">
+          <h2 class="font-heading text-lg font-bold text-text">2. Prévia para impressão / PDF</h2>
+        </div>
+
+        <article
+          id="orcamento-folha"
+          class="folha-orc rounded-2xl border border-border bg-white p-6 text-neutral-900 shadow-lg sm:p-8"
+        >
+          <header class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-neutral-800 pb-4">
+            <div class="space-y-1">
+              <p class="text-[11px] font-bold tracking-wider text-neutral-500 uppercase">
+                Orçamento de Produtos e Serviços
+              </p>
+              <h3 id="prev-orc-prestador" class="font-heading text-xl font-bold text-neutral-950">
+                Sua Empresa / Prestador
+              </h3>
+              <p id="prev-orc-prestador-info" class="text-xs text-neutral-600"></p>
+            </div>
+            <div class="text-left sm:text-right">
+              <p id="prev-orc-numero" class="text-sm font-bold text-neutral-900"></p>
+              <p id="prev-orc-data" class="text-xs text-neutral-600"></p>
+              <p id="prev-orc-validade" class="mt-0.5 text-xs font-semibold text-neutral-700"></p>
+            </div>
+          </header>
+
+          <div class="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-sm">
+            <span class="text-xs font-bold tracking-wider text-neutral-500 uppercase">Cliente: </span>
+            <strong id="prev-orc-cliente" class="text-neutral-950">Nome do cliente</strong>
+            <span id="prev-orc-cliente-contato" class="ml-2 text-xs text-neutral-600"></span>
+          </div>
+
+          <!-- Tabela de itens -->
+          <div class="mt-5 overflow-x-auto">
+            <table class="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b-2 border-neutral-800 text-xs tracking-wider text-neutral-600 uppercase">
+                  <th class="py-2 pr-3">Descrição</th>
+                  <th class="w-16 py-2 text-center">Qtd</th>
+                  <th class="w-28 py-2 text-right">Valor Unit.</th>
+                  <th class="w-28 py-2 text-right">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="prev-orc-itens" class="divide-y divide-neutral-200"></tbody>
+            </table>
+          </div>
+
+          <!-- Totais e Condições -->
+          <div class="mt-5 flex flex-col gap-4 border-t-2 border-neutral-800 pt-4 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-1.5 text-xs text-neutral-700 sm:max-w-md">
+              <p><strong>Forma de pagamento:</strong> <span id="prev-orc-pagamento"></span></p>
+              <p id="prev-orc-obs-wrap" class="hidden">
+                <strong>Observações:</strong> <span id="prev-orc-obs"></span>
+              </p>
+            </div>
+
+            <div class="w-full space-y-1 text-right text-sm sm:w-64">
+              <div class="flex justify-between text-neutral-600">
+                <span>Subtotal:</span>
+                <span id="prev-orc-subtotal">R$ 0,00</span>
+              </div>
+              <div id="prev-orc-desconto-row" class="hidden justify-between text-neutral-600">
+                <span>Desconto:</span>
+                <span id="prev-orc-desconto">- R$ 0,00</span>
+              </div>
+              <div class="flex justify-between border-t border-neutral-300 pt-1.5 text-base font-bold text-neutral-950">
+                <span>Total:</span>
+                <span id="prev-orc-total">R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6 border-t border-neutral-200 pt-3 text-[11px] text-neutral-500">
+            Documento de orçamento sem valor fiscal — sujeito à confirmação dentro do prazo de validade informado.
+          </p>
+        </article>
+      </section>
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Gerador de Orçamento Simples em PDF"
+        caminho="/orcamento"
+        chamada="Achou útil? Compartilhe este gerador gratuito de orçamento com prestadores e lojistas da região."
+      />
+
+      <ToolFaq itens={faqOrcamento} />
+
+      <div class="no-print">
+        <InboundBanner />
+      </div>
+    </div>
+  </ToolShell>
+</Layout>
+
+<style>
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #ffffff !important;
+      color: #111827 !important;
+    }
+
+    :global(body > header),
+    :global(body > footer),
+    .no-print {
+      display: none !important;
+    }
+
+    :global(main) {
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .folha-orc {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+  }
+</style>
+
+<script>
+  interface ItemOrc {
+    descricao: string;
+    qtd: number;
+    unitario: number;
+  }
+
+  interface OrcState {
+    prestador: string;
+    prestadorDoc: string;
+    prestadorTel: string;
+    cidade: string;
+    cidadeOutra: string;
+    cliente: string;
+    clienteContato: string;
+    numero: string;
+    desconto: string;
+    validade: string;
+    pagamento: string;
+    data: string;
+    obs: string;
+    itens: ItemOrc[];
+  }
+
+  const STORAGE_KEY = 'cfh_orcamento_v1';
+
+  const hojeIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const estadoPadrao = (): OrcState => ({
+    prestador: '',
+    prestadorDoc: '',
+    prestadorTel: '',
+    cidade: 'Hortolândia - SP',
+    cidadeOutra: '',
+    cliente: '',
+    clienteContato: '',
+    numero: '',
+    desconto: '0',
+    validade: '15 dias',
+    pagamento: 'Pix ou Dinheiro',
+    data: hojeIso(),
+    obs: '',
+    itens: [{ descricao: '', qtd: 1, unitario: 0 }],
+  });
+
+  const estadoExemplo = (): OrcState => ({
+    prestador: 'Almeida Elétrica & Manutenção',
+    prestadorDoc: '42.123.456/0001-80',
+    prestadorTel: '(19) 99000-0000',
+    cidade: 'Hortolândia - SP',
+    cidadeOutra: '',
+    cliente: 'Marcos Vinícius Pereira',
+    clienteContato: 'Jardim Rosolen • (19) 98000-0000',
+    numero: '028/2026',
+    desconto: '20',
+    validade: '15 dias',
+    pagamento: '50% na aprovação e 50% na entrega',
+    data: hojeIso(),
+    obs: 'Prazo de execução estimado em 1 dia útil após aprovação. Garantia de 90 dias sobre a mão de obra.',
+    itens: [
+      { descricao: 'Instalação de chuveiro 220V com fiação nova', qtd: 1, unitario: 180 },
+      { descricao: 'Substituição de disjuntor bipolar 40A (peça inclusa)', qtd: 1, unitario: 95 },
+      { descricao: 'Instalação de tomadas padrão 20A', qtd: 3, unitario: 45 },
+    ],
+  });
+
+  function carregar(): OrcState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return estadoPadrao();
+      const parsed = JSON.parse(raw) as Partial<OrcState>;
+      return {
+        ...estadoPadrao(),
+        ...parsed,
+        data: parsed.data || hojeIso(),
+        itens:
+          Array.isArray(parsed.itens) && parsed.itens.length > 0
+            ? parsed.itens
+            : [{ descricao: '', qtd: 1, unitario: 0 }],
+      };
+    } catch {
+      return estadoPadrao();
+    }
+  }
+
+  let estado: OrcState = carregar();
+
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const camposIds: Array<[keyof Omit<OrcState, 'itens'>, string]> = [
+    ['prestador', 'orc-prestador'],
+    ['prestadorDoc', 'orc-prestador-doc'],
+    ['prestadorTel', 'orc-prestador-tel'],
+    ['cidade', 'orc-cidade'],
+    ['cidadeOutra', 'orc-cidade-outra'],
+    ['cliente', 'orc-cliente'],
+    ['clienteContato', 'orc-cliente-contato'],
+    ['numero', 'orc-numero'],
+    ['desconto', 'orc-desconto'],
+    ['validade', 'orc-validade'],
+    ['pagamento', 'orc-pagamento'],
+    ['data', 'orc-data'],
+    ['obs', 'orc-obs'],
+  ];
+
+  const cidadeEl = document.getElementById('orc-cidade') as HTMLSelectElement;
+  const cidadeOutraEl = document.getElementById('orc-cidade-outra') as HTMLInputElement;
+  const listaItensEl = document.getElementById('lista-itens-orc')!;
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    } catch {
+      // ignora em aba anônima
+    }
+  }
+
+  function preencherInputs() {
+    for (const [chave, id] of camposIds) {
+      const el = document.getElementById(id) as
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | HTMLSelectElement
+        | null;
+      if (el) el.value = String(estado[chave]);
+    }
+    cidadeOutraEl.classList.toggle('hidden', estado.cidade !== '__outra__');
+  }
+
+  function renderItensForm() {
+    listaItensEl.textContent = '';
+
+    estado.itens.forEach((item, index) => {
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-1 gap-2.5 rounded-xl border border-border bg-bg p-3 sm:grid-cols-12';
+
+      const descWrap = document.createElement('div');
+      descWrap.className = 'sm:col-span-6';
+      const descLbl = document.createElement('label');
+      descLbl.className = 'mb-1 block text-[11px] font-medium text-muted';
+      descLbl.textContent = `Item / Serviço ${index + 1}`;
+      const descInp = document.createElement('input');
+      descInp.type = 'text';
+      descInp.value = item.descricao;
+      descInp.placeholder = 'Ex.: Mão de obra ou produto';
+      descInp.className =
+        'w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none';
+      descInp.addEventListener('input', () => {
+        estado.itens[index].descricao = descInp.value;
+        salvar();
+        atualizarPrevia();
+      });
+      descWrap.appendChild(descLbl);
+      descWrap.appendChild(descInp);
+
+      const qtdWrap = document.createElement('div');
+      qtdWrap.className = 'sm:col-span-2';
+      const qtdLbl = document.createElement('label');
+      qtdLbl.className = 'mb-1 block text-[11px] font-medium text-muted';
+      qtdLbl.textContent = 'Qtd';
+      const qtdInp = document.createElement('input');
+      qtdInp.type = 'number';
+      qtdInp.min = '0.1';
+      qtdInp.step = '1';
+      qtdInp.value = String(item.qtd);
+      qtdInp.className =
+        'w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none';
+      qtdInp.addEventListener('input', () => {
+        estado.itens[index].qtd = Math.max(0, Number(qtdInp.value) || 0);
+        salvar();
+        atualizarPrevia();
+      });
+      qtdWrap.appendChild(qtdLbl);
+      qtdWrap.appendChild(qtdInp);
+
+      const unitWrap = document.createElement('div');
+      unitWrap.className = 'sm:col-span-3';
+      const unitLbl = document.createElement('label');
+      unitLbl.className = 'mb-1 block text-[11px] font-medium text-muted';
+      unitLbl.textContent = 'Valor unit. (R$)';
+      const unitInp = document.createElement('input');
+      unitInp.type = 'number';
+      unitInp.min = '0';
+      unitInp.step = '1';
+      unitInp.value = String(item.unitario);
+      unitInp.className =
+        'w-full min-w-0 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none';
+      unitInp.addEventListener('input', () => {
+        estado.itens[index].unitario = Math.max(0, Number(unitInp.value) || 0);
+        salvar();
+        atualizarPrevia();
+      });
+      unitWrap.appendChild(unitLbl);
+      unitWrap.appendChild(unitInp);
+
+      const remWrap = document.createElement('div');
+      remWrap.className = 'flex items-end sm:col-span-1';
+      if (estado.itens.length > 1) {
+        const btnRem = document.createElement('button');
+        btnRem.type = 'button';
+        btnRem.className =
+          'w-full rounded-lg border border-border bg-surface px-2 py-2 text-xs font-medium text-muted transition hover:text-red-400';
+        btnRem.textContent = '×';
+        btnRem.title = 'Remover item';
+        btnRem.addEventListener('click', () => {
+          estado.itens.splice(index, 1);
+          salvar();
+          renderItensForm();
+          atualizarPrevia();
+        });
+        remWrap.appendChild(btnRem);
+      }
+
+      row.appendChild(descWrap);
+      row.appendChild(qtdWrap);
+      row.appendChild(unitWrap);
+      row.appendChild(remWrap);
+      listaItensEl.appendChild(row);
+    });
+  }
+
+  function formatarData(iso: string): string {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+      return new Date().toLocaleDateString('pt-BR');
+    }
+    const [a, m, d] = iso.split('-').map(Number);
+    return new Date(a, m - 1, d).toLocaleDateString('pt-BR');
+  }
+
+  function atualizarPrevia() {
+    const cidadeFinal =
+      estado.cidade === '__outra__'
+        ? estado.cidadeOutra.trim() || 'Cidade - UF'
+        : estado.cidade;
+
+    document.getElementById('prev-orc-prestador')!.textContent =
+      estado.prestador.trim() || 'Sua Empresa / Prestador';
+    const infoPrestador = [
+      estado.prestadorDoc.trim() ? `CPF/CNPJ: ${estado.prestadorDoc.trim()}` : '',
+      estado.prestadorTel.trim(),
+      cidadeFinal,
+    ]
+      .filter(Boolean)
+      .join(' • ');
+    document.getElementById('prev-orc-prestador-info')!.textContent = infoPrestador;
+
+    document.getElementById('prev-orc-numero')!.textContent = estado.numero.trim()
+      ? `Orçamento Nº ${estado.numero.trim()}`
+      : 'Orçamento';
+    document.getElementById('prev-orc-data')!.textContent = `Data: ${formatarData(estado.data)}`;
+    document.getElementById('prev-orc-validade')!.textContent = estado.validade.trim()
+      ? `Validade: ${estado.validade.trim()}`
+      : '';
+
+    document.getElementById('prev-orc-cliente')!.textContent =
+      estado.cliente.trim() || 'Nome do cliente';
+    document.getElementById('prev-orc-cliente-contato')!.textContent =
+      estado.clienteContato.trim() ? `(${estado.clienteContato.trim()})` : '';
+
+    const tbody = document.getElementById('prev-orc-itens')!;
+    tbody.textContent = '';
+
+    let subtotal = 0;
+    const linhasWhats: string[] = [];
+
+    estado.itens.forEach((item, idx) => {
+      const qtd = Math.max(0, Number(item.qtd) || 0);
+      const unit = Math.max(0, Number(item.unitario) || 0);
+      const subItem = qtd * unit;
+      subtotal += subItem;
+
+      const desc = item.descricao.trim() || `Item / Serviço ${idx + 1}`;
+      linhasWhats.push(`• ${desc} (${qtd}x ${brl(unit)}): ${brl(subItem)}`);
+
+      const tr = document.createElement('tr');
+      const tdDesc = document.createElement('td');
+      tdDesc.className = 'py-2 pr-3 text-neutral-900';
+      tdDesc.textContent = desc;
+
+      const tdQtd = document.createElement('td');
+      tdQtd.className = 'py-2 text-center text-neutral-700';
+      tdQtd.textContent = String(qtd);
+
+      const tdUnit = document.createElement('td');
+      tdUnit.className = 'py-2 text-right text-neutral-700';
+      tdUnit.textContent = brl(unit);
+
+      const tdSub = document.createElement('td');
+      tdSub.className = 'py-2 text-right font-semibold text-neutral-950';
+      tdSub.textContent = brl(subItem);
+
+      tr.appendChild(tdDesc);
+      tr.appendChild(tdQtd);
+      tr.appendChild(tdUnit);
+      tr.appendChild(tdSub);
+      tbody.appendChild(tr);
+    });
+
+    const desconto = Math.max(0, Number(estado.desconto) || 0);
+    const total = Math.max(0, subtotal - desconto);
+
+    document.getElementById('prev-orc-subtotal')!.textContent = brl(subtotal);
+    const descRow = document.getElementById('prev-orc-desconto-row')!;
+    descRow.classList.toggle('hidden', desconto <= 0);
+    descRow.classList.toggle('flex', desconto > 0);
+    document.getElementById('prev-orc-desconto')!.textContent = `- ${brl(desconto)}`;
+    document.getElementById('prev-orc-total')!.textContent = brl(total);
+
+    document.getElementById('prev-orc-pagamento')!.textContent = estado.pagamento;
+    const obsTxt = estado.obs.trim();
+    document.getElementById('prev-orc-obs-wrap')!.classList.toggle('hidden', !obsTxt);
+    document.getElementById('prev-orc-obs')!.textContent = obsTxt;
+
+    const msgWhats = [
+      `*ORÇAMENTO${estado.numero.trim() ? ` Nº ${estado.numero.trim()}` : ''}*`,
+      estado.prestador.trim() ? `De: ${estado.prestador.trim()}` : '',
+      estado.cliente.trim() ? `Para: ${estado.cliente.trim()}` : '',
+      '',
+      ...linhasWhats,
+      '',
+      desconto > 0 ? `Subtotal: ${brl(subtotal)} | Desconto: -${brl(desconto)}` : '',
+      `*Total: ${brl(total)}*`,
+      `Pagamento: ${estado.pagamento}`,
+      estado.validade.trim() ? `Validade: ${estado.validade.trim()}` : '',
+      obsTxt ? `Obs.: ${obsTxt}` : '',
+    ]
+      .filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''))
+      .join('\n');
+
+    const whatsBtn = document.getElementById('btn-orc-whatsapp') as HTMLAnchorElement;
+    whatsBtn.href = `https://wa.me/?text=${encodeURIComponent(msgWhats)}`;
+  }
+
+  for (const [chave, id] of camposIds) {
+    const el = document.getElementById(id) as
+      | HTMLInputElement
+      | HTMLTextAreaElement
+      | HTMLSelectElement
+      | null;
+    if (!el) continue;
+    const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
+    el.addEventListener(evt, () => {
+      (estado[chave] as string) = el.value;
+      if (chave === 'cidade') {
+        cidadeOutraEl.classList.toggle('hidden', cidadeEl.value !== '__outra__');
+      }
+      salvar();
+      atualizarPrevia();
+    });
+  }
+
+  document.getElementById('btn-orc-add-item')?.addEventListener('click', () => {
+    estado.itens.push({ descricao: '', qtd: 1, unitario: 0 });
+    salvar();
+    renderItensForm();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-orc-exemplo')?.addEventListener('click', () => {
+    estado = estadoExemplo();
+    salvar();
+    preencherInputs();
+    renderItensForm();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-orc-limpar')?.addEventListener('click', () => {
+    estado = estadoPadrao();
+    salvar();
+    preencherInputs();
+    renderItensForm();
+    atualizarPrevia();
+  });
+
+  document.getElementById('btn-orc-imprimir')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  preencherInputs();
+  renderItensForm();
+  atualizarPrevia();
+</script>
