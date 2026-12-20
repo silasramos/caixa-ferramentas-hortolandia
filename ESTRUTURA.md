@@ -17,7 +17,7 @@
 - [x] `DestaquesLocais.astro` (Churrasco, Obra, Frete + CTA `/anuncie`), `ToolShell.astro`, `CompartilharWhatsApp.astro` e `ToolFaq.astro`
 
 ## Fase 2 — Home e ferramentas principais
-- [x] `index.astro` (Home do `RMC Util` com seletor de cidades Campinas/Hortolândia/Sumaré, ferramentas e 1 slot discreto no topo)
+- [x] `index.astro` (Home do `Guia da RMC` com seletor de cidades Campinas/Hortolândia/Sumaré, ferramentas e 1 slot discreto no topo)
 - [x] `curriculo.astro` e `frete.astro`
 - [x] `churrasco.astro`, `obra.astro` e `anuncie.astro`
 
