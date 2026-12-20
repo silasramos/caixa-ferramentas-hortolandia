@@ -5,6 +5,11 @@ import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
+import { campinas } from '../data/cidades/campinas';
+import { hortolandia } from '../data/cidades/hortolandia';
+import { sumare } from '../data/cidades/sumare';
+
+const cidadesDestaque = [campinas, hortolandia, sumare];
 ---
 
 <Layout title={site.nome} description={site.descricao}>
@@ -16,17 +21,62 @@ import { site } from '../data/site';
           100% Gratuito no navegador
         </span>
         <span class="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted">
-          Feito para {site.cidade}
+          Região Metropolitana de Campinas
         </span>
       </div>
 
       <h1 class="max-w-3xl font-heading text-3xl leading-tight font-bold text-text sm:text-4xl lg:text-5xl">
-        Ferramentas rápidas para resolver o dia a dia em Hortolândia
+        RMC Util — Portal de Ferramentas da Região Metropolitana de Campinas
       </h1>
 
       <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-        Sem cadastro, sem baixar aplicativo e direto no celular. Escolha uma ferramenta abaixo e resolva na hora.
+        Sem cadastro, sem baixar aplicativo e direto no celular. Escolha sua cidade ou use uma das ferramentas gratuitas abaixo.
       </p>
+    </section>
+
+    <!-- Seletor visual de cidades -->
+    <section aria-labelledby="titulo-cidades" class="space-y-4">
+      <div>
+        <h2 id="titulo-cidades" class="font-heading text-2xl font-bold text-text">
+          Escolha sua cidade
+        </h2>
+        <p class="text-sm text-muted">
+          Guias rápidos, bairros atendidos e atalhos regionais
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {
+          cidadesDestaque.map((cidade) => (
+            <a
+              href={`/${cidade.slug}`}
+              class="group flex flex-col justify-between gap-4 rounded-2xl border border-brand/40 bg-surface p-5 transition hover:border-brand hover:bg-surface-hover"
+            >
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
+                    Portal local
+                  </span>
+                  <span class="rounded-full border border-accent/30 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+                    Ativo
+                  </span>
+                </div>
+                <h3 class="font-heading text-xl font-bold text-text transition group-hover:text-brand">
+                  {cidade.nome.replace('-SP', '')}
+                </h3>
+                <p class="text-xs leading-relaxed text-muted">
+                  {cidade.bairros.slice(0, 4).join(', ')} e mais regiões.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between border-t border-border/80 pt-3 text-sm font-semibold text-brand">
+                <span>Abrir guia da cidade</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
     </section>
 
     <!-- Grade principal de ferramentas -->
@@ -36,7 +86,7 @@ import { site } from '../data/site';
           <h2 id="titulo-ferramentas" class="font-heading text-2xl font-bold text-text">
             Ferramentas disponíveis
           </h2>
-          <p class="text-sm text-muted">Escolha o que você precisa calcular ou gerar agora</p>
+          <p class="text-sm text-muted">Calculadoras universais e utilidades para toda a região</p>
         </div>
       </div>
 
@@ -61,29 +111,6 @@ import { site } from '../data/site';
               <line x1="16" y1="13" x2="8" y2="13" />
               <line x1="16" y1="17" x2="8" y2="17" />
               <line x1="10" y1="9" x2="8" y2="9" />
-            </svg>
-          </span>
-        </ToolCard>
-
-        <ToolCard
-          titulo="Calculadora de Frete e Região"
-          dor="Estime a distância entre bairros de Hortolândia e cidades em um raio de 50 km, simulando ajudante, veículo e escada."
-          href="/frete"
-          categoria="Mudança e Carreto"
-          selo="Gratuito • Na hora"
-          cta="Calcular frete"
-          destaque
-        >
-          <span
-            slot="icone"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
-            aria-hidden="true"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="1" y="3" width="15" height="13" />
-              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-              <circle cx="5.5" cy="18.5" r="2.5" />
-              <circle cx="18.5" cy="18.5" r="2.5" />
             </svg>
           </span>
         </ToolCard>
@@ -134,14 +161,43 @@ import { site } from '../data/site';
           </span>
         </ToolCard>
 
+        <ToolCard
+          titulo="Central de Calculadoras Úteis (14 em 1)"
+          dor="Hora extra e 13º, margem de lucro, financiamento, comparador de mercado, combustível, consumo km/L, conta de luz (kWh), dividir conta, datas, medidas e IMC."
+          href="/calculadoras"
+          categoria="Dia a dia e Finanças"
+          selo="Gratuito • 14 Calculadoras"
+          cta="Abrir central de calculadoras"
+          destaque
+        >
+          <span
+            slot="icone"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand"
+            aria-hidden="true"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="10" x2="8" y2="10.01" />
+              <line x1="12" y1="10" x2="12" y2="10.01" />
+              <line x1="16" y1="10" x2="16" y2="10.01" />
+              <line x1="8" y1="14" x2="8" y2="14.01" />
+              <line x1="12" y1="14" x2="12" y2="14.01" />
+              <line x1="16" y1="14" x2="16" y2="14.01" />
+              <line x1="8" y1="18" x2="12" y2="18" />
+              <line x1="16" y1="18" x2="16" y2="18.01" />
+            </svg>
+          </span>
+        </ToolCard>
+
         <div class="md:col-span-2">
           <ToolCard
-            titulo="Central de Calculadoras Úteis (14 em 1)"
-            dor="Hora extra e 13º, margem de lucro, financiamento, comparador de mercado, combustível, consumo km/L, conta de luz (kWh), dividir conta, datas, medidas e IMC."
-            href="/calculadoras"
-            categoria="Dia a dia e Finanças"
-            selo="Gratuito • 14 Calculadoras"
-            cta="Abrir central de calculadoras"
+            titulo="Calculadora de Frete — Campinas, Hortolândia, Sumaré e Região (50 km)"
+            dor="Estime a distância entre bairros e cidades num raio de 50 km, simule tarifas e copie o pedido pronto para o WhatsApp."
+            href="/frete"
+            categoria="Mudança e Carreto"
+            selo="Gratuito • Na hora"
+            cta="Calcular frete regional"
             destaque
           >
             <span
@@ -150,16 +206,10 @@ import { site } from '../data/site';
               aria-hidden="true"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="2" width="16" height="20" rx="2" />
-                <line x1="8" y1="6" x2="16" y2="6" />
-                <line x1="8" y1="10" x2="8" y2="10.01" />
-                <line x1="12" y1="10" x2="12" y2="10.01" />
-                <line x1="16" y1="10" x2="16" y2="10.01" />
-                <line x1="8" y1="14" x2="8" y2="14.01" />
-                <line x1="12" y1="14" x2="12" y2="14.01" />
-                <line x1="16" y1="14" x2="16" y2="14.01" />
-                <line x1="8" y1="18" x2="12" y2="18" />
-                <line x1="16" y1="18" x2="16" y2="18.01" />
+                <rect x="1" y="3" width="15" height="13" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
               </svg>
             </span>
           </ToolCard>
@@ -170,7 +220,7 @@ import { site } from '../data/site';
     <!-- Como funciona -->
     <section aria-labelledby="titulo-como-funciona" class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <h2 id="titulo-como-funciona" class="font-heading text-xl font-bold text-text">
-        Por que usar a {site.nomeCurto}?
+        Por que usar o {site.nomeCurto}?
       </h2>
       <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div class="rounded-xl border border-border/80 bg-bg p-4">
@@ -180,9 +230,9 @@ import { site } from '../data/site';
           </p>
         </div>
         <div class="rounded-xl border border-border/80 bg-bg p-4">
-          <p class="font-heading text-sm font-bold text-brand">Pensado para a cidade</p>
+          <p class="font-heading text-sm font-bold text-brand">Pensado para a região</p>
           <p class="mt-1 text-sm text-muted">
-            Bairros reais de {site.cidade} e resultados claros para usar no dia a dia.
+            Cidades e bairros reais da RMC com resultados práticos para usar no dia a dia.
           </p>
         </div>
         <div class="rounded-xl border border-border/80 bg-bg p-4">
@@ -196,9 +246,9 @@ import { site } from '../data/site';
 
     <!-- Compartilhar portal no WhatsApp -->
     <CompartilharWhatsApp
-      tituloFerramenta="Caixa de Ferramentas de Hortolândia"
+      tituloFerramenta="RMC Util"
       caminho="/"
-      mensagem="Olha esse portal gratuito com várias ferramentas úteis para Hortolândia (currículo PDF, frete, churrasco, obra e 14 calculadoras): https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/"
+      mensagem="Olha o portal RMC Util com ferramentas gratuitas para Campinas, Hortolândia e Sumaré (currículo PDF, frete, churrasco, obra e 14 calculadoras): https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/"
     />
 
     <!-- Seção comercial e captação receptiva -->
