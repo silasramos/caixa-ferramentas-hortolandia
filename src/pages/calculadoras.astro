@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ToolShell from '../components/ToolShell.astro';
+import ToolCard from '../components/ToolCard.astro';
+import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
@@ -10,6 +11,9 @@ interface FerramentaItem {
   descricao: string;
   href: string;
   keywords: string;
+  selo?: string;
+  cta?: string;
+  destaque?: boolean;
 }
 
 interface CategoriaFerramentas {
@@ -23,86 +27,120 @@ const categoriasFerramentas: CategoriaFerramentas[] = [
   {
     id: 'trabalho',
     nome: 'Trabalho e Documentos',
-    subtitulo: 'Currículo, recibos, orçamentos, contratos e direitos trabalhistas',
+    subtitulo: 'Currículo, recibos, orçamentos, contratos e cálculos trabalhistas',
     itens: [
       {
         titulo: 'Gerador de Currículo Profissional PDF',
         descricao: 'Modelos prontos para RH/ATS com carta de apresentação opcional direto no celular.',
         href: '/curriculo',
         keywords: 'curriculo pdf emprego vaga rh ats carta apresentacao',
+        selo: 'Gratuito • Na hora',
+        cta: 'Criar currículo',
+        destaque: true,
       },
       {
         titulo: 'Gerador de Recibo PDF',
         descricao: 'Recibo de pagamento ou prestação de serviço em 1 ou 2 vias na mesma folha A4.',
         href: '/recibo',
         keywords: 'recibo pagamento servico pdf vias cpf cnpj pix',
+        selo: '1 ou 2 vias',
+        cta: 'Gerar recibo',
       },
       {
         titulo: 'Gerador de Orçamento Simples PDF',
         descricao: 'Monte lista de itens, desconto, validade, salve em PDF ou envie no WhatsApp.',
         href: '/orcamento',
         keywords: 'orcamento pdf cliente servico loja whatsapp',
+        selo: 'PDF + WhatsApp',
+        cta: 'Criar orçamento',
       },
       {
         titulo: 'Gerador de Contrato Simples',
         descricao: 'Modelo básico de Prestação de Serviço ou Aluguel Residencial Simples.',
         href: '/contrato',
         keywords: 'contrato prestacao servico aluguel residencial simples pdf',
+        selo: 'Gratuito',
+        cta: 'Gerar contrato',
       },
       {
         titulo: 'Calculadora de Rescisão CLT',
         descricao: 'Estimativa de saldo de salário, 13º, férias + 1/3, aviso prévio e multa FGTS.',
         href: '/rescisao',
         keywords: 'rescisao clt demissao justa causa fgts aviso previo',
+        selo: 'Gratuito',
+        cta: 'Simular rescisão',
       },
       {
         titulo: 'Calculadora de Férias e Abono',
         descricao: 'Simule 20 ou 30 dias + 1/3, venda de 10 dias (abono) e adiantamento de 13º.',
         href: '/ferias',
         keywords: 'ferias abono pecuniario 10 dias 13 salario clt',
+        selo: 'Gratuito',
+        cta: 'Calcular férias',
+      },
+      {
+        titulo: 'Hora Extra, 13º e Férias (Bruto)',
+        descricao: 'Calcule hora normal, horas extras 50% e 100%, 13º proporcional e férias + 1/3.',
+        href: '/hora-extra',
+        keywords: 'hora extra 50 100 13 decimo terceiro salario clt holerite',
+        selo: 'Gratuito',
+        cta: 'Calcular hora extra',
       },
     ],
   },
   {
     id: 'obra',
     nome: 'Obra e Casa',
-    subtitulo: 'Construção, reforma, materiais, consumo de energia e mudança',
+    subtitulo: 'Construção, reforma, materiais, energia elétrica e mudança',
     itens: [
       {
         titulo: 'Calculadora de Obra Completa e Custos',
         descricao: '9 etapas da fundação ao acabamento + planilha editável de orçamento em PDF.',
         href: '/obra',
         keywords: 'obra construcao reforma fundacao alvenaria reboco laje telhado orcamento',
+        selo: '9 etapas',
+        cta: 'Calcular obra',
+        destaque: true,
       },
       {
         titulo: 'Calculadora de Piso, Azulejo e Argamassa',
         descricao: 'Caixas necessárias com % de perda, sacos de argamassa e kg de rejunte.',
         href: '/piso',
         keywords: 'piso azulejo porcelanato argamassa rejunte perda caixas',
+        selo: 'Gratuito',
+        cta: 'Calcular piso',
       },
       {
         titulo: "Calculadora de Caixa d'Água",
         descricao: 'Capacidade comercial ideal por moradores, consumo diário e dias de reserva.',
         href: '/caixa-dagua',
         keywords: 'caixa dagua reservatorio litros moradores reserva',
+        selo: 'Gratuito',
+        cta: 'Dimensionar caixa',
       },
       {
         titulo: 'Estimador de Tinta, Rodapé e Medidas',
         descricao: 'Tinta descontando portas/janelas, metros de rodapé e conversor cm/m/m²/m³.',
         href: '/medidas-obra',
         keywords: 'tinta pintura demao rodape conversor medidas cm m m2 m3',
+        selo: 'Gratuito',
+        cta: 'Calcular tinta e medidas',
       },
       {
         titulo: 'Conta de Luz por Aparelho (kWh)',
         descricao: 'Lista dinâmica (chuveiro, ar, geladeira, TV) com tarifa R$/kWh editável.',
         href: '/energia',
         keywords: 'energia luz kwh chuveiro ar condicionado geladeira conta',
+        selo: 'Lista dinâmica',
+        cta: 'Calcular consumo',
       },
       {
         titulo: 'Checklist de Mudança + Caixas',
         descricao: 'Estime caixas, fita e plástico bolha, salve no navegador e calcule o frete.',
         href: '/mudanca',
         keywords: 'mudanca checklist caixas fita plastico bolha frete',
+        selo: 'Salvo no celular',
+        cta: 'Planejar mudança',
       },
     ],
   },
@@ -116,36 +154,49 @@ const categoriasFerramentas: CategoriaFerramentas[] = [
         descricao: 'Alerta visual do teto anual editável, reserva mensal do DAS e lucro líquido.',
         href: '/mei',
         keywords: 'mei limite teto anual das imposto faturamento lucro',
+        selo: 'Atualizável',
+        cta: 'Simular MEI',
+        destaque: true,
       },
       {
         titulo: 'Preço de Venda e Taxa de Maquininha',
         descricao: 'Formação de preço com custos extras, taxa de cartão/marketplace e margem.',
         href: '/preco',
         keywords: 'preco venda markup maquininha taxa marketplace lucro',
+        selo: 'Markup real',
+        cta: 'Calcular preço',
       },
       {
         titulo: 'Simulador de Promoção ("Leve X, Pague Y")',
         descricao: 'Veja o desconto real ao cliente e a margem restante em promoções e kits.',
         href: '/promocao',
         keywords: 'promocao leve pague desconto progressivo margem kit',
+        selo: 'Gratuito',
+        cta: 'Simular promoção',
       },
       {
         titulo: 'Calculadora de Ponto de Equilíbrio',
         descricao: 'Quantas vendas ou atendimentos precisa por mês para empatar os custos.',
         href: '/equilibrio',
         keywords: 'ponto equilibrio custos fixos variaveis vendas meta empatar',
+        selo: 'Gratuito',
+        cta: 'Calcular equilíbrio',
       },
       {
         titulo: 'Comparador de Embalagens e Atacado',
         descricao: 'Compare até 3 opções e descubra o menor custo por kg, litro ou unidade.',
         href: '/atacado',
         keywords: 'atacado embalagem comparador mercado mais barato kg litro',
+        selo: 'Até 3 opções',
+        cta: 'Comparar preços',
       },
       {
         titulo: 'Gerador de Pix Copia e Cola',
         descricao: 'Payload Pix BR Code válido (CRC16) com valor opcional e identificador.',
         href: '/pix',
         keywords: 'pix copia e cola qr br code crc16 chave pagamento',
+        selo: '100% Client-side',
+        cta: 'Gerar código Pix',
       },
     ],
   },
@@ -159,91 +210,145 @@ const categoriasFerramentas: CategoriaFerramentas[] = [
         descricao: 'Descubra se compensa o desconto à vista ou parcelar deixando aplicado.',
         href: '/avista',
         keywords: 'a vista desconto parcelado pix rendimento aplicacao',
+        selo: 'Gratuito',
+        cta: 'Comparar opções',
       },
       {
         titulo: 'Planejador de Quitação de Dívidas',
         descricao: 'Compare Bola de Neve vs. Avalanche com até 5 dívidas e valor extra mensal.',
         href: '/dividas',
         keywords: 'dividas quitacao bola de neve avalanche juros cartao',
+        selo: 'Privado',
+        cta: 'Planejar quitação',
+        destaque: true,
       },
       {
         titulo: 'Aluguel vs. Financiamento',
         descricao: 'Compare aluguel mensal com parcela estimada de imóvel e rendimento da entrada.',
         href: '/moradia',
         keywords: 'aluguel financiamento imovel casa apartamento entrada',
+        selo: 'Gratuito',
+        cta: 'Comparar moradia',
+      },
+      {
+        titulo: 'Simulador de Financiamento (Parcelas)',
+        descricao: 'Calcule parcela fixa pela Tabela Price, total pago e total só em juros.',
+        href: '/financiamento',
+        keywords: 'financiamento emprestimo parcela price juros banco',
+        selo: 'Tabela Price',
+        cta: 'Simular parcelas',
+      },
+      {
+        titulo: 'Juros Compostos e Reserva',
+        descricao: 'Veja quanto acumula com valor inicial, depósitos mensais e rendimento.',
+        href: '/juros-compostos',
+        keywords: 'juros compostos reserva poupanca investimento cdi',
+        selo: 'Gratuito',
+        cta: 'Simular reserva',
       },
       {
         titulo: 'Calculadora de Custo do Carro por Km',
         descricao: 'Custo real mensal e por km somando combustível, IPVA, seguro, manutenção e pneus.',
         href: '/custo-carro',
         keywords: 'carro custo km ipva seguro manutencao pneus uber motorista',
+        selo: 'Gratuito',
+        cta: 'Calcular custo/km',
       },
       {
         titulo: 'Álcool ou Gasolina + Custo do Trajeto',
         descricao: 'Compare etanol e gasolina na bomba e calcule o gasto de viagem na RMC.',
         href: '/combustivel',
         keywords: 'combustivel alcool etanol gasolina posto viagem km',
+        selo: 'Gratuito',
+        cta: 'Comparar combustível',
       },
       {
         titulo: 'Calculadora de Porcentagem e Regra de 3',
         descricao: 'Descontos, acréscimos, variação percentual e regra de 3 simples.',
         href: '/porcentagem',
         keywords: 'porcentagem desconto aumento variacao regra de 3',
+        selo: 'Gratuito',
+        cta: 'Calcular porcentagem',
       },
     ],
   },
   {
     id: 'rmc',
     nome: 'Dia a Dia e RMC',
-    subtitulo: 'Transporte regional, compras, lazer, prazos e utilidade pública',
+    subtitulo: 'Transporte regional, compras, lazer, saúde, prazos e utilidade pública',
     itens: [
       {
         titulo: 'Calculadora de Frete Regional (RMC)',
         descricao: 'Distância por bairro entre Campinas, Hortolândia, Sumaré e raio de 50 km.',
         href: '/frete',
         keywords: 'frete carreto mudanca campinas hortolandia sumare bairros km',
+        selo: 'Raio 50 km',
+        cta: 'Calcular frete',
+        destaque: true,
       },
       {
         titulo: 'Peso Cubado e Volume de Carga (m³)',
         descricao: 'Some caixas e móveis em cm e veja o veículo indicado antes do frete.',
         href: '/cubagem',
         keywords: 'cubagem peso cubado m3 volume carga caminhao van utilitario',
+        selo: 'Gratuito',
+        cta: 'Calcular cubagem',
       },
       {
         titulo: 'Calculadora de Churrasco',
         descricao: 'Carnes, linguiça, bebidas e carvão por adultos e crianças com resumo WhatsApp.',
         href: '/churrasco',
         keywords: 'churrasco carne linguica cerveja refrigerante carvao festa',
+        selo: 'Gratuito • Na hora',
+        cta: 'Calcular churrasco',
       },
       {
         titulo: 'Divisor de Conta com Gorjeta',
         descricao: 'Divida a conta do restaurante/bar com 0%, 10%, 12% ou gorjeta customizada.',
         href: '/divisor',
         keywords: 'divisor conta gorjeta restaurante bar amigos racha',
+        selo: 'WhatsApp',
+        cta: 'Dividir conta',
       },
       {
         titulo: 'Lista de Compras de Mercado',
         descricao: 'Adicione itens com preço estimado, marque como pego e some o carrinho.',
         href: '/lista-mercado',
         keywords: 'lista mercado compras supermercado carrinho preco',
+        selo: 'Salvo no celular',
+        cta: 'Abrir lista',
       },
       {
         titulo: 'Contador de Dias e Prazos',
         descricao: 'Diferença entre datas, somar/subtrair dias corridos e dias até o fim do ano.',
         href: '/dias',
         keywords: 'dias datas prazo vencimento fim do ano calendario',
+        selo: 'Gratuito',
+        cta: 'Contar dias',
+      },
+      {
+        titulo: 'Calculadora de IMC e Água Diária',
+        descricao: 'Confira seu IMC de referência e a média de água diária recomendada pelo peso.',
+        href: '/imc',
+        keywords: 'imc peso altura agua saude hidratacao',
+        selo: 'Informativo',
+        cta: 'Calcular IMC',
       },
       {
         titulo: 'Telefones e Serviços Úteis da RMC',
         descricao: 'Emergências nacionais (190/192/193/199) e filtro para Campinas, Hortolândia e Sumaré.',
         href: '/servicos',
         keywords: 'telefones servicos uteis emergencia samu bombeiros pm defesa civil rmc',
+        selo: 'Discagem rápida',
+        cta: 'Consultar serviços',
       },
       {
         titulo: 'Guia de Rodovias da RMC',
         descricao: 'Anhanguera, Bandeirantes, SP-101, Dom Pedro I e Santos Dumont com atalhos.',
         href: '/rodovias',
         keywords: 'rodovias estradas sp-330 sp-348 sp-101 sp-065 sp-075 anhanguera bandeirantes',
+        selo: 'Guia regional',
+        cta: 'Ver rodovias',
       },
     ],
   },
@@ -258,25 +363,24 @@ const faqCalculadoras = [
       'Sim. Todas as ferramentas e calculadoras funcionam direto no navegador do celular em Campinas, Hortolândia, Sumaré e região, mesmo com internet móvel limitada.',
   },
   {
-    pergunta: 'A calculadora de Álcool ou Gasolina e Consumo Real serve para qualquer carro?',
-    resposta:
-      'Sim. Você pode usar a regra rápida dos 70% apenas com o preço da bomba ou informar quantos km/L seu carro ou moto faz na cidade e na rodovia.',
-  },
-  {
     pergunta: 'Preciso cadastrar e-mail ou criar conta para usar?',
     resposta:
       'Não. Todo o conteúdo é 100% gratuito, sem cadastro, e os dados informados ficam apenas no seu aparelho.',
+  },
+  {
+    pergunta: 'Como encontro rápido uma calculadora específica?',
+    resposta:
+      'Digite qualquer palavra na busca acima (como "pix", "piso", "férias" ou "frete") ou toque nos chips de categoria para filtrar na hora.',
   },
 ];
 ---
 
 <Layout
-  title="Todas as Ferramentas e Central de Calculadoras (RMC)"
-  description="Catálogo completo por categoria (Trabalho, Obra, Comércio, Finanças e Dia a Dia na RMC) mais 14 calculadoras rápidas na mesma tela. 100% gratuito no navegador."
-  largura="larga"
+  title="Todas as Ferramentas e Calculadoras Gratuitas (RMC)"
+  description="Catálogo completo de ferramentas e calculadoras gratuitas do Guia da RMC separadas por categoria: Trabalho e Documentos, Obra e Casa, Comércio e Vendas, Finanças e Carro, Dia a Dia e RMC."
 >
-  <ToolShell adId="ad-lateral-calculadoras">
-  <div class="space-y-8">
+  <div class="space-y-8 sm:space-y-10">
+    <!-- Cabeçalho igual ao padrão da Home e Cidades -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <a
@@ -286,7 +390,7 @@ const faqCalculadoras = [
           &larr; Voltar para início
         </a>
         <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-          100% Gratuito • {totalFerramentas} Ferramentas + 14 Calculadoras rápidas
+          100% Gratuito • {totalFerramentas} Ferramentas no navegador
         </span>
       </div>
 
@@ -294,106 +398,101 @@ const faqCalculadoras = [
         Todas as Ferramentas e Calculadoras
       </h1>
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Encontre rápido todas as utilidades organizadas por categoria ou use abaixo as <strong class="text-text">14 calculadoras rápidas</strong> na mesma tela.
+        Escolha uma categoria ou digite o que precisa. Todas as ferramentas abrem na sua própria página limpa, rápida e sem cadastro.
       </p>
     </section>
 
-    <!-- Catálogo completo por categoria com busca instantânea -->
+    <!-- Busca instantânea + Chips de categoria -->
     <section id="catalogo" aria-labelledby="titulo-catalogo-completo" class="space-y-5">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 id="titulo-catalogo-completo" class="font-heading text-xl font-bold text-text">
-            Catálogo por categoria ({totalFerramentas} ferramentas)
-          </h2>
-          <p class="text-xs text-muted sm:text-sm">
-            Filtre por nome, assunto ou clique nos chips de categoria.
-          </p>
-        </div>
+      <div class="space-y-3">
+        <h2 id="titulo-catalogo-completo" class="sr-only">
+          Catálogo de ferramentas por categoria
+        </h2>
 
-        <div class="w-full sm:max-w-sm">
+        <div class="w-full">
           <label for="busca-catalogo" class="sr-only">Buscar ferramenta por nome ou assunto</label>
           <input
             id="busca-catalogo"
             type="search"
             autocomplete="off"
-            placeholder="Buscar ferramenta (ex.: pix, recibo, piso, mei, ferias)..."
-            class="w-full min-w-0 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            placeholder="Buscar ferramenta... Ex.: pix, recibo, piso, mei, ferias, hora extra, imc"
+            class="w-full min-w-0 rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-text placeholder:text-muted/75 focus:border-brand focus:outline-none sm:text-base"
           />
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+          <button
+            type="button"
+            data-cat-filtro="todas"
+            aria-pressed="true"
+            class="btn-cat-filtro rounded-full border border-brand bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition"
+          >
+            Todas ({totalFerramentas})
+          </button>
+          {
+            categoriasFerramentas.map((cat) => (
+              <button
+                type="button"
+                data-cat-filtro={cat.id}
+                aria-pressed="false"
+                class="btn-cat-filtro rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-muted transition hover:text-text"
+              >
+                {cat.nome} ({cat.itens.length})
+              </button>
+            ))
+          }
+        </div>
+
+        <div
+          id="busca-catalogo-vazio"
+          role="status"
+          aria-live="polite"
+          hidden
+          style="display: none;"
+          class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
+        >
+          Nenhuma ferramenta encontrada com esse termo. Limpe a busca ou selecione outra categoria acima.
         </div>
       </div>
 
-      <!-- Chips de filtro de categoria -->
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
-        <button
-          type="button"
-          data-cat-filtro="todas"
-          aria-pressed="true"
-          class="btn-cat-filtro rounded-full border border-brand bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition"
-        >
-          Todas ({totalFerramentas})
-        </button>
+      <!-- Grupos com cabeçalho, contagem e os mesmos ToolCards da Home -->
+      <div class="space-y-9">
         {
           categoriasFerramentas.map((cat) => (
-            <button
-              type="button"
-              data-cat-filtro={cat.id}
-              aria-pressed="false"
-              class="btn-cat-filtro rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-muted transition hover:text-text"
-            >
-              {cat.nome} ({cat.itens.length})
-            </button>
-          ))
-        }
-      </div>
-
-      <div
-        id="busca-catalogo-vazio"
-        role="status"
-        aria-live="polite"
-        hidden
-        style="display: none;"
-        class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
-      >
-        Nenhuma ferramenta encontrada com esse termo. Limpe a busca ou confira as 14 calculadoras rápidas abaixo.
-      </div>
-
-      <div class="space-y-6">
-        {
-          categoriasFerramentas.map((cat) => (
-            <section data-cat-bloco={cat.id} aria-labelledby={`cat-h-${cat.id}`} class="space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+            <section data-cat-bloco={cat.id} aria-labelledby={`cat-h-${cat.id}`} class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
                 <div>
-                  <h3 id={`cat-h-${cat.id}`} class="font-heading text-lg font-bold text-text">
+                  <h3 id={`cat-h-${cat.id}`} class="font-heading text-xl font-bold text-text">
                     {cat.nome}
                   </h3>
-                  <p class="text-xs text-muted">{cat.subtitulo}</p>
+                  <p class="text-xs text-muted sm:text-sm">{cat.subtitulo}</p>
                 </div>
                 <span
                   data-cat-contagem={cat.id}
                   data-total={cat.itens.length}
-                  class="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-semibold text-muted"
+                  class="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted"
                 >
                   {cat.itens.length} ferramentas
                 </span>
               </div>
 
-              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {
                   cat.itens.map((item) => (
-                    <a
-                      href={item.href}
+                    <div
                       data-cat-card={cat.id}
                       data-search={`${item.titulo} ${item.descricao} ${item.keywords} ${cat.nome}`}
-                      class="group flex flex-col justify-between gap-2.5 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
                     >
-                      <div class="space-y-1">
-                        <p class="font-heading text-base font-bold text-text transition group-hover:text-brand">
-                          {item.titulo}
-                        </p>
-                        <p class="text-xs leading-relaxed text-muted">{item.descricao}</p>
-                      </div>
-                      <span class="text-xs font-semibold text-brand">Abrir ferramenta &rarr;</span>
-                    </a>
+                      <ToolCard
+                        titulo={item.titulo}
+                        dor={item.descricao}
+                        href={item.href}
+                        categoria={cat.nome}
+                        selo={item.selo ?? 'Gratuito'}
+                        cta={item.cta ?? 'Abrir ferramenta'}
+                        destaque={item.destaque}
+                      />
+                    </div>
                   ))
                 }
               </div>
@@ -403,1082 +502,23 @@ const faqCalculadoras = [
       </div>
     </section>
 
-    <!-- Bloco 14 Calculadoras Rápidas na mesma tela -->
-    <section id="secao-14-em-1" aria-labelledby="titulo-14-em-1" class="space-y-4 border-t border-border pt-8">
-      <div>
-        <h2 id="titulo-14-em-1" class="font-heading text-xl font-bold text-text">
-          14 Calculadoras Rápidas na Mesma Tela
-        </h2>
-        <p class="text-xs text-muted sm:text-sm">
-          Use as abas abaixo para contas rápidas sem sair desta página.
-        </p>
-      </div>
-
-    <!-- Busca rápida + Seletor de calculadoras -->
-    <div class="space-y-3">
-      <div class="max-w-md">
-        <label for="filtro-calc" class="sr-only">Buscar nas 14 calculadoras rápidas</label>
-        <input
-          id="filtro-calc"
-          type="search"
-          placeholder="Filtrar abas (ex.: hora extra, lucro, mercado, parcela, data)..."
-          class="w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
-        />
-      </div>
-
-      <div id="lista-calc-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Tipos de calculadora">
-        <button type="button" role="tab" aria-selected="true" data-calc-tab="trabalhista" data-keywords="hora extra 13 decimo terceiro ferias salario clt trabalho" class="calc-tab rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition sm:text-sm">
-          Hora Extra e 13º
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="lucro" data-keywords="preco venda margem lucro mei comercio maquininha taxa" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Preço de Venda e Lucro
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="financiamento" data-keywords="financiamento emprestimo parcela carro casa juros price" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Financiamento (Parcelas)
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="avista" data-keywords="a vista parcelado desconto pix compra" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          À Vista × Parcelado
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="juros" data-keywords="juros compostos poupanca reserva investimento meta" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Juros e Reserva
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="mercado" data-keywords="mercado supermercado embalagem grama litro quilo barato comparador" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Comparador de Mercado
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="combustivel" data-keywords="alcool etanol gasolina posto combustivel viagem" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Álcool ou Gasolina
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="autonomia" data-keywords="consumo carro moto km por litro autonomia media" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Consumo do Carro (km/L)
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="energia" data-keywords="conta luz energia kwh chuveiro ar condicionado geladeira" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Conta de Luz (kWh)
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="racha" data-keywords="dividir conta racha restaurante churrasco grupo gorjeta" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Dividir Conta
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="porcentagem" data-keywords="porcentagem regra de 3 calculo rapido" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Porcentagem e Regra de 3
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="datas" data-keywords="datas prazo dias somar diferenca vencimento calendario" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Datas e Prazos
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="medidas" data-keywords="conversor medidas metro centimetro km quilo grama temperatura" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          Conversor de Medidas
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-calc-tab="imc" data-keywords="imc peso altura agua saude hidratacao" class="calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm">
-          IMC e Água Diária
-        </button>
-      </div>
-    </div>
-
-    <!-- 1. Trabalhista -->
-    <section id="calc-trabalhista" class="calc-panel grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Hora Extra, 13º e Férias (Bruto)</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="trab-salario" class="mb-1.5 block text-sm font-medium text-text">Salário bruto mensal (R$)</label>
-            <input id="trab-salario" type="number" min="0" step="50" value="2200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="trab-jornada" class="mb-1.5 block text-sm font-medium text-text">Carga horária mensal</label>
-            <select id="trab-jornada" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
-              <option value="220" selected>220h (44h/semana)</option>
-              <option value="200">200h (40h/semana)</option>
-              <option value="180">180h (36h/semana)</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label for="trab-he50" class="mb-1.5 block text-sm font-medium text-text">Horas extras 50%</label>
-            <input id="trab-he50" type="number" min="0" step="0.5" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="trab-he100" class="mb-1.5 block text-sm font-medium text-text">Horas extras 100%</label>
-            <input id="trab-he100" type="number" min="0" step="0.5" value="0" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="trab-meses" class="mb-1.5 block text-sm font-medium text-text">Meses no ano (13º)</label>
-            <input id="trab-meses" type="number" min="1" max="12" step="1" value="12" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Resultado bruto estimado</span>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Valor da hora normal</p>
-            <p id="res-trab-hora" class="mt-1 font-heading text-xl font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Total em horas extras</p>
-            <p id="res-trab-he-total" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">13º proporcional (bruto)</p>
-            <p id="res-trab-13" class="mt-1 font-heading text-xl font-bold text-text">—</p>
-            <p id="res-trab-13-p1" class="mt-0.5 text-[11px] text-muted">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Férias + 1/3 (bruto)</p>
-            <p id="res-trab-ferias" class="mt-1 font-heading text-xl font-bold text-text">—</p>
-          </div>
-        </div>
-        <p class="text-xs text-muted">Valores brutos antes dos descontos legais (INSS/IRRF/benefícios conforme holerite).</p>
-      </aside>
-    </section>
-
-    <!-- 2. Preço de Venda e Lucro -->
-    <section id="calc-lucro" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Preço de Venda e Lucro (MEI / Comércio)</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="luc-custo" class="mb-1.5 block text-sm font-medium text-text">Custo do produto (R$)</label>
-            <input id="luc-custo" type="number" min="0" step="1" value="50" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="luc-extras" class="mb-1.5 block text-sm font-medium text-text">Embalagem / Frete fixo (R$)</label>
-            <input id="luc-extras" type="number" min="0" step="0.5" value="5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="luc-taxa" class="mb-1.5 block text-sm font-medium text-text">Taxa maquininha / app (%)</label>
-            <input id="luc-taxa" type="number" min="0" max="60" step="0.5" value="4" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="luc-margem" class="mb-1.5 block text-sm font-medium text-text">Margem de lucro desejada (%)</label>
-            <input id="luc-margem" type="number" min="0" max="80" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Precificação sugerida</span>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Preço ideal de venda</p>
-          <p id="res-luc-preco" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Lucro líquido por venda</p>
-            <p id="res-luc-valor" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Descontado em taxas</p>
-            <p id="res-luc-taxas" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-        </div>
-        <p class="text-xs text-muted">Cálculo por margem sobre o preço de venda final (markup divisor), garantindo que a taxa e o lucro sejam preservados.</p>
-      </aside>
-    </section>
-
-    <!-- 3. Financiamento -->
-    <section id="calc-financiamento" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Simulador de Financiamento / Empréstimo</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label for="fin-valor" class="mb-1.5 block text-sm font-medium text-text">Valor financiado (R$)</label>
-            <input id="fin-valor" type="number" min="100" step="500" value="30000" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="fin-taxa" class="mb-1.5 block text-sm font-medium text-text">Juros ao mês (%)</label>
-            <input id="fin-taxa" type="number" min="0" max="30" step="0.05" value="1.5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="fin-meses" class="mb-1.5 block text-sm font-medium text-text">Parcelas (meses)</label>
-            <input id="fin-meses" type="number" min="1" max="420" step="1" value="36" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Tabela Price (parcela fixa)</span>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Parcela mensal estimada</p>
-          <p id="res-fin-parcela" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Total pago ao final</p>
-            <p id="res-fin-total" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Total só em juros</p>
-            <p id="res-fin-juros" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 4. À Vista x Parcelado -->
-    <section id="calc-avista" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Vale mais à vista ou parcelado?</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="av-preco" class="mb-1.5 block text-sm font-medium text-text">Preço normal do produto (R$)</label>
-            <input id="av-preco" type="number" min="1" step="10" value="1000" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="av-desconto" class="mb-1.5 block text-sm font-medium text-text">Desconto à vista no Pix (%)</label>
-            <input id="av-desconto" type="number" min="0" max="90" step="0.5" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="av-parcelas" class="mb-1.5 block text-sm font-medium text-text">Quantidade de parcelas</label>
-            <input id="av-parcelas" type="number" min="1" max="60" step="1" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="av-valor-parcela" class="mb-1.5 block text-sm font-medium text-text">Valor de cada parcela (R$)</label>
-            <input id="av-valor-parcela" type="number" min="1" step="1" value="105" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Comparativo de compra</span>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Total à vista (com desconto)</p>
-            <p id="res-av-vista" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Total parcelado</p>
-            <p id="res-av-prazo" class="mt-1 font-heading text-xl font-bold text-text">—</p>
-          </div>
-        </div>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Diferença</p>
-          <p id="res-av-economia" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 5. Juros Compostos -->
-    <section id="calc-juros" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Simulador de Reserva e Juros Compostos</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="jur-inicial" class="mb-1.5 block text-sm font-medium text-text">Valor inicial (R$)</label>
-            <input id="jur-inicial" type="number" min="0" step="50" value="500" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="jur-mensal" class="mb-1.5 block text-sm font-medium text-text">Depósito por mês (R$)</label>
-            <input id="jur-mensal" type="number" min="0" step="50" value="200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="jur-taxa" class="mb-1.5 block text-sm font-medium text-text">Rendimento ao mês (%)</label>
-            <input id="jur-taxa" type="number" min="0" max="50" step="0.05" value="0.8" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="jur-meses" class="mb-1.5 block text-sm font-medium text-text">Prazo (meses)</label>
-            <input id="jur-meses" type="number" min="1" max="480" step="1" value="24" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Projeção simulada</span>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Total acumulado no final</p>
-          <p id="res-jur-final" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Total depositado do seu bolso</p>
-            <p id="res-jur-investido" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Ganho em juros</p>
-            <p id="res-jur-rendimento" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 6. Comparador de Mercado -->
-    <section id="calc-mercado" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Comparador de Embalagens no Mercado</h2>
-        <div class="grid grid-cols-1 gap-4 rounded-xl border border-border bg-bg p-4 sm:grid-cols-2">
-          <div>
-            <label for="mer-p1" class="mb-1 block text-xs font-medium text-muted">Produto A — Preço (R$)</label>
-            <input id="mer-p1" type="number" min="0.01" step="0.1" value="14.9" class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="mer-q1" class="mb-1 block text-xs font-medium text-muted">Produto A — Peso/Volume (g ou ml)</label>
-            <input id="mer-q1" type="number" min="1" step="10" value="400" class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-4 rounded-xl border border-border bg-bg p-4 sm:grid-cols-2">
-          <div>
-            <label for="mer-p2" class="mb-1 block text-xs font-medium text-muted">Produto B — Preço (R$)</label>
-            <input id="mer-p2" type="number" min="0.01" step="0.1" value="27.5" class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="mer-q2" class="mb-1 block text-xs font-medium text-muted">Produto B — Peso/Volume (g ou ml)</label>
-            <input id="mer-q2" type="number" min="1" step="10" value="800" class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Qual sai mais barato</span>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Melhor custo-benefício</p>
-          <p id="res-mer-vencedor" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-          <p id="res-mer-economia" class="mt-1 text-xs text-muted">—</p>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Produto A (por kg/litro)</p>
-            <p id="res-mer-u1" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Produto B (por kg/litro)</p>
-            <p id="res-mer-u2" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 7. Álcool ou Gasolina -->
-    <section id="calc-combustivel" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Álcool ou Gasolina + Custo do Trajeto</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="comb-alcool" class="mb-1.5 block text-sm font-medium text-text">Preço do Etanol / Álcool (R$/L)</label>
-            <input id="comb-alcool" type="number" min="0.1" step="0.01" placeholder="Ex.: 3.99" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="comb-gasolina" class="mb-1.5 block text-sm font-medium text-text">Preço da Gasolina (R$/L)</label>
-            <input id="comb-gasolina" type="number" min="0.1" step="0.01" placeholder="Ex.: 5.99" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label for="comb-km-alcool" class="mb-1.5 block text-xs font-medium text-muted">Consumo Álcool (km/L, opc.)</label>
-            <input id="comb-km-alcool" type="number" min="1" step="0.5" placeholder="Ex.: 8.5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="comb-km-gas" class="mb-1.5 block text-xs font-medium text-muted">Consumo Gasolina (km/L, opc.)</label>
-            <input id="comb-km-gas" type="number" min="1" step="0.5" placeholder="Ex.: 12" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="comb-distancia" class="mb-1.5 block text-xs font-medium text-muted">Distância da viagem (km, opc.)</label>
-            <input id="comb-distancia" type="number" min="0" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Comparativo no posto</span>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Melhor opção</p>
-          <p id="res-comb-melhor" class="mt-1 font-heading text-2xl font-bold text-accent">Informe os dois preços</p>
-          <p id="res-comb-detalhe" class="mt-1 text-xs text-muted">Sem informar o consumo do carro, usamos a regra prática dos 70%.</p>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Viagem no Álcool</p>
-            <p id="res-comb-viagem-alcool" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3.5">
-            <p class="text-xs text-muted">Viagem na Gasolina</p>
-            <p id="res-comb-viagem-gas" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 8. Consumo real do carro (km/L) -->
-    <section id="calc-autonomia" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Consumo Real do Carro / Moto (km/L)</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label for="aut-km" class="mb-1.5 block text-sm font-medium text-text">Km rodados</label>
-            <input id="aut-km" type="number" min="1" step="1" value="380" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="aut-litros" class="mb-1.5 block text-sm font-medium text-text">Litros abastecidos</label>
-            <input id="aut-litros" type="number" min="0.5" step="0.5" value="32" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="aut-preco" class="mb-1.5 block text-sm font-medium text-text">Preço/L (R$, opc.)</label>
-            <input id="aut-preco" type="number" min="0" step="0.01" placeholder="Ex.: 5.89" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Média real do tanque</span>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Média do veículo</p>
-            <p id="res-aut-media" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Custo por km rodado</p>
-            <p id="res-aut-custo" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 9. Energia -->
-    <section id="calc-energia" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-heading text-lg font-bold text-text">Consumo de Aparelho (kWh)</h2>
-          <select id="ene-preset" aria-label="Escolher aparelho comum" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-brand focus:border-brand focus:outline-none">
-            <option value="">Atalhos de potência...</option>
-            <option value="5500">Chuveiro elétrico (5.500 W)</option>
-            <option value="1200">Ar-condicionado 9000 BTU (1.200 W)</option>
-            <option value="1500">Airfryer / Micro-ondas (1.500 W)</option>
-            <option value="150">Geladeira média (150 W)</option>
-            <option value="100">TV LED / Computador (100 W)</option>
-          </select>
-        </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="ene-watts" class="mb-1.5 block text-sm font-medium text-text">Potência do aparelho (Watts)</label>
-            <input id="ene-watts" type="number" min="1" step="10" value="5500" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="ene-horas" class="mb-1.5 block text-sm font-medium text-text">Horas ligado por dia</label>
-            <input id="ene-horas" type="number" min="0.1" max="24" step="0.25" value="1" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="ene-dias" class="mb-1.5 block text-sm font-medium text-text">Dias de uso no mês</label>
-            <input id="ene-dias" type="number" min="1" max="31" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="ene-tarifa" class="mb-1.5 block text-sm font-medium text-text">Tarifa da conta (R$/kWh, opc.)</label>
-            <input id="ene-tarifa" type="number" min="0" step="0.01" placeholder="Veja na conta de luz" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Consumo mensal</span>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Gasto mensal em energia</p>
-            <p id="res-ene-kwh" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Custo estimado na conta</p>
-            <p id="res-ene-reais" class="mt-1 font-heading text-2xl font-bold text-accent">Informe R$/kWh</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 10. Dividir Conta -->
-    <section id="calc-racha" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Dividir Conta ou Despesa em Grupo</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label for="rac-total" class="mb-1.5 block text-sm font-medium text-text">Valor total (R$)</label>
-            <input id="rac-total" type="number" min="1" step="5" value="240" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="rac-taxa" class="mb-1.5 block text-sm font-medium text-text">Taxa/Gorjeta (%)</label>
-            <input id="rac-taxa" type="number" min="0" max="50" step="1" value="10" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="rac-pessoas" class="mb-1.5 block text-sm font-medium text-text">Pessoas</label>
-            <input id="rac-pessoas" type="number" min="1" max="200" step="1" value="4" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Valor para cada um</span>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Cada pessoa paga</p>
-            <p id="res-rac-pessoa" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Total final com taxa</p>
-            <p id="res-rac-final" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 11. Porcentagem e Regra de 3 -->
-    <section id="calc-porcentagem" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h2 class="font-heading text-lg font-bold text-text">Porcentagem Rápida</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="pct-taxa" class="mb-1.5 block text-sm font-medium text-text">Porcentagem (%)</label>
-            <input id="pct-taxa" type="number" step="0.1" value="15" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="pct-valor" class="mb-1.5 block text-sm font-medium text-text">Sobre o valor</label>
-            <input id="pct-valor" type="number" step="1" value="200" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div class="rounded-xl border border-border bg-bg p-3">
-            <p class="text-xs text-muted">Resultado (%)</p>
-            <p id="res-pct-parte" class="mt-1 font-heading text-lg font-bold text-brand">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3">
-            <p class="text-xs text-muted">Com acréscimo (+)</p>
-            <p id="res-pct-mais" class="mt-1 font-heading text-lg font-bold text-text">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-3">
-            <p class="text-xs text-muted">Com desconto (−)</p>
-            <p id="res-pct-menos" class="mt-1 font-heading text-lg font-bold text-accent">—</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <h2 class="font-heading text-lg font-bold text-text">Regra de 3 Simples</h2>
-        <p class="text-xs text-muted">Se <strong class="text-text">A</strong> equivale a <strong class="text-text">B</strong>, então <strong class="text-text">C</strong> equivale a <strong class="text-text">X</strong>:</p>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="r3-a" class="mb-1 block text-xs font-medium text-muted">Valor A</label>
-            <input id="r3-a" type="number" step="0.1" value="10" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="r3-b" class="mb-1 block text-xs font-medium text-muted">Equivale a B</label>
-            <input id="r3-b" type="number" step="0.1" value="50" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="r3-c" class="mb-1 block text-xs font-medium text-muted">Valor C</label>
-            <input id="r3-c" type="number" step="0.1" value="25" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div class="rounded-xl border border-border bg-bg px-3 py-2">
-            <p class="text-xs text-muted">Resultado X</p>
-            <p id="res-r3-x" class="font-heading text-lg font-bold text-accent">—</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. Datas e Prazos -->
-    <section id="calc-datas" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <div class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h2 class="font-heading text-lg font-bold text-text">Dias Entre Datas</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="dat-inicio" class="mb-1.5 block text-sm font-medium text-text">Data inicial</label>
-            <input id="dat-inicio" type="date" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="dat-fim" class="mb-1.5 block text-sm font-medium text-text">Data final</label>
-            <input id="dat-fim" type="date" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Diferença total</p>
-          <p id="res-dat-diff" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
-        </div>
-      </div>
-
-      <div class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <h2 class="font-heading text-lg font-bold text-text">Somar Dias a uma Data</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="dat-base" class="mb-1.5 block text-sm font-medium text-text">Data de início</label>
-            <input id="dat-base" type="date" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="dat-somar" class="mb-1.5 block text-sm font-medium text-text">Dias a somar (ou subtrair)</label>
-            <input id="dat-somar" type="number" step="1" value="30" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-        <div class="rounded-xl border border-border bg-bg p-4">
-          <p class="text-xs text-muted">Nova data calculada</p>
-          <p id="res-dat-nova" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. Conversor de Medidas -->
-    <section id="calc-medidas" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">Conversor de Medidas Rápido</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="med-tipo" class="mb-1.5 block text-sm font-medium text-text">Tipo de conversão</label>
-            <select id="med-tipo" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
-              <option value="m_cm">Metros (m) → Centímetros (cm)</option>
-              <option value="cm_m">Centímetros (cm) → Metros (m)</option>
-              <option value="km_m">Quilômetros (km) → Metros (m)</option>
-              <option value="kg_g">Quilos (kg) → Gramas (g)</option>
-              <option value="l_ml">Litros (L) → Mililitros (ml)</option>
-              <option value="m2_alq">m² → Alqueire Paulista (24.200 m²)</option>
-              <option value="c_f">Celsius (°C) → Fahrenheit (°F)</option>
-            </select>
-          </div>
-          <div>
-            <label for="med-valor" class="mb-1.5 block text-sm font-medium text-text">Valor para converter</label>
-            <input id="med-valor" type="number" step="0.1" value="2.5" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Resultado convertido</span>
-        <div class="rounded-xl border border-border bg-bg p-5">
-          <p class="text-xs text-muted">Equivalência</p>
-          <p id="res-med-saida" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 14. IMC e Hidratação -->
-    <section id="calc-imc" class="calc-panel hidden grid grid-cols-1 items-start gap-6">
-      <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
-        <h2 class="font-heading text-lg font-bold text-text">IMC e Água Diária</h2>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="imc-peso" class="mb-1.5 block text-sm font-medium text-text">Seu peso (kg)</label>
-            <input id="imc-peso" type="number" min="20" max="350" step="0.5" value="72" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-          <div>
-            <label for="imc-altura" class="mb-1.5 block text-sm font-medium text-text">Sua altura (cm)</label>
-            <input id="imc-altura" type="number" min="80" max="250" step="1" value="172" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
-          </div>
-        </div>
-      </form>
-      <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
-        <span class="text-xs font-semibold tracking-wider text-brand uppercase">Referência informativa</span>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Seu IMC</p>
-            <p id="res-imc-valor" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
-            <p id="res-imc-faixa" class="mt-0.5 text-xs font-semibold text-brand">—</p>
-          </div>
-          <div class="rounded-xl border border-border bg-bg p-4">
-            <p class="text-xs text-muted">Água recomendada (~35 ml/kg)</p>
-            <p id="res-imc-agua" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
-          </div>
-        </div>
-        <p class="text-xs text-muted">Indicador geral informativo; não substitui avaliação médica ou nutricional.</p>
-      </aside>
-    </section>
-
-    </section>
-
     <CompartilharWhatsApp
-      tituloFerramenta="Todas as Ferramentas e Central de Calculadoras"
+      tituloFerramenta="Catálogo de Ferramentas e Calculadoras (Guia da RMC)"
       caminho="/calculadoras"
+      chamada="Achou útil? Mande esta lista completa de ferramentas gratuitas para amigos, família ou grupos da região."
     />
 
     <ToolFaq itens={faqCalculadoras} />
 
-    <InboundBanner />
+    <!-- Bloco único comercial no rodapé -->
+    <section aria-label="Destaques comerciais e divulgação" class="space-y-5 border-t border-border pt-6">
+      <DestaquesLocais layout="horizontal" />
+      <InboundBanner />
+    </section>
   </div>
-  </ToolShell>
 </Layout>
 
 <script>
-  const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const num = (id: string, fallback = 0) => {
-    const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
-    if (!el) return fallback;
-    const val = Number(el.value);
-    return Number.isFinite(val) ? val : fallback;
-  };
-  const optNum = (id: string) => {
-    const el = document.getElementById(id) as HTMLInputElement | null;
-    if (!el || !el.value.trim()) return null;
-    const val = Number(el.value);
-    return Number.isFinite(val) && val > 0 ? val : null;
-  };
-
-  // Abas e busca
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.calc-tab');
-  const panels = document.querySelectorAll<HTMLElement>('.calc-panel');
-  const filtroInput = document.getElementById('filtro-calc') as HTMLInputElement;
-
-  function ativarAba(alvo: string) {
-    tabs.forEach((t) => {
-      const ativo = t.dataset.calcTab === alvo;
-      t.setAttribute('aria-selected', String(ativo));
-      t.className = ativo
-        ? 'calc-tab rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition sm:text-sm'
-        : 'calc-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text sm:text-sm';
-    });
-    panels.forEach((p) => {
-      p.classList.toggle('hidden', p.id !== `calc-${alvo}`);
-    });
-  }
-
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => ativarAba(btn.dataset.calcTab!));
-  });
-
-  filtroInput.addEventListener('input', () => {
-    const termo = filtroInput.value
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .trim();
-
-    let primeiraVisivel: string | null = null;
-    tabs.forEach((t) => {
-      const texto = `${t.textContent ?? ''} ${t.dataset.keywords ?? ''}`
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-      const combina = !termo || texto.includes(termo);
-      t.classList.toggle('hidden', !combina);
-      if (combina && !primeiraVisivel) {
-        primeiraVisivel = t.dataset.calcTab ?? null;
-      }
-    });
-
-    if (termo && primeiraVisivel) {
-      ativarAba(primeiraVisivel);
-    }
-  });
-
-  // Inicializar inputs de data com hoje e +30 dias
-  const hoje = new Date();
-  const iso = (d: Date) => d.toISOString().slice(0, 10);
-  const mais30 = new Date(hoje.getTime() + 30 * 86400000);
-  (document.getElementById('dat-inicio') as HTMLInputElement).value = iso(hoje);
-  (document.getElementById('dat-fim') as HTMLInputElement).value = iso(mais30);
-  (document.getElementById('dat-base') as HTMLInputElement).value = iso(hoje);
-
-  // 1. Trabalhista
-  function calcTrabalhista() {
-    const sal = Math.max(0, num('trab-salario'));
-    const jornada = Math.max(1, num('trab-jornada', 220));
-    const he50 = Math.max(0, num('trab-he50'));
-    const he100 = Math.max(0, num('trab-he100'));
-    const meses = Math.min(12, Math.max(1, num('trab-meses', 12)));
-
-    const valorHora = sal / jornada;
-    const totalHe = he50 * valorHora * 1.5 + he100 * valorHora * 2;
-    const decimoTerceiro = (sal / 12) * meses;
-    const ferias = sal + sal / 3;
-
-    document.getElementById('res-trab-hora')!.textContent = brl(valorHora);
-    document.getElementById('res-trab-he-total')!.textContent = brl(totalHe);
-    document.getElementById('res-trab-13')!.textContent = brl(decimoTerceiro);
-    document.getElementById('res-trab-13-p1')!.textContent = `1ª parcela (50%): ${brl(decimoTerceiro / 2)}`;
-    document.getElementById('res-trab-ferias')!.textContent = brl(ferias);
-  }
-
-  // 2. Preço de Venda e Lucro
-  function calcLucro() {
-    const custoTotal = Math.max(0, num('luc-custo')) + Math.max(0, num('luc-extras'));
-    const taxaPct = Math.max(0, Math.min(90, num('luc-taxa')));
-    const margemPct = Math.max(0, Math.min(90, num('luc-margem')));
-
-    const divisor = 1 - (taxaPct + margemPct) / 100;
-    const precoEl = document.getElementById('res-luc-preco')!;
-    const lucroEl = document.getElementById('res-luc-valor')!;
-    const taxasEl = document.getElementById('res-luc-taxas')!;
-
-    if (divisor <= 0.02) {
-      precoEl.textContent = 'Taxa + margem >= 100%';
-      lucroEl.textContent = '—';
-      taxasEl.textContent = '—';
-      return;
-    }
-
-    const precoVenda = custoTotal / divisor;
-    const valorTaxas = precoVenda * (taxaPct / 100);
-    const lucroLiquido = precoVenda * (margemPct / 100);
-
-    precoEl.textContent = brl(precoVenda);
-    lucroEl.textContent = brl(lucroLiquido);
-    taxasEl.textContent = brl(valorTaxas);
-  }
-
-  // 3. Financiamento Price
-  function calcFinanciamento() {
-    const pv = Math.max(0, num('fin-valor'));
-    const i = Math.max(0, num('fin-taxa')) / 100;
-    const n = Math.min(420, Math.max(1, Math.round(num('fin-meses', 1))));
-
-    const parcela = i === 0 ? pv / n : (pv * (i * Math.pow(1 + i, n))) / (Math.pow(1 + i, n) - 1);
-    const total = parcela * n;
-    const juros = Math.max(0, total - pv);
-
-    document.getElementById('res-fin-parcela')!.textContent = `${brl(parcela)}/mês`;
-    document.getElementById('res-fin-total')!.textContent = brl(total);
-    document.getElementById('res-fin-juros')!.textContent = brl(juros);
-  }
-
-  // 4. À Vista x Parcelado
-  function calcAvista() {
-    const preco = Math.max(0, num('av-preco'));
-    const desc = Math.max(0, Math.min(100, num('av-desconto')));
-    const parcelas = Math.max(1, num('av-parcelas', 1));
-    const valorParcela = Math.max(0, num('av-valor-parcela'));
-
-    const vista = preco * (1 - desc / 100);
-    const prazo = parcelas * valorParcela;
-    const diff = prazo - vista;
-
-    document.getElementById('res-av-vista')!.textContent = brl(vista);
-    document.getElementById('res-av-prazo')!.textContent = `${brl(prazo)} (${parcelas}x)`;
-    document.getElementById('res-av-economia')!.textContent =
-      diff >= 0 ? `${brl(diff)} mais barato à vista` : `${brl(Math.abs(diff))} mais barato parcelado`;
-  }
-
-  // 5. Juros Compostos
-  function calcJuros() {
-    const inicial = Math.max(0, num('jur-inicial'));
-    const mensal = Math.max(0, num('jur-mensal'));
-    const taxa = Math.max(0, num('jur-taxa')) / 100;
-    const meses = Math.min(480, Math.max(1, Math.round(num('jur-meses', 1))));
-
-    let saldo = inicial;
-    for (let i = 0; i < meses; i++) {
-      saldo = saldo * (1 + taxa) + mensal;
-    }
-    const investido = inicial + mensal * meses;
-    const juros = saldo - investido;
-
-    document.getElementById('res-jur-final')!.textContent = brl(saldo);
-    document.getElementById('res-jur-investido')!.textContent = brl(investido);
-    document.getElementById('res-jur-rendimento')!.textContent = brl(Math.max(0, juros));
-  }
-
-  // 6. Comparador de Mercado
-  function calcMercado() {
-    const p1 = Math.max(0.01, num('mer-p1', 1));
-    const q1 = Math.max(1, num('mer-q1', 1));
-    const p2 = Math.max(0.01, num('mer-p2', 1));
-    const q2 = Math.max(1, num('mer-q2', 1));
-
-    const unit1 = (p1 / q1) * 1000;
-    const unit2 = (p2 / q2) * 1000;
-
-    document.getElementById('res-mer-u1')!.textContent = `${brl(unit1)} / 1000`;
-    document.getElementById('res-mer-u2')!.textContent = `${brl(unit2)} / 1000`;
-
-    const vencedorEl = document.getElementById('res-mer-vencedor')!;
-    const econEl = document.getElementById('res-mer-economia')!;
-    if (Math.abs(unit1 - unit2) < 0.01) {
-      vencedorEl.textContent = 'Mesmo preço por medida';
-      econEl.textContent = 'Os dois custam praticamente igual.';
-    } else if (unit1 < unit2) {
-      const pct = ((unit2 - unit1) / unit2) * 100;
-      vencedorEl.textContent = 'Produto A compensa mais';
-      econEl.textContent = `Economia de ${pct.toFixed(1).replace('.', ',')}% na mesma quantidade.`;
-    } else {
-      const pct = ((unit1 - unit2) / unit1) * 100;
-      vencedorEl.textContent = 'Produto B compensa mais';
-      econEl.textContent = `Economia de ${pct.toFixed(1).replace('.', ',')}% na mesma quantidade.`;
-    }
-  }
-
-  // 7. Combustível
-  function calcCombustivel() {
-    const alcool = optNum('comb-alcool');
-    const gas = optNum('comb-gasolina');
-    const kmAlcool = optNum('comb-km-alcool');
-    const kmGas = optNum('comb-km-gas');
-    const dist = Math.max(0, num('comb-distancia'));
-
-    const melhorEl = document.getElementById('res-comb-melhor')!;
-    const detalheEl = document.getElementById('res-comb-detalhe')!;
-    const vAlcoolEl = document.getElementById('res-comb-viagem-alcool')!;
-    const vGasEl = document.getElementById('res-comb-viagem-gas')!;
-
-    if (alcool && gas) {
-      if (kmAlcool && kmGas) {
-        const custoKmA = alcool / kmAlcool;
-        const custoKmG = gas / kmGas;
-        const venceAlcool = custoKmA <= custoKmG;
-        melhorEl.textContent = venceAlcool ? 'Compensa Álcool (Etanol)' : 'Compensa Gasolina';
-        detalheEl.textContent = `Custo real por km: Álcool ${brl(custoKmA)}/km × Gasolina ${brl(custoKmG)}/km.`;
-      } else {
-        const razao = alcool / gas;
-        const venceAlcool = razao <= 0.7;
-        melhorEl.textContent = venceAlcool ? 'Compensa Álcool (Etanol)' : 'Compensa Gasolina';
-        detalheEl.textContent = `Álcool está em ${(razao * 100).toFixed(0)}% do preço da gasolina (regra dos 70%).`;
-      }
-    } else {
-      melhorEl.textContent = 'Informe os dois preços';
-      detalheEl.textContent = 'Sem informar o consumo do carro, usamos a regra prática dos 70%.';
-    }
-
-    vAlcoolEl.textContent = alcool && kmAlcool && dist > 0 ? brl((dist / kmAlcool) * alcool) : '—';
-    vGasEl.textContent = gas && kmGas && dist > 0 ? brl((dist / kmGas) * gas) : '—';
-  }
-
-  // 8. Autonomia real km/L
-  function calcAutonomia() {
-    const km = Math.max(0, num('aut-km'));
-    const litros = Math.max(0.1, num('aut-litros', 1));
-    const preco = optNum('aut-preco');
-
-    const media = km / litros;
-    document.getElementById('res-aut-media')!.textContent = `${media.toFixed(1).replace('.', ',')} km/L`;
-    document.getElementById('res-aut-custo')!.textContent =
-      preco && media > 0 ? `${brl(preco / media)} / km` : 'Informe R$/L';
-  }
-
-  // 9. Energia
-  function calcEnergia() {
-    const watts = Math.max(0, num('ene-watts'));
-    const horas = Math.max(0, num('ene-horas'));
-    const dias = Math.max(0, num('ene-dias'));
-    const tarifa = optNum('ene-tarifa');
-
-    const kwh = (watts * horas * dias) / 1000;
-    document.getElementById('res-ene-kwh')!.textContent = `${kwh.toFixed(1).replace('.', ',')} kWh/mês`;
-    document.getElementById('res-ene-reais')!.textContent = tarifa ? `${brl(kwh * tarifa)}/mês` : 'Informe R$/kWh';
-  }
-
-  document.getElementById('ene-preset')?.addEventListener('change', (e) => {
-    const val = (e.target as HTMLSelectElement).value;
-    if (val) {
-      (document.getElementById('ene-watts') as HTMLInputElement).value = val;
-      calcEnergia();
-    }
-  });
-
-  // 10. Dividir Conta
-  function calcRacha() {
-    const total = Math.max(0, num('rac-total'));
-    const taxa = Math.max(0, num('rac-taxa'));
-    const pessoas = Math.max(1, Math.round(num('rac-pessoas', 1)));
-
-    const totalComTaxa = total * (1 + taxa / 100);
-    document.getElementById('res-rac-pessoa')!.textContent = brl(totalComTaxa / pessoas);
-    document.getElementById('res-rac-final')!.textContent = brl(totalComTaxa);
-  }
-
-  // 11. Porcentagem e Regra de 3
-  function calcPorcentagem() {
-    const taxa = num('pct-taxa');
-    const valor = num('pct-valor');
-    const parte = (valor * taxa) / 100;
-
-    document.getElementById('res-pct-parte')!.textContent = parte.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-    document.getElementById('res-pct-mais')!.textContent = (valor + parte).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-    document.getElementById('res-pct-menos')!.textContent = (valor - parte).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-
-    const a = num('r3-a');
-    const b = num('r3-b');
-    const c = num('r3-c');
-    document.getElementById('res-r3-x')!.textContent =
-      a !== 0 ? ((b * c) / a).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '—';
-  }
-
-  // 12. Datas e Prazos
-  function calcDatas() {
-    const iniStr = (document.getElementById('dat-inicio') as HTMLInputElement).value;
-    const fimStr = (document.getElementById('dat-fim') as HTMLInputElement).value;
-    const diffEl = document.getElementById('res-dat-diff')!;
-
-    if (iniStr && fimStr) {
-      const d1 = new Date(`${iniStr}T12:00:00`);
-      const d2 = new Date(`${fimStr}T12:00:00`);
-      const dias = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-      const absDias = Math.abs(dias);
-      const semanas = Math.floor(absDias / 7);
-      const resto = absDias % 7;
-      diffEl.textContent = `${dias} dia(s) (${semanas} sem. e ${resto} d.)`;
-    } else {
-      diffEl.textContent = '—';
-    }
-
-    const baseStr = (document.getElementById('dat-base') as HTMLInputElement).value;
-    const somar = Math.round(num('dat-somar'));
-    const novaEl = document.getElementById('res-dat-nova')!;
-    if (baseStr) {
-      const dBase = new Date(`${baseStr}T12:00:00`);
-      dBase.setDate(dBase.getDate() + somar);
-      novaEl.textContent = dBase.toLocaleDateString('pt-BR', {
-        weekday: 'short',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      });
-    } else {
-      novaEl.textContent = '—';
-    }
-  }
-
-  // 13. Conversor de Medidas
-  function calcMedidas() {
-    const tipo = (document.getElementById('med-tipo') as HTMLSelectElement).value;
-    const v = num('med-valor');
-    let texto = '—';
-
-    switch (tipo) {
-      case 'm_cm':
-        texto = `${(v * 100).toLocaleString('pt-BR', { maximumFractionDigits: 4 })} cm`;
-        break;
-      case 'cm_m':
-        texto = `${(v / 100).toLocaleString('pt-BR', { maximumFractionDigits: 4 })} m`;
-        break;
-      case 'km_m':
-        texto = `${(v * 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} m`;
-        break;
-      case 'kg_g':
-        texto = `${(v * 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} g`;
-        break;
-      case 'l_ml':
-        texto = `${(v * 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} ml`;
-        break;
-      case 'm2_alq':
-        texto = `${(v / 24200).toLocaleString('pt-BR', { maximumFractionDigits: 4 })} alqueire(s)`;
-        break;
-      case 'c_f':
-        texto = `${((v * 9) / 5 + 32).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} °F`;
-        break;
-    }
-
-    document.getElementById('res-med-saida')!.textContent = texto;
-  }
-
-  // 14. IMC e Água
-  function calcImc() {
-    const peso = Math.max(1, num('imc-peso', 70));
-    const alturaM = Math.max(0.5, num('imc-altura', 170) / 100);
-    const imc = peso / (alturaM * alturaM);
-
-    let faixa = 'Peso adequado';
-    if (imc < 18.5) faixa = 'Abaixo do peso';
-    else if (imc < 25) faixa = 'Peso adequado';
-    else if (imc < 30) faixa = 'Sobrepeso';
-    else faixa = 'Obesidade';
-
-    const litros = (peso * 35) / 1000;
-    document.getElementById('res-imc-valor')!.textContent = imc.toFixed(1).replace('.', ',');
-    document.getElementById('res-imc-faixa')!.textContent = faixa;
-    document.getElementById('res-imc-agua')!.textContent = `${litros.toFixed(1).replace('.', ',')} L/dia`;
-  }
-
-  function atualizarTodas() {
-    calcTrabalhista();
-    calcLucro();
-    calcFinanciamento();
-    calcAvista();
-    calcJuros();
-    calcMercado();
-    calcCombustivel();
-    calcAutonomia();
-    calcEnergia();
-    calcRacha();
-    calcPorcentagem();
-    calcDatas();
-    calcMedidas();
-    calcImc();
-  }
-
-  document.querySelectorAll('.calc-panel input, .calc-panel select').forEach((el) => {
-    el.addEventListener('input', atualizarTodas);
-    el.addEventListener('change', atualizarTodas);
-  });
-
-  atualizarTodas();
-
-  // Busca instantânea e filtro do catálogo por categorias
   const buscaCatalogo = document.getElementById('busca-catalogo') as HTMLInputElement | null;
   const vazioCatalogo = document.getElementById('busca-catalogo-vazio');
   const catBotoes = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-cat-filtro'));
@@ -1560,4 +600,13 @@ const faqCalculadoras = [
 
   buscaCatalogo?.addEventListener('input', filtrarCatalogo);
   buscaCatalogo?.addEventListener('search', filtrarCatalogo);
+  window.addEventListener('pageshow', () => {
+    if (buscaCatalogo?.value || catSelecionada !== 'todas') {
+      filtrarCatalogo();
+    } else if (vazioCatalogo) {
+      vazioCatalogo.hidden = true;
+      vazioCatalogo.classList.add('hidden');
+      vazioCatalogo.style.display = 'none';
+    }
+  });
 </script>

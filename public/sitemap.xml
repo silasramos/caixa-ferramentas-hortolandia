@@ -201,6 +201,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/hora-extra/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/financiamento/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/juros-compostos/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/imc/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/anuncie/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

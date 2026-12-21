@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import InboundBanner from '../components/InboundBanner.astro';
+
+const faqFinanciamento = [
+  {
+    pergunta: 'O que é a Tabela Price usada nesta simulação?',
+    resposta:
+      'Na Tabela Price, o valor da parcela mensal permanece fixo do início ao fim do contrato (sem considerar correção monetária ou seguros), facilitando a comparação de ofertas de empréstimo e financiamento.',
+  },
+  {
+    pergunta: 'Este cálculo já inclui IOF, TAC e seguro prestamista?',
+    resposta:
+      'Não. Os bancos costumam incluir IOF, taxas de abertura de cadastro e seguros no CET (Custo Efetivo Total). Se souber o CET mensal, digite-o no campo de juros ao mês para uma simulação mais próxima da parcela real.',
+  },
+  {
+    pergunta: 'Como saber quanto vou pagar só de juros no final?',
+    resposta:
+      'A calculadora multiplica a parcela pelo número de meses e subtrai o valor financiado inicial, mostrando exatamente o total pago em juros.',
+  },
+];
+---
+
+<Layout
+  title="Simulador de Financiamento e Empréstimo (Tabela Price)"
+  description="Calcule parcela fixa mensal, total pago ao final e total de juros em financiamentos e empréstimos pela Tabela Price. Grátis no navegador."
+>
+  <ToolShell adId="ad-lateral-financiamento">
+    <div class="space-y-8">
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/" class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text">
+            &larr; Início
+          </a>
+          <a href="/calculadoras?cat=financas#catalogo" class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60">
+            Finanças e Carro &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Simulador de Financiamento e Parcelas
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Simule o valor da parcela mensal fixa (Tabela Price), o total desembolsado e quanto vai sair só de juros antes de assinar o contrato.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 items-start gap-6">
+        <form class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
+          <h2 class="font-heading text-lg font-bold text-text">1. Valor, juros e prazo</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <label for="fin-valor" class="mb-1.5 block text-sm font-medium text-text">Valor financiado (R$)</label>
+              <input id="fin-valor" type="number" inputmode="decimal" min="100" step="500" value="30000" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="fin-taxa" class="mb-1.5 block text-sm font-medium text-text">Juros ao mês (%)</label>
+              <input id="fin-taxa" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="1.5" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+            <div>
+              <label for="fin-meses" class="mb-1.5 block text-sm font-medium text-text">Parcelas (meses)</label>
+              <input id="fin-meses" type="number" min="1" max="420" step="1" value="36" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+            </div>
+          </div>
+        </form>
+
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+            <span class="text-xs font-semibold tracking-wider text-brand uppercase">2. Tabela Price estimada</span>
+            <button type="button" id="btn-copiar-fin" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+              Copiar resumo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+              <p class="text-xs text-muted">Parcela mensal estimada</p>
+              <p id="res-fin-parcela" class="mt-1 font-heading text-2xl font-bold text-accent">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-bg p-4">
+              <p class="text-xs text-muted">Total pago ao final</p>
+              <p id="res-fin-total" class="mt-1 font-heading text-2xl font-bold text-text">—</p>
+            </div>
+            <div class="rounded-xl border border-border bg-bg p-4">
+              <p class="text-xs text-muted">Total só em juros</p>
+              <p id="res-fin-juros" class="mt-1 font-heading text-2xl font-bold text-brand">—</p>
+            </div>
+          </div>
+
+          <p class="text-xs leading-relaxed text-muted">
+            <strong class="text-text">Aviso de estimativa:</strong> cálculo auxiliar em parcelas fixas sem incluir IOF, seguros ou taxas administrativas do banco.
+          </p>
+        </aside>
+      </div>
+
+      <CompartilharWhatsApp tituloFerramenta="Simulador de Financiamento e Parcelas" caminho="/financiamento" />
+      <ToolFaq itens={faqFinanciamento} />
+      <InboundBanner />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const valorEl = document.getElementById('fin-valor') as HTMLInputElement;
+  const taxaEl = document.getElementById('fin-taxa') as HTMLInputElement;
+  const mesesEl = document.getElementById('fin-meses') as HTMLInputElement;
+
+  function calcular() {
+    const pv = Math.max(0, Number(valorEl.value) || 0);
+    const i = Math.max(0, Number(taxaEl.value) || 0) / 100;
+    const n = Math.max(1, Math.min(420, Math.floor(Number(mesesEl.value) || 1)));
+    const parcela = i === 0 ? pv / n : (pv * (i * Math.pow(1 + i, n))) / (Math.pow(1 + i, n) - 1);
+    const total = parcela * n;
+    const juros = Math.max(0, total - pv);
+    return { pv, i, n, parcela, total, juros };
+  }
+
+  function atualizar() {
+    const r = calcular();
+    document.getElementById('res-fin-parcela')!.textContent = brl(r.parcela);
+    document.getElementById('res-fin-total')!.textContent = brl(r.total);
+    document.getElementById('res-fin-juros')!.textContent = brl(r.juros);
+  }
+
+  [valorEl, taxaEl, mesesEl].forEach((el) => el.addEventListener('input', atualizar));
+
+  const btn = document.getElementById('btn-copiar-fin') as HTMLButtonElement | null;
+  btn?.addEventListener('click', async () => {
+    const r = calcular();
+    const linhas = [
+      `SIMULAÇÃO DE FINANCIAMENTO (${brl(r.pv)} em ${r.n}x a ${(r.i * 100).toFixed(2).replace('.', ',')}% a.m.):`,
+      `- Parcela estimada: ${brl(r.parcela)}`,
+      `- Total pago: ${brl(r.total)} (Juros: ${brl(r.juros)})`,
+    ];
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      const orig = btn.textContent;
+      btn.textContent = 'Resumo copiado!';
+      setTimeout(() => { btn.textContent = orig || 'Copiar resumo'; }, 2200);
+    } catch {}
+  });
+
+  atualizar();
+</script>
