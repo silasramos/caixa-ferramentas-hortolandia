@@ -48,6 +48,7 @@
 - [x] Unificação visual de `/calculadoras` com o restante do portal: uso dos mesmos `ToolCard`s e largura (`max-w-5xl` padrão em `ToolShell.astro` e `calculadoras.astro`), remoção do bloco antigo de 14 abas repetidas e criação das 4 páginas próprias restantes (`hora-extra.astro`, `financiamento.astro`, `juros-compostos.astro` e `imc.astro`, totalizando 36 ferramentas e 49 URLs no `sitemap.xml`)
 - [x] Atualização de `servicos.astro`: preenchidos todos os números oficiais e WhatsApps clicáveis da RMC, Campinas, Hortolândia e Sumaré (removendo placeholders), adicionada busca rápida por serviço/número com filtro por cidade, atualizado FAQ e removido bloco de publicidade extra no fim da página
 - [x] Espelhados os números oficiais confirmados em `src/data/cidades/` (`campinas.ts`, `hortolandia.ts` e `sumare.ts`) e `[cidade]/index.astro`, removendo todos os `TODO`s de telefone e avisos pendentes das páginas das cidades
+- [x] Correção rápida em `servicos.astro`: banner comercial final atualizado para Campinas, Hortolândia e Sumaré ("da região") e garantido aviso de busca vazia oculto no carregamento inicial
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
