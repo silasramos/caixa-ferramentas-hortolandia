@@ -25,14 +25,14 @@ const faqPix = [
 ---
 
 <Layout
-  title="Gerador de Pix Copia e Cola (BR Code / CRC16 Grátis)"
-  description="Gere código Pix Copia e Cola válido (BR Code com CRC16) 100% no navegador: escolha tipo de chave, informe nome, cidade, valor opcional e identificador."
+  title="Gerador de Pix Copia e Cola e QR Code (Grátis PDF/PNG)"
+  description="Gere código Pix Copia e Cola e QR Code grátis no navegador (BR Code CRC16): baixe o QR Code em PNG ou imprima/salve em PDF sem cadastro."
   largura="larga"
 >
   <ToolShell adId="ad-lateral-pix">
     <div class="space-y-8">
       <!-- Cabeçalho -->
-      <section class="space-y-3">
+      <section class="no-print space-y-3 print:hidden">
         <div class="flex flex-wrap items-center gap-2">
           <a
             href="/"
@@ -52,15 +52,15 @@ const faqPix = [
         </div>
 
         <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-          Gerador de Pix Copia e Cola
+          Gerador de Pix Copia e Cola e QR Code
         </h1>
         <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Crie um código <strong class="text-text">Pix Copia e Cola</strong> com valor definido ou aberto, pronto para mandar no WhatsApp de clientes, amigos ou familiares.
+          Crie o código <strong class="text-text">Pix Copia e Cola</strong> e o <strong class="text-text">QR Code</strong> pronto para baixar em PNG, imprimir placa de balcão ou salvar em PDF.
         </p>
       </section>
 
       <!-- Formulário + Payload -->
-      <div class="grid grid-cols-1 items-start gap-6">
+      <div class="no-print grid grid-cols-1 items-start gap-6 print:hidden">
         <form
           id="form-pix"
           class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
@@ -158,69 +158,185 @@ const faqPix = [
           </div>
         </form>
 
-        <!-- Resultado BR Code -->
-        <aside class="space-y-4 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+        <!-- Resultado QR Code + BR Code -->
+        <aside class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
             <div>
               <span class="text-xs font-semibold tracking-wider text-brand uppercase">
-                2. Código Pix Copia e Cola (BR Code)
+                2. QR Code e Pix Copia e Cola (BR Code)
               </span>
               <p id="res-pix-status" class="mt-0.5 text-xs text-muted">
-                Preencha a chave Pix acima para gerar o código válido.
+                Preencha a chave Pix acima para gerar o QR Code e o código válido.
               </p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button
-                type="button"
-                id="btn-copiar-pix"
-                disabled
-                class="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
-              >
-                Copiar código Pix
-              </button>
-              <a
-                id="btn-whats-pix"
-                href="https://wa.me/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pointer-events-none inline-flex min-h-[42px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text opacity-45 transition hover:border-brand/60 sm:text-sm"
-              >
-                Enviar no WhatsApp
-              </a>
+          </div>
+
+          <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
+            <!-- Coluna do QR Code visual -->
+            <div class="space-y-3 md:col-span-5">
+              <div class="flex flex-col items-center gap-3 rounded-2xl border border-border bg-white p-4 text-center text-neutral-950 sm:p-5">
+                <span class="inline-flex rounded-full bg-neutral-900 px-3 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                  Pague com Pix
+                </span>
+
+                <div
+                  id="pix-qr-box"
+                  class="flex aspect-square w-full max-w-[230px] items-center justify-center rounded-xl bg-white"
+                >
+                  <div
+                    id="pix-qr-vazio"
+                    class="flex h-full w-full items-center justify-center rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-4 text-xs text-neutral-500"
+                  >
+                    Digite sua chave Pix acima para gerar o QR Code
+                  </div>
+                  <div id="pix-qr-render" class="hidden h-full w-full items-center justify-center"></div>
+                </div>
+
+                <div class="w-full space-y-0.5 border-t border-neutral-200 pt-2.5 text-xs">
+                  <p id="qr-card-nome" class="truncate font-bold text-neutral-900">RECEBEDOR</p>
+                  <p id="qr-card-valor" class="font-semibold text-emerald-700">Valor aberto</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  id="btn-baixar-qr"
+                  disabled
+                  class="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                >
+                  Baixar QR (PNG)
+                </button>
+                <button
+                  type="button"
+                  id="btn-imprimir-qr"
+                  disabled
+                  class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-text transition hover:border-brand/60 disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                >
+                  Imprimir / PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Coluna do Copia e Cola e WhatsApp -->
+            <div class="space-y-4 md:col-span-7">
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  id="btn-copiar-pix"
+                  disabled
+                  class="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-accent px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                >
+                  Copiar código Pix
+                </button>
+                <a
+                  id="btn-whats-pix"
+                  href="https://wa.me/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pointer-events-none inline-flex min-h-[42px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text opacity-45 transition hover:border-brand/60 sm:text-sm"
+                >
+                  Enviar no WhatsApp
+                </a>
+              </div>
+
+              <div>
+                <label for="pix-payload-saida" class="mb-1.5 block text-xs font-medium text-muted">
+                  Código Pix Copia e Cola gerado
+                </label>
+                <textarea
+                  id="pix-payload-saida"
+                  rows="4"
+                  readonly
+                  placeholder="O código Pix Copia e Cola (000201...) aparecerá aqui."
+                  class="w-full min-w-0 rounded-xl border border-border bg-bg p-3.5 font-mono text-xs leading-relaxed break-all text-text focus:border-brand focus:outline-none"
+                ></textarea>
+              </div>
+
+              <p class="text-xs leading-relaxed text-muted">
+                <strong class="text-text">Aviso de segurança:</strong> confira sempre o nome do recebedor e o valor dentro do aplicativo do seu banco antes de confirmar a transferência Pix.
+              </p>
             </div>
           </div>
-
-          <div>
-            <label for="pix-payload-saida" class="sr-only">Payload Pix gerado</label>
-            <textarea
-              id="pix-payload-saida"
-              rows="4"
-              readonly
-              placeholder="O código Pix Copia e Cola (000201...) aparecerá aqui."
-              class="w-full min-w-0 rounded-xl border border-border bg-bg p-3.5 font-mono text-xs leading-relaxed break-all text-text focus:border-brand focus:outline-none"
-            ></textarea>
-          </div>
-
-          <p class="text-xs leading-relaxed text-muted">
-            <strong class="text-text">Aviso de segurança:</strong> confira sempre o nome do recebedor e o valor dentro do aplicativo do seu banco antes de confirmar a transferência Pix.
-          </p>
         </aside>
       </div>
 
-      <CompartilharWhatsApp
-        tituloFerramenta="Gerador de Pix Copia e Cola"
-        caminho="/pix"
-        chamada="Achou útil? Mande este gerador de Pix Copia e Cola para amigos e lojistas da região."
-      />
+      <!-- Folha limpa exclusiva para impressão / Salvar como PDF -->
+      <section
+        id="pix-print-sheet"
+        aria-hidden="true"
+        class="hidden rounded-2xl border border-neutral-300 bg-white p-8 text-neutral-950 print:block"
+      >
+        <div class="mx-auto flex max-w-md flex-col items-center gap-5 text-center">
+          <div class="space-y-1">
+            <p class="text-xs font-bold tracking-widest text-neutral-600 uppercase">Pagamento instantâneo</p>
+            <h2 class="font-heading text-2xl font-bold text-neutral-950">PAGUE COM PIX</h2>
+          </div>
 
-      <ToolFaq itens={faqPix} />
+          <div id="pix-qr-print" class="flex h-[260px] w-[260px] items-center justify-center rounded-2xl border border-neutral-200 bg-white p-3"></div>
 
-      <InboundBanner />
+          <div class="w-full space-y-1.5 rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-sm">
+            <p><strong class="text-neutral-700">Recebedor:</strong> <span id="print-pix-nome" class="font-bold text-neutral-950"></span></p>
+            <p><strong class="text-neutral-700">Cidade:</strong> <span id="print-pix-cidade" class="text-neutral-900"></span></p>
+            <p><strong class="text-neutral-700">Chave Pix:</strong> <span id="print-pix-chave" class="font-mono text-xs break-all text-neutral-900"></span></p>
+            <p><strong class="text-neutral-700">Valor:</strong> <span id="print-pix-valor" class="font-bold text-emerald-700"></span></p>
+          </div>
+
+          <div class="w-full space-y-1 text-left">
+            <p class="text-[11px] font-bold tracking-wider text-neutral-600 uppercase">Pix Copia e Cola:</p>
+            <p id="print-pix-payload" class="rounded-lg border border-neutral-200 bg-neutral-50 p-2.5 font-mono text-[10px] leading-relaxed break-all text-neutral-800"></p>
+          </div>
+
+          <p class="text-[11px] text-neutral-500">
+            Aponte a câmera do aplicativo do banco para o QR Code • Guia da RMC
+          </p>
+        </div>
+      </section>
+
+      <div class="no-print space-y-8 print:hidden">
+        <CompartilharWhatsApp
+          tituloFerramenta="Gerador de Pix Copia e Cola e QR Code"
+          caminho="/pix"
+          chamada="Achou útil? Mande este gerador de Pix Copia e Cola e QR Code para amigos e lojistas da região."
+        />
+
+        <ToolFaq itens={faqPix} />
+
+        <InboundBanner />
+      </div>
     </div>
   </ToolShell>
 </Layout>
 
+<style is:global>
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    header,
+    footer,
+    .no-print {
+      display: none !important;
+    }
+
+    #pix-print-sheet {
+      display: block !important;
+      border: 1px solid #d4d4d4 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
+
 <script>
+  import { gerarQrCode, type QrMatrix } from '../utils/qrcode';
+
   const tipoEl = document.getElementById('pix-tipo') as HTMLSelectElement;
   const chaveEl = document.getElementById('pix-chave') as HTMLInputElement;
   const nomeEl = document.getElementById('pix-nome') as HTMLInputElement;
@@ -231,6 +347,56 @@ const faqPix = [
   const statusEl = document.getElementById('res-pix-status')!;
   const btnCopiar = document.getElementById('btn-copiar-pix') as HTMLButtonElement;
   const btnWhats = document.getElementById('btn-whats-pix') as HTMLAnchorElement;
+  const btnBaixarQr = document.getElementById('btn-baixar-qr') as HTMLButtonElement;
+  const btnImprimirQr = document.getElementById('btn-imprimir-qr') as HTMLButtonElement;
+  const qrVazioEl = document.getElementById('pix-qr-vazio')!;
+  const qrRenderEl = document.getElementById('pix-qr-render')!;
+  const qrCardNomeEl = document.getElementById('qr-card-nome')!;
+  const qrCardValorEl = document.getElementById('qr-card-valor')!;
+
+  const qrPrintEl = document.getElementById('pix-qr-print')!;
+  const printNomeEl = document.getElementById('print-pix-nome')!;
+  const printCidadeEl = document.getElementById('print-pix-cidade')!;
+  const printChaveEl = document.getElementById('print-pix-chave')!;
+  const printValorEl = document.getElementById('print-pix-valor')!;
+  const printPayloadEl = document.getElementById('print-pix-payload')!;
+
+  let ultimaMatriz: QrMatrix | null = null;
+  let ultimoNome = 'RECEBEDOR';
+  let ultimaCidade = 'HORTOLANDIA';
+  let ultimoValorTxt = 'Valor aberto';
+
+  function criarSvgQr(matriz: QrMatrix): SVGSVGElement {
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const quiet = 4;
+    const total = matriz.size + quiet * 2;
+    const svg = document.createElementNS(svgNs, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${total} ${total}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'QR Code Pix para pagamento');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('class', 'h-full w-full');
+
+    const bg = document.createElementNS(svgNs, 'rect');
+    bg.setAttribute('width', String(total));
+    bg.setAttribute('height', String(total));
+    bg.setAttribute('fill', '#ffffff');
+    svg.appendChild(bg);
+
+    let d = '';
+    for (let r = 0; r < matriz.size; r++) {
+      for (let c = 0; c < matriz.size; c++) {
+        if (matriz.modules[r][c] === 1) {
+          d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+        }
+      }
+    }
+    const path = document.createElementNS(svgNs, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', '#000000');
+    svg.appendChild(path);
+    return svg;
+  }
 
   function limparAscii(texto: string, maxLen: number): string {
     return texto
@@ -278,13 +444,27 @@ const faqPix = [
     return crc.toString(16).toUpperCase().padStart(4, '0');
   }
 
+  function limparEstadoQr() {
+    ultimaMatriz = null;
+    qrRenderEl.innerHTML = '';
+    qrRenderEl.classList.add('hidden');
+    qrRenderEl.classList.remove('flex');
+    qrVazioEl.classList.remove('hidden');
+    qrPrintEl.innerHTML = '';
+    btnBaixarQr.disabled = true;
+    btnImprimirQr.disabled = true;
+    qrCardNomeEl.textContent = 'RECEBEDOR';
+    qrCardValorEl.textContent = 'Valor aberto';
+  }
+
   function gerarPayload() {
     const chave = formatarChavePix(tipoEl.value, chaveEl.value);
     if (!chave) {
       saidaEl.value = '';
-      statusEl.textContent = 'Preencha a chave Pix acima para gerar o código válido.';
+      statusEl.textContent = 'Preencha a chave Pix acima para gerar o QR Code e o código válido.';
       btnCopiar.disabled = true;
       btnWhats.classList.add('pointer-events-none', 'opacity-45');
+      limparEstadoQr();
       return;
     }
 
@@ -323,11 +503,98 @@ const faqPix = [
       Number.isFinite(valorNum) && valorNum > 0
         ? valorNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
         : 'Valor aberto';
-    statusEl.textContent = `Código válido gerado (${valorTxt} • Chave: ${chave})`;
+    statusEl.textContent = `Código e QR Code prontos (${valorTxt} • Chave: ${chave})`;
+
+    ultimoNome = nome;
+    ultimaCidade = cidade;
+    ultimoValorTxt = valorTxt;
+
+    try {
+      const matriz = gerarQrCode(finalPayload);
+      ultimaMatriz = matriz;
+      qrRenderEl.innerHTML = '';
+      qrRenderEl.appendChild(criarSvgQr(matriz));
+      qrVazioEl.classList.add('hidden');
+      qrRenderEl.classList.remove('hidden');
+      qrRenderEl.classList.add('flex');
+
+      qrPrintEl.innerHTML = '';
+      qrPrintEl.appendChild(criarSvgQr(matriz));
+      btnBaixarQr.disabled = false;
+      btnImprimirQr.disabled = false;
+    } catch {
+      limparEstadoQr();
+    }
+
+    qrCardNomeEl.textContent = nome;
+    qrCardValorEl.textContent = valorTxt;
+
+    printNomeEl.textContent = nome;
+    printCidadeEl.textContent = cidade;
+    printChaveEl.textContent = chave;
+    printValorEl.textContent = valorTxt;
+    printPayloadEl.textContent = finalPayload;
 
     btnCopiar.disabled = false;
     btnWhats.classList.remove('pointer-events-none', 'opacity-45');
     btnWhats.href = `https://wa.me/?text=${encodeURIComponent(finalPayload)}`;
+  }
+
+  function baixarQrPng() {
+    if (!ultimaMatriz) return;
+    const size = ultimaMatriz.size;
+    const modPx = Math.max(8, Math.floor(540 / (size + 8)));
+    const quietPx = modPx * 4;
+    const qrSpan = size * modPx + quietPx * 2;
+    const padX = 48;
+    const headerH = 82;
+    const footerH = 110;
+    const width = qrSpan + padX * 2;
+    const height = headerH + qrSpan + footerH;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = '#111827';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('PAGUE COM PIX', width / 2, 50);
+
+    const startX = padX + quietPx;
+    const startY = headerH + quietPx;
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (ultimaMatriz.modules[r][c] === 1) {
+          ctx.fillRect(startX + c * modPx, startY + r * modPx, modPx, modPx);
+        }
+      }
+    }
+
+    const baseFooterY = headerH + qrSpan + 28;
+    ctx.fillStyle = '#111827';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(ultimoNome, width / 2, baseFooterY);
+
+    ctx.fillStyle = '#047857';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(ultimoValorTxt, width / 2, baseFooterY + 32);
+
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '16px sans-serif';
+    ctx.fillText(`${ultimaCidade} • Guia da RMC`, width / 2, baseFooterY + 62);
+
+    const slug = ultimoNome.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pix';
+    const link = document.createElement('a');
+    link.download = `qrcode-pix-${slug}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   }
 
   const placeholders: Record<string, string> = {
@@ -345,6 +612,12 @@ const faqPix = [
 
   [chaveEl, nomeEl, cidadeEl, valorEl, txidEl].forEach((el) => {
     el.addEventListener('input', gerarPayload);
+  });
+
+  btnBaixarQr.addEventListener('click', baixarQrPng);
+  btnImprimirQr.addEventListener('click', () => {
+    if (!ultimaMatriz) return;
+    window.print();
   });
 
   btnCopiar.addEventListener('click', async () => {
