@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolCard from '../components/ToolCard.astro';
+import AdSlot from '../components/AdSlot.astro';
 import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../components/InboundBanner.astro';
@@ -111,6 +112,14 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
         }
       </div>
     </section>
+
+    <AdSlot
+      id="ad-home-parceiro"
+      formato="nativo"
+      rotulo="Espaço para Parceiro da RMC"
+      titulo="Divulgue sua empresa no centro do portal para Campinas, Hortolândia e Sumaré"
+      descricao="Formato nativo e discreto integrado ao layout do Guia da RMC."
+    />
 
     <!-- Ferramentas principais organizadas em 4 grupos temáticos (máx. 3 cards/grupo, sem duplicação) -->
     <section id="secao-ferramentas" aria-labelledby="titulo-ferramentas" class="space-y-8">

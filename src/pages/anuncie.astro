@@ -31,22 +31,54 @@ import { site } from '../data/site';
       </p>
     </section>
 
-    <!-- Duas opções de anúncio passivo (sem valores inventados) -->
+    <!-- Três formatos de exibição -->
     <section aria-labelledby="titulo-formatos" class="space-y-5">
       <div>
         <h2 id="titulo-formatos" class="font-heading text-xl font-bold text-text sm:text-2xl">
-          Duas opções de anúncio passivo
+          3 formatos de exibição no portal
         </h2>
         <p class="mt-1 text-sm text-muted">
-          Sem prospecção ativa: o cliente encontra sua empresa enquanto usa o portal e chama direto no seu canal. Escolha a abrangência ideal para o seu negócio.
+          Sem prospecção ativa: o cliente encontra sua empresa enquanto usa o portal e chama direto no seu canal. Conheça onde sua marca aparece:
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-border bg-surface p-5 space-y-2">
+          <span class="inline-flex rounded-full border border-border bg-bg px-2.5 py-0.5 text-[11px] font-semibold text-muted">
+            Formato 1
+          </span>
+          <h3 class="font-heading text-lg font-bold text-text">Banner de Topo</h3>
+          <p class="text-sm font-normal leading-relaxed text-muted">
+            Presença discreta no topo das páginas do portal e das ferramentas para dar visibilidade imediata a quem acessa pelo celular ou computador.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-brand/45 bg-surface p-5 space-y-2">
+          <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+            Formato 2 • Maior intenção
+          </span>
+          <h3 class="font-heading text-lg font-bold text-text">Destaque Pós-Resultado</h3>
+          <p class="text-sm font-normal leading-relaxed text-muted">
+            Bloco nativo posicionado logo abaixo do resultado e dos botões de ação nas principais ferramentas (Frete, Obra, Currículo, Churrasco, Recibo, Mudança e Calculadoras).
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-accent/35 bg-surface p-5 space-y-2">
+          <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+            Formato 3
+          </span>
+          <h3 class="font-heading text-lg font-bold text-text">Card nos Destaques da Região</h3>
+          <p class="text-sm font-normal leading-relaxed text-muted">
+            Cartão dedicado no bloco de 3 destaques no rodapé das ferramentas e das páginas de cidade, com descrição do serviço e link direto para o seu contato.
+          </p>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 pt-2 md:grid-cols-2">
         <article class="flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6">
           <div class="space-y-3">
             <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-              Opção 1 • Segmentação local
+              Abrangência 1 • Segmentação local
             </span>
             <h3 class="font-heading text-xl font-bold text-text">Destaque por Cidade</h3>
             <p class="text-sm font-normal leading-relaxed text-muted">
@@ -54,7 +86,7 @@ import { site } from '../data/site';
             </p>
             <ul class="space-y-2 text-sm font-normal leading-relaxed text-muted">
               <li>• Ideal para comércios, açougues, depósitos e fretes de uma cidade específica</li>
-              <li>• Exibição na página da cidade escolhida e nos destaques locais</li>
+              <li>• Exibição na página da cidade escolhida e em Card nos Destaques da Região</li>
               <li>• Link direto para o seu WhatsApp comercial ou site</li>
             </ul>
           </div>
@@ -67,14 +99,14 @@ import { site } from '../data/site';
         <article class="flex flex-col justify-between gap-5 rounded-2xl border border-brand/50 bg-surface p-6">
           <div class="space-y-3">
             <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
-              Opção 2 • Alcance em toda a RMC
+              Abrangência 2 • Alcance em toda a RMC
             </span>
             <h3 class="font-heading text-xl font-bold text-text">Destaque Regional</h3>
             <p class="text-sm font-normal leading-relaxed text-muted">
-              Exposição no topo do portal e dentro das ferramentas universais acessadas por moradores de toda a Região Metropolitana de Campinas, como Currículo, Churrasco, Obra e Calculadoras.
+              Exposição nos 3 formatos — Banner de Topo, Destaque Pós-Resultado (nas ferramentas) e Card nos Destaques da Região — para moradores de toda a Região Metropolitana de Campinas.
             </p>
             <ul class="space-y-2 text-sm font-normal leading-relaxed text-muted">
-              <li>• Visibilidade no topo do portal e nas ferramentas Currículo, Churrasco, Obra e Calculadoras</li>
+              <li>• Visibilidade em Currículo, Churrasco, Obra, Frete, Recibo, Mudança e Calculadoras</li>
               <li>• Ideal para empresas que atendem Campinas, Hortolândia, Sumaré e região</li>
               <li>• Troca de oferta, texto ou link quando precisar</li>
             </ul>

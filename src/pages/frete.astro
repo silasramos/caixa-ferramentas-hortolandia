@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
 import FreteCalculadora from '../components/FreteCalculadora.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
@@ -58,6 +59,14 @@ const faqFrete = [
         cidadeDestinoInicial="campinas"
         tituloResumo="Resumo do trajeto"
         idPrefix="frete-rmc"
+      />
+
+      <AdSlot
+        id="ad-pos-frete"
+        formato="nativo"
+        rotulo="Parceiro de Frete • RMC"
+        titulo="Faz carreto, mudança ou entrega em Campinas, Hortolândia e Sumaré?"
+        descricao="Espaço contextual logo após a simulação de distância e envio de rota."
       />
 
       <CompartilharWhatsApp

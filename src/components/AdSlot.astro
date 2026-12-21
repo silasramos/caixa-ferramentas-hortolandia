@@ -1,11 +1,15 @@
 ---
-type FormatoAd = 'topo' | 'banner' | 'retangulo' | 'responsivo';
+type FormatoAd = 'topo' | 'banner' | 'retangulo' | 'responsivo' | 'nativo' | 'pos-resultado';
 
 interface Props {
   id?: string;
   formato?: FormatoAd;
   variante?: FormatoAd;
   rotulo?: string;
+  titulo?: string;
+  descricao?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
   class?: string;
 }
 
@@ -13,17 +17,28 @@ const {
   id,
   formato,
   variante,
-  rotulo = 'Publicidade',
+  rotulo,
+  titulo,
+  descricao,
+  ctaLabel = 'Anuncie aqui',
+  ctaHref = '/anuncie',
   class: className = '',
 } = Astro.props;
 
 const modo: FormatoAd = variante ?? formato ?? 'responsivo';
+const ehNativo = modo === 'nativo' || modo === 'pos-resultado';
+const rotuloFinal = rotulo ?? (ehNativo ? 'Parceiro da RMC' : 'Publicidade');
+const tituloFinal = titulo ?? 'Espaço discreto para parceiro regional';
+const descricaoFinal =
+  descricao ?? 'Divulgue sua empresa para moradores de Campinas, Hortolândia e Sumaré no momento do resultado.';
 
 const classePorFormato: Record<FormatoAd, string> = {
-  topo: 'mx-auto max-w-[340px] min-h-[52px] md:max-w-[728px] md:min-h-[90px] flex-row flex-wrap justify-between gap-2 rounded-xl border-brand/40 bg-surface px-3.5 py-2 text-left md:px-5',
-  banner: 'min-h-[96px] flex-col justify-center gap-2 rounded-xl border-brand/40 bg-surface px-4 py-3 text-center',
-  retangulo: 'min-h-[250px] flex-col justify-center gap-2.5 rounded-xl border-brand/40 bg-surface px-4 py-4 text-center',
-  responsivo: 'min-h-[112px] sm:min-h-[100px] flex-col justify-center gap-2 rounded-xl border-brand/40 bg-surface px-4 py-3 text-center',
+  topo: 'mx-auto max-w-[340px] min-h-[52px] md:max-w-[728px] md:min-h-[90px] flex-row flex-wrap justify-between gap-2 rounded-xl border border-dashed border-brand/40 bg-surface px-3.5 py-2 text-left md:px-5',
+  banner: 'min-h-[96px] flex-col justify-center gap-2 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-3 text-center',
+  retangulo: 'min-h-[250px] flex-col justify-center gap-2.5 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-4 text-center',
+  responsivo: 'min-h-[112px] sm:min-h-[100px] flex-col justify-center gap-2 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-3 text-center',
+  nativo: 'flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-3.5 text-left sm:flex-row sm:items-center sm:px-5 sm:py-4',
+  'pos-resultado': 'flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-3.5 text-left sm:flex-row sm:items-center sm:px-5 sm:py-4',
 };
 ---
 
@@ -31,17 +46,36 @@ const classePorFormato: Record<FormatoAd, string> = {
   id={id}
   aria-label="Espaço publicitário"
   class:list={[
-    'flex w-full min-w-0 items-center border border-dashed',
+    'no-print flex w-full min-w-0 items-center print:hidden',
     classePorFormato[modo],
     className,
   ]}
 >
   {
-    modo === 'topo' ? (
+    ehNativo ? (
+      <>
+        <div class="min-w-0 flex-1 space-y-1">
+          <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-brand uppercase">
+            {rotuloFinal}
+          </span>
+          {/* TODO: dado real - inserir parceiro patrocinador ou bloco contextual */}
+          <slot>
+            <p class="font-heading text-sm font-bold text-text sm:text-base">{tituloFinal}</p>
+            <p class="text-xs leading-relaxed text-muted">{descricaoFinal}</p>
+          </slot>
+        </div>
+        <a
+          href={ctaHref}
+          class="inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-xl border border-brand/40 bg-brand/10 px-3.5 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+        >
+          {ctaLabel} &rarr;
+        </a>
+      </>
+    ) : modo === 'topo' ? (
       <>
         <div class="flex min-w-0 items-center gap-2">
           <span class="shrink-0 rounded border border-border bg-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-            {rotulo}
+            {rotuloFinal}
           </span>
           <slot>
             <p class="truncate text-xs text-muted">
@@ -51,26 +85,26 @@ const classePorFormato: Record<FormatoAd, string> = {
           </slot>
         </div>
         <a
-          href="/anuncie"
+          href={ctaHref}
           class="inline-flex shrink-0 items-center rounded-lg border border-brand/40 bg-brand/15 px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
         >
-          Anuncie aqui &rarr;
+          {ctaLabel} &rarr;
         </a>
       </>
     ) : (
       <>
         <span class="rounded border border-border bg-bg px-2 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-          {rotulo}
+          {rotuloFinal}
         </span>
         {/* TODO: dado real - inserir tag do AdSense ou banner de afiliado */}
         <slot>
           <p class="text-xs text-muted">Espaço disponível para divulgador ou parceiro local</p>
         </slot>
         <a
-          href="/anuncie"
+          href={ctaHref}
           class="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
         >
-          Anuncie aqui &rarr;
+          {ctaLabel} &rarr;
         </a>
       </>
     )
