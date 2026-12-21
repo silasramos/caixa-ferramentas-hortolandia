@@ -1,285 +1,613 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ToolShell from '../components/ToolShell.astro';
+import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
-import { campinas } from '../data/cidades/campinas';
-import { hortolandia } from '../data/cidades/hortolandia';
-import { sumare } from '../data/cidades/sumare';
 
-const emergenciasNacionais = [
+interface CanalServico {
+  tipo: string;
+  nome: string;
+  descricao: string;
+  telefones: Array<{ label: string; href: string }>;
+  whatsapp?: { label: string; href: string };
+  keywords: string;
+}
+
+interface BlocoCidade {
+  slug: string;
+  nome: string;
+  subtitulo: string;
+  itens: CanalServico[];
+}
+
+const comunsRmc: CanalServico[] = [
   {
-    numero: '190',
-    nome: 'Polícia Militar (PM)',
     tipo: 'Segurança',
-    descricao: 'Emergências policiais 24 horas (ligação gratuita de fixo ou celular).',
+    nome: 'Polícia Militar (PM)',
+    descricao: 'Emergências policiais 24 horas (ligação gratuita).',
+    telefones: [{ label: '190', href: 'tel:190' }],
+    keywords: 'pm policia militar emergencia seguranca 190 rmc',
   },
   {
-    numero: '192',
-    nome: 'SAMU — Atendimento Móvel de Urgência',
-    tipo: 'Emergência médica',
+    tipo: 'Emergência Médica',
+    nome: 'SAMU — Atendimento Móvel',
     descricao: 'Socorro médico de urgência e emergência 24 horas.',
+    telefones: [{ label: '192', href: 'tel:192' }],
+    keywords: 'samu ambulancia saude emergencia medica 192 rmc',
   },
   {
-    numero: '193',
+    tipo: 'Emergência',
     nome: 'Corpo de Bombeiros',
-    tipo: 'Emergência',
     descricao: 'Incêndios, resgates, salvamentos e vazamentos de risco.',
+    telefones: [{ label: '193', href: 'tel:193' }],
+    keywords: 'bombeiros incendio resgate salvamento emergencia 193 rmc',
   },
   {
-    numero: '199',
-    nome: 'Defesa Civil (atendimento nacional)',
     tipo: 'Emergência',
-    descricao: 'Quando aplicável na cidade, acione em casos de alagamentos, quedas de árvore e risco estrutural.',
+    nome: 'Defesa Civil Nacional',
+    descricao: 'Alagamentos, deslizamentos, quedas de árvore e risco estrutural.',
+    telefones: [{ label: '199', href: 'tel:199' }],
+    keywords: 'defesa civil alagamento chuva emergencia 199 rmc',
+  },
+  {
+    tipo: 'Denúncia',
+    nome: 'Disque Denúncia',
+    descricao: 'Canal anônimo para denúncias de crimes no Estado de São Paulo.',
+    telefones: [{ label: '181', href: 'tel:181' }],
+    keywords: 'disque denuncia anonimo crime policia 181 rmc',
+  },
+  {
+    tipo: 'Energia Elétrica',
+    nome: 'CPFL Paulista (Falta de Luz)',
+    descricao: 'Atendimento para falta de energia, queda de fio e serviços elétricos na RMC.',
+    telefones: [{ label: '0800 010 10 10', href: 'tel:08000101010' }],
+    whatsapp: { label: 'WhatsApp (19) 99908-8888', href: 'https://wa.me/5519999088888' },
+    keywords: 'cpfl luz energia falta de luz poste fio eletrica 08000101010 99908888 rmc',
+  },
+  {
+    tipo: 'Cidadania e Documentos',
+    nome: 'Poupatempo SP',
+    descricao: 'Informações sobre RG, CNH, carteira de trabalho e serviços estaduais.',
+    telefones: [{ label: '0800 773 4340', href: 'tel:08007734340' }],
+    whatsapp: { label: 'WhatsApp (11) 95220-2974', href: 'https://wa.me/5511952202974' },
+    keywords: 'poupatempo documentos rg cnh agendamento 08007734340 952202974 rmc',
   },
 ];
 
-const cidades = [campinas, hortolandia, sumare];
+const cidadesServicos: BlocoCidade[] = [
+  {
+    slug: 'campinas',
+    nome: 'Campinas',
+    subtitulo: 'Prefeitura, guarda, trânsito, água e defesa do consumidor',
+    itens: [
+      {
+        tipo: 'Segurança • 24h',
+        nome: 'Guarda Municipal de Campinas',
+        descricao: 'Ocorrências em próprios públicos e apoio à segurança municipal (24h).',
+        telefones: [{ label: '153', href: 'tel:153' }],
+        keywords: 'campinas guarda municipal seguranca 153 24h',
+      },
+      {
+        tipo: 'Emergência • 24h',
+        nome: 'Defesa Civil de Campinas',
+        descricao: 'Atendimento 24h para riscos estruturais, chuvas fortes e alagamentos.',
+        telefones: [{ label: '199', href: 'tel:199' }],
+        keywords: 'campinas defesa civil emergencia 199 24h',
+      },
+      {
+        tipo: 'Prefeitura',
+        nome: 'Central Prefeitura / Cata-Treco',
+        descricao: 'Solicitação de serviços urbanos, poda, limpeza e Cata-Treco em Campinas.',
+        telefones: [{ label: '156', href: 'tel:156' }],
+        whatsapp: { label: 'WhatsApp (19) 2116-0156', href: 'https://wa.me/551921160156' },
+        keywords: 'campinas prefeitura cata treco 156 21160156 servicos urbanos',
+      },
+      {
+        tipo: 'Ouvidoria',
+        nome: 'Ouvidoria Municipal de Campinas',
+        descricao: 'Canal para reclamações, elogios, sugestões e denúncias municipais.',
+        telefones: [
+          { label: '0800 772 7456', href: 'tel:08007727456' },
+          { label: '(19) 3790-1005', href: 'tel:+551937901005' },
+        ],
+        keywords: 'campinas ouvidoria prefeitura 08007727456 37901005',
+      },
+      {
+        tipo: 'Trânsito e Transporte',
+        nome: 'EMDEC — Trânsito e Ônibus',
+        descricao: 'Informações sobre linhas de ônibus, semáforos e ocorrências de trânsito.',
+        telefones: [
+          { label: '118', href: 'tel:118' },
+          { label: '(19) 3731-2910', href: 'tel:+551937312910' },
+        ],
+        keywords: 'campinas emdec transito onibus transporte 118 37312910',
+      },
+      {
+        tipo: 'Água e Esgoto • 24h',
+        nome: 'Sanasa Campinas',
+        descricao: 'Falta de água, vazamentos na rua, esgoto e segunda via de conta (24h).',
+        telefones: [{ label: '0800 7721 195', href: 'tel:08007721195' }],
+        keywords: 'campinas sanasa agua esgoto vazamento falta de agua 08007721195',
+      },
+      {
+        tipo: 'Consumidor',
+        nome: 'Procon Campinas',
+        descricao: 'Orientação e registro de reclamações sobre relações de consumo.',
+        telefones: [{ label: '151', href: 'tel:151' }],
+        keywords: 'campinas procon consumidor reclamacao 151',
+      },
+    ],
+  },
+  {
+    slug: 'hortolandia',
+    nome: 'Hortolândia',
+    subtitulo: 'Guarda, Defesa Civil, Prefeitura, saúde e abastecimento',
+    itens: [
+      {
+        tipo: 'Segurança • 24h',
+        nome: 'Guarda Municipal de Hortolândia',
+        descricao: 'Atendimento municipal de segurança 24 horas.',
+        telefones: [
+          { label: '153', href: 'tel:153' },
+          { label: '(19) 3809-8000', href: 'tel:+551938098000' },
+        ],
+        keywords: 'hortolandia guarda municipal seguranca 153 38098000 24h',
+      },
+      {
+        tipo: 'Emergência • 24h',
+        nome: 'Defesa Civil de Hortolândia',
+        descricao: 'Ocorrências de enchentes, quedas de árvore e situações de risco (24h).',
+        telefones: [
+          { label: '199', href: 'tel:199' },
+          { label: '(19) 3897-6050', href: 'tel:+551938976050' },
+        ],
+        keywords: 'hortolandia defesa civil emergencia 199 38976050 24h',
+      },
+      {
+        tipo: 'Prefeitura',
+        nome: 'Prefeitura / Ouvidoria de Hortolândia',
+        descricao: 'Atendimento geral ao cidadão, protocolos e ouvidoria municipal.',
+        telefones: [{ label: '(19) 3965-1400', href: 'tel:+551939651400' }],
+        keywords: 'hortolandia prefeitura ouvidoria atendimento 39651400',
+      },
+      {
+        tipo: 'Saúde Pública',
+        nome: 'Vigilância Sanitária de Hortolândia',
+        descricao: 'Orientações, denúncias e atendimento sanitário municipal.',
+        telefones: [{ label: '(19) 3965-1444', href: 'tel:+551939651444' }],
+        keywords: 'hortolandia vigilancia sanitaria saude denuncia 39651444',
+      },
+      {
+        tipo: 'Legislativo',
+        nome: 'Câmara Municipal de Hortolândia',
+        descricao: 'Atendimento institucional e informações legislativas da cidade.',
+        telefones: [{ label: '(19) 3897-9900', href: 'tel:+551938979900' }],
+        keywords: 'hortolandia camara municipal vereadores 38979900',
+      },
+      {
+        tipo: 'Água e Esgoto',
+        nome: 'Sabesp Hortolândia (Água e Esgoto)',
+        descricao: 'Falta de água, conserto de vazamentos, religação e segunda via.',
+        telefones: [{ label: '0800 055 0195', href: 'tel:08000550195' }],
+        whatsapp: { label: 'WhatsApp (11) 3388-8000', href: 'https://wa.me/551133888000' },
+        keywords: 'hortolandia sabesp agua esgoto vazamento falta de agua 08000550195 33888000',
+      },
+    ],
+  },
+  {
+    slug: 'sumare',
+    nome: 'Sumaré',
+    subtitulo: 'Guarda, Defesa Civil, Prefeitura, delegacia e saneamento',
+    itens: [
+      {
+        tipo: 'Segurança',
+        nome: 'Guarda Municipal de Sumaré',
+        descricao: 'Patrulhamento municipal e atendimento de ocorrências na cidade.',
+        telefones: [
+          { label: '153', href: 'tel:153' },
+          { label: '(19) 3873-2656', href: 'tel:+551938732656' },
+        ],
+        keywords: 'sumare guarda municipal seguranca 153 38732656',
+      },
+      {
+        tipo: 'Emergência • 24h',
+        nome: 'Defesa Civil de Sumaré',
+        descricao: 'Apoio em emergências climáticas, alagamentos e prevenção de riscos (24h).',
+        telefones: [
+          { label: '199', href: 'tel:199' },
+          { label: '(19) 3903-4147', href: 'tel:+551939034147' },
+        ],
+        keywords: 'sumare defesa civil emergencia 199 39034147 24h',
+      },
+      {
+        tipo: 'Prefeitura',
+        nome: 'Prefeitura Municipal de Sumaré',
+        descricao: 'Atendimento geral ao munícipe e serviços públicos municipais.',
+        telefones: [{ label: '(19) 3399-5100', href: 'tel:+551933995100' }],
+        keywords: 'sumare prefeitura municipal atendimento 33995100',
+      },
+      {
+        tipo: 'Segurança',
+        nome: 'Delegacia de Polícia de Sumaré',
+        descricao: 'Registro de ocorrências e atendimento policial civil no município.',
+        telefones: [{ label: '(19) 3873-1518', href: 'tel:+551938731518' }],
+        keywords: 'sumare delegacia policia civil boletim ocorrencia 38731518',
+      },
+      {
+        tipo: 'Água e Esgoto',
+        nome: 'BRK Ambiental Sumaré (Água e Esgoto)',
+        descricao: 'Vazamentos, falta de água, ligações e atendimento ao cliente.',
+        telefones: [{ label: '0800 771 0001', href: 'tel:08007710001' }],
+        whatsapp: { label: 'WhatsApp (11) 99988-0001', href: 'https://wa.me/5511999880001' },
+        keywords: 'sumare brk ambiental agua esgoto vazamento 08007710001 999880001',
+      },
+    ],
+  },
+];
 
 const faqServicos = [
   {
-    pergunta: 'Os números 190, 192, 193 e 199 funcionam em Campinas, Hortolândia e Sumaré?',
+    pergunta: 'Como ligar ou abrir o WhatsApp oficial direto pelo celular?',
     resposta:
-      'Os telefones 190 (PM), 192 (SAMU) e 193 (Bombeiros) são números nacionais gratuitos em toda a RMC. O 199 da Defesa Civil funciona na maioria dos municípios quando integrado localmente.',
+      'Cada cartão traz botões clicáveis: toque no número de telefone para abrir o discador do aparelho (tel:) ou toque em WhatsApp para iniciar o atendimento oficial no aplicativo (como CPFL Paulista, Poupatempo SP, Central 156 Campinas, Sabesp e BRK Ambiental).',
   },
   {
-    pergunta: 'Por que alguns órgãos municipais aparecem sem telefone direto?',
+    pergunta: 'Quais são os canais de falta de água e falta de luz na região?',
     resposta:
-      'Este portal não inventa nem chuta telefones. Onde o número local oficial ainda não foi confirmado pela equipe, exibimos o aviso "Consulte o número local atualizado" para você verificar no site oficial da prefeitura.',
+      'Para falta de energia elétrica em toda a região, o canal é a CPFL Paulista (0800 010 10 10 ou WhatsApp (19) 99908-8888). Para água e esgoto, Campinas é atendida pela Sanasa (0800 7721 195), Hortolândia pela Sabesp (0800 055 0195) e Sumaré pela BRK Ambiental (0800 771 0001).',
   },
   {
-    pergunta: 'Posso ligar diretamente clicando nos botões desta página pelo celular?',
+    pergunta: 'Como achar rápido um número específico como 156, Guarda Municipal ou Defesa Civil?',
     resposta:
-      'Sim. Os botões de emergência usam links telefônicos diretos (tel:) para abrir o discador do celular em um toque.',
+      'Digite palavras como "água", "luz", "guarda", "defesa", "156" ou "ônibus" no campo de busca e combine com os botões de filtro (Todas, Campinas, Hortolândia ou Sumaré).',
   },
 ];
 ---
 
 <Layout
   title="Guia de Telefones e Serviços Úteis da RMC (Campinas, Hortolândia e Sumaré)"
-  description="Emergências nacionais com discagem rápida (190 PM, 192 SAMU, 193 Bombeiros, 199 Defesa Civil) e guia de serviços locais com filtro para Campinas, Hortolândia e Sumaré."
-  largura="larga"
+  description="Telefones oficiais e WhatsApp de serviços úteis da RMC: PM 190, SAMU 192, Bombeiros 193, CPFL, Poupatempo, Sanasa, Sabesp, BRK, Guarda Municipal, Defesa Civil e Prefeituras de Campinas, Hortolândia e Sumaré."
 >
-  <ToolShell adId="ad-lateral-servicos">
-    <div class="space-y-8">
-      <!-- Cabeçalho -->
-      <section class="space-y-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <a
-            href="/"
-            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
-          >
-            &larr; Início
-          </a>
-          <a
-            href="/rodovias"
-            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
-          >
-            Guia de Rodovias da RMC &rarr;
-          </a>
-          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-            Utilidade Pública • RMC
-          </span>
+  <div class="space-y-8 sm:space-y-10">
+    <!-- Cabeçalho -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Início
+        </a>
+        <a
+          href="/rodovias"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+        >
+          Guia de Rodovias da RMC &rarr;
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          Utilidade Pública • RMC
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Guia de Telefones e Serviços Úteis da RMC
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Discagem rápida e WhatsApp oficial para emergências, água, energia elétrica e serviços municipais de <strong class="text-text">Campinas, Hortolândia e Sumaré</strong>.
+      </p>
+    </section>
+
+    <!-- Busca rápida + Filtro por cidade -->
+    <section aria-label="Buscar serviço ou filtrar por cidade" class="space-y-4">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div class="w-full lg:max-w-md">
+          <label for="busca-servicos" class="sr-only">
+            Buscar serviço ou número
+          </label>
+          <input
+            id="busca-servicos"
+            type="search"
+            autocomplete="off"
+            placeholder='Buscar por serviço ou número... Ex.: "água", "luz", "guarda", "156"'
+            class="w-full min-w-0 rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-text placeholder:text-muted/75 focus:border-brand focus:outline-none sm:text-base"
+          />
         </div>
 
-        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-          Guia de Telefones e Serviços Úteis da RMC
-        </h1>
-        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Acesso rápido às emergências nacionais e filtro por cidade para consultar referências de segurança, saúde e cidadania em Campinas, Hortolândia e Sumaré.
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar serviços por cidade">
+          <button
+            type="button"
+            data-cidade-filtro="todas"
+            aria-pressed="true"
+            class="btn-filtro-cidade rounded-full border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition"
+          >
+            Todas (RMC + 3 cidades)
+          </button>
+          <button
+            type="button"
+            data-cidade-filtro="campinas"
+            aria-pressed="false"
+            class="btn-filtro-cidade rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
+          >
+            Campinas
+          </button>
+          <button
+            type="button"
+            data-cidade-filtro="hortolandia"
+            aria-pressed="false"
+            class="btn-filtro-cidade rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
+          >
+            Hortolândia
+          </button>
+          <button
+            type="button"
+            data-cidade-filtro="sumare"
+            aria-pressed="false"
+            class="btn-filtro-cidade rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
+          >
+            Sumaré
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="busca-servicos-vazio"
+        role="status"
+        aria-live="polite"
+        hidden
+        style="display: none;"
+        class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
+      >
+        Nenhum serviço ou telefone encontrado com esse termo. Limpe a busca ou troque o filtro de cidade.
+      </div>
+    </section>
+
+    <!-- Bloco 1: Comuns / RMC -->
+    <section data-bloco-rmc aria-labelledby="titulo-emergencias" class="space-y-4">
+      <div class="border-b border-border pb-2">
+        <h2 id="titulo-emergencias" class="font-heading text-xl font-bold text-text">
+          Emergências e Concessionárias (Comuns na RMC)
+        </h2>
+        <p class="text-xs text-muted sm:text-sm">
+          Canais gratuitos, falta de luz (CPFL) e Poupatempo válidos em toda a região.
         </p>
-      </section>
+      </div>
 
-      <!-- Bloco 1: Emergências Nacionais -->
-      <section aria-labelledby="titulo-emergencias" class="space-y-4">
-        <div>
-          <h2 id="titulo-emergencias" class="font-heading text-xl font-bold text-text">
-            Emergências nacionais (ligação rápida)
-          </h2>
-          <p class="text-xs text-muted sm:text-sm">
-            Toque no número para abrir o discador do seu celular.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {
-            emergenciasNacionais.map((item) => (
-              <article class="flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-accent/35 bg-surface p-4">
-                <div class="space-y-1.5">
-                  <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
-                    {item.tipo}
-                  </span>
-                  <h3 class="font-heading text-base font-bold text-text">{item.nome}</h3>
-                  <p class="text-xs leading-relaxed text-muted">{item.descricao}</p>
-                </div>
-
-                <a
-                  href={`tel:${item.numero}`}
-                  class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
-                >
-                  <span>Ligar {item.numero}</span>
-                </a>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <!-- Bloco 2: Serviços por cidade com filtro -->
-      <section aria-labelledby="titulo-servicos-cidades" class="space-y-4">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 id="titulo-servicos-cidades" class="font-heading text-xl font-bold text-text">
-              Serviços e referências por cidade
-            </h2>
-            <p class="text-xs text-muted sm:text-sm">
-              Filtre por município para ver os atendimentos locais e pontos de referência.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar serviços por cidade">
-            <button
-              type="button"
-              data-cidade-filtro="todas"
-              aria-pressed="true"
-              class="btn-filtro-cidade rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition"
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          comunsRmc.map((item) => (
+            <article
+              data-servico-card="rmc"
+              data-search={`${item.nome} ${item.tipo} ${item.descricao} ${item.keywords}`}
+              class="flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-accent/35 bg-surface p-4"
             >
-              Todas (3)
-            </button>
-            <button
-              type="button"
-              data-cidade-filtro="campinas"
-              aria-pressed="false"
-              class="btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
-            >
-              Campinas
-            </button>
-            <button
-              type="button"
-              data-cidade-filtro="hortolandia"
-              aria-pressed="false"
-              class="btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
-            >
-              Hortolândia
-            </button>
-            <button
-              type="button"
-              data-cidade-filtro="sumare"
-              aria-pressed="false"
-              class="btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text"
-            >
-              Sumaré
-            </button>
-          </div>
-        </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
+                  {item.tipo}
+                </span>
+                <h3 class="font-heading text-base font-bold text-text">{item.nome}</h3>
+                <p class="text-xs leading-relaxed text-muted">{item.descricao}</p>
+              </div>
 
-        <div class="space-y-6">
-          {
-            cidades.map((cidade) => {
-              const nomeLimpo = cidade.nome.replace('-SP', '');
-              return (
-                <div
-                  data-bloco-cidade={cidade.slug}
-                  class="space-y-3 rounded-2xl border border-border bg-surface p-5"
-                >
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-                    <h3 class="font-heading text-lg font-bold text-text">{nomeLimpo}</h3>
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap gap-2">
+                  {item.telefones.map((tel) => (
                     <a
-                      href={`/${cidade.slug}`}
-                      class="text-xs font-semibold text-brand hover:underline"
+                      href={tel.href}
+                      class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-accent px-3.5 py-2 text-xs font-bold whitespace-nowrap text-ink-on-brand transition hover:brightness-110 sm:text-sm"
                     >
-                      Abrir guia completo de {nomeLimpo} &rarr;
+                      Ligar {tel.label}
                     </a>
-                  </div>
-
-                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {
-                      cidade.servicosUteis.map((servico) => {
-                        const telefoneLimpo = servico.telefone
-                          ? servico.telefone.replace(/\D/g, '')
-                          : '';
-                        const temTelefone = Boolean(telefoneLimpo);
-                        const observacao = servico.observacao.startsWith('TODO:')
-                          ? 'Consulte o número local atualizado nos canais oficiais da prefeitura ou órgão responsável.'
-                          : servico.observacao;
-
-                        return (
-                          <article class="flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-border bg-bg p-4">
-                            <div class="space-y-1">
-                              <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
-                                  {servico.tipo}
-                                </span>
-                                <span class="rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-muted">
-                                  {temTelefone ? servico.telefone : 'Consulte local'}
-                                </span>
-                              </div>
-                              <h4 class="font-heading text-sm font-bold text-text">
-                                {servico.nome}
-                              </h4>
-                              <p class="text-xs leading-relaxed text-muted">{observacao}</p>
-                            </div>
-
-                            {temTelefone ? (
-                              <a
-                                href={`tel:${telefoneLimpo}`}
-                                class="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-accent px-3 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
-                              >
-                                Ligar {servico.telefone}
-                              </a>
-                            ) : (
-                              <p class="rounded-lg border border-dashed border-border bg-surface/60 px-3 py-2 text-center text-[11px] font-medium text-muted">
-                                Consulte o número local atualizado
-                              </p>
-                            )}
-                          </article>
-                        );
-                      })
-                    }
-                  </div>
+                  ))}
                 </div>
-              );
-            })
-          }
-        </div>
-      </section>
+                {item.whatsapp && (
+                  <a
+                    href={item.whatsapp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-accent/40 bg-accent/15 px-3.5 py-2 text-xs font-bold text-accent transition hover:bg-accent/25"
+                  >
+                    {item.whatsapp.label}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
-      <CompartilharWhatsApp
-        tituloFerramenta="Guia de Telefones e Serviços Úteis da RMC"
-        caminho="/servicos"
-        chamada="Achou útil? Compartilhe este guia de emergências e serviços de Campinas, Hortolândia e Sumaré."
-      />
+    <!-- Bloco 2: Serviços por cidade -->
+    <section aria-labelledby="titulo-servicos-cidades" class="space-y-6">
+      <div>
+        <h2 id="titulo-servicos-cidades" class="font-heading text-xl font-bold text-text">
+          Telefones e Serviços por Cidade
+        </h2>
+        <p class="text-xs text-muted sm:text-sm">
+          Atendimentos oficiais de Campinas, Hortolândia e Sumaré.
+        </p>
+      </div>
 
-      <ToolFaq itens={faqServicos} />
+      <div class="space-y-6">
+        {
+          cidadesServicos.map((cidade) => (
+            <div
+              data-bloco-cidade={cidade.slug}
+              class="space-y-4 rounded-2xl border border-border bg-surface p-5"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                <div>
+                  <h3 class="font-heading text-lg font-bold text-text">{cidade.nome}</h3>
+                  <p class="text-xs text-muted">{cidade.subtitulo}</p>
+                </div>
+                <a
+                  href={`/${cidade.slug}`}
+                  class="text-xs font-semibold text-brand hover:underline"
+                >
+                  Abrir guia de {cidade.nome} &rarr;
+                </a>
+              </div>
 
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {
+                  cidade.itens.map((servico) => (
+                    <article
+                      data-servico-card={cidade.slug}
+                      data-search={`${servico.nome} ${servico.tipo} ${servico.descricao} ${servico.keywords} ${cidade.nome}`}
+                      class="flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-border bg-bg p-4"
+                    >
+                      <div class="space-y-1.5">
+                        <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
+                          {servico.tipo}
+                        </span>
+                        <h4 class="font-heading text-sm font-bold text-text sm:text-base">
+                          {servico.nome}
+                        </h4>
+                        <p class="text-xs leading-relaxed text-muted">{servico.descricao}</p>
+                      </div>
+
+                      <div class="flex flex-col gap-2">
+                        <div class="flex flex-wrap gap-2">
+                          {servico.telefones.map((tel) => (
+                            <a
+                              href={tel.href}
+                              class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg bg-accent px-3 py-2 text-xs font-bold whitespace-nowrap text-ink-on-brand transition hover:brightness-110"
+                            >
+                              Ligar {tel.label}
+                            </a>
+                          ))}
+                        </div>
+                        {servico.whatsapp && (
+                          <a
+                            href={servico.whatsapp.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-accent/40 bg-accent/15 px-3 py-1.5 text-xs font-bold text-accent transition hover:bg-accent/25"
+                          >
+                            {servico.whatsapp.label}
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))
+                }
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <CompartilharWhatsApp
+      tituloFerramenta="Guia de Telefones e Serviços Úteis da RMC"
+      caminho="/servicos"
+      chamada="Achou útil? Compartilhe estes telefones e WhatsApps oficiais com amigos e grupos de Campinas, Hortolândia e Sumaré."
+    />
+
+    <ToolFaq itens={faqServicos} />
+
+    <!-- Bloco comercial único no fim da página (sem publicidade extra duplicada) -->
+    <section aria-label="Destaques locais e divulgação" class="space-y-5 border-t border-border pt-6">
+      <DestaquesLocais layout="horizontal" />
       <InboundBanner />
-    </div>
-  </ToolShell>
+    </section>
+  </div>
 </Layout>
 
 <script>
+  const buscaInput = document.getElementById('busca-servicos') as HTMLInputElement | null;
+  const avisoVazio = document.getElementById('busca-servicos-vazio');
   const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-filtro-cidade'));
-  const blocos = Array.from(document.querySelectorAll<HTMLElement>('[data-bloco-cidade]'));
+  const blocoRmc = document.querySelector<HTMLElement>('[data-bloco-rmc]');
+  const blocosCidade = Array.from(document.querySelectorAll<HTMLElement>('[data-bloco-cidade]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-servico-card]'));
+  let cidadeSelecionada = 'todas';
 
-  function aplicarFiltro(cidade: string) {
-    botoes.forEach((btn) => {
-      const ativo = btn.dataset.cidadeFiltro === cidade;
-      btn.setAttribute('aria-pressed', String(ativo));
-      btn.className = ativo
-        ? 'btn-filtro-cidade rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition'
-        : 'btn-filtro-cidade rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text';
+  const normalizar = (texto: string) =>
+    texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+  function aplicarFiltros() {
+    const termo = normalizar(buscaInput?.value ?? '');
+    let totalVisivel = 0;
+
+    // Bloco RMC: visível quando "todas" está ativo ou durante busca por termo
+    let rmcVisiveis = 0;
+    cards
+      .filter((c) => c.dataset.servicoCard === 'rmc')
+      .forEach((card) => {
+        const fonte = normalizar(`${card.dataset.search ?? ''} ${card.textContent ?? ''}`);
+        const combina = !termo || fonte.includes(termo);
+        card.classList.toggle('hidden', !combina);
+        if (combina) {
+          rmcVisiveis += 1;
+          totalVisivel += 1;
+        }
+      });
+
+    if (blocoRmc) {
+      const mostrarRmc = (cidadeSelecionada === 'todas' || Boolean(termo)) && rmcVisiveis > 0;
+      blocoRmc.classList.toggle('hidden', !mostrarRmc);
+      if (!mostrarRmc) {
+        totalVisivel -= rmcVisiveis;
+      }
+    }
+
+    // Blocos por cidade
+    blocosCidade.forEach((bloco) => {
+      const slug = bloco.dataset.blocoCidade ?? '';
+      const cidadeAtiva = cidadeSelecionada === 'todas' || cidadeSelecionada === slug;
+      let visiveisNaCidade = 0;
+
+      cards
+        .filter((c) => c.dataset.servicoCard === slug)
+        .forEach((card) => {
+          const fonte = normalizar(`${card.dataset.search ?? ''} ${card.textContent ?? ''}`);
+          const combina = cidadeAtiva && (!termo || fonte.includes(termo));
+          card.classList.toggle('hidden', !combina);
+          if (combina) {
+            visiveisNaCidade += 1;
+            totalVisivel += 1;
+          }
+        });
+
+      bloco.classList.toggle('hidden', visiveisNaCidade === 0);
     });
 
-    blocos.forEach((bloco) => {
-      const mostrar = cidade === 'todas' || bloco.dataset.blocoCidade === cidade;
-      bloco.classList.toggle('hidden', !mostrar);
-    });
+    const mostrarVazio = totalVisivel === 0 && Boolean(termo);
+    if (avisoVazio) {
+      avisoVazio.hidden = !mostrarVazio;
+      avisoVazio.classList.toggle('hidden', !mostrarVazio);
+      avisoVazio.style.display = mostrarVazio ? 'block' : 'none';
+    }
   }
 
   botoes.forEach((btn) => {
     btn.addEventListener('click', () => {
-      aplicarFiltro(btn.dataset.cidadeFiltro || 'todas');
+      cidadeSelecionada = btn.dataset.cidadeFiltro || 'todas';
+      botoes.forEach((b) => {
+        const ativo = b.dataset.cidadeFiltro === cidadeSelecionada;
+        b.setAttribute('aria-pressed', String(ativo));
+        b.className = ativo
+          ? 'btn-filtro-cidade rounded-full border border-brand bg-brand/15 px-3.5 py-2 text-xs font-semibold text-brand transition'
+          : 'btn-filtro-cidade rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text';
+      });
+      aplicarFiltros();
     });
+  });
+
+  buscaInput?.addEventListener('input', aplicarFiltros);
+  buscaInput?.addEventListener('search', aplicarFiltros);
+  window.addEventListener('pageshow', () => {
+    if (buscaInput?.value || cidadeSelecionada !== 'todas') {
+      aplicarFiltros();
+    } else if (avisoVazio) {
+      avisoVazio.hidden = true;
+      avisoVazio.classList.add('hidden');
+      avisoVazio.style.display = 'none';
+    }
   });
 </script>

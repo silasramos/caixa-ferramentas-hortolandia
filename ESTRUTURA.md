@@ -46,6 +46,7 @@
 - [x] Limpeza final da Home (`index.astro`): removidos os cards duplicados de Recibo e Mudança de `#secao-como-funciona` e reforçado `hidden` + `display: none` no aviso de busca vazia até o usuário digitar
 - [x] Refatoração de layout: menu/header agrupado (`Cidades`, `Ferramentas` por categoria, `Institucional`) em `Layout.astro`, Home em 4 grupos temáticos com até 3 cards por grupo e link para categoria em `index.astro`, chips com contagem por grupo em `calculadoras.astro` e padronização de anúncios (`ToolShell.astro`: 1 topo + 1 bloco no rodapé da ferramenta)
 - [x] Unificação visual de `/calculadoras` com o restante do portal: uso dos mesmos `ToolCard`s e largura (`max-w-5xl` padrão em `ToolShell.astro` e `calculadoras.astro`), remoção do bloco antigo de 14 abas repetidas e criação das 4 páginas próprias restantes (`hora-extra.astro`, `financiamento.astro`, `juros-compostos.astro` e `imc.astro`, totalizando 36 ferramentas e 49 URLs no `sitemap.xml`)
+- [x] Atualização de `servicos.astro`: preenchidos todos os números oficiais e WhatsApps clicáveis da RMC, Campinas, Hortolândia e Sumaré (removendo placeholders), adicionada busca rápida por serviço/número com filtro por cidade, atualizado FAQ e removido bloco de publicidade extra no fim da página
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
