@@ -6,6 +6,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
+import { getBannerTopo } from '../data/banners';
 import { getWhatsAppUrl, site } from '../data/site';
 
 interface Props {
@@ -31,6 +32,7 @@ const canonicalUrl = site.url ? new URL(Astro.url.pathname, site.url).toString()
 const ogImageUrl = site.url ? new URL('/og-image.jpg', site.url).toString() : '/og-image.jpg';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isHome = currentPath === '/';
+const bannerTopo = getBannerTopo(currentPath);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -338,9 +340,17 @@ const jsonLd = {
     </header>
 
     {
-      !hideTopAd && (
+      !hideTopAd && bannerTopo.ativo && (
         <div class="no-print mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-          <AdSlot id="ad-topo-global" formato="topo" />
+          <AdSlot
+            id="ad-topo-global"
+            formato="topo"
+            rotulo={bannerTopo.label}
+            titulo={bannerTopo.titulo}
+            descricao={bannerTopo.descricao}
+            ctaLabel={bannerTopo.cta}
+            ctaHref={bannerTopo.href}
+          />
         </div>
       )
     }
