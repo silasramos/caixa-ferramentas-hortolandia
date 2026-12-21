@@ -463,9 +463,7 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
     }
   }
 
-  buscaInput?.addEventListener('input', filtrarHome);
-  buscaInput?.addEventListener('search', filtrarHome);
-  window.addEventListener('pageshow', () => {
+  function garantirEstadoInicialHome() {
     if (buscaInput?.value) {
       filtrarHome();
     } else if (avisoVazio) {
@@ -473,5 +471,10 @@ const cidadesDestaque = [campinas, hortolandia, sumare];
       avisoVazio.classList.add('hidden');
       avisoVazio.style.display = 'none';
     }
-  });
+  }
+
+  buscaInput?.addEventListener('input', filtrarHome);
+  buscaInput?.addEventListener('search', filtrarHome);
+  window.addEventListener('pageshow', garantirEstadoInicialHome);
+  garantirEstadoInicialHome();
 </script>

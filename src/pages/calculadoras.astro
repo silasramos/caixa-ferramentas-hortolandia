@@ -598,9 +598,7 @@ const faqCalculadoras = [
     filtrarCatalogo();
   }
 
-  buscaCatalogo?.addEventListener('input', filtrarCatalogo);
-  buscaCatalogo?.addEventListener('search', filtrarCatalogo);
-  window.addEventListener('pageshow', () => {
+  function garantirEstadoInicialCatalogo() {
     if (buscaCatalogo?.value || catSelecionada !== 'todas') {
       filtrarCatalogo();
     } else if (vazioCatalogo) {
@@ -608,5 +606,10 @@ const faqCalculadoras = [
       vazioCatalogo.classList.add('hidden');
       vazioCatalogo.style.display = 'none';
     }
-  });
+  }
+
+  buscaCatalogo?.addEventListener('input', filtrarCatalogo);
+  buscaCatalogo?.addEventListener('search', filtrarCatalogo);
+  window.addEventListener('pageshow', garantirEstadoInicialCatalogo);
+  garantirEstadoInicialCatalogo();
 </script>

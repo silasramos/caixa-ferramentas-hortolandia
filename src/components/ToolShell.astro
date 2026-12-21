@@ -1,5 +1,4 @@
 ---
-import AdSlot from './AdSlot.astro';
 import DestaquesLocais from './DestaquesLocais.astro';
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
 }
 
 const {
-  adId = 'ad-rodape-ferramenta',
   destaquesTitulo,
   class: className = '',
 } = Astro.props;
@@ -22,8 +20,7 @@ const {
   </div>
 
   <!-- Bloco único no rodapé da ferramenta -->
-  <div class="no-print space-y-5 border-t border-border pt-6 print:hidden">
-    <AdSlot id={adId} formato="banner" />
+  <div class="no-print border-t border-border pt-6 print:hidden">
     <DestaquesLocais titulo={destaquesTitulo} layout="horizontal" />
   </div>
 </div>

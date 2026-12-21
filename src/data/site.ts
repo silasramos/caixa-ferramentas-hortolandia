@@ -6,9 +6,9 @@ export interface NavItem {
 export const site = {
   nome: 'Guia da RMC',
   nomeCurto: 'Guia da RMC',
-  cidade: 'Hortolândia-SP',
+  cidade: 'Região Metropolitana de Campinas (SP)',
   descricao:
-    'Portal de utilidades gratuitas no navegador para moradores de Hortolândia-SP e Região Metropolitana de Campinas: currículo PDF, frete, churrasco e obra.',
+    'Portal de utilidades gratuitas no navegador para Campinas, Hortolândia, Sumaré e Região Metropolitana de Campinas: currículo PDF, frete, churrasco, obra e calculadoras.',
   url: 'https://caixa-ferramentas-hortolandia.somarsalis.workers.dev',
   contato: {
     whatsapp: '5519981933984',

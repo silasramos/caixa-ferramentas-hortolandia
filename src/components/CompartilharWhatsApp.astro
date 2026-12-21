@@ -13,7 +13,7 @@ const {
   tituloFerramenta,
   caminho,
   mensagem,
-  chamada = 'Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos de Hortolândia.',
+  chamada = 'Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos da região.',
   class: className = '',
 } = Astro.props;
 
@@ -21,7 +21,7 @@ const baseUrl = site.url ? site.url.replace(/\/+$/, '') : '';
 const urlCompleta = baseUrl ? `${baseUrl}${caminho}` : caminho;
 const textoFinal =
   mensagem ??
-  `Olha essa ferramenta gratuita de Hortolândia (${tituloFerramenta}): ${urlCompleta}`;
+  `Olha essa ferramenta gratuita do Guia da RMC (${tituloFerramenta}): ${urlCompleta}`;
 const shareUrl = `https://wa.me/?text=${encodeURIComponent(textoFinal)}`;
 ---
 

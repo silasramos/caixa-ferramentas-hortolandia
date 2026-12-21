@@ -49,6 +49,7 @@
 - [x] Atualização de `servicos.astro`: preenchidos todos os números oficiais e WhatsApps clicáveis da RMC, Campinas, Hortolândia e Sumaré (removendo placeholders), adicionada busca rápida por serviço/número com filtro por cidade, atualizado FAQ e removido bloco de publicidade extra no fim da página
 - [x] Espelhados os números oficiais confirmados em `src/data/cidades/` (`campinas.ts`, `hortolandia.ts` e `sumare.ts`) e `[cidade]/index.astro`, removendo todos os `TODO`s de telefone e avisos pendentes das páginas das cidades
 - [x] Correção rápida em `servicos.astro`: banner comercial final atualizado para Campinas, Hortolândia e Sumaré ("da região") e garantido aviso de busca vazia oculto no carregamento inicial
+- [x] Revisão geral de acabamento final (RMC): padronização regional para `Guia da RMC` e Campinas, Hortolândia e Sumaré em `site.ts`, `InboundBanner.astro`, `CompartilharWhatsApp.astro`, `obra.astro`, `404.astro`, `privacidade.astro` e `termos.astro`; revisão tipográfica de `/anuncie` (sem `AdSlot` de topo); buscas de Home, `/calculadoras` e `/servicos` reforçadas com estado oculto inicial; e remoção do `AdSlot` duplicado de rodapé em `ToolShell.astro` (máximo 1 banner de publicidade por página, zero links quebrados e 49 URLs conferidas em `sitemap.xml`)
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
