@@ -138,22 +138,38 @@ export const servicosUteis: CidadeServicoUtil[] = [
   {
     nome: 'Guarda Municipal de Campinas',
     tipo: 'Segurança',
-    observacao: 'TODO: confirmar telefone local oficial da Guarda Municipal de Campinas.',
+    telefone: '153',
+    observacao: 'Atendimento 24h para segurança e próprios municipais em Campinas.',
   },
   {
     nome: 'Defesa Civil de Campinas',
     tipo: 'Emergência',
-    observacao: 'TODO: confirmar telefone local oficial da Defesa Civil de Campinas.',
+    telefone: '199',
+    observacao: 'Atendimento 24h para chuvas fortes, alagamentos e riscos estruturais.',
   },
   {
-    nome: 'UPA / Pronto-Socorro em Campinas',
-    tipo: 'Saúde',
-    observacao: 'TODO: confirmar telefones e endereços oficiais das UPAs/Prontos-Socorros regionais (Ouro Verde, Campo Grande, Centro).',
-  },
-  {
-    nome: 'PAT / Poupatempo Campinas',
+    nome: 'Central Prefeitura / Cata-Treco',
     tipo: 'Cidadania e Emprego',
-    observacao: 'TODO: confirmar endereço e canal oficial de agendamento do PAT/Poupatempo em Campinas.',
+    telefone: '156',
+    observacao: 'Serviços urbanos, poda e Cata-Treco (WhatsApp: (19) 2116-0156).',
+  },
+  {
+    nome: 'Sanasa Campinas (Água e Esgoto)',
+    tipo: 'Saúde',
+    telefone: '0800 7721 195',
+    observacao: 'Falta de água, vazamentos e esgoto 24h em Campinas.',
+  },
+  {
+    nome: 'EMDEC — Trânsito e Ônibus',
+    tipo: 'Cidadania e Emprego',
+    telefone: '118',
+    observacao: 'Linhas de ônibus e trânsito (telefone fixo: (19) 3731-2910).',
+  },
+  {
+    nome: 'Poupatempo SP',
+    tipo: 'Cidadania e Emprego',
+    telefone: '0800 773 4340',
+    observacao: 'Documentos e serviços estaduais (WhatsApp: (11) 95220-2974).',
   },
 ];
 

@@ -141,12 +141,12 @@ export const referenciasLocais: string[] = [
 
 export const telefonesUteis: CidadeTelefone[] = [
   {
-    servico: 'Atendimento Municipal de Hortolândia',
-    telefone: 'TODO: confirmar telefone local oficial',
+    servico: 'Prefeitura / Ouvidoria de Hortolândia',
+    telefone: '(19) 3965-1400',
   },
   {
     servico: 'Defesa Civil / Ocorrências Locais',
-    telefone: 'TODO: confirmar telefone local oficial',
+    telefone: '199',
   },
 ];
 
@@ -172,22 +172,38 @@ export const servicosUteis: CidadeServicoUtil[] = [
   {
     nome: 'Guarda Municipal de Hortolândia',
     tipo: 'Segurança',
-    observacao: 'TODO: confirmar telefone local oficial da Guarda Municipal de Hortolândia.',
+    telefone: '153',
+    observacao: 'Atendimento 24h (telefone fixo: (19) 3809-8000).',
   },
   {
     nome: 'Defesa Civil de Hortolândia',
     tipo: 'Emergência',
-    observacao: 'TODO: confirmar telefone local oficial da Defesa Civil de Hortolândia.',
+    telefone: '199',
+    observacao: 'Atendimento 24h para riscos e alagamentos (fixo: (19) 3897-6050).',
   },
   {
-    nome: 'UPA / Pronto-Socorro de Hortolândia',
-    tipo: 'Saúde',
-    observacao: 'TODO: confirmar endereço e telefone oficial da UPA/Pronto-Socorro de referência.',
-  },
-  {
-    nome: 'PAT / Poupatempo Hortolândia',
+    nome: 'Prefeitura / Ouvidoria de Hortolândia',
     tipo: 'Cidadania e Emprego',
-    observacao: 'TODO: confirmar endereço, agendamento e telefone oficial do PAT/Poupatempo.',
+    telefone: '(19) 3965-1400',
+    observacao: 'Atendimento geral ao cidadão e ouvidoria municipal.',
+  },
+  {
+    nome: 'Vigilância Sanitária de Hortolândia',
+    tipo: 'Saúde',
+    telefone: '(19) 3965-1444',
+    observacao: 'Orientações e atendimento sanitário municipal.',
+  },
+  {
+    nome: 'Sabesp Hortolândia (Água e Esgoto)',
+    tipo: 'Saúde',
+    telefone: '0800 055 0195',
+    observacao: 'Falta de água e vazamentos (WhatsApp: (11) 3388-8000).',
+  },
+  {
+    nome: 'Poupatempo SP',
+    tipo: 'Cidadania e Emprego',
+    telefone: '0800 773 4340',
+    observacao: 'Documentos e serviços estaduais (WhatsApp: (11) 95220-2974).',
   },
 ];
 

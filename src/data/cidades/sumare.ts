@@ -104,22 +104,38 @@ export const servicosUteis: CidadeServicoUtil[] = [
   {
     nome: 'Guarda Municipal de Sumaré',
     tipo: 'Segurança',
-    observacao: 'TODO: confirmar telefone local oficial da Guarda Municipal de Sumaré.',
+    telefone: '153',
+    observacao: 'Atendimento municipal (telefone fixo: (19) 3873-2656).',
   },
   {
     nome: 'Defesa Civil de Sumaré',
     tipo: 'Emergência',
-    observacao: 'TODO: confirmar telefone local oficial da Defesa Civil de Sumaré.',
+    telefone: '199',
+    observacao: 'Atendimento 24h (telefone fixo: (19) 3903-4147).',
   },
   {
-    nome: 'UPA / Pronto-Socorro de Sumaré',
-    tipo: 'Saúde',
-    observacao: 'TODO: confirmar endereço e telefone oficial da UPA/Pronto-Socorro (Centro / Nova Veneza).',
-  },
-  {
-    nome: 'PAT / Poupatempo Sumaré',
+    nome: 'Prefeitura Municipal de Sumaré',
     tipo: 'Cidadania e Emprego',
-    observacao: 'TODO: confirmar endereço e horário oficial de atendimento do PAT/Poupatempo.',
+    telefone: '(19) 3399-5100',
+    observacao: 'Atendimento geral ao munícipe e serviços públicos.',
+  },
+  {
+    nome: 'Delegacia de Polícia de Sumaré',
+    tipo: 'Segurança',
+    telefone: '(19) 3873-1518',
+    observacao: 'Registro de ocorrências e atendimento policial civil.',
+  },
+  {
+    nome: 'BRK Ambiental Sumaré (Água e Esgoto)',
+    tipo: 'Saúde',
+    telefone: '0800 771 0001',
+    observacao: 'Vazamentos e falta de água (WhatsApp: (11) 99988-0001).',
+  },
+  {
+    nome: 'Poupatempo SP',
+    tipo: 'Cidadania e Emprego',
+    telefone: '0800 773 4340',
+    observacao: 'Documentos e serviços estaduais (WhatsApp: (11) 95220-2974).',
   },
 ];
 
