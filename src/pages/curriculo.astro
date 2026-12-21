@@ -5,6 +5,23 @@ import AdSlot from '../components/AdSlot.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+import { site } from '../data/site';
+
+const curriculoTitulo = 'Gerador de Currículo em PDF Grátis';
+const curriculoDescricao =
+  'Crie seu currículo profissional e carta de apresentação em PDF direto no celular com modelos para RH e ATS. Ferramenta grátis, rápida e sem cadastro.';
+
+const schemaCurriculo = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: curriculoTitulo,
+  description: curriculoDescricao,
+  url: `${site.url}/curriculo/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
 
 const faqCurriculo = [
   {
@@ -26,9 +43,10 @@ const faqCurriculo = [
 ---
 
 <Layout
-  title="Gerador de Currículo Profissional PDF e Carta de Apresentação"
-  description="Crie seu currículo profissional e carta de apresentação opcional em PDF direto no navegador, com modelos prontos para RH e ATS. Gratuito e sem cadastro."
+  title={curriculoTitulo}
+  description={curriculoDescricao}
   largura="larga"
+  schema={schemaCurriculo}
 >
   <ToolShell adId="ad-lateral-curriculo">
   <div class="space-y-8">

@@ -24,8 +24,8 @@ interface Props {
 
 const { cidadeDados } = Astro.props;
 const nomeLimpo = cidadeDados.nome.replace(/-SP$/i, '');
-const pageTitle = `Ferramentas e Utilidades de ${cidadeDados.nome}`;
-const pageDescription = `${cidadeDados.descricaoCurta} Regiões e bairros: ${cidadeDados.bairros.slice(0, 4).join(', ')}.`;
+const pageTitle = `Ferramentas e Telefones de ${nomeLimpo}`;
+const pageDescription = `Ferramentas grátis no navegador em ${cidadeDados.nome}: frete por bairro, telefones úteis, currículo PDF e obra para moradores, rápido e sem cadastro.`;
 const telefonesReais = (cidadeDados.telefonesUteis ?? []).filter(
   (item) => !item.telefone.includes('TODO'),
 );

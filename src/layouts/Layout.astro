@@ -15,6 +15,7 @@ interface Props {
   noIndex?: boolean;
   largura?: 'padrao' | 'larga';
   hideTopAd?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -23,46 +24,22 @@ const {
   noIndex = false,
   largura = 'padrao',
   hideTopAd = false,
+  schema,
 } = Astro.props;
 
 const maxMainWidth = largura === 'larga' ? 'max-w-[1320px]' : 'max-w-5xl';
 
-const pageTitle = title === site.nome ? title : `${title} | ${site.nomeCurto}`;
-const canonicalUrl = site.url ? new URL(Astro.url.pathname, site.url).toString() : null;
-const ogImageUrl = site.url ? new URL('/og-image.jpg', site.url).toString() : '/og-image.jpg';
+const pageTitle =
+  title === site.nome || title.startsWith(`${site.nome} —`)
+    ? title
+    : `${title} | ${site.nomeCurto}`;
+const siteBase = Astro.site?.toString() || site.url || '';
+const canonicalUrl = siteBase
+  ? new URL(Astro.url.pathname, siteBase).toString()
+  : Astro.url.toString();
+const ogImageUrl = siteBase ? new URL('/og-image.jpg', siteBase).toString() : '/og-image.jpg';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isHome = currentPath === '/';
 const bannerTopo = getBannerTopo(currentPath);
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: site.nome,
-  alternateName: 'Guia da RMC — Região Metropolitana de Campinas',
-  description: site.descricao,
-  inLanguage: 'pt-BR',
-  areaServed: [
-    {
-      '@type': 'City',
-      name: 'Campinas',
-      addressRegion: 'SP',
-      addressCountry: 'BR',
-    },
-    {
-      '@type': 'City',
-      name: 'Hortolândia',
-      addressRegion: 'SP',
-      addressCountry: 'BR',
-    },
-    {
-      '@type': 'City',
-      name: 'Sumaré',
-      addressRegion: 'SP',
-      addressCountry: 'BR',
-    },
-  ],
-  ...(site.url ? { url: site.url } : {}),
-};
 ---
 
 <!doctype html>
@@ -75,12 +52,12 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nome} />
-    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -90,7 +67,7 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    {isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body class="flex min-h-dvh flex-col bg-bg text-text">
     <a

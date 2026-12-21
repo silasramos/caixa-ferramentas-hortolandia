@@ -6,6 +6,23 @@ import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
+import { site } from '../data/site';
+
+const reciboTitulo = 'Gerador de Recibo em PDF Grátis';
+const reciboDescricao =
+  'Gere recibo de pagamento ou prestação de serviço em 1 ou 2 vias grátis no navegador e salve em PDF no celular, sem precisar de cadastro ou aplicativo.';
+
+const schemaRecibo = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: reciboTitulo,
+  description: reciboDescricao,
+  url: `${site.url}/recibo/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
 
 const cidadesPrincipais = ['Hortolândia', 'Campinas', 'Sumaré'];
 const cidadesRmc = [
@@ -33,9 +50,10 @@ const faqRecibo = [
 ---
 
 <Layout
-  title="Gerador de Recibo de Pagamento e Prestação de Serviço PDF"
-  description="Crie recibo de pagamento e prestação de serviço em 1 ou 2 vias grátis no navegador. Preencha valor, pagador, recebedor, cidade da RMC e imprima ou salve em PDF."
+  title={reciboTitulo}
+  description={reciboDescricao}
   largura="larga"
+  schema={schemaRecibo}
 >
   <ToolShell adId="ad-lateral-recibo">
     <div class="space-y-8">

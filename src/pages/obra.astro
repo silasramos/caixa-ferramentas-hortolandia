@@ -5,6 +5,23 @@ import AdSlot from '../components/AdSlot.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+import { site } from '../data/site';
+
+const obraTitulo = 'Calculadora de Obra e Lista de Materiais';
+const obraDescricao =
+  'Calcule cimento, tijolo, piso, tinta e custos da obra completa com planilha em PDF pronta para cotar materiais grátis no celular e sem cadastro.';
+
+const schemaObra = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: obraTitulo,
+  description: obraDescricao,
+  url: `${site.url}/obra/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
 
 const faqObra = [
   {
@@ -26,9 +43,10 @@ const faqObra = [
 ---
 
 <Layout
-  title="Calculadora de Obra Completa — Da Fundação ao Acabamento e Custos"
-  description="Calcule materiais e custos da casa inteira: fundação, concreto, alvenaria, reboco, laje, telhado, piso, forro, pintura, elétrica, hidráulica e orçamento completo editável."
+  title={obraTitulo}
+  description={obraDescricao}
   largura="larga"
+  schema={schemaObra}
 >
   <ToolShell adId="ad-lateral-obra">
   <div class="space-y-8">

@@ -11,9 +11,43 @@ import { hortolandia } from '../data/cidades/hortolandia';
 import { sumare } from '../data/cidades/sumare';
 
 const cidadesDestaque = [campinas, hortolandia, sumare];
+
+const homeTitle = 'Guia da RMC — Ferramentas Gratuitas em Campinas e Região';
+const homeDescription =
+  'Ferramentas gratuitas no navegador para Campinas, Hortolândia e Sumaré: currículo PDF, frete, obra, churrasco e 36 utilidades sem cadastro.';
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.nome,
+      alternateName: 'Guia da RMC — Região Metropolitana de Campinas',
+      url: `${site.url}/`,
+      description: homeDescription,
+      inLanguage: 'pt-BR',
+      publisher: {
+        '@id': `${site.url}/#organization`,
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organization`,
+      name: site.nome,
+      url: `${site.url}/`,
+      email: site.contato.email,
+      areaServed: [
+        { '@type': 'City', name: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' },
+        { '@type': 'City', name: 'Hortolândia', addressRegion: 'SP', addressCountry: 'BR' },
+        { '@type': 'City', name: 'Sumaré', addressRegion: 'SP', addressCountry: 'BR' },
+      ],
+    },
+  ],
+};
 ---
 
-<Layout title={site.nome} description={site.descricao}>
+<Layout title={homeTitle} description={homeDescription} schema={homeSchema}>
   <div class="space-y-7 sm:space-y-10">
     <!-- Hero direto e utilitário -->
     <section class="space-y-3 sm:space-y-4">

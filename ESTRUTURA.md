@@ -55,6 +55,7 @@
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
+- [x] Melhoria de SEO e meta tags: `site` configurado em `astro.config.mjs`, `<head>` reforçado em `Layout.astro` (`canonical` via `Astro.url`, `robots`, `theme-color`, `og:*`, `twitter:*` e prop `schema` dinâmico); revisão de `<title>` (45–56 chars) e `description` (138–150 chars) nas 13 principais páginas; JSON-LD `WebSite` + `Organization` na Home e `WebApplication` em `/frete`, `/obra`, `/curriculo`, `/churrasco`, `/recibo` e `/mudanca`; conferidos `public/robots.txt` e `public/sitemap.xml` (49 URLs, `/anuncie` indexável)
 - [x] Acessibilidade (teclado, contraste, alt), FAQs locais e revisão final (zero `TODO` visível, links WhatsApp/e-mail/externos e layout 360px sem rolagem horizontal)
 
 ## Fase 5 — Publicação (somente quando o usuário pedir)

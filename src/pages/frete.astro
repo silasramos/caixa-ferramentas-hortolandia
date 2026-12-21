@@ -6,6 +6,23 @@ import FreteCalculadora from '../components/FreteCalculadora.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+import { site } from '../data/site';
+
+const freteTitulo = 'Calculadora de Frete na RMC e Bairros';
+const freteDescricao =
+  'Calcule distância estimada entre bairros de Campinas, Hortolândia e Sumaré, simule valor do frete e envie no WhatsApp grátis e sem cadastro.';
+
+const schemaFrete = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: freteTitulo,
+  description: freteDescricao,
+  url: `${site.url}/frete/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
 
 const faqFrete = [
   {
@@ -27,9 +44,10 @@ const faqFrete = [
 ---
 
 <Layout
-  title="Calculadora de Frete — Campinas, Hortolândia, Sumaré e RMC"
-  description="Calcule a distância aproximada entre bairros e cidades da Região Metropolitana de Campinas (Campinas, Hortolândia, Sumaré, Paulínia, Indaiatuba e região) e monte o orçamento para WhatsApp."
+  title={freteTitulo}
+  description={freteDescricao}
   largura="larga"
+  schema={schemaFrete}
 >
   <ToolShell adId="ad-lateral-frete">
     <div class="space-y-8">

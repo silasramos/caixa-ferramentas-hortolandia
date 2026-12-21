@@ -5,6 +5,23 @@ import AdSlot from '../components/AdSlot.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+import { site } from '../data/site';
+
+const churrascoTitulo = 'Calculadora de Churrasco e Lista';
+const churrascoDescricao =
+  'Calcule a quantidade certa de carne, linguiça, frango, carvão, gelo e bebidas por convidado e copie a lista no WhatsApp grátis e sem cadastro.';
+
+const schemaChurrasco = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: churrascoTitulo,
+  description: churrascoDescricao,
+  url: `${site.url}/churrasco/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
 
 const faqChurrasco = [
   {
@@ -26,9 +43,10 @@ const faqChurrasco = [
 ---
 
 <Layout
-  title="Calculadora de Churrasco Gratuita"
-  description="Calcule a quantidade certa de carne, linguiça, frango, bebidas, carvão e gelo para o seu churrasco e copie a lista de compras para o WhatsApp."
+  title={churrascoTitulo}
+  description={churrascoDescricao}
   largura="larga"
+  schema={schemaChurrasco}
 >
   <ToolShell adId="ad-lateral-churrasco">
   <div class="space-y-8">

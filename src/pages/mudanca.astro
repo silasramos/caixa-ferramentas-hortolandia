@@ -5,6 +5,23 @@ import AdSlot from '../components/AdSlot.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
+import { site } from '../data/site';
+
+const mudancaTitulo = 'Checklist de Mudança e Caixas Grátis';
+const mudancaDescricao =
+  'Estime caixas, fita e plástico bolha por cômodo, marque seu checklist salvo no aparelho e calcule o frete na região grátis e sem cadastro.';
+
+const schemaMudanca = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: mudancaTitulo,
+  description: mudancaDescricao,
+  url: `${site.url}/mudanca/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
 
 const faqMudanca = [
   {
@@ -26,9 +43,10 @@ const faqMudanca = [
 ---
 
 <Layout
-  title="Checklist de Mudança e Estimador de Caixas, Fita e Plástico Bolha"
-  description="Planeje sua mudança em Campinas, Hortolândia, Sumaré e região: estime quantas caixas, rolos de fita e plástico bolha vai precisar, salve seu checklist no navegador e calcule o frete."
+  title={mudancaTitulo}
+  description={mudancaDescricao}
   largura="larga"
+  schema={schemaMudanca}
 >
   <ToolShell adId="ad-lateral-mudanca">
     <div class="space-y-8">
