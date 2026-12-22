@@ -55,6 +55,7 @@
 - [x] Política de Anúncios publicada em `/anuncie` (`#politica-de-anuncios` em `src/pages/anuncie.astro`) com as regras de restrição, rotulagem como `Publicidade` e reserva de recusa/retirada com aviso ao anunciante
 - [x] QR Code Pix com download PNG e impressão/PDF em `src/pages/pix.astro` via gerador próprio 100% client-side em `src/utils/qrcode.ts` (sem dependências externas)
 - [x] Ajuste de layout em `src/pages/[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare`): largura ampliada (`largura="larga"` + `max-w-6xl`), `Principais rodovias e referências` (com Prefeitura, Defesa Civil e atalho `/servicos`) logo abaixo do título e `Bairros e regiões atendidas` em largura total antes dos Destaques/rodapé
+- [x] Padronização AdSense em `src/components/AdSlot.astro`, `src/data/banners.ts` e `src/pages/anuncie.astro`: medidas oficiais (`728×90`/`970×90` no topo desktop, `320×50`/`320×100` no mobile, `300×250`/`336×280` e blocos responsivos `min-h-[120px]+` internos), suporte opcional a `adsenseSlot`, `htmlCode` e imagem direta mantendo `banners.ts` compatível
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé

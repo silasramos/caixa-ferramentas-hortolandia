@@ -5,6 +5,10 @@ export interface BannerTopoConfig {
   cta: string;
   href: string;
   ativo: boolean;
+  imagemUrl?: string;
+  imagemAlt?: string;
+  adsenseSlot?: string;
+  htmlCode?: string;
 }
 
 export const bannerTopoPadrao: BannerTopoConfig = {
