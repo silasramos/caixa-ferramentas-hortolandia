@@ -54,6 +54,7 @@
 - [x] Arquitetura de banners individuais por rota: criado `src/data/banners.ts` com 44 rotas mapeadas (`label`, `titulo`, `descricao`, `cta`, `href`, `ativo`) e fallback global, integrado no `Layout.astro` via `getBannerTopo(currentPath)` e `AdSlot.astro` (topo discreto e responsivo no mobile, mantendo `hideTopAd={true}` em `/anuncie`)
 - [x] Política de Anúncios publicada em `/anuncie` (`#politica-de-anuncios` em `src/pages/anuncie.astro`) com as regras de restrição, rotulagem como `Publicidade` e reserva de recusa/retirada com aviso ao anunciante
 - [x] QR Code Pix com download PNG e impressão/PDF em `src/pages/pix.astro` via gerador próprio 100% client-side em `src/utils/qrcode.ts` (sem dependências externas)
+- [x] Ajuste de layout em `src/pages/[cidade]/index.astro` (`/campinas`, `/hortolandia` e `/sumare`): largura ampliada (`largura="larga"` + `max-w-6xl`), `Principais rodovias e referências` (com Prefeitura, Defesa Civil e atalho `/servicos`) logo abaixo do título e `Bairros e regiões atendidas` em largura total antes dos Destaques/rodapé
 
 ## Fase 4 — Qualidade e SEO (executar em bloco)
 - [x] SEO: title/description/H1 únicos validados nas 20 páginas, JSON-LD `WebSite` na Home (`Guia da RMC`), `robots.txt`, `sitemap.xml`, `og-image.jpg` atualizado e links das 3 cidades + FAQ no rodapé
