@@ -59,7 +59,7 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
     descricao:
       'Compare Correios e transportadoras em segundos e emita etiquetas mais baratas, sem mensalidade.',
     botao: 'Simular no Melhor Envio',
-    url: 'COLE_AQUI_SEU_LINK_DE_AFILIADO_MELHOR_ENVIO',
+    url: 'https://melhorenvio.com.br/p/loFKDcXpiI',
     tipo: 'afiliado',
   },
   casa_reforma: {
