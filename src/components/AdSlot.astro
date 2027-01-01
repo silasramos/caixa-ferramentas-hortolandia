@@ -19,7 +19,7 @@ type FormatoAd =
 interface Props {
   id?: string;
   formato?: FormatoAd;
-  variante?: FormatoAd;
+  variante?: FormatoAd | 'destaque';
   categoria?: CategoriaOferta;
   /** Ativa o visual destacado (gradiente, barra lateral 4px, brilho e botão sólido). */
   destaque?: boolean;
@@ -61,7 +61,9 @@ const {
   class: className = '',
 } = Astro.props;
 
-const modo: FormatoAd = variante ?? formato ?? 'responsivo';
+const varianteEhDestaque = variante === 'destaque';
+const modo: FormatoAd =
+  variante && variante !== 'destaque' ? variante : (formato ?? (varianteEhDestaque ? 'nativo' : 'responsivo'));
 const ehTopo = modo === 'topo' || modo === 'top';
 const ehNativo = modo === 'nativo' || modo === 'native' || modo === 'pos-resultado';
 
@@ -87,7 +89,9 @@ const temImagem = Boolean(imagemUrlFinal && imagemUrlFinal.trim().length > 0);
 
 const ehAfiliado = tipoEfetivo === 'afiliado';
 const usarDestaque =
-  !temHtmlCustom && !temAdsense && (destaque ?? (ehTopo || ehNativo || ehAfiliado));
+  !temHtmlCustom &&
+  !temAdsense &&
+  (destaque ?? (varianteEhDestaque || ehTopo || ehNativo || ehAfiliado));
 
 const ariaLabelFinal =
   temHtmlCustom || temAdsense || ehAfiliado

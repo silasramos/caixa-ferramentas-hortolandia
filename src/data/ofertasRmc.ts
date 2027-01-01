@@ -5,6 +5,7 @@
 export type CategoriaOferta =
   | 'comercio_mei'
   | 'frete_rotas'
+  | 'frete_logistica'
   | 'casa_reforma'
   | 'financas_pessoais'
   | 'geral';
@@ -48,6 +49,17 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
       'Confira ofertas selecionadas diariamente no Guia dos Descontos para quem roda, faz frete ou viaja pelo Brasil.',
     botao: 'Ver ofertas no Guia dos Descontos',
     url: 'https://guiadosdescontos.com.br/',
+    tipo: 'afiliado',
+  },
+  frete_logistica: {
+    id: 'oferta-frete-logistica',
+    categoria: 'frete_logistica',
+    selo: 'ECONOMIZE NO ENVIO',
+    titulo: 'Envie encomendas para todo o Brasil com desconto no Melhor Envio',
+    descricao:
+      'Compare Correios e transportadoras em segundos e emita etiquetas mais baratas, sem mensalidade.',
+    botao: 'Simular no Melhor Envio',
+    url: 'COLE_AQUI_SEU_LINK_DE_AFILIADO_MELHOR_ENVIO',
     tipo: 'afiliado',
   },
   casa_reforma: {
@@ -107,7 +119,7 @@ export const categoriasPorRota: Record<string, CategoriaOferta> = {
   // Frete e Rotas
   '/combustivel': 'frete_rotas',
   '/cubagem': 'frete_rotas',
-  '/frete': 'frete_rotas',
+  '/frete': 'frete_logistica',
   '/mudanca': 'frete_rotas',
   '/rodovias': 'frete_rotas',
   '/campinas/frete': 'frete_rotas',

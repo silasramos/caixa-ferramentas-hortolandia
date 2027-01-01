@@ -9,7 +9,7 @@ import { site } from '../data/site';
 
 const freteTitulo = 'Calculadora de Frete e Distância';
 const freteDescricao =
-  'Simule o valor do frete por km, ajuste a distância para qualquer rota do Brasil e envie o orçamento pronto no WhatsApp grátis e sem cadastro.';
+  'Simule o valor do frete por km para qualquer rota do Brasil, informe origem, destino e distância e envie o pedido pronto no WhatsApp grátis e sem cadastro.';
 
 const schemaFrete = {
   '@context': 'https://schema.org',
@@ -27,17 +27,17 @@ const faqFrete = [
   {
     pergunta: 'Posso usar a calculadora para qualquer cidade do Brasil?',
     resposta:
-      'Sim. Você pode digitar a distância em km medida no GPS para qualquer trajeto do Brasil e simular o valor com a taxa de saída e o preço por km. A base automática por bairros já inclui municípios cadastrados de SP.',
+      'Sim. Basta digitar a cidade de origem, a cidade de destino e a distância em km medida no GPS ou aplicativo de mapas para simular o valor do frete e gerar o resumo para WhatsApp.',
   },
   {
-    pergunta: 'Como funciona para cidades sem lista de bairros cadastrados?',
+    pergunta: 'Como calcular o valor estimado da corrida ou entrega?',
     resposta:
-      'Quando o município não tem lista detalhada de bairros, o cálculo usa a coordenada central ou permite informar manualmente a quilometragem exata da rota.',
+      'Na etapa 3 (Simulador de valor), informe a taxa fixa de saída, o valor por km rodado e eventuais adicionais de ajudantes ou escada sem elevador.',
   },
   {
-    pergunta: 'O valor calculado já é o preço oficial de um freteiro?',
+    pergunta: 'O valor calculado já é o preço oficial de uma transportadora?',
     resposta:
-      'Não. Os valores em reais só aparecem quando você preenche a taxa de saída e o valor por km combinados com o motorista, servindo como simulação transparente para evitar surpresas.',
+      'Não. O resultado serve como referência transparente com base nos valores que você preencheu. Combine sempre o preço final diretamente com o motorista ou transportadora.',
   },
 ];
 ---
@@ -59,7 +59,7 @@ const faqFrete = [
             &larr; Voltar para início
           </a>
           <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-            100% Gratuito • Base Útil
+            100% Gratuito • Todo o Brasil
           </span>
         </div>
 
@@ -67,21 +67,20 @@ const faqFrete = [
           Calculadora de Frete e Distância
         </h1>
         <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Simule o valor do frete com suas tarifas, ajuste a quilometragem para qualquer rota do Brasil (ou use o cálculo automático nas cidades com base de bairros cadastrada) e copie o resumo pronto para o WhatsApp.
+          Informe a cidade de origem, o destino e a distância da rota para simular o valor com suas tarifas e copiar o pedido pronto para o WhatsApp.
         </p>
       </section>
 
       <FreteCalculadora
-        cidadeOrigemInicial="hortolandia"
-        cidadeDestinoInicial="campinas"
-        tituloResumo="Resumo do trajeto"
-        idPrefix="frete-rmc"
+        modoNacional={true}
+        tituloResumo="Resumo do frete"
+        idPrefix="frete-br"
       />
 
       <AdSlot
         id="ad-pos-frete"
-        formato="nativo"
-        categoria="frete_rotas"
+        variante="destaque"
+        categoria="frete_logistica"
       />
 
       <CompartilharWhatsApp
