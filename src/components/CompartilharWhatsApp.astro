@@ -101,7 +101,7 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(textoFinal)}`;
       const conteudo = el ? (el.textContent || '').trim() : '';
       if (!conteudo) return;
       const urlFerramenta = link.dataset.waUrl || '';
-      const msg = `${conteudo}\n\nFeito grátis no Caixa Brasil: ${urlFerramenta}`;
+      const msg = `${conteudo}\n\nFeito grátis no Base Útil: ${urlFerramenta}`;
       link.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     };
 

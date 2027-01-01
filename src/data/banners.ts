@@ -13,7 +13,7 @@ export interface BannerTopoConfig {
 
 export const bannerTopoPadrao: BannerTopoConfig = {
   label: 'Publicidade',
-  titulo: 'Ofertas e utilidades recomendadas pelo Caixa Brasil',
+  titulo: 'Ofertas e utilidades recomendadas pelo Base Útil',
   descricao: 'Ferramentas gratuitas para o dia a dia em todo o Brasil.',
   cta: 'Ver ofertas',
   href: '/anuncie',
@@ -23,7 +23,7 @@ export const bannerTopoPadrao: BannerTopoConfig = {
 function criarBannerPadrao(nomePagina: string, contexto = 'para todo o Brasil'): BannerTopoConfig {
   return {
     label: 'Publicidade',
-    titulo: `${nomePagina} — Caixa Brasil`,
+    titulo: `${nomePagina} — Base Útil`,
     descricao: `Utilidades gratuitas no navegador ${contexto}.`,
     cta: 'Ver ofertas',
     href: '/anuncie',
@@ -33,7 +33,7 @@ function criarBannerPadrao(nomePagina: string, contexto = 'para todo o Brasil'):
 
 export const bannersPorRota: Record<string, BannerTopoConfig> = {
   // Portal e catálogo
-  '/': criarBannerPadrao('Caixa Brasil (Início)', 'em todo o Brasil'),
+  '/': criarBannerPadrao('Base Útil (Início)', 'em todo o Brasil'),
   '/calculadoras': criarBannerPadrao('Todas as Ferramentas e Calculadoras'),
 
   // Páginas regionais preservadas por compatibilidade

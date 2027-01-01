@@ -4,16 +4,17 @@ export interface NavItem {
 }
 
 export const site = {
-  nome: 'Caixa Brasil',
-  nomeCurto: 'Caixa Brasil',
+  nome: 'Base Útil',
+  nomeCurto: 'Base Útil',
   cidade: 'Brasil',
+  dominioPrevisto: 'baseutil.com.br',
   descricao:
     'Ferramentas, calculadoras, simuladores e utilidades gratuitas no navegador para o dia a dia em todo o Brasil: currículo PDF, frete, churrasco, obra, finanças e MEI.',
   url: 'https://caixa-ferramentas-hortolandia.somarsalis.workers.dev',
   contato: {
     whatsapp: '5519981933984',
     whatsappMensagem:
-      'Olá, vi o portal Caixa Brasil e gostaria de saber mais sobre parcerias digitais.',
+      'Olá, vi o portal Base Útil e gostaria de saber mais sobre parcerias digitais.',
     email: 'silasramos@gmail.com',
     endereco: 'Brasil',
     instagram: '',
