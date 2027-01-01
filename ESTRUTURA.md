@@ -70,7 +70,7 @@
 ## Fase 5 — Publicação (somente quando o usuário pedir)
 - [x] Repositório no GitHub
 - [x] Criar `wrangler.jsonc` para deploy no Cloudflare
-- [x] Deploy no Cloudflare (`https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/`)
+- [x] Deploy no Cloudflare (`https://baseutil.com.br/` — URL anterior: `workers.dev`)
 - [ ] Domínio próprio (opcional) + teste final em celular real
 
 ## Pendências de conteúdo

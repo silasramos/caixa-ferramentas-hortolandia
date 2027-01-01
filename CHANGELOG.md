@@ -109,3 +109,4 @@
 - 2027-01-01 — Maior destaque para `/guias`: adicionado link direto `Guias` no menu principal desktop e no topo do menu mobile (`Layout.astro`), badge `Guias práticos →` no hero e seção `#secao-guias` movida para cima de `Escolha pelo seu objetivo` na Home (`index.astro`).
 - 2027-01-01 — Adicionado banner destacado do Guia dos Descontos (`AdSlot` variante `destaque`, categoria contextual sem Melhor Envio) logo abaixo de `Ferramentas relacionadas` em `GuiaArtigo.astro`.
 - 2027-01-01 — Domínio oficial atualizado para `https://baseutil.com.br` (`astro.config.mjs`, `src/data/site.ts`, `public/robots.txt` e `public/sitemap.xml`) e instalado `@astrojs/sitemap` gerando `sitemap-index.xml` / `sitemap-0.xml` automaticamente.
+- 2027-01-01 — Regenerado `public/og-image.jpg` (1200×630) com a marca `Base Útil` (`baseutil.com.br`) e atualizadas referências de domínio em `BRIEFING.md` e `ESTRUTURA.md`.
