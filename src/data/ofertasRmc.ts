@@ -32,13 +32,13 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
   comercio_mei: {
     id: 'oferta-comercio-mei',
     categoria: 'comercio_mei',
-    selo: 'Aurora PDV MEI • Produto próprio',
-    titulo: 'Controle vendas, caixa e recibos do seu MEI',
-    descricao: 'Praticidade para pequenos negócios junto às nossas calculadoras gratuitas.',
-    botao: 'Conhecer Aurora PDV MEI',
-    // TODO: substituir pela URL externa oficial do Aurora PDV MEI quando publicada
-    url: '/calculadoras?cat=comercio#catalogo',
-    tipo: 'produto_proprio',
+    selo: 'Guia dos Descontos • Comércio e MEI',
+    titulo: 'Embalagens, escritório e itens para vender mais com desconto',
+    descricao:
+      'Confira achados e cupons da Shopee e Mercado Livre selecionados no Guia dos Descontos para quem empreende.',
+    botao: 'Ver ofertas no Guia dos Descontos',
+    url: 'https://guiadosdescontos.com.br/',
+    tipo: 'afiliado',
   },
   frete_rotas: {
     id: 'oferta-frete-rotas',

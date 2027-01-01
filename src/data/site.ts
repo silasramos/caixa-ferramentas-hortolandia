@@ -24,11 +24,6 @@ export const site = {
       nome: 'Guia dos Descontos',
       url: 'https://guiadosdescontos.com.br/',
     },
-    auroraPdvMei: {
-      nome: 'Aurora PDV MEI',
-      // TODO: inserir a URL externa oficial do Aurora PDV MEI quando publicada
-      url: '/calculadoras?cat=comercio#catalogo',
-    },
   },
   ctaPrincipal: {
     label: 'Ver ofertas no Guia dos Descontos',
