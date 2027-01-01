@@ -2,14 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import AdSlot from '../components/AdSlot.astro';
-import FreteCalculadora from '../components/FreteCalculadora.astro';
+import FreteEncomendaCalculadora from '../components/FreteEncomendaCalculadora.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
-import ToolFaq from '../components/ToolFaq.astro';
+import ToolFaq, { type ExemploPratico } from '../components/ToolFaq.astro';
 import { site } from '../data/site';
 
-const freteTitulo = 'Calculadora de Frete e Distância';
+const freteTitulo = 'Calculadora de Frete e Peso Cúbico para Encomendas';
 const freteDescricao =
-  'Simule o valor do frete por km para qualquer rota do Brasil, informe origem, destino e distância e envie o pedido pronto no WhatsApp grátis e sem cadastro.';
+  'Consulte CEP de origem e destino, calcule peso cúbico ((C × L × A) ÷ 6000), peso tarifado e soma das dimensões no navegador. Grátis e sem cadastro.';
 
 const schemaFrete = {
   '@context': 'https://schema.org',
@@ -25,19 +25,30 @@ const schemaFrete = {
 
 const faqFrete = [
   {
-    pergunta: 'Posso usar a calculadora para qualquer cidade do Brasil?',
+    pergunta: 'O que é peso cúbico e por que ele pode encarecer o frete?',
     resposta:
-      'Sim. Basta digitar a cidade de origem, a cidade de destino e a distância em km medida no GPS ou aplicativo de mapas para simular o valor do frete e gerar o resumo para WhatsApp.',
+      'O peso cúbico mede o espaço que a caixa ocupa no transporte usando a fórmula (Comprimento × Largura × Altura) ÷ 6000. Quando ele é maior que o peso real da balança, a transportadora cobra pelo peso cúbico.',
   },
   {
-    pergunta: 'Como calcular o valor estimado da corrida ou entrega?',
+    pergunta: 'Quando uma encomenda ultrapassa o limite padrão dos Correios?',
     resposta:
-      'Na etapa 3 (Simulador de valor), informe a taxa fixa de saída, o valor por km rodado e eventuais adicionais de ajudantes ou escada sem elevador.',
+      'Como referência geral, encomendas acima de 30 kg, soma das dimensões (C + L + A) acima de 200 cm ou com lado muito comprido costumam exigir envio por transportadora privada.',
   },
   {
-    pergunta: 'O valor calculado já é o preço oficial de uma transportadora?',
+    pergunta: 'Como saber o preço real do envio com desconto?',
     resposta:
-      'Não. O resultado serve como referência transparente com base nos valores que você preencheu. Combine sempre o preço final diretamente com o motorista ou transportadora.',
+      'Com origem, destino, peso e medidas em mãos, clique no botão do Melhor Envio logo abaixo para comparar cotações reais dos Correios e transportadoras e emitir a etiqueta online.',
+  },
+];
+
+const exemplosFrete: ExemploPratico[] = [
+  {
+    titulo: 'Caixa 20 × 15 × 10 cm com 1 kg',
+    descricao: 'Peso cúbico: (20 × 15 × 10) ÷ 6000 = 0,50 kg. Como o peso real (1,00 kg) é maior, o peso tarifado é 1,00 kg.',
+  },
+  {
+    titulo: 'Caixa 40 × 30 × 25 cm com 2 kg',
+    descricao: 'Peso cúbico: (40 × 30 × 25) ÷ 6000 = 5,00 kg. Por ser volumosa, prevalece o peso tarifado de 5,00 kg.',
   },
 ];
 ---
@@ -64,18 +75,14 @@ const faqFrete = [
         </div>
 
         <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-          Calculadora de Frete e Distância
+          Calculadora de Frete e Peso Cúbico para Encomendas
         </h1>
         <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Informe a cidade de origem, o destino e a distância da rota para simular o valor com suas tarifas e copiar o pedido pronto para o WhatsApp.
+          Preencha os CEPs de origem e destino e as dimensões da caixa para descobrir o peso cúbico, o peso tarifado e copiar o resumo antes de cotar o frete real.
         </p>
       </section>
 
-      <FreteCalculadora
-        modoNacional={true}
-        tituloResumo="Resumo do frete"
-        idPrefix="frete-br"
-      />
+      <FreteEncomendaCalculadora idPrefix="enc-br" />
 
       <AdSlot
         id="ad-pos-frete"
@@ -84,12 +91,13 @@ const faqFrete = [
       />
 
       <CompartilharWhatsApp
-        tituloFerramenta="Calculadora de Frete e Distância"
+        tituloFerramenta="Calculadora de Frete e Peso Cúbico para Encomendas"
         caminho="/frete"
-        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, motoristas ou grupos."
+        resultadoId="enc-br-resumo-texto"
+        chamada="Envie o resumo da encomenda calculada para clientes, fornecedores ou grupos no WhatsApp."
       />
 
-      <ToolFaq itens={faqFrete} />
+      <ToolFaq itens={faqFrete} exemplos={exemplosFrete} />
     </div>
   </ToolShell>
 </Layout>

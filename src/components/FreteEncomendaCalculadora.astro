@@ -1,0 +1,562 @@
+---
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'enc' } = Astro.props;
+---
+
+<div data-encomenda-calc class="space-y-6">
+  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <!-- Painel de entrada -->
+    <form
+      class="min-w-0 space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-span-7"
+      onsubmit="return false;"
+    >
+      <!-- Etapa 1: Origem e destino por CEP -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-heading text-lg font-bold text-text">
+            1. Origem e destino (preenchimento automático por CEP)
+          </h2>
+          <p class="mt-1 text-xs text-muted">
+            Digite o CEP para preencher Cidade / UF automaticamente via ViaCEP ou informe manualmente.
+          </p>
+        </div>
+
+        <!-- Origem -->
+        <div class="space-y-3 rounded-xl border border-border/80 bg-bg/60 p-4">
+          <p class="text-xs font-semibold tracking-wider text-brand uppercase">
+            Origem (remetente)
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+            <div class="min-w-0 sm:col-span-5">
+              <label for={`${idPrefix}-cep-origem`} class="mb-1.5 block text-sm font-medium text-text">
+                CEP de origem
+              </label>
+              <input
+                id={`${idPrefix}-cep-origem`}
+                data-campo="cep-origem"
+                type="text"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="00000-000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div class="min-w-0 sm:col-span-7">
+              <label for={`${idPrefix}-cidade-origem`} class="mb-1.5 block text-sm font-medium text-text">
+                Cidade / UF de origem
+              </label>
+              <input
+                id={`${idPrefix}-cidade-origem`}
+                data-campo="cidade-origem"
+                type="text"
+                placeholder="Ex.: São Paulo / SP"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+          <p data-status="cep-origem" role="status" class="min-h-[1rem] text-[11px] text-muted"></p>
+        </div>
+
+        <!-- Destino -->
+        <div class="space-y-3 rounded-xl border border-border/80 bg-bg/60 p-4">
+          <p class="text-xs font-semibold tracking-wider text-accent uppercase">
+            Destino (destinatário)
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+            <div class="min-w-0 sm:col-span-5">
+              <label for={`${idPrefix}-cep-destino`} class="mb-1.5 block text-sm font-medium text-text">
+                CEP de destino
+              </label>
+              <input
+                id={`${idPrefix}-cep-destino`}
+                data-campo="cep-destino"
+                type="text"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="00000-000"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+
+            <div class="min-w-0 sm:col-span-7">
+              <label for={`${idPrefix}-cidade-destino`} class="mb-1.5 block text-sm font-medium text-text">
+                Cidade / UF de destino
+              </label>
+              <input
+                id={`${idPrefix}-cidade-destino`}
+                data-campo="cidade-destino"
+                type="text"
+                placeholder="Ex.: Curitiba / PR"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              />
+            </div>
+          </div>
+          <p data-status="cep-destino" role="status" class="min-h-[1rem] text-[11px] text-muted"></p>
+        </div>
+      </div>
+
+      <!-- Etapa 2: Dimensões da embalagem -->
+      <div class="space-y-4 border-t border-border pt-5">
+        <div>
+          <h2 class="font-heading text-lg font-bold text-text">
+            2. Dimensões e peso da embalagem
+          </h2>
+          <p class="mt-1 text-xs text-muted">
+            Medidas externas da caixa ou pacote já embalado (padrão Correios e transportadoras).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-preset="16|11|6|0.5"
+            class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:border-brand/60 hover:text-text"
+          >
+            Envelope / P (16×11×6)
+          </button>
+          <button
+            type="button"
+            data-preset="27|18|9|1.5"
+            class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:border-brand/60 hover:text-text"
+          >
+            Caixa M (27×18×9)
+          </button>
+          <button
+            type="button"
+            data-preset="36|27|18|3"
+            class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:border-brand/60 hover:text-text"
+          >
+            Caixa G (36×27×18)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="min-w-0">
+            <label for={`${idPrefix}-peso`} class="mb-1.5 block text-sm font-medium text-text">
+              Peso real (kg)
+            </label>
+            <input
+              id={`${idPrefix}-peso`}
+              data-campo="peso"
+              type="number"
+              min="0.05"
+              max="500"
+              step="0.05"
+              value="1"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-valor`} class="mb-1.5 block text-sm font-medium text-text">
+              Valor declarado (R$, opcional)
+            </label>
+            <input
+              id={`${idPrefix}-valor`}
+              data-campo="valor"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Ex.: 150"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="min-w-0">
+            <label for={`${idPrefix}-comprimento`} class="mb-1.5 block text-sm font-medium text-text">
+              Comprimento (cm)
+            </label>
+            <input
+              id={`${idPrefix}-comprimento`}
+              data-campo="comprimento"
+              type="number"
+              min="1"
+              max="300"
+              step="0.5"
+              value="20"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-largura`} class="mb-1.5 block text-sm font-medium text-text">
+              Largura (cm)
+            </label>
+            <input
+              id={`${idPrefix}-largura`}
+              data-campo="largura"
+              type="number"
+              min="1"
+              max="300"
+              step="0.5"
+              value="15"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label for={`${idPrefix}-altura`} class="mb-1.5 block text-sm font-medium text-text">
+              Altura (cm)
+            </label>
+            <input
+              id={`${idPrefix}-altura`}
+              data-campo="altura"
+              type="number"
+              min="1"
+              max="300"
+              step="0.5"
+              value="10"
+              class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Painel de resultado em tempo real -->
+    <aside class="min-w-0 space-y-4 lg:sticky lg:top-6 lg:col-span-5">
+      <div class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-brand uppercase">
+            Resumo da encomenda
+          </span>
+          <p data-res="rota" class="mt-1 font-heading text-lg font-bold break-words text-text">
+            Informe origem e destino
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-accent/35 bg-bg p-4">
+          <p class="text-xs text-muted">Peso tarifado (considerado no frete)</p>
+          <p data-res="peso-tarifado" class="mt-1 font-heading text-2xl font-bold text-accent">
+            1,00 kg
+          </p>
+          <p data-res="motivo-peso" class="mt-1 text-xs text-muted">
+            Prevalece o peso real informado.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="min-w-0 rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Peso cúbico</p>
+            <p data-res="peso-cubico" class="mt-1 font-heading text-lg font-bold text-text">
+              0,50 kg
+            </p>
+            <p class="text-[11px] text-muted">(C × L × A) ÷ 6000</p>
+          </div>
+          <div class="min-w-0 rounded-xl border border-border bg-bg p-3.5">
+            <p class="text-xs text-muted">Soma C + L + A</p>
+            <p data-res="soma" class="mt-1 font-heading text-lg font-bold text-text">
+              45 cm
+            </p>
+            <p class="text-[11px] text-muted">Ref. Correios: até 200 cm</p>
+          </div>
+        </div>
+
+        <!-- Alertas de validação -->
+        <div
+          data-res="alertas"
+          class="hidden space-y-1.5 rounded-xl border border-[#f59e0b]/45 bg-[#f59e0b]/10 p-3.5 text-xs leading-relaxed text-[#fde68a]"
+          role="alert"
+        ></div>
+
+        <div class="space-y-2.5 border-t border-border pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading text-sm font-bold text-text">
+              Resumo pronto para copiar
+            </h3>
+            <button
+              type="button"
+              data-acao="copiar"
+              class="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              Copiar resumo
+            </button>
+          </div>
+
+          <pre
+            id={`${idPrefix}-resumo-texto`}
+            data-res="mensagem"
+            class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"
+          ></pre>
+          <p data-res="feedback" role="status" class="min-h-[1rem] text-xs font-medium text-accent"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Aviso de referência -->
+  <aside
+    role="note"
+    class="rounded-2xl border border-border bg-surface p-4 text-xs leading-relaxed text-muted sm:p-5 sm:text-sm"
+  >
+    <strong class="text-text">Aviso de referência:</strong> o cálculo de peso cúbico usa o fator padrão <strong class="text-text">(C × L × A) ÷ 6000</strong>. Cada transportadora pode aplicar fator cúbico, limites de dimensão e regras de cubagem próprios. Consulte a cotação real antes de postar a encomenda.
+  </aside>
+</div>
+
+<script>
+  const fmtKg = (n: number) =>
+    `${n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
+  const fmtCm = (n: number) =>
+    n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  const fmtBrl = (n: number) =>
+    n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  function aplicarMascaraCep(valor: string): string {
+    const digitos = valor.replace(/\D/g, '').slice(0, 8);
+    if (digitos.length <= 5) return digitos;
+    return `${digitos.slice(0, 5)}-${digitos.slice(5)}`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-encomenda-calc]').forEach((root) => {
+    const cepOrigemEl = root.querySelector<HTMLInputElement>('[data-campo="cep-origem"]')!;
+    const cidadeOrigemEl = root.querySelector<HTMLInputElement>('[data-campo="cidade-origem"]')!;
+    const statusOrigemEl = root.querySelector<HTMLElement>('[data-status="cep-origem"]')!;
+
+    const cepDestinoEl = root.querySelector<HTMLInputElement>('[data-campo="cep-destino"]')!;
+    const cidadeDestinoEl = root.querySelector<HTMLInputElement>('[data-campo="cidade-destino"]')!;
+    const statusDestinoEl = root.querySelector<HTMLElement>('[data-status="cep-destino"]')!;
+
+    const pesoEl = root.querySelector<HTMLInputElement>('[data-campo="peso"]')!;
+    const valorEl = root.querySelector<HTMLInputElement>('[data-campo="valor"]')!;
+    const compEl = root.querySelector<HTMLInputElement>('[data-campo="comprimento"]')!;
+    const largEl = root.querySelector<HTMLInputElement>('[data-campo="largura"]')!;
+    const altEl = root.querySelector<HTMLInputElement>('[data-campo="altura"]')!;
+
+    const resRotaEl = root.querySelector<HTMLElement>('[data-res="rota"]')!;
+    const resTarifadoEl = root.querySelector<HTMLElement>('[data-res="peso-tarifado"]')!;
+    const resMotivoEl = root.querySelector<HTMLElement>('[data-res="motivo-peso"]')!;
+    const resCubicoEl = root.querySelector<HTMLElement>('[data-res="peso-cubico"]')!;
+    const resSomaEl = root.querySelector<HTMLElement>('[data-res="soma"]')!;
+    const resAlertasEl = root.querySelector<HTMLElement>('[data-res="alertas"]')!;
+    const resMensagemEl = root.querySelector<HTMLElement>('[data-res="mensagem"]')!;
+    const feedbackEl = root.querySelector<HTMLElement>('[data-res="feedback"]')!;
+
+    const cacheCep = new Map<string, string | null>();
+    let ultimoCepOrigem = '';
+    let ultimoCepDestino = '';
+
+    async function consultarViaCep(
+      cepDigitos: string,
+      inputCidade: HTMLInputElement,
+      statusEl: HTMLElement,
+    ) {
+      if (cacheCep.has(cepDigitos)) {
+        const cached = cacheCep.get(cepDigitos);
+        if (cached) {
+          inputCidade.value = cached;
+          statusEl.textContent = `Localizado: ${cached}`;
+          statusEl.className = 'min-h-[1rem] text-[11px] text-accent';
+        } else {
+          statusEl.textContent = 'CEP não encontrado. Preencha Cidade / UF manualmente.';
+          statusEl.className = 'min-h-[1rem] text-[11px] text-[#fde68a]';
+        }
+        atualizar();
+        return;
+      }
+
+      statusEl.textContent = 'Consultando CEP...';
+      statusEl.className = 'min-h-[1rem] text-[11px] text-muted';
+
+      try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cepDigitos}/json/`);
+        if (!resp.ok) throw new Error('Falha na consulta');
+        const dados = (await resp.json()) as {
+          erro?: boolean;
+          localidade?: string;
+          uf?: string;
+        };
+
+        if (dados.erro || !dados.localidade || !dados.uf) {
+          cacheCep.set(cepDigitos, null);
+          statusEl.textContent = 'CEP não encontrado. Preencha Cidade / UF manualmente.';
+          statusEl.className = 'min-h-[1rem] text-[11px] text-[#fde68a]';
+        } else {
+          const cidadeUf = `${dados.localidade} / ${dados.uf}`;
+          cacheCep.set(cepDigitos, cidadeUf);
+          inputCidade.value = cidadeUf;
+          statusEl.textContent = `Preenchido automaticamente: ${cidadeUf}`;
+          statusEl.className = 'min-h-[1rem] text-[11px] text-accent';
+        }
+      } catch {
+        statusEl.textContent = 'Sem resposta do ViaCEP agora. Digite Cidade / UF manualmente.';
+        statusEl.className = 'min-h-[1rem] text-[11px] text-[#fde68a]';
+      }
+
+      atualizar();
+    }
+
+    function ligarCampoCep(
+      cepEl: HTMLInputElement,
+      cidadeEl: HTMLInputElement,
+      statusEl: HTMLElement,
+      getUltimo: () => string,
+      setUltimo: (v: string) => void,
+    ) {
+      cepEl.addEventListener('input', () => {
+        cepEl.value = aplicarMascaraCep(cepEl.value);
+        const digitos = cepEl.value.replace(/\D/g, '');
+        if (digitos.length === 8 && digitos !== getUltimo()) {
+          setUltimo(digitos);
+          void consultarViaCep(digitos, cidadeEl, statusEl);
+        } else if (digitos.length < 8) {
+          setUltimo('');
+          statusEl.textContent = '';
+          atualizar();
+        }
+      });
+    }
+
+    ligarCampoCep(
+      cepOrigemEl,
+      cidadeOrigemEl,
+      statusOrigemEl,
+      () => ultimoCepOrigem,
+      (v) => {
+        ultimoCepOrigem = v;
+      },
+    );
+    ligarCampoCep(
+      cepDestinoEl,
+      cidadeDestinoEl,
+      statusDestinoEl,
+      () => ultimoCepDestino,
+      (v) => {
+        ultimoCepDestino = v;
+      },
+    );
+
+    function lerNumero(el: HTMLInputElement): number {
+      const n = Number(el.value);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function atualizar() {
+      const origemCidade = cidadeOrigemEl.value.trim();
+      const destinoCidade = cidadeDestinoEl.value.trim();
+      const cepO = cepOrigemEl.value.trim();
+      const cepD = cepDestinoEl.value.trim();
+
+      const textoOrigem = origemCidade
+        ? cepO.length === 9
+          ? `${origemCidade} (${cepO})`
+          : origemCidade
+        : cepO.length === 9
+          ? `CEP ${cepO}`
+          : 'Não informada';
+
+      const textoDestino = destinoCidade
+        ? cepD.length === 9
+          ? `${destinoCidade} (${cepD})`
+          : destinoCidade
+        : cepD.length === 9
+          ? `CEP ${cepD}`
+          : 'Não informada';
+
+      resRotaEl.textContent =
+        textoOrigem === 'Não informada' && textoDestino === 'Não informada'
+          ? 'Informe origem e destino'
+          : `${textoOrigem} → ${textoDestino}`;
+
+      const pesoReal = lerNumero(pesoEl);
+      const c = lerNumero(compEl);
+      const l = lerNumero(largEl);
+      const a = lerNumero(altEl);
+      const valorDeclarado = lerNumero(valorEl);
+
+      const pesoCubico = c > 0 && l > 0 && a > 0 ? (c * l * a) / 6000 : 0;
+      const pesoTarifado = Math.max(pesoReal, pesoCubico);
+      const somaDimensoes = c + l + a;
+
+      resCubicoEl.textContent = fmtKg(pesoCubico);
+      resTarifadoEl.textContent = fmtKg(pesoTarifado);
+      resSomaEl.textContent = `${fmtCm(somaDimensoes)} cm`;
+
+      if (pesoTarifado === 0) {
+        resMotivoEl.textContent = 'Preencha peso e dimensões da embalagem.';
+      } else if (pesoCubico > pesoReal) {
+        resMotivoEl.textContent = 'Prevalece o peso cúbico (caixa volumosa para o peso).';
+      } else {
+        resMotivoEl.textContent = 'Prevalece o peso real informado.';
+      }
+
+      const alertas: string[] = [];
+      if (pesoReal > 30 || pesoTarifado > 30) {
+        alertas.push(
+          '• Peso acima de 30 kg: pode exigir transportadora privada em vez dos Correios.',
+        );
+      }
+      if (somaDimensoes > 200) {
+        alertas.push(
+          '• Soma C + L + A acima de 200 cm: costuma ultrapassar o limite padrão dos Correios e exigir transportadora.',
+        );
+      }
+      if (Math.max(c, l, a) > 100) {
+        alertas.push(
+          '• Um dos lados passa de 100 cm: confirme as restrições de dimensão máxima da transportadora.',
+        );
+      }
+      if ((c > 0 && c < 15) || (l > 0 && l < 10) || (a > 0 && a < 1)) {
+        alertas.push(
+          '• Dimensão muito pequena: confira as medidas mínimas aceitas pelos Correios/transportadora.',
+        );
+      }
+
+      if (alertas.length > 0) {
+        resAlertasEl.innerHTML = alertas.map((msg) => `<p>${msg}</p>`).join('');
+        resAlertasEl.classList.remove('hidden');
+      } else {
+        resAlertasEl.innerHTML = '';
+        resAlertasEl.classList.add('hidden');
+      }
+
+      const linhas = [
+        'Resumo da encomenda (Base Útil):',
+        `• Origem: ${textoOrigem}`,
+        `• Destino: ${textoDestino}`,
+        `• Dimensões: ${fmtCm(c)} × ${fmtCm(l)} × ${fmtCm(a)} cm (soma: ${fmtCm(somaDimensoes)} cm)`,
+        `• Peso real: ${fmtKg(pesoReal)}`,
+        `• Peso cúbico: ${fmtKg(pesoCubico)}`,
+        `• Peso tarifado: ${fmtKg(pesoTarifado)}`,
+      ];
+      if (valorDeclarado > 0) {
+        linhas.push(`• Valor declarado: ${fmtBrl(valorDeclarado)}`);
+      }
+      resMensagemEl.textContent = linhas.join('\n');
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [c, l, a, p] = (btn.dataset.preset || '').split('|');
+        if (c && l && a && p) {
+          compEl.value = c;
+          largEl.value = l;
+          altEl.value = a;
+          pesoEl.value = p;
+          atualizar();
+        }
+      });
+    });
+
+    [cidadeOrigemEl, cidadeDestinoEl, pesoEl, valorEl, compEl, largEl, altEl].forEach((el) => {
+      el.addEventListener('input', atualizar);
+      el.addEventListener('change', atualizar);
+    });
+
+    root.querySelector('[data-acao="copiar"]')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(resMensagemEl.textContent ?? '');
+        feedbackEl.textContent = 'Resumo copiado! Agora é só colar no WhatsApp.';
+      } catch {
+        feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
+      }
+    });
+
+    atualizar();
+  });
+</script>

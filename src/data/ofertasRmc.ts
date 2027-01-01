@@ -58,7 +58,7 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
     titulo: 'Envie encomendas para todo o Brasil com desconto no Melhor Envio',
     descricao:
       'Compare Correios e transportadoras em segundos e emita etiquetas mais baratas, sem mensalidade.',
-    botao: 'Simular no Melhor Envio',
+    botao: 'Ver preço real e emitir etiqueta no Melhor Envio',
     url: 'https://melhorenvio.com.br/p/loFKDcXpiI',
     tipo: 'afiliado',
   },
