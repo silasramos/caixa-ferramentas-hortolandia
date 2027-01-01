@@ -41,7 +41,7 @@ Os principais custos variáveis que costumam ficar de fora são:
 5. **Perdas, avarias e devoluções:** segmentos como alimentação, cosméticos, moda e eletrônicos têm uma taxa natural de troca ou vencimento. Reservar de 1% a 3% como margem de segurança evita que um único produto devolvido apague o lucro de várias vendas boas.
 6. **Imposto variável:** quem está no Simples Nacional paga um percentual sobre a nota emitida. Já quem é MEI normalmente não paga imposto percentual por venda e pode considerar 0% no variável, lançando o DAS mensal como despesa fixa.
 
-Para quem compra insumos ou itens de apoio para o negócio — como etiquetas, embalagens ou materiais de escritório — vale sempre pesquisar cupons e promoções antes de fechar pedido em plataformas maiores. Uma forma simples de economizar nessa etapa é acompanhar ofertas selecionadas no <a href="https://guiadosdescontos.com.br/" target="_blank" rel="noopener noreferrer sponsored nofollow">Guia dos Descontos</a>, reduzindo o custo unitário antes mesmo de levar o item para a vitrine.
+Para quem compra insumos ou itens de apoio para o negócio — como etiquetas, embalagens ou materiais de escritório — vale sempre pesquisar ofertas e promoções antes de fechar pedido em plataformas maiores. Uma forma simples de economizar nessa etapa é acompanhar ofertas selecionadas no <a href="https://guiadosdescontos.com.br/" target="_blank" rel="noopener noreferrer sponsored nofollow">Guia dos Descontos</a>, reduzindo o custo unitário antes mesmo de levar o item para a vitrine.
 
 <h2 id="formula-divisor">Como aplicar o markup divisor passo a passo</h2>
 

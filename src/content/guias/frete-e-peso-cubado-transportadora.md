@@ -78,7 +78,7 @@ A economia real começa antes mesmo de o pedido chegar ao balcão de postagem. V
 4. **Cuidado com aba estufada.** Se o produto faz a tampa da caixa criar uma “barriga” no meio, a leitura automática por laser nos centros de triagem mede o ponto mais alto — podendo gerar cobrança de divergência de medidas após a postagem.
 5. **Compre caixas, fitas e plástico-bolha comparando o custo unitário.** Um fardo de 50 caixas nem sempre tem o melhor custo por unidade em relação ao pacote de 25 ou 100 unidades, especialmente considerando o espaço de armazenagem.
 
-Use o [Comparador de Atacado e Embalagens](/atacado) para colocar até três opções de fornecedores lado a lado e descobrir exatamente qual lote compensa mais. E, quando for comprar fitas, etiquetas, balança digital de encomendas ou acessórios de embalagem em marketplaces, vale pesquisar cupons ativos e promoções do dia no <a href="https://guiadosdescontos.com.br/" target="_blank" rel="noopener noreferrer sponsored nofollow">Guia dos Descontos</a> para reduzir ainda mais o custo por envio.
+Use o [Comparador de Atacado e Embalagens](/atacado) para colocar até três opções de fornecedores lado a lado e descobrir exatamente qual lote compensa mais. E, quando for comprar fitas, etiquetas, balança digital de encomendas ou acessórios de embalagem em marketplaces, vale pesquisar ofertas e promoções do dia no <a href="https://guiadosdescontos.com.br/" target="_blank" rel="noopener noreferrer sponsored nofollow">Guia dos Descontos</a> para reduzir ainda mais o custo por envio.
 
 <h2 id="conferencia-envio">Checklist rápido antes de fechar e despachar sua encomenda</h2>
 
