@@ -1,9 +1,11 @@
 ---
 interface Props {
   idPrefix?: string;
+  /** URL opcional do Melhor Envio (passada exclusivamente por src/pages/frete.astro). */
+  melhorEnvioUrl?: string;
 }
 
-const { idPrefix = 'enc' } = Astro.props;
+const { idPrefix = 'enc', melhorEnvioUrl } = Astro.props;
 ---
 
 <div data-encomenda-calc class="space-y-6">
@@ -258,6 +260,24 @@ const { idPrefix = 'enc' } = Astro.props;
           </div>
         </div>
 
+        <!-- Faixa estimada de referência (não oficial) -->
+        <div class="rounded-xl border border-border/80 bg-bg/70 p-3.5 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-semibold text-text">
+              Faixa estimada de referência (não oficial)
+            </p>
+            <span data-res="tipo-rota" class="rounded-full border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-muted">
+              Aguardando UFs
+            </span>
+          </div>
+          <p data-res="faixa-estimada" class="font-heading text-base font-bold text-brand">
+            Informe origem e destino (com UF)
+          </p>
+          <p class="text-[11px] leading-relaxed text-muted">
+            Estimativa ilustrativa com base no peso tarifado e UF. O valor real depende da transportadora e do CEP exato no Melhor Envio.
+          </p>
+        </div>
+
         <!-- Alertas de validação -->
         <div
           data-res="alertas"
@@ -265,18 +285,20 @@ const { idPrefix = 'enc' } = Astro.props;
           role="alert"
         ></div>
 
-        <div class="space-y-2.5 border-t border-border pt-4">
+        <div class="space-y-3 border-t border-border pt-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-heading text-sm font-bold text-text">
               Resumo pronto para copiar
             </h3>
-            <button
-              type="button"
-              data-acao="copiar"
-              class="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
-            >
-              Copiar resumo
-            </button>
+            {!melhorEnvioUrl && (
+              <button
+                type="button"
+                data-acao="copiar"
+                class="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-ink-on-brand transition hover:brightness-110"
+              >
+                Copiar resumo
+              </button>
+            )}
           </div>
 
           <pre
@@ -285,6 +307,37 @@ const { idPrefix = 'enc' } = Astro.props;
             class="overflow-x-auto rounded-xl border border-border bg-bg p-3.5 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted"
           ></pre>
           <p data-res="feedback" role="status" class="min-h-[1rem] text-xs font-medium text-accent"></p>
+
+          {
+            melhorEnvioUrl && (
+              <div class="space-y-2.5 border-t border-border/70 pt-3">
+                <p class="text-[11px] leading-relaxed text-muted">
+                  O link abre a calculadora do Melhor Envio em nova aba para cotação final (<strong class="text-text">sem pré-preenchimento automático por URL</strong>). Copie o resumo acima para agilizar a cotação.
+                </p>
+                <div class="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    data-acao="copiar"
+                    class="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:shrink-0"
+                  >
+                    Copiar resumo
+                  </button>
+                  <a
+                    href={melhorEnvioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored nofollow"
+                    class="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#facc15] px-4 py-2 text-xs font-bold text-[#0f172a] shadow-[0_6px_18px_-8px_rgba(250,204,21,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fde047]"
+                  >
+                    <span>Cotar preço real no Melhor Envio</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 10h12" />
+                      <path d="m11 5 5 5-5 5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            )
+          }
         </div>
       </div>
     </aside>
@@ -333,6 +386,8 @@ const { idPrefix = 'enc' } = Astro.props;
     const resMotivoEl = root.querySelector<HTMLElement>('[data-res="motivo-peso"]')!;
     const resCubicoEl = root.querySelector<HTMLElement>('[data-res="peso-cubico"]')!;
     const resSomaEl = root.querySelector<HTMLElement>('[data-res="soma"]')!;
+    const resTipoRotaEl = root.querySelector<HTMLElement>('[data-res="tipo-rota"]')!;
+    const resFaixaEl = root.querySelector<HTMLElement>('[data-res="faixa-estimada"]')!;
     const resAlertasEl = root.querySelector<HTMLElement>('[data-res="alertas"]')!;
     const resMensagemEl = root.querySelector<HTMLElement>('[data-res="mensagem"]')!;
     const feedbackEl = root.querySelector<HTMLElement>('[data-res="feedback"]')!;
@@ -485,6 +540,38 @@ const { idPrefix = 'enc' } = Astro.props;
         resMotivoEl.textContent = 'Prevalece o peso real informado.';
       }
 
+      const UFS_VALIDAS = new Set([
+        'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG',
+        'PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO',
+      ]);
+      const extrairUf = (texto: string): string => {
+        const match = texto.trim().toUpperCase().match(/(?:^|[\s\/\-])([A-Z]{2})\s*$/);
+        if (match && UFS_VALIDAS.has(match[1])) return match[1];
+        return '';
+      };
+
+      const ufOrigem = extrairUf(origemCidade);
+      const ufDestino = extrairUf(destinoCidade);
+      const pesoExtra = Math.max(0, pesoTarifado - 1);
+
+      if (pesoTarifado <= 0) {
+        resTipoRotaEl.textContent = 'Aguardando peso';
+        resFaixaEl.textContent = 'Informe peso e dimensões';
+      } else if (!ufOrigem || !ufDestino) {
+        resTipoRotaEl.textContent = 'Aguardando UFs';
+        resFaixaEl.textContent = 'Informe origem e destino (com UF)';
+      } else if (ufOrigem === ufDestino) {
+        const min = Math.round(18 + pesoExtra * 4);
+        const max = Math.round(28 + pesoExtra * 7);
+        resTipoRotaEl.textContent = `Mesma UF (${ufOrigem})`;
+        resFaixaEl.textContent = `${fmtBrl(min)} a ${fmtBrl(max)}`;
+      } else {
+        const min = Math.round(28 + pesoExtra * 7);
+        const max = Math.round(45 + pesoExtra * 12);
+        resTipoRotaEl.textContent = `Interestadual (${ufOrigem} → ${ufDestino})`;
+        resFaixaEl.textContent = `${fmtBrl(min)} a ${fmtBrl(max)}`;
+      }
+
       const alertas: string[] = [];
       if (pesoReal > 30 || pesoTarifado > 30) {
         alertas.push(
@@ -548,13 +635,15 @@ const { idPrefix = 'enc' } = Astro.props;
       el.addEventListener('change', atualizar);
     });
 
-    root.querySelector('[data-acao="copiar"]')?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(resMensagemEl.textContent ?? '');
-        feedbackEl.textContent = 'Resumo copiado! Agora é só colar no WhatsApp.';
-      } catch {
-        feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
-      }
+    root.querySelectorAll<HTMLButtonElement>('[data-acao="copiar"]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(resMensagemEl.textContent ?? '');
+          feedbackEl.textContent = 'Resumo copiado! Agora é só colar no Melhor Envio ou WhatsApp.';
+        } catch {
+          feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
+        }
+      });
     });
 
     atualizar();
