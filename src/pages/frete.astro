@@ -8,9 +8,9 @@ import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
 
-const freteTitulo = 'Calculadora de Frete na RMC e Bairros';
+const freteTitulo = 'Calculadora de Frete e Distância';
 const freteDescricao =
-  'Calcule distância estimada entre bairros de Campinas, Hortolândia e Sumaré, simule valor do frete e envie no WhatsApp grátis e sem cadastro.';
+  'Simule o valor do frete por km, ajuste a distância para qualquer rota do Brasil e envie o orçamento pronto no WhatsApp grátis e sem cadastro.';
 
 const schemaFrete = {
   '@context': 'https://schema.org',
@@ -26,14 +26,14 @@ const schemaFrete = {
 
 const faqFrete = [
   {
-    pergunta: 'Posso calcular frete entre bairros de cidades diferentes da RMC?',
+    pergunta: 'Posso usar a calculadora para qualquer cidade do Brasil?',
     resposta:
-      'Sim. Basta escolher a cidade e o bairro de origem (ex.: Jardim Amanda em Hortolândia) e a cidade e bairro de destino (ex.: Cambuí em Campinas ou Nova Veneza em Sumaré) para ver a distância estimada automaticamente.',
+      'Sim. Você pode digitar a distância em km medida no GPS para qualquer trajeto do Brasil e simular o valor com a taxa de saída e o preço por km. A base automática por bairros já inclui municípios cadastrados de SP.',
   },
   {
     pergunta: 'Como funciona para cidades sem lista de bairros cadastrados?',
     resposta:
-      'Ao selecionar cidades como Paulínia, Monte Mor, Nova Odessa, Americana, Valinhos, Vinhedo ou Indaiatuba, o campo de bairro fica definido como "Centro / Cidade toda" usando a coordenada central do município.',
+      'Quando o município não tem lista detalhada de bairros, o cálculo usa a coordenada central ou permite informar manualmente a quilometragem exata da rota.',
   },
   {
     pergunta: 'O valor calculado já é o preço oficial de um freteiro?',
@@ -60,15 +60,15 @@ const faqFrete = [
             &larr; Voltar para início
           </a>
           <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-            100% Gratuito • Campinas e Região
+            100% Gratuito • Caixa Brasil
           </span>
         </div>
 
         <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
-          Calculadora de Frete — RMC (Campinas, Hortolândia e Sumaré)
+          Calculadora de Frete e Distância
         </h1>
         <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Escolha cidade e bairro de origem e destino para estimar a distância automaticamente, simular o valor com suas tarifas e copiar o pedido pronto para o WhatsApp.
+          Simule o valor do frete com suas tarifas, ajuste a quilometragem para qualquer rota do Brasil (ou use o cálculo automático nas cidades com base de bairros cadastrada) e copie o resumo pronto para o WhatsApp.
         </p>
       </section>
 
@@ -86,9 +86,9 @@ const faqFrete = [
       />
 
       <CompartilharWhatsApp
-        tituloFerramenta="Calculadora de Frete da RMC"
+        tituloFerramenta="Calculadora de Frete e Distância"
         caminho="/frete"
-        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos da região."
+        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, motoristas ou grupos."
       />
 
       <ToolFaq itens={faqFrete} />

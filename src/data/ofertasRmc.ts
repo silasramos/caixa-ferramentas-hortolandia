@@ -1,3 +1,7 @@
+// NOTA DE COMPATIBILIDADE:
+// O nome do arquivo `src/data/ofertasRmc.ts` foi mantido propositalmente
+// para preservar todos os imports existentes após o rebranding para Caixa Brasil.
+
 export type CategoriaOferta =
   | 'comercio_mei'
   | 'frete_rotas'
@@ -27,62 +31,58 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
   comercio_mei: {
     id: 'oferta-comercio-mei',
     categoria: 'comercio_mei',
-    selo: 'Comércio e MEI',
-    titulo: 'Organize vendas, preços e recibos do seu negócio em um só lugar',
+    selo: 'Aurora PDV MEI • Produto próprio',
+    titulo: 'Controle vendas, caixa e recibos do seu MEI com mais praticidade',
     descricao:
-      'Acesse gratuitamente as calculadoras de preço de venda, ponto de equilíbrio, MEI e geradores de Pix e recibo.',
-    botao: 'Ver ferramentas MEI',
-    // TODO: substituir pela URL real de produto próprio ou afiliado quando definida
+      'Conheça as soluções pensadas para pequenos negócios e use também nossas calculadoras gratuitas de preço, margem e MEI.',
+    botao: 'Conhecer Aurora PDV MEI',
+    // TODO: substituir pela URL externa oficial do Aurora PDV MEI quando publicada
     url: '/calculadoras?cat=comercio#catalogo',
     tipo: 'produto_proprio',
   },
   frete_rotas: {
     id: 'oferta-frete-rotas',
     categoria: 'frete_rotas',
-    selo: 'Fretes e Rotas',
-    titulo: 'Planeje distância, cubagem e combustível antes de fechar a viagem',
+    selo: 'Guia dos Descontos • Afiliados',
+    titulo: 'Economize em acessórios para carro, moto e entregas na Shopee e Mercado Livre',
     descricao:
-      'Compare álcool ou gasolina, calcule peso cubado e monte o resumo de frete pronto para copiar no WhatsApp.',
-    botao: 'Abrir calculadora de frete',
-    // TODO: substituir pela URL real de produto próprio ou afiliado quando definida
-    url: '/frete',
-    tipo: 'produto_proprio',
+      'Confira ofertas selecionadas diariamente no Guia dos Descontos para quem roda, faz frete ou viaja pelo Brasil.',
+    botao: 'Ver ofertas no Guia dos Descontos',
+    url: 'https://guiadosdescontos.com.br/',
+    tipo: 'afiliado',
   },
   casa_reforma: {
     id: 'oferta-casa-reforma',
     categoria: 'casa_reforma',
-    selo: 'Casa e Reforma',
-    titulo: 'Feche a lista de materiais da obra antes de ir ao depósito',
+    selo: 'Guia dos Descontos • Afiliados',
+    titulo: 'Ferramentas e itens para casa e reforma com curadoria de ofertas',
     descricao:
-      'Calcule piso, tinta, caixa d’água, consumo de energia e o orçamento completo da reforma direto no navegador.',
-    botao: 'Ver calculadoras de obra',
-    // TODO: substituir pela URL real de produto próprio ou afiliado quando definida
-    url: '/calculadoras?cat=obra#catalogo',
-    tipo: 'produto_proprio',
+      'Antes de comprar, pesquise achados e cupons da Shopee e Mercado Livre reunidos no Guia dos Descontos.',
+    botao: 'Ver achados para casa e obra',
+    url: 'https://guiadosdescontos.com.br/',
+    tipo: 'afiliado',
   },
   financas_pessoais: {
     id: 'oferta-financas-pessoais',
     categoria: 'financas_pessoais',
-    selo: 'Finanças Pessoais',
-    titulo: 'Compare parcelas, juros e custos fixos antes de fechar negócio',
+    selo: 'Guia dos Descontos • Afiliados',
+    titulo: 'Compare preços e aproveite cupons antes de fechar suas compras do mês',
     descricao:
-      'Simule à vista vs. parcelado, quitação de dívidas, financiamento e custo mensal do carro sem cadastro.',
-    botao: 'Ver simuladores financeiros',
-    // TODO: substituir pela URL real de produto próprio ou afiliado quando definida
-    url: '/calculadoras?cat=financas#catalogo',
-    tipo: 'produto_proprio',
+      'Veja promoções ativas de Shopee e Mercado Livre organizadas pelo Guia dos Descontos para ajudar no seu orçamento.',
+    botao: 'Explorar ofertas e cupons',
+    url: 'https://guiadosdescontos.com.br/',
+    tipo: 'afiliado',
   },
   geral: {
     id: 'oferta-geral',
     categoria: 'geral',
-    selo: 'Utilidades da RMC',
-    titulo: 'Resolva contas, documentos e tarefas do dia a dia grátis no celular',
+    selo: 'Caixa Brasil • Curadoria de ofertas',
+    titulo: 'Achados diários da Shopee e Mercado Livre para o dia a dia no Brasil',
     descricao:
-      'Explore todas as calculadoras e geradores de currículo, recibo, churrasco e orçamento no navegador.',
-    botao: 'Explorar ferramentas',
-    // TODO: substituir pela URL real de produto próprio ou afiliado quando definida
-    url: '/calculadoras',
-    tipo: 'produto_proprio',
+      'Acesse o Guia dos Descontos para conferir promoções selecionadas sem sair do seu orçamento.',
+    botao: 'Abrir Guia dos Descontos',
+    url: 'https://guiadosdescontos.com.br/',
+    tipo: 'afiliado',
   },
 };
 

@@ -13,19 +13,19 @@ export interface BannerTopoConfig {
 
 export const bannerTopoPadrao: BannerTopoConfig = {
   label: 'Publicidade',
-  titulo: 'Espaço disponível no topo do Guia da RMC',
-  descricao: 'Divulgue sua empresa para moradores de Campinas, Hortolândia e Sumaré.',
-  cta: 'Anuncie aqui',
+  titulo: 'Ofertas e utilidades recomendadas pelo Caixa Brasil',
+  descricao: 'Ferramentas gratuitas para o dia a dia em todo o Brasil.',
+  cta: 'Ver ofertas',
   href: '/anuncie',
   ativo: true,
 };
 
-function criarBannerPadrao(nomePagina: string, contexto = 'para moradores de Campinas, Hortolândia e Sumaré'): BannerTopoConfig {
+function criarBannerPadrao(nomePagina: string, contexto = 'para todo o Brasil'): BannerTopoConfig {
   return {
     label: 'Publicidade',
-    titulo: `Espaço disponível em ${nomePagina}`,
-    descricao: `Divulgue sua marca no topo desta página ${contexto}.`,
-    cta: 'Anuncie aqui',
+    titulo: `${nomePagina} — Caixa Brasil`,
+    descricao: `Utilidades gratuitas no navegador ${contexto}.`,
+    cta: 'Ver ofertas',
     href: '/anuncie',
     ativo: true,
   };
@@ -33,18 +33,18 @@ function criarBannerPadrao(nomePagina: string, contexto = 'para moradores de Cam
 
 export const bannersPorRota: Record<string, BannerTopoConfig> = {
   // Portal e catálogo
-  '/': criarBannerPadrao('Guia da RMC (Início)', 'com visibilidade na página principal'),
-  '/calculadoras': criarBannerPadrao('Todas as Ferramentas e Calculadoras', 'no catálogo completo do portal'),
+  '/': criarBannerPadrao('Caixa Brasil (Início)', 'em todo o Brasil'),
+  '/calculadoras': criarBannerPadrao('Todas as Ferramentas e Calculadoras'),
 
-  // Páginas de cidades e guias regionais
-  '/campinas': criarBannerPadrao('Guia de Campinas', 'para moradores e serviços de Campinas'),
-  '/hortolandia': criarBannerPadrao('Guia de Hortolândia', 'para moradores e serviços de Hortolândia'),
-  '/sumare': criarBannerPadrao('Guia de Sumaré', 'para moradores e serviços de Sumaré'),
-  '/campinas/frete': criarBannerPadrao('Calculadora de Frete de Campinas', 'para quem busca carretos e entregas em Campinas'),
-  '/hortolandia/frete': criarBannerPadrao('Calculadora de Frete de Hortolândia', 'para quem busca carretos e entregas em Hortolândia'),
-  '/sumare/frete': criarBannerPadrao('Calculadora de Frete de Sumaré', 'para quem busca carretos e entregas em Sumaré'),
-  '/servicos': criarBannerPadrao('Telefones e Serviços Úteis da RMC'),
-  '/rodovias': criarBannerPadrao('Guia de Rodovias da RMC'),
+  // Páginas regionais preservadas por compatibilidade
+  '/campinas': criarBannerPadrao('Guia de Campinas', 'em Campinas (SP)'),
+  '/hortolandia': criarBannerPadrao('Guia de Hortolândia', 'em Hortolândia (SP)'),
+  '/sumare': criarBannerPadrao('Guia de Sumaré', 'em Sumaré (SP)'),
+  '/campinas/frete': criarBannerPadrao('Calculadora de Frete de Campinas', 'em Campinas (SP)'),
+  '/hortolandia/frete': criarBannerPadrao('Calculadora de Frete de Hortolândia', 'em Hortolândia (SP)'),
+  '/sumare/frete': criarBannerPadrao('Calculadora de Frete de Sumaré', 'em Sumaré (SP)'),
+  '/servicos': criarBannerPadrao('Telefones e Serviços Úteis'),
+  '/rodovias': criarBannerPadrao('Guia de Rodovias (SP)'),
 
   // Trabalho e Documentos
   '/curriculo': criarBannerPadrao('Gerador de Currículo PDF'),
@@ -56,7 +56,7 @@ export const bannersPorRota: Record<string, BannerTopoConfig> = {
   '/hora-extra': criarBannerPadrao('Calculadora de Hora Extra e 13º'),
 
   // Obra, Casa e Transporte
-  '/frete': criarBannerPadrao('Calculadora de Frete RMC'),
+  '/frete': criarBannerPadrao('Calculadora de Frete e Distância'),
   '/obra': criarBannerPadrao('Calculadora de Obra Completa'),
   '/piso': criarBannerPadrao('Calculadora de Piso e Argamassa'),
   '/caixa-dagua': criarBannerPadrao("Calculadora de Caixa d'Água"),

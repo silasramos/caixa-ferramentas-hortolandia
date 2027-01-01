@@ -41,7 +41,7 @@ const tipoEfetivo = usaOfertaPadraoHref ? oferta.tipo : undefined;
 const isExternalCta = isUrlExterna(ctaHrefFinal, tipoEfetivo);
 const relCta = getRelOferta(ctaHrefFinal, tipoEfetivo);
 
-const headingId = id ?? `inbound-${Math.random().toString(36).slice(2, 8)}`;
+const headingId = id ?? `oferta-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <section

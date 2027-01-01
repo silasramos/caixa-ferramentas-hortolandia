@@ -1,12 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
 import { site } from '../data/site';
 ---
 
 <Layout
-  title="Sobre o Guia da RMC"
-  description="Conheça o Guia da RMC: portal independente de utilidades gratuitas no navegador para Campinas, Hortolândia e Sumaré, com foco em rapidez no celular e privacidade local."
+  title="Sobre o Caixa Brasil"
+  description="Conheça o Caixa Brasil: portal independente de ferramentas, calculadoras, simuladores e utilidades gratuitas no navegador para todo o Brasil."
 >
   <article class="mx-auto max-w-3xl space-y-8">
     <section class="space-y-3">
@@ -21,14 +20,14 @@ import { site } from '../data/site';
         Sobre o {site.nome}
       </h1>
       <p class="text-sm leading-relaxed text-muted sm:text-base">
-        Um portal independente de utilidades rápidas e gratuitas feito para facilitar o dia a dia de moradores, trabalhadores e famílias de Campinas, Hortolândia e Sumaré (Região Metropolitana de Campinas).
+        Um portal independente de ferramentas, calculadoras, simuladores e utilidades gratuitas feito para facilitar o dia a dia de trabalhadores, famílias e pequenos negócios em todo o Brasil.
       </p>
     </section>
 
     <section class="space-y-4 rounded-2xl border border-border bg-surface p-6 text-sm leading-relaxed text-muted sm:p-8 sm:text-base">
       <h2 class="font-heading text-xl font-bold text-text">Nossa proposta: rapidez no celular</h2>
       <p>
-        Criamos ferramentas práticas para resolver necessidades reais sem exigir cadastro, login ou instalação de aplicativos: montar currículo em PDF, estimar frete por bairro e região, planejar churrasco, calcular materiais de obra e fazer contas do cotidiano.
+        Criamos ferramentas práticas para resolver necessidades reais sem exigir cadastro, login ou instalação de aplicativos: montar currículo em PDF, gerar recibos e orçamentos, calcular frete e combustível, planejar churrasco, estimar materiais de obra e fazer contas do cotidiano.
       </p>
       <p>
         As páginas são leves para abrir rápido no celular, inclusive em conexões móveis 4G, com interface direta para você chegar ao resultado em poucos segundos.
@@ -41,15 +40,24 @@ import { site } from '../data/site';
 
       <h2 class="pt-2 font-heading text-xl font-bold text-text">Como o portal se mantém gratuito</h2>
       <p>
-        Para continuar 100% gratuito para quem usa, o {site.nome} conta com espaços discretos de publicidade e opções de anúncio passivo (Destaque por Cidade ou Destaque Regional) na página <a href="/anuncie" class="font-medium text-brand hover:underline">/anuncie</a>. Você também pode conferir detalhes na página de <a href="/faq" class="font-medium text-brand hover:underline">Perguntas Frequentes</a>.
+        Para continuar 100% gratuito para quem usa, o {site.nome} utiliza monetização passiva por meio de links de afiliados com curadoria de ofertas no{' '}
+        <a
+          href={site.parceiros.guiaDosDescontos.url}
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+          class="font-medium text-brand hover:underline"
+        >
+          Guia dos Descontos
+        </a>
+        , produtos digitais próprios como o <strong class="text-text">Aurora PDV MEI</strong> e eventuais blocos de publicidade programática. Não realizamos venda ativa de anúncios locais. Você também pode conferir detalhes na página de{' '}
+        <a href="/faq" class="font-medium text-brand hover:underline">Perguntas Frequentes</a>.
       </p>
 
       <h2 class="pt-2 font-heading text-xl font-bold text-text">Contato</h2>
       <p>
-        Dúvidas, sugestões de novas ferramentas ou interesse em divulgar seu negócio em Campinas, Hortolândia, Sumaré e região:
+        Dúvidas ou sugestões de novas ferramentas para todo o Brasil:
       </p>
       <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-        <BotaoWhatsApp label="Falar pelo WhatsApp" />
         <a
           href={`mailto:${site.contato.email}`}
           class="inline-flex min-h-[44px] min-w-0 items-center justify-center rounded-xl border border-border bg-bg px-5 py-2.5 text-sm font-semibold break-all text-text transition hover:border-brand/60"

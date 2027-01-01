@@ -280,7 +280,7 @@ const categoriasFerramentas: CategoriaFerramentas[] = [
     itens: [
       {
         titulo: 'Calculadora de Frete Regional (RMC)',
-        descricao: 'Distância por bairro entre Campinas, Hortolândia, Sumaré e raio de 50 km.',
+        descricao: 'Simule frete por km, ajuste a distância para qualquer rota do Brasil e envie o orçamento no WhatsApp.',
         href: '/frete',
         keywords: 'frete carreto mudanca campinas hortolandia sumare bairros km',
         selo: 'Raio 50 km',
@@ -336,19 +336,19 @@ const categoriasFerramentas: CategoriaFerramentas[] = [
         cta: 'Calcular IMC',
       },
       {
-        titulo: 'Telefones e Serviços Úteis da RMC',
-        descricao: 'Emergências nacionais (190/192/193/199) e filtro para Campinas, Hortolândia e Sumaré.',
+        titulo: 'Telefones e Serviços Úteis',
+        descricao: 'Emergências nacionais (190/192/193/199) e consulta rápida de serviços públicos.',
         href: '/servicos',
-        keywords: 'telefones servicos uteis emergencia samu bombeiros pm defesa civil rmc',
+        keywords: 'telefones servicos uteis emergencia samu bombeiros pm defesa civil brasil',
         selo: 'Discagem rápida',
         cta: 'Consultar serviços',
       },
       {
-        titulo: 'Guia de Rodovias da RMC',
-        descricao: 'Anhanguera, Bandeirantes, SP-101, Dom Pedro I e Santos Dumont com atalhos.',
+        titulo: 'Guia de Rodovias (SP)',
+        descricao: 'Referência rápida das principais rodovias paulistas (Anhanguera, Bandeirantes, SP-101, Dom Pedro I e Santos Dumont).',
         href: '/rodovias',
         keywords: 'rodovias estradas sp-330 sp-348 sp-101 sp-065 sp-075 anhanguera bandeirantes',
-        selo: 'Guia regional',
+        selo: 'Guia SP',
         cta: 'Ver rodovias',
       },
     ],
@@ -361,7 +361,7 @@ const faqCalculadoras = [
   {
     pergunta: 'Posso usar estas ferramentas e calculadoras no celular sem instalar aplicativo?',
     resposta:
-      'Sim. Todas as ferramentas e calculadoras funcionam direto no navegador do celular em Campinas, Hortolândia, Sumaré e região, mesmo com internet móvel limitada.',
+      'Sim. Todas as ferramentas e calculadoras funcionam direto no navegador do celular em todo o Brasil, mesmo com internet móvel limitada.',
   },
   {
     pergunta: 'Preciso cadastrar e-mail ou criar conta para usar?',
@@ -377,8 +377,8 @@ const faqCalculadoras = [
 ---
 
 <Layout
-  title="Calculadoras e Ferramentas Grátis na RMC"
-  description="Acesse 36 calculadoras e geradores grátis para trabalho, obra, comércio, finanças e dia a dia na RMC. Tudo direto no navegador e sem cadastro."
+  title="Calculadoras e Ferramentas Grátis — Caixa Brasil"
+  description="Acesse 36 calculadoras, simuladores e geradores grátis para trabalho, obra, comércio, finanças e dia a dia em todo o Brasil, sem cadastro."
 >
   <div class="space-y-8 sm:space-y-10">
     <!-- Cabeçalho igual ao padrão da Home e Cidades -->
@@ -510,9 +510,9 @@ const faqCalculadoras = [
     />
 
     <CompartilharWhatsApp
-      tituloFerramenta="Catálogo de Ferramentas e Calculadoras (Guia da RMC)"
+      tituloFerramenta="Catálogo de Ferramentas e Calculadoras (Caixa Brasil)"
       caminho="/calculadoras"
-      chamada="Achou útil? Mande esta lista completa de ferramentas gratuitas para amigos, família ou grupos da região."
+      chamada="Achou útil? Mande esta lista completa de ferramentas gratuitas para amigos, família ou grupos."
     />
 
     <ToolFaq itens={faqCalculadoras} />

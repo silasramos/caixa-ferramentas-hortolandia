@@ -7,14 +7,14 @@ import InboundBanner from '../components/InboundBanner.astro';
 
 const faqPorcentagem = [
   {
-    pergunta: 'Como calcular desconto rápido em compras na RMC?',
+    pergunta: 'Como calcular desconto rápido em compras?',
     resposta:
       'Digite a porcentagem do desconto (ex.: 15%) e o preço do produto no bloco de Porcentagem Rápida para ver o valor descontado e o preço final na hora.',
   },
   {
     pergunta: 'Para que serve a Regra de 3 Simples no dia a dia?',
     resposta:
-      'Ela ajuda a adaptar receitas, comparar quantidades diferentes no mercado ou calcular proporções de orçamento e trabalho em Campinas, Hortolândia, Sumaré e região.',
+      'Ela ajuda a adaptar receitas, comparar quantidades diferentes no mercado ou calcular proporções de orçamento e trabalho.',
   },
   {
     pergunta: 'Como descobrir quantos % um preço subiu ou baixou entre dois valores?',
@@ -26,7 +26,7 @@ const faqPorcentagem = [
 
 <Layout
   title="Calculadora de Porcentagem, Desconto e Regra de 3 Simples"
-  description="Calcule porcentagem, aumento, desconto à vista, variação percentual e regra de 3 simples direto no celular. Ferramenta gratuita do Guia da RMC."
+  description="Calcule porcentagem, aumento, desconto à vista, variação percentual e regra de 3 simples direto no celular. Ferramenta gratuita do Caixa Brasil."
   largura="larga"
 >
   <ToolShell>
@@ -137,7 +137,7 @@ const faqPorcentagem = [
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Porcentagem e Regra de 3"
         caminho="/porcentagem"
-        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos da região."
+        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos."
       />
 
       <ToolFaq itens={faqPorcentagem} />

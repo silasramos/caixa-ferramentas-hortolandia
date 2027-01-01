@@ -4,23 +4,34 @@ export interface NavItem {
 }
 
 export const site = {
-  nome: 'Guia da RMC',
-  nomeCurto: 'Guia da RMC',
-  cidade: 'Região Metropolitana de Campinas (SP)',
+  nome: 'Caixa Brasil',
+  nomeCurto: 'Caixa Brasil',
+  cidade: 'Brasil',
   descricao:
-    'Portal de utilidades gratuitas no navegador para Campinas, Hortolândia, Sumaré e Região Metropolitana de Campinas: currículo PDF, frete, churrasco, obra e calculadoras.',
+    'Ferramentas, calculadoras, simuladores e utilidades gratuitas no navegador para o dia a dia em todo o Brasil: currículo PDF, frete, churrasco, obra, finanças e MEI.',
   url: 'https://caixa-ferramentas-hortolandia.somarsalis.workers.dev',
   contato: {
     whatsapp: '5519981933984',
     whatsappMensagem:
-      'Olá, vi o portal Guia da RMC e quero saber sobre planos de anúncio.',
+      'Olá, vi o portal Caixa Brasil e gostaria de saber mais sobre parcerias digitais.',
     email: 'silasramos@gmail.com',
-    endereco: 'Hortolândia-SP',
+    endereco: 'Brasil',
     instagram: '',
   },
+  parceiros: {
+    guiaDosDescontos: {
+      nome: 'Guia dos Descontos',
+      url: 'https://guiadosdescontos.com.br/',
+    },
+    auroraPdvMei: {
+      nome: 'Aurora PDV MEI',
+      // TODO: inserir a URL externa oficial do Aurora PDV MEI quando publicada
+      url: '/calculadoras?cat=comercio#catalogo',
+    },
+  },
   ctaPrincipal: {
-    label: 'Anunciar no portal',
-    href: '/anuncie',
+    label: 'Ver ofertas no Guia dos Descontos',
+    href: 'https://guiadosdescontos.com.br/',
   },
   navegacao: [
     { label: 'Início', href: '/' },
@@ -29,7 +40,6 @@ export const site = {
     { label: 'Churrasco', href: '/churrasco' },
     { label: 'Obra', href: '/obra' },
     { label: 'Calculadoras', href: '/calculadoras' },
-    { label: 'Anuncie', href: '/anuncie' },
   ] satisfies NavItem[],
 } as const;
 

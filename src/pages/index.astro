@@ -6,15 +6,10 @@ import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
-import { campinas } from '../data/cidades/campinas';
-import { hortolandia } from '../data/cidades/hortolandia';
-import { sumare } from '../data/cidades/sumare';
 
-const cidadesDestaque = [campinas, hortolandia, sumare];
-
-const homeTitle = 'Guia da RMC — Ferramentas Gratuitas em Campinas e Região';
+const homeTitle = 'Caixa Brasil — Ferramentas e Calculadoras Gratuitas';
 const homeDescription =
-  'Ferramentas gratuitas no navegador para Campinas, Hortolândia e Sumaré: currículo PDF, frete, obra, churrasco e 36 utilidades sem cadastro.';
+  'Ferramentas, calculadoras, simuladores e utilidades gratuitas no navegador para todo o Brasil: currículo PDF, frete, obra, churrasco, finanças e MEI.';
 
 const homeSchema = {
   '@context': 'https://schema.org',
@@ -23,7 +18,7 @@ const homeSchema = {
       '@type': 'WebSite',
       '@id': `${site.url}/#website`,
       name: site.nome,
-      alternateName: 'Guia da RMC — Região Metropolitana de Campinas',
+      alternateName: 'Caixa Brasil — Ferramentas Gratuitas',
       url: `${site.url}/`,
       description: homeDescription,
       inLanguage: 'pt-BR',
@@ -37,11 +32,7 @@ const homeSchema = {
       name: site.nome,
       url: `${site.url}/`,
       email: site.contato.email,
-      areaServed: [
-        { '@type': 'City', name: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' },
-        { '@type': 'City', name: 'Hortolândia', addressRegion: 'SP', addressCountry: 'BR' },
-        { '@type': 'City', name: 'Sumaré', addressRegion: 'SP', addressCountry: 'BR' },
-      ],
+      areaServed: { '@type': 'Country', name: 'Brasil' },
     },
   ],
 };
@@ -56,30 +47,30 @@ const homeSchema = {
           100% Gratuito no navegador
         </span>
         <span class="inline-flex items-center rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] font-medium text-muted sm:px-3 sm:py-1 sm:text-xs">
-          Região Metropolitana de Campinas
+          Para todo o Brasil
         </span>
       </div>
 
       <h1 class="max-w-3xl font-heading text-2xl leading-tight font-bold text-text sm:text-3xl lg:text-4xl">
-        Guia da RMC — Portal de Ferramentas da Região Metropolitana de Campinas
+        Caixa Brasil — Ferramentas e Calculadoras Gratuitas para o Dia a Dia
       </h1>
 
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Sem cadastro, sem baixar aplicativo e direto no celular. Escolha sua cidade ou use uma das ferramentas gratuitas abaixo.
+        Sem cadastro, sem baixar aplicativo e direto no celular. Escolha uma categoria ou busque a ferramenta que precisa agora.
       </p>
     </section>
 
     <!-- Busca instantânea na Home -->
-    <section aria-label="Buscar ferramenta ou cidade" class="space-y-3">
+    <section aria-label="Buscar ferramenta" class="space-y-3">
       <div class="relative w-full">
         <label for="busca-home" class="sr-only">
-          Buscar ferramenta ou cidade
+          Buscar ferramenta
         </label>
         <input
           id="busca-home"
           type="search"
           autocomplete="off"
-          placeholder="Buscar ferramenta ou cidade... Ex.: currículo, frete, churrasco, obra, campinas"
+          placeholder="Buscar ferramenta... Ex.: currículo, frete, churrasco, obra, pix, mei"
           class="w-full min-w-0 rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-text placeholder:text-muted/75 focus:border-brand focus:outline-none sm:text-base"
         />
       </div>
@@ -92,58 +83,11 @@ const homeSchema = {
         style="display: none;"
         class="hidden rounded-2xl border border-border bg-surface p-5 text-sm text-muted"
       >
-        Nenhuma ferramenta ou cidade encontrada. Confira todas as opções na{' '}
+        Nenhuma ferramenta encontrada. Confira todas as opções na{' '}
         <a href="/calculadoras" class="font-semibold text-brand hover:underline">
           Central de Calculadoras
         </a>
         .
-      </div>
-    </section>
-
-    <!-- Seletor visual de cidades -->
-    <section id="secao-cidades" aria-labelledby="titulo-cidades" class="space-y-4">
-      <div>
-        <h2 id="titulo-cidades" class="font-heading text-2xl font-bold text-text">
-          Escolha sua cidade
-        </h2>
-        <p class="text-sm text-muted">
-          Guias rápidos, bairros atendidos e atalhos regionais
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {
-          cidadesDestaque.map((cidade) => (
-            <a
-              href={`/${cidade.slug}`}
-              data-home-card="cidade"
-              data-search={`${cidade.nome} ${cidade.slug} ${cidade.bairros.join(' ')} portal local cidade rmc`}
-              class="group flex flex-col justify-between gap-4 rounded-2xl border border-brand/40 bg-surface p-5 transition hover:border-brand hover:bg-surface-hover"
-            >
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-semibold tracking-wider text-brand uppercase">
-                    Portal local
-                  </span>
-                  <span class="rounded-full border border-accent/30 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
-                    Ativo
-                  </span>
-                </div>
-                <h3 class="font-heading text-xl font-bold text-text transition group-hover:text-brand">
-                  {cidade.nome.replace('-SP', '')}
-                </h3>
-                <p class="text-xs leading-relaxed text-muted">
-                  {cidade.bairros.slice(0, 4).join(', ')} e mais regiões.
-                </p>
-              </div>
-
-              <div class="flex items-center justify-between border-t border-border/80 pt-3 text-sm font-semibold text-brand">
-                <span>Abrir guia da cidade</span>
-                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-              </div>
-            </a>
-          ))
-        }
       </div>
     </section>
 
@@ -161,7 +105,7 @@ const homeSchema = {
             Ferramentas por categoria
           </h2>
           <p class="text-sm text-muted">
-            Os utilitários mais acessados da região, separados por necessidade
+            Os utilitários mais usados no dia a dia, separados por necessidade
           </p>
         </div>
       </div>
@@ -243,7 +187,7 @@ const homeSchema = {
           >
             <ToolCard
               titulo="Calculadora de Frete RMC"
-              dor="Distância entre bairros de Campinas, Hortolândia e Sumaré + tarifas."
+              dor="Simule frete por km, ajuste a distância da rota e copie o orçamento no WhatsApp."
               href="/frete"
               categoria="Transporte"
               selo="Raio 50 km"
@@ -345,7 +289,7 @@ const homeSchema = {
         <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
           <div>
             <h3 class="font-heading text-lg font-bold text-text">Dia a Dia</h3>
-            <p class="text-xs text-muted">Churrasco, Pix rápido e telefones úteis da região</p>
+            <p class="text-xs text-muted">Churrasco, Pix rápido e telefones úteis</p>
           </div>
           <a href="/calculadoras?cat=rmc#catalogo" class="text-xs font-semibold text-brand hover:underline">
             Ver categoria completa &rarr;
@@ -383,11 +327,11 @@ const homeSchema = {
 
           <div
             data-home-card="ferramenta"
-            data-search="telefones servicos uteis emergencia samu bombeiros pm defesa civil rmc campinas hortolandia sumare"
+            data-search="telefones servicos uteis emergencia samu bombeiros pm defesa civil brasil"
           >
             <ToolCard
-              titulo="Serviços Úteis da RMC"
-              dor="Emergências (190, 192, 193, 199) e filtro para Campinas, Hortolândia e Sumaré."
+              titulo="Telefones e Serviços Úteis"
+              dor="Emergências nacionais (190, 192, 193, 199) e consulta rápida de serviços públicos."
               href="/servicos"
               categoria="Utilidade pública"
               selo="Discagem rápida"
@@ -422,9 +366,9 @@ const homeSchema = {
           </p>
         </div>
         <div class="rounded-xl border border-border/80 bg-bg p-4">
-          <p class="font-heading text-sm font-bold text-brand">Pensado para a região</p>
+          <p class="font-heading text-sm font-bold text-brand">Feito para todo o Brasil</p>
           <p class="mt-1 text-sm text-muted">
-            Cidades e bairros reais da RMC com resultados práticos para usar no dia a dia.
+            Ferramentas simples em português claro com resultados práticos para usar no dia a dia.
           </p>
         </div>
         <div class="rounded-xl border border-border/80 bg-bg p-4">
@@ -438,14 +382,14 @@ const homeSchema = {
 
     <!-- Compartilhar portal no WhatsApp -->
     <CompartilharWhatsApp
-      tituloFerramenta="Guia da RMC"
+      tituloFerramenta="Caixa Brasil"
       caminho="/"
-      chamada="Achou útil? Mande estas ferramentas gratuitas para amigos, família ou grupos da região."
-      mensagem="Olha o portal Guia da RMC com ferramentas gratuitas para Campinas, Hortolândia e Sumaré (currículo PDF, frete, churrasco, obra e 14 calculadoras): https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/"
+      chamada="Achou útil? Mande estas ferramentas gratuitas para amigos, família ou grupos."
+      mensagem={`Olha o portal Caixa Brasil com ferramentas, calculadoras e simuladores gratuitos (currículo PDF, frete, churrasco, obra, finanças e MEI): ${site.url}/`}
     />
 
-    <!-- Seção comercial e captação receptiva -->
-    <section aria-label="Espaços comerciais e divulgação" class="space-y-5">
+    <!-- Recomendações passivas -->
+    <section aria-label="Ofertas e ferramentas recomendadas" class="space-y-5">
       <DestaquesLocais layout="horizontal" />
       <InboundBanner categoria="geral" />
     </section>

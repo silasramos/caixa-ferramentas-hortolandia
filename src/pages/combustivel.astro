@@ -7,9 +7,9 @@ import InboundBanner from '../components/InboundBanner.astro';
 
 const faqCombustivel = [
   {
-    pergunta: 'Quando vale mais a pena abastecer com Álcool (Etanol) ou Gasolina na RMC?',
+    pergunta: 'Quando vale mais a pena abastecer com Álcool (Etanol) ou Gasolina?',
     resposta:
-      'Pela regra prática dos 70%, o etanol compensa quando custa até 70% do preço da gasolina. Se você souber quantos km/L seu carro faz nos trajetos entre Campinas, Hortolândia e Sumaré, informe os consumos para ver o custo real por quilômetro.',
+      'Pela regra prática dos 70%, o etanol compensa quando custa até 70% do preço da gasolina. Se você souber quantos km/L seu carro faz no seu trajeto diário, informe os consumos para ver o custo real por quilômetro.',
   },
   {
     pergunta: 'Como saber o consumo real (km/L) do meu carro ou moto?',
@@ -26,7 +26,7 @@ const faqCombustivel = [
 
 <Layout
   title="Calculadora de Álcool ou Gasolina e Consumo Real (km/L)"
-  description="Descubra se compensa abastecer com álcool ou gasolina, estime o custo simples de viagem na RMC (Campinas, Hortolândia e Sumaré) e calcule a média real de km/L."
+  description="Descubra se compensa abastecer com álcool ou gasolina, estime o custo de viagem no Brasil e calcule a média real de km/L do seu carro ou moto."
   largura="larga"
 >
   <ToolShell>
@@ -51,13 +51,13 @@ const faqCombustivel = [
           Calculadora de Álcool ou Gasolina e Consumo Real
         </h1>
         <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Compare o preço da bomba pela regra dos 70% ou pelo consumo real do seu carro e estime quanto vai gastar em viagens na Região Metropolitana de Campinas (RMC).
+          Compare o preço da bomba pela regra dos 70% ou pelo consumo real do seu carro e estime quanto vai gastar em viagens pelo Brasil.
         </p>
       </section>
 
       <!-- Comparador Álcool x Gasolina -->
       <section class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h2 class="font-heading text-lg font-bold text-text">1. Álcool ou Gasolina + Custo de Viagem na RMC</h2>
+        <h2 class="font-heading text-lg font-bold text-text">1. Álcool ou Gasolina + Custo de Viagem</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label for="comb-alcool" class="mb-1.5 block text-sm font-medium text-text">
@@ -161,13 +161,13 @@ const faqCombustivel = [
 
       <!-- Aviso de estimativa -->
       <div class="rounded-2xl border border-border bg-surface/80 p-4 text-xs leading-relaxed text-muted">
-        <strong class="text-text">Aviso de estimativa:</strong> os cálculos de combustível, regra dos 70% e custo de viagem na RMC são referências simples para planejamento e podem variar conforme trânsito, ar-condicionado e calibragem.
+        <strong class="text-text">Aviso de estimativa:</strong> os cálculos de combustível, regra dos 70% e custo de viagem são referências simples para planejamento e podem variar conforme trânsito, ar-condicionado e calibragem.
       </div>
 
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Álcool ou Gasolina"
         caminho="/combustivel"
-        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos da região."
+        chamada="Achou útil? Mande esta ferramenta gratuita para amigos, família ou grupos."
       />
 
       <ToolFaq itens={faqCombustivel} />

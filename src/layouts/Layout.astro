@@ -8,7 +8,7 @@ import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
 import { getBannerTopo } from '../data/banners';
 import { inferirCategoriaPorRota } from '../data/ofertasRmc';
-import { getWhatsAppUrl, site } from '../data/site';
+import { site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -108,7 +108,7 @@ const bannerTopoCustomizado =
             <span class="block truncate font-heading text-base font-bold text-text sm:text-lg">
               {site.nomeCurto}
             </span>
-            <span class="block truncate text-xs text-muted">Região de Campinas</span>
+            <span class="block truncate text-xs text-muted">Ferramentas grátis • Brasil</span>
           </span>
         </a>
 
@@ -136,34 +136,6 @@ const bannerTopoCustomizado =
           >
             Início
           </a>
-
-          <!-- Dropdown Cidades -->
-          <details class="relative" data-nav-dropdown>
-            <summary class="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-text">
-              <span>Cidades</span>
-              <span aria-hidden="true" class="text-[10px]">&#9662;</span>
-            </summary>
-            <div class="absolute top-full left-0 z-50 mt-2 w-64 rounded-2xl border border-border bg-surface p-3 shadow-xl">
-              <p class="px-2 pb-1 text-[11px] font-bold tracking-wider text-brand uppercase">
-                Portais da RMC
-              </p>
-              <div class="grid grid-cols-1 gap-0.5 text-sm">
-                <a href="/campinas" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Campinas</a>
-                <a href="/hortolandia" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Hortolândia</a>
-                <a href="/sumare" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Sumaré</a>
-              </div>
-              <p class="mt-2.5 border-t border-border px-2 pt-2 pb-1 text-[11px] font-bold tracking-wider text-muted uppercase">
-                Fretes e Utilidade Local
-              </p>
-              <div class="grid grid-cols-1 gap-0.5 text-xs">
-                <a href="/campinas/frete" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Frete Campinas</a>
-                <a href="/hortolandia/frete" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Frete Hortolândia</a>
-                <a href="/sumare/frete" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Frete Sumaré</a>
-                <a href="/servicos" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Telefones e Serviços Úteis</a>
-                <a href="/rodovias" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Guia de Rodovias da RMC</a>
-              </div>
-            </div>
-          </details>
 
           <!-- Dropdown Ferramentas por categoria -->
           <details class="relative" data-nav-dropdown>
@@ -223,7 +195,7 @@ const bannerTopoCustomizado =
                     Dia a Dia
                   </p>
                   <div class="grid grid-cols-2 gap-0.5 text-xs">
-                    <a href="/frete" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Frete RMC</a>
+                    <a href="/frete" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Frete e Distância</a>
                     <a href="/cubagem" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Cubagem m³</a>
                     <a href="/churrasco" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Churrasco</a>
                     <a href="/divisor" class="rounded-lg px-2 py-1 text-text hover:bg-surface-hover hover:text-brand">Dividir Conta</a>
@@ -258,7 +230,6 @@ const bannerTopoCustomizado =
               <div class="grid grid-cols-1 gap-0.5 text-sm">
                 <a href="/sobre" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Sobre o portal</a>
                 <a href="/faq" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Perguntas frequentes</a>
-                <a href="/anuncie" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Anuncie aqui</a>
                 <a href="/privacidade" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Privacidade</a>
                 <a href="/termos" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Termos de uso</a>
               </div>
@@ -266,11 +237,12 @@ const bannerTopoCustomizado =
           </details>
 
           <a
-            href="/anuncie"
-            aria-current={currentPath === '/anuncie' ? 'page' : undefined}
+            href={site.parceiros.guiaDosDescontos.url}
+            target="_blank"
+            rel="noopener noreferrer sponsored nofollow"
             class="ml-1 whitespace-nowrap rounded-xl border border-brand/40 bg-brand/15 px-3 py-1.5 text-xs font-bold text-brand transition hover:bg-brand hover:text-ink-on-brand"
           >
-            Anuncie
+            Ofertas
           </a>
         </nav>
       </div>
@@ -287,25 +259,14 @@ const bannerTopoCustomizado =
           </div>
 
           <div class="space-y-1.5">
-            <p class="text-[11px] font-bold tracking-wider text-brand uppercase">Cidades</p>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <a href="/campinas" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-text">Campinas</a>
-              <a href="/hortolandia" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-text">Hortolândia</a>
-              <a href="/sumare" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-text">Sumaré</a>
-              <a href="/servicos" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Serviços Úteis</a>
-              <a href="/rodovias" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Rodovias</a>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
             <p class="text-[11px] font-bold tracking-wider text-brand uppercase">Ferramentas por categoria</p>
             <div class="grid grid-cols-2 gap-1.5 text-xs">
               <a href="/calculadoras?cat=trabalho#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Trabalho e Docs</a>
               <a href="/calculadoras?cat=obra#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Obra e Casa</a>
-              <a href="/calculadoras?cat=comercio#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Comércio e Vendas</a>
+              <a href="/calculadoras?cat=comercio#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Comércio e MEI</a>
               <a href="/calculadoras?cat=financas#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Finanças e Carro</a>
-              <a href="/calculadoras?cat=rmc#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Dia a Dia e RMC</a>
-              <a href="/frete" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-brand">Frete RMC</a>
+              <a href="/calculadoras?cat=rmc#catalogo" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-text">Dia a Dia</a>
+              <a href="/frete" class="rounded-lg border border-border bg-bg px-2.5 py-2 text-brand">Frete e Distância</a>
             </div>
           </div>
 
@@ -314,9 +275,17 @@ const bannerTopoCustomizado =
             <div class="flex flex-wrap gap-1.5 text-xs">
               <a href="/sobre" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Sobre</a>
               <a href="/faq" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">FAQ</a>
-              <a href="/anuncie" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-brand">Anuncie</a>
+              <a href="/servicos" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Serviços Úteis</a>
               <a href="/privacidade" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Privacidade</a>
               <a href="/termos" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Termos</a>
+              <a
+                href={site.parceiros.guiaDosDescontos.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored nofollow"
+                class="rounded-lg border border-brand/40 bg-brand/10 px-2.5 py-1.5 font-semibold text-brand"
+              >
+                Guia dos Descontos
+              </a>
             </div>
           </div>
         </div>
@@ -354,21 +323,19 @@ const bannerTopoCustomizado =
           <div class="space-y-2">
             <p class="font-heading text-base font-bold text-text">{site.nome}</p>
             <p class="text-xs leading-relaxed text-muted">
-              Campinas, Hortolândia e Sumaré — Utilidades gratuitas que rodam direto no navegador, sem cadastro.
+              Ferramentas, calculadoras e utilidades gratuitas que rodam direto no navegador em todo o Brasil, sem cadastro.
             </p>
           </div>
 
           <div class="space-y-2.5">
-            <p class="text-xs font-semibold tracking-wider text-text uppercase">Cidades (RMC)</p>
+            <p class="text-xs font-semibold tracking-wider text-text uppercase">Categorias</p>
             <ul class="space-y-1.5 text-xs">
-              <li><a href="/campinas" class="text-muted transition hover:text-brand">Campinas</a></li>
-              <li><a href="/hortolandia" class="text-muted transition hover:text-brand">Hortolândia</a></li>
-              <li><a href="/sumare" class="text-muted transition hover:text-brand">Sumaré</a></li>
-              <li><a href="/campinas/frete" class="text-muted transition hover:text-brand">Frete Campinas</a></li>
-              <li><a href="/hortolandia/frete" class="text-muted transition hover:text-brand">Frete Hortolândia</a></li>
-              <li><a href="/sumare/frete" class="text-muted transition hover:text-brand">Frete Sumaré</a></li>
-              <li><a href="/servicos" class="text-muted transition hover:text-brand">Serviços Úteis (RMC)</a></li>
-              <li><a href="/rodovias" class="text-muted transition hover:text-brand">Rodovias da RMC</a></li>
+              <li><a href="/calculadoras?cat=trabalho#catalogo" class="text-muted transition hover:text-brand">Trabalho e Documentos</a></li>
+              <li><a href="/calculadoras?cat=obra#catalogo" class="text-muted transition hover:text-brand">Obra e Casa</a></li>
+              <li><a href="/calculadoras?cat=comercio#catalogo" class="text-muted transition hover:text-brand">Comércio e MEI</a></li>
+              <li><a href="/calculadoras?cat=financas#catalogo" class="text-muted transition hover:text-brand">Finanças e Carro</a></li>
+              <li><a href="/calculadoras?cat=rmc#catalogo" class="text-muted transition hover:text-brand">Dia a Dia</a></li>
+              <li><a href="/servicos" class="text-muted transition hover:text-brand">Telefones e Serviços Úteis</a></li>
             </ul>
           </div>
 
@@ -404,23 +371,30 @@ const bannerTopoCustomizado =
             <ul class="space-y-1.5 text-xs">
               <li><a href="/sobre" class="text-muted transition hover:text-brand">Sobre</a></li>
               <li><a href="/faq" class="text-muted transition hover:text-brand">FAQ</a></li>
-              <li><a href="/anuncie" class="text-muted transition hover:text-brand">Anuncie</a></li>
               <li><a href="/privacidade" class="text-muted transition hover:text-brand">Privacidade</a></li>
               <li><a href="/termos" class="text-muted transition hover:text-brand">Termos de Uso</a></li>
             </ul>
           </div>
 
           <div class="space-y-2.5">
-            <p class="text-xs font-semibold tracking-wider text-text uppercase">Contato comercial</p>
+            <p class="text-xs font-semibold tracking-wider text-text uppercase">Destaques e contato</p>
             <ul class="space-y-1.5 text-xs">
               <li>
                 <a
-                  href={getWhatsAppUrl()}
+                  href={site.parceiros.guiaDosDescontos.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer sponsored nofollow"
                   class="text-accent transition hover:underline"
                 >
-                  WhatsApp comercial
+                  Guia dos Descontos
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.parceiros.auroraPdvMei.url}
+                  class="text-muted transition hover:text-brand"
+                >
+                  Aurora PDV MEI
                 </a>
               </li>
               <li>
@@ -439,7 +413,7 @@ const bannerTopoCustomizado =
           <p>
             &copy; <span id="ano-atual">{new Date().getFullYear()}</span> {site.nome}.
           </p>
-          <p>Região Metropolitana de Campinas (SP)</p>
+          <p>Ferramentas gratuitas para todo o Brasil</p>
         </div>
       </div>
     </footer>

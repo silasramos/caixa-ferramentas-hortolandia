@@ -36,8 +36,8 @@ const ofertasFallback = usaItensLocais
   : getOfertasDestaques(categoria, Astro.url.pathname, 3);
 
 const tituloFinal =
-  titulo ?? (usaItensLocais ? 'Destaques da Região' : 'Outras utilidades e guias da RMC');
-const seloCabecalho = usaItensLocais ? 'Parceiros locais' : 'Recomendações da RMC';
+  titulo ?? (usaItensLocais ? 'Destaques da Região' : 'Ofertas e ferramentas recomendadas');
+const seloCabecalho = usaItensLocais ? 'Parceiros locais' : 'Caixa Brasil • Recomendações';
 
 const gridClasses =
   layout === 'horizontal'

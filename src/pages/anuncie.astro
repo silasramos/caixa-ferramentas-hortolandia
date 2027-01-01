@@ -1,12 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
 import { site } from '../data/site';
 ---
 
 <Layout
-  title="Anuncie no Portal — Destaque por Cidade ou Regional"
-  description="Divulgue sua empresa na Região Metropolitana de Campinas com duas opções de anúncio passivo: Destaque por Cidade (página de Campinas, Hortolândia ou Sumaré) ou Destaque Regional."
+  title="Parcerias e Política de Mídia — Caixa Brasil"
+  description="Entenda como funciona a monetização passiva do Caixa Brasil: afiliados (Guia dos Descontos), produtos digitais próprios (Aurora PDV MEI) e publicidade programática."
   hideTopAd={true}
 >
   <div class="space-y-10">
@@ -19,128 +18,79 @@ import { site } from '../data/site';
           &larr; Voltar para início
         </a>
         <span class="inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
-          Mídia regional • RMC (Campinas, Hortolândia e Sumaré)
+          Atuação nacional • Brasil
         </span>
       </div>
 
       <h1 class="max-w-3xl font-heading text-2xl font-bold text-text sm:text-4xl">
-        Anuncie para quem está procurando resolver um problema agora
+        Parcerias digitais e transparência de monetização
       </h1>
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        O {site.nome} reúne moradores de Campinas, Hortolândia e Sumaré que precisam montar currículo, contratar frete, comprar para churrasco ou fazer obra. Sua marca aparece de forma passiva e receptiva no momento da busca, sem contato ativo nem abordagem invasiva.
+        O {site.nome} reúne ferramentas, calculadoras e simuladores gratuitos para usuários de todo o Brasil. O portal não vende espaços de anúncio local avulsos: sua sustentabilidade vem de monetização passiva, com curadoria de afiliados, produtos digitais próprios e publicidade programática.
       </p>
     </section>
 
-    <!-- Três formatos de exibição -->
-    <section aria-labelledby="titulo-formatos" class="space-y-5">
+    <section aria-labelledby="titulo-frentes" class="space-y-5">
       <div>
-        <h2 id="titulo-formatos" class="font-heading text-xl font-bold text-text sm:text-2xl">
-          3 formatos de exibição no portal
+        <h2 id="titulo-frentes" class="font-heading text-xl font-bold text-text sm:text-2xl">
+          Como o {site.nome} gera receita de forma passiva
         </h2>
         <p class="mt-1 text-sm text-muted">
-          Sem prospecção ativa: o cliente encontra sua empresa enquanto usa o portal e chama direto no seu canal. Conheça onde sua marca aparece:
+          Sem pop-ups invasivos e sem prejudicar o uso rápido das ferramentas no celular:
         </p>
       </div>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <article class="flex flex-col justify-between gap-4 rounded-2xl border border-brand/40 bg-surface p-5">
+          <div class="space-y-2.5">
+            <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+              Afiliados
+            </span>
+            <h3 class="font-heading text-lg font-bold text-text">Guia dos Descontos</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Curadoria de ofertas e cupons da Shopee e Mercado Livre em um só lugar, ajudando quem já usa nossas calculadoras a economizar nas compras do dia a dia.
+            </p>
+          </div>
+          <a
+            href={site.parceiros.guiaDosDescontos.url}
+            target="_blank"
+            rel="noopener noreferrer sponsored nofollow"
+            class="inline-flex min-h-[40px] w-fit items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:text-sm"
+          >
+            Visitar Guia dos Descontos &rarr;
+          </a>
+        </article>
+
+        <article class="flex flex-col justify-between gap-4 rounded-2xl border border-accent/35 bg-surface p-5">
+          <div class="space-y-2.5">
+            <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+              Produto próprio
+            </span>
+            <h3 class="font-heading text-lg font-bold text-text">Aurora PDV MEI</h3>
+            <p class="text-sm leading-relaxed text-muted">
+              Solução digital voltada a MEIs e pequenos negócios que buscam simplicidade no controle de vendas, caixa e organização diária.
+            </p>
+          </div>
+          <a
+            href={site.parceiros.auroraPdvMei.url}
+            class="inline-flex min-h-[40px] w-fit items-center justify-center rounded-xl border border-accent/40 bg-accent/10 px-4 py-2 text-xs font-bold text-accent transition hover:bg-accent hover:text-ink-on-brand sm:text-sm"
+          >
+            Ver ferramentas MEI &rarr;
+          </a>
+        </article>
+
         <article class="rounded-2xl border border-border bg-surface p-5 space-y-2.5">
           <span class="inline-flex rounded-full border border-border bg-bg px-2.5 py-0.5 text-[11px] font-semibold text-muted">
-            Formato 1
+            Mídia programática
           </span>
-          <h3 class="font-heading text-lg font-bold text-text">Banner de Topo</h3>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            Presença discreta no topo das páginas do portal e das ferramentas para dar visibilidade imediata a quem acessa pelo celular ou computador.
+          <h3 class="font-heading text-lg font-bold text-text">Espaços padronizados</h3>
+          <p class="text-sm leading-relaxed text-muted">
+            Blocos com altura fixa reservada (topo responsivo e áreas pós-resultado) preparados para redes de anúncios como o Google AdSense, mantendo a leitura estável no celular e no computador.
           </p>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            <strong class="font-semibold text-text">Medidas padrão:</strong> 728×90 px ou 970×90 px no computador e 320×50 px ou 320×100 px no celular (além de formato responsivo).
-          </p>
-        </article>
-
-        <article class="rounded-2xl border border-brand/45 bg-surface p-5 space-y-2.5">
-          <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
-            Formato 2 • Maior intenção
-          </span>
-          <h3 class="font-heading text-lg font-bold text-text">Destaque Pós-Resultado</h3>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            Bloco nativo posicionado logo abaixo do resultado e dos botões de ação nas principais ferramentas (Frete, Obra, Currículo, Churrasco, Recibo, Mudança e Calculadoras).
-          </p>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            <strong class="font-semibold text-text">Medidas padrão:</strong> 300×250 px, 336×280 px ou banner largo responsivo integrado à ferramenta.
-          </p>
-        </article>
-
-        <article class="rounded-2xl border border-accent/35 bg-surface p-5 space-y-2.5">
-          <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
-            Formato 3
-          </span>
-          <h3 class="font-heading text-lg font-bold text-text">Card nos Destaques da Região</h3>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            Cartão dedicado no bloco de 3 destaques no rodapé das ferramentas e das páginas de cidade, com descrição do serviço e link direto para o seu contato.
-          </p>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            <strong class="font-semibold text-text">Formato:</strong> Card responsivo padronizado (título, categoria, texto curto e botão para seu canal).
-          </p>
-        </article>
-      </div>
-
-      <div class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        <h3 class="font-heading text-base font-bold text-text sm:text-lg">
-          Medidas padrão aceitas (banners diretos e rede responsiva)
-        </h3>
-        <ul class="mt-3 grid grid-cols-1 gap-2.5 text-sm font-normal leading-relaxed text-muted md:grid-cols-2">
-          <li>• <strong class="font-semibold text-text">Banner de topo (desktop):</strong> 728×90 px ou 970×90 px centralizado, com altura fixa reservada para não deslocar a leitura.</li>
-          <li>• <strong class="font-semibold text-text">Banner de topo (celular):</strong> 320×50 px ou 320×100 px adaptado à largura da tela.</li>
-          <li>• <strong class="font-semibold text-text">Blocos internos / pós-resultado:</strong> 300×250 px, 336×280 px ou anúncio largo responsivo.</li>
-          <li>• <strong class="font-semibold text-text">Anúncio direto sem arte:</strong> título, descrição curta, imagem quadrada opcional e botão para WhatsApp ou site.</li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 pt-2 md:grid-cols-2">
-        <article class="flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6">
-          <div class="space-y-3">
-            <span class="inline-flex rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-              Abrangência 1 • Segmentação local
-            </span>
-            <h3 class="font-heading text-xl font-bold text-text">Destaque por Cidade</h3>
-            <p class="text-sm font-normal leading-relaxed text-muted">
-              Presença focada apenas na página de Campinas, Hortolândia ou Sumaré que você atende e na respectiva calculadora de frete local.
-            </p>
-            <ul class="space-y-2 text-sm font-normal leading-relaxed text-muted">
-              <li>• Ideal para comércios, açougues, depósitos e fretes de uma cidade específica</li>
-              <li>• Exibição na página da cidade escolhida e em Card nos Destaques da Região</li>
-              <li>• Link direto para o seu WhatsApp comercial ou site</li>
-            </ul>
-          </div>
-          <div class="border-t border-border pt-4">
-            {/* TODO: dado real - definir tabela de valores em BRIEFING.md quando comercialização começar */}
-            <p class="text-sm font-semibold text-brand">Valor sob consulta</p>
-          </div>
-        </article>
-
-        <article class="flex flex-col justify-between gap-5 rounded-2xl border border-brand/50 bg-surface p-6">
-          <div class="space-y-3">
-            <span class="inline-flex rounded-full border border-brand/30 bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
-              Abrangência 2 • Alcance em toda a RMC
-            </span>
-            <h3 class="font-heading text-xl font-bold text-text">Destaque Regional</h3>
-            <p class="text-sm font-normal leading-relaxed text-muted">
-              Exposição nos 3 formatos — Banner de Topo, Destaque Pós-Resultado (nas ferramentas) e Card nos Destaques da Região — para moradores de toda a Região Metropolitana de Campinas.
-            </p>
-            <ul class="space-y-2 text-sm font-normal leading-relaxed text-muted">
-              <li>• Visibilidade em Currículo, Churrasco, Obra, Frete, Recibo, Mudança e Calculadoras</li>
-              <li>• Ideal para empresas que atendem Campinas, Hortolândia, Sumaré e região</li>
-              <li>• Troca de oferta, texto ou link quando precisar</li>
-            </ul>
-          </div>
-          <div class="border-t border-border pt-4">
-            {/* TODO: dado real - definir tabela de valores em BRIEFING.md quando comercialização começar */}
-            <p class="text-sm font-semibold text-brand">Valor sob consulta</p>
-          </div>
         </article>
       </div>
     </section>
 
-    <!-- Política de Anúncios -->
     <section
       id="politica-de-anuncios"
       aria-labelledby="titulo-politica-anuncios"
@@ -152,40 +102,32 @@ import { site } from '../data/site';
             Transparência e segurança
           </span>
           <h2 id="titulo-politica-anuncios" class="font-heading text-xl font-bold text-text sm:text-2xl">
-            Política de Anúncios
+            Política de Conteúdo e Afiliados
           </h2>
-          <p class="text-sm font-normal leading-relaxed text-muted">
-            Para manter a confiança dos moradores e o bom funcionamento do portal, <strong class="font-semibold text-text">não aceitamos</strong> anúncios com:
+          <p class="text-sm leading-relaxed text-muted">
+            Para manter a confiança dos visitantes em todo o Brasil:
           </p>
         </div>
 
-        <ul class="space-y-2.5 text-sm font-normal leading-relaxed text-muted">
-          <li>• Conteúdo ilegal, enganoso, difamatório ou que viole direitos de terceiros.</li>
-          <li>• Promessas de ganho financeiro garantido, jogos de azar, apostas e esquemas de pirâmide.</li>
-          <li>• Produtos e serviços regulados sem a devida autorização (por exemplo, medicamentos, armas e serviços de saúde sem registro).</li>
-          <li>• Conteúdo adulto, discriminatório ou que incite violência.</li>
-          <li>• Anúncios que imitem o layout das ferramentas e possam confundir o visitante: todo anúncio é rotulado como Publicidade.</li>
-          <li>• Links para sites com vírus, golpes ou coleta abusiva de dados.</li>
+        <ul class="space-y-2.5 text-sm leading-relaxed text-muted">
+          <li>• Links de afiliado externos são devidamente sinalizados com os atributos <code class="rounded bg-bg px-1.5 py-0.5 text-xs text-brand">rel="sponsored nofollow"</code>.</li>
+          <li>• Não exibimos promessas de ganho garantido, jogos de azar, esquemas de pirâmide ou conteúdo ilegal.</li>
+          <li>• Blocos publicitários automáticos são separados da interface das calculadoras e rotulados adequadamente.</li>
+          <li>• O {site.nome} pode ajustar ou remover qualquer recomendação ou campanha a qualquer momento.</li>
         </ul>
-
-        <p class="border-t border-border pt-4 text-sm font-normal leading-relaxed text-muted">
-          O {site.nome} pode recusar ou retirar qualquer anúncio a qualquer momento, com aviso ao anunciante.
-        </p>
       </div>
     </section>
 
-    <!-- Bloco de contato comercial -->
-    <section aria-labelledby="titulo-contato-anuncie" class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    <section aria-labelledby="titulo-contato-parcerias" class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <div class="max-w-2xl space-y-4">
-        <h2 id="titulo-contato-anuncie" class="font-heading text-xl font-bold text-text sm:text-2xl">
-          Quer reservar seu espaço?
+        <h2 id="titulo-contato-parcerias" class="font-heading text-xl font-bold text-text sm:text-2xl">
+          Contato institucional
         </h2>
         <p class="text-sm leading-relaxed text-muted sm:text-base">
-          Fale diretamente com nosso canal comercial e informe se deseja o <strong class="font-semibold text-text">Destaque por Cidade</strong> ou o <strong class="font-semibold text-text">Destaque Regional</strong>.
+          Para assuntos institucionais ou parcerias digitais de alcance nacional, envie uma mensagem para o nosso e-mail oficial:
         </p>
 
         <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-          <BotaoWhatsApp label="Solicitar disponibilidade no WhatsApp" />
           <a
             href={`mailto:${site.contato.email}`}
             class="inline-flex min-h-[44px] min-w-0 items-center justify-center rounded-xl border border-border bg-bg px-5 py-2.5 text-sm font-semibold break-all text-text transition hover:border-brand/60"
@@ -193,10 +135,6 @@ import { site } from '../data/site';
             {site.contato.email}
           </a>
         </div>
-
-        <p class="text-xs text-muted">
-          WhatsApp: (19) 98193-3984 • E-mail: {site.contato.email}
-        </p>
       </div>
     </section>
   </div>
