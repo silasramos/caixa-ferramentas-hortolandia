@@ -1,4 +1,11 @@
 ---
+import {
+  getOfertasDestaques,
+  getRelOferta,
+  isUrlExterna,
+  type CategoriaOferta,
+} from '../data/ofertasRmc';
+
 interface EspacoParceiro {
   titulo: string;
   categoria: string;
@@ -7,39 +14,30 @@ interface EspacoParceiro {
 
 interface Props {
   titulo?: string;
+  categoria?: CategoriaOferta;
   itens?: EspacoParceiro[];
   layout?: 'sidebar' | 'horizontal';
   class?: string;
 }
 
 const {
-  titulo = 'Destaques da Região',
+  titulo,
+  categoria,
   itens,
   layout = 'sidebar',
   class: className = '',
 } = Astro.props;
 
 const headingId = `destaques-${Math.random().toString(36).slice(2, 8)}`;
+const usaItensLocais = Boolean(itens && itens.length > 0);
+const espacosLocais = usaItensLocais ? (itens as EspacoParceiro[]) : [];
+const ofertasFallback = usaItensLocais
+  ? []
+  : getOfertasDestaques(categoria, Astro.url.pathname, 3);
 
-const espacosPadrao: EspacoParceiro[] = [
-  {
-    titulo: 'Churrasco e Eventos',
-    categoria: 'Churrasco',
-    descricao: 'Espaço para açougues, adegas, bebidas e entregas de fim de semana.',
-  },
-  {
-    titulo: 'Obra e Materiais',
-    categoria: 'Obra',
-    descricao: 'Destaque para depósitos, ferragens, elétricas, pedreiros e reformas.',
-  },
-  {
-    titulo: 'Frete e Mudanças',
-    categoria: 'Frete',
-    descricao: 'Visibilidade direta para carretos, vans, utilitários e mudanças locais.',
-  },
-];
-
-const espacos = itens && itens.length > 0 ? itens : espacosPadrao;
+const tituloFinal =
+  titulo ?? (usaItensLocais ? 'Destaques da Região' : 'Outras utilidades e guias da RMC');
+const seloCabecalho = usaItensLocais ? 'Parceiros locais' : 'Recomendações da RMC';
 
 const gridClasses =
   layout === 'horizontal'
@@ -57,14 +55,14 @@ const gridClasses =
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
     <div class="space-y-1">
       <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
-        Parceiros locais
+        {seloCabecalho}
       </span>
       <h2 id={headingId} class="font-heading text-base font-bold text-text sm:text-lg">
-        {titulo}
+        {tituloFinal}
       </h2>
     </div>
     {
-      layout === 'horizontal' && (
+      usaItensLocais && layout === 'horizontal' && (
         <a
           href="/anuncie"
           class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:text-sm"
@@ -77,25 +75,49 @@ const gridClasses =
 
   <div class={gridClasses}>
     {
-      espacos.map((espaco) => (
-        <article class="flex min-w-0 flex-col gap-1.5 rounded-xl border border-dashed border-brand/35 bg-bg/80 p-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold tracking-wide text-brand uppercase">
-              {espaco.categoria}
-            </span>
-            <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
-              Disponível
-            </span>
-          </div>
-          <h3 class="font-heading text-sm font-bold text-text">{espaco.titulo}</h3>
-          <p class="text-xs leading-relaxed text-muted">{espaco.descricao}</p>
-        </article>
-      ))
+      usaItensLocais
+        ? espacosLocais.map((espaco) => (
+            <article class="flex min-w-0 flex-col gap-1.5 rounded-xl border border-dashed border-brand/35 bg-bg/80 p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold tracking-wide text-brand uppercase">
+                  {espaco.categoria}
+                </span>
+                <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
+                  Disponível
+                </span>
+              </div>
+              <h3 class="font-heading text-sm font-bold text-text">{espaco.titulo}</h3>
+              <p class="text-xs leading-relaxed text-muted">{espaco.descricao}</p>
+            </article>
+          ))
+        : ofertasFallback.map((oferta) => {
+            const externa = isUrlExterna(oferta.url, oferta.tipo);
+            const rel = getRelOferta(oferta.url, oferta.tipo);
+            return (
+              <article class="flex min-w-0 flex-col justify-between gap-2.5 rounded-xl border border-border bg-bg/80 p-3.5">
+                <div class="space-y-1.5">
+                  <span class="inline-flex text-[11px] font-semibold tracking-wide text-brand uppercase">
+                    {oferta.selo}
+                  </span>
+                  <h3 class="font-heading text-sm font-bold text-text">{oferta.titulo}</h3>
+                  <p class="text-xs leading-relaxed text-muted">{oferta.descricao}</p>
+                </div>
+                <a
+                  href={oferta.url}
+                  target={externa ? '_blank' : undefined}
+                  rel={rel}
+                  class="inline-flex min-h-[36px] w-fit items-center justify-center rounded-lg border border-brand/40 bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+                >
+                  {oferta.botao} &rarr;
+                </a>
+              </article>
+            );
+          })
     }
   </div>
 
   {
-    layout === 'sidebar' && (
+    usaItensLocais && layout === 'sidebar' && (
       <a
         href="/anuncie"
         class="mt-1 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-ink-on-brand transition hover:brightness-110"

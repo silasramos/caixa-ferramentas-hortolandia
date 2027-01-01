@@ -1,0 +1,257 @@
+AUDITORIA DE BLOCOS / BANNERS DE ANÚNCIO — GUIA DA RMC
+Data: 01/01/2027
+Modo: Somente leitura (nenhum arquivo do projeto foi alterado ou apagado)
+Escopo: todos os arquivos em src/ (46 páginas em src/pages/, 1 layout, 9 componentes, 6 arquivos de dados, 1 CSS e 2 utilitários)
+
+======================================================================
+1. RESUMO EXATO DOS NÚMEROS
+======================================================================
+
+Não há HTML cru de anúncio duplicado nas páginas: os blocos abaixo dos
+resultados/conteúdo usam 3 componentes reutilizáveis + 2 avisos inline
+com link comercial (/anuncie).
+
+- Variação 1 — <AdSlot formato="nativo"> (anúncio/patrocínio direto pós-resultado ou no meio da página):
+  Ocorrências no código: 8 | Arquivos no código: 8 | Páginas renderizadas*: 8
+
+- Variação 2 — <InboundBanner /> (CTA "Anunciar no portal" + WhatsApp):
+  Ocorrências no código: 40 | Arquivos no código: 40 | Páginas renderizadas*: 40
+
+- Variação 3 — <DestaquesLocais layout="horizontal" /> (3 cards de parceiros locais):
+  Ocorrências no código: 6 | Arquivos no código: 6 (5 páginas + ToolShell.astro) | Páginas renderizadas*: 40 (35 via ToolShell + 5 direto)
+
+- Variação 4 — Aviso inline com link /anuncie:
+  Ocorrências no código: 2 | Arquivos no código: 2 | Páginas renderizadas*: 2
+
+TOTAL ABAIXO DO RESULTADO/CONTEÚDO:
+  Ocorrências no código (src/): 56
+  Arquivos afetados (src/):     41 (40 páginas em src/pages/ + src/components/ToolShell.astro)
+  Blocos renderizados*:         90
+
+* Sem multiplicar as 2 rotas dinâmicas [cidade], que geram 3 cidades cada (Campinas, Hortolândia e Sumaré).
+
+FORA DESTA CONTAGEM:
+  Existe ainda 1 <AdSlot id="ad-topo-global" formato="topo"> em src/layouts/Layout.astro (L320-L335), exibido ACIMA do <main>.
+
+PÁGINAS SEM NENHUM BLOCO PÓS-RESULTADO (6):
+  - src/pages/404.astro
+  - src/pages/anuncie.astro
+  - src/pages/faq.astro
+  - src/pages/privacidade.astro
+  - src/pages/sobre.astro
+  - src/pages/termos.astro
+
+VARIAÇÕES DISTINTAS DE MARCAÇÃO HTML: 4
+  1. AdSlot (formato="nativo"): <aside aria-label="Espaço publicitário" class="no-print flex ... rounded-2xl border border-border bg-surface/90 ...">
+  2. InboundBanner: <section aria-labelledby="inbound-..." class="rounded-2xl border border-brand/35 bg-surface p-6 sm:p-8">
+  3. DestaquesLocais (layout="horizontal"): <aside aria-labelledby="destaques-..." class="flex w-full min-w-0 flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:p-5">
+  4. Aviso de estimativa inline: <div class="rounded-2xl border border-border bg-surface/80 p-4 text-xs leading-relaxed text-muted">
+
+======================================================================
+2. TABELA POR ARQUIVO
+======================================================================
+
+A) Arquivos com <AdSlot formato="nativo"> (anúncios/patrocínios diretos)
+Arquivo | Qtd. de blocos | Trecho resumido da abertura da tag/classe | Categoria provável
+----------------------------------------------------------------------------------------------------------
+src/pages/churrasco.astro (L238-L253)     | 1 AdSlot (+1 Inbound, +1 Destaques via ToolShell) | <AdSlot id="ad-pos-churrasco" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | geral
+src/pages/curriculo.astro (L560-L576)     | 1 AdSlot (+1 Inbound, +1 Destaques via ToolShell) | <AdSlot id="ad-pos-curriculo" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | geral
+src/pages/frete.astro (L82-L101)          | 1 AdSlot (+1 Inbound, +1 Destaques via ToolShell) | <AdSlot id="ad-pos-frete" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | frete_rotas
+src/pages/mudanca.astro (L340-L356)       | 1 AdSlot (+1 Inbound, +1 Destaques via ToolShell) | <AdSlot id="ad-pos-mudanca" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | frete_rotas
+src/pages/obra.astro (L653-L843)          | 1 AdSlot (+1 Inbound, +1 Destaques via ToolShell) | <AdSlot id="ad-pos-obra" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | casa_reforma
+src/pages/recibo.astro (L409-L426)        | 1 AdSlot (+1 Inbound, +1 Destaques via ToolShell) | <AdSlot id="ad-pos-recibo" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | comercio_mei
+src/pages/calculadoras.astro (L506-L525)  | 1 AdSlot (+1 Inbound, +1 Destaques direto)        | <AdSlot id="ad-pos-calculadoras" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> | geral
+src/pages/index.astro (L150-L455)         | 1 AdSlot (+1 Inbound, +1 Destaques direto)        | <AdSlot id="ad-home-parceiro" formato="nativo"> -> <aside aria-label="Espaço publicitário" class="no-print flex ..."> (meio da home) | geral
+
+B) Demais páginas com <InboundBanner /> + <DestaquesLocais /> (e 2 avisos inline)
+Arquivo | Qtd. de blocos | Trecho resumido da abertura da tag/classe | Categoria provável
+----------------------------------------------------------------------------------------------------------
+src/pages/atacado.astro (L196)            | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." class="rounded-2xl border border-brand/35 ..."> | comercio_mei
+src/pages/contrato.astro (L316)           | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/equilibrio.astro (L206)         | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/mei.astro (L231)                | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/orcamento.astro (L401)          | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/pix.astro (L305)                | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/preco.astro (L251)              | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/promocao.astro (L270)           | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | comercio_mei
+src/pages/combustivel.astro (L162-L176)   | 3 (Aviso inline + Inbound + Destaques via ToolShell)| <div class="rounded-2xl border border-border bg-surface/80 p-4 ..."> + <InboundBanner /> | frete_rotas
+src/pages/cubagem.astro (L237)            | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | frete_rotas
+src/pages/rodovias.astro (L207)           | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | frete_rotas
+src/pages/[cidade]/frete.astro (L72-L81)  | 2 (Destaques direto + Inbound)                      | <DestaquesLocais ... layout="horizontal" /> + <InboundBanner titulo={...} /> | frete_rotas
+src/pages/caixa-dagua.astro (L192)        | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | casa_reforma
+src/pages/energia.astro (L252)            | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | casa_reforma
+src/pages/medidas-obra.astro (L339)       | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | casa_reforma
+src/pages/piso.astro (L255)               | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | casa_reforma
+src/pages/avista.astro (L196)             | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/custo-carro.astro (L256)        | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/dividas.astro (L200)            | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/ferias.astro (L198)             | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/financiamento.astro (L104)      | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/hora-extra.astro (L131)         | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/juros-compostos.astro (L108)    | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/moradia.astro (L240)            | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/rescisao.astro (L278)           | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | financas_pessoais
+src/pages/dias.astro (L200)               | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | geral
+src/pages/divisor.astro (L189)            | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | geral
+src/pages/imc.astro (L92)                 | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | geral
+src/pages/lista-mercado.astro (L188)      | 2 (Inbound + Destaques via ToolShell)               | <InboundBanner /> -> <section aria-labelledby="inbound-..." ...> | geral
+src/pages/porcentagem.astro (L132-L146)   | 3 (Aviso inline + Inbound + Destaques via ToolShell)| <div class="rounded-2xl border border-border bg-surface/80 p-4 ..."> + <InboundBanner /> | geral
+src/pages/servicos.astro (L510-L515)      | 2 (Destaques direto + Inbound)                      | <section aria-label="Destaques locais e divulgação"> -> <DestaquesLocais /> + <InboundBanner /> | geral
+src/pages/[cidade]/index.astro (L299-L313)| 2 (Destaques direto + Inbound)                      | <DestaquesLocais ... layout="horizontal" /> + <InboundBanner titulo={...} /> | geral
+src/components/ToolShell.astro (L23-L25)  | 1 (injetado em 35 páginas)                          | <DestaquesLocais titulo={destaquesTitulo} layout="horizontal" /> | geral (wrapper)
+
+Obs.: ToolShell.astro ainda declara a prop adId?: string;, mas não a utiliza (resquício da antiga barra lateral).
+
+======================================================================
+3. UM EXEMPLO COMPLETO DE CADA VARIAÇÃO
+======================================================================
+
+--- Variação 1: <AdSlot formato="nativo"> ---
+Uso em src/pages/frete.astro (L82-L88):
+
+<AdSlot
+  id="ad-pos-frete"
+  formato="nativo"
+  rotulo="Parceiro de Frete • RMC"
+  titulo="Faz carreto, mudança ou entrega em Campinas, Hortolândia e Sumaré?"
+  descricao="Espaço contextual logo após a simulação de distância e envio de rota."
+/>
+
+HTML renderizado pelo componente src/components/AdSlot.astro (L89-L151):
+
+<aside
+  id={id}
+  aria-label="Espaço publicitário"
+  class:list={[
+    'no-print flex w-full min-w-0 items-center print:hidden',
+    classePorFormato[modo],
+    className,
+  ]}
+>
+  <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+    {temImagem && (
+      <img src={imagemUrl} alt={imagemAlt ?? tituloFinal} width={imagemWidth} height={imagemHeight} loading="lazy" class="h-14 w-14 shrink-0 rounded-xl border border-border bg-bg object-cover sm:h-16 sm:w-16" />
+    )}
+    <div class="min-w-0 flex-1 space-y-1.5">
+      <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-brand uppercase">
+        {rotuloFinal}
+      </span>
+      <slot>
+        <p class="font-heading text-sm font-bold text-text sm:text-base">{tituloFinal}</p>
+        <p class="text-xs leading-relaxed text-muted sm:text-sm">{descricaoFinal}</p>
+      </slot>
+    </div>
+  </div>
+  <a
+    href={ctaHref}
+    target={isExternalCta ? '_blank' : undefined}
+    rel={isExternalCta ? 'noopener noreferrer' : undefined}
+    class="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand sm:text-sm"
+  >
+    {ctaLabel} &rarr;
+  </a>
+</aside>
+
+(O mesmo AdSlot.astro também suporta os modos htmlCode e adsenseSlot quando preenchidos.)
+
+--- Variação 2: <InboundBanner /> ---
+Usado em 35 páginas como <InboundBanner /> e em 5 com titulo/descricao customizados (frete, index, servicos, [cidade]/frete, [cidade]/index).
+Marcação em src/components/InboundBanner.astro (L26-L51):
+
+<section
+  aria-labelledby={headingId}
+  class="rounded-2xl border border-brand/35 bg-surface p-6 sm:p-8"
+>
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-2xl space-y-2">
+      <span class="inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+        Para comércios e prestadores locais
+      </span>
+      <h2 id={headingId} class="font-heading text-xl font-bold text-text sm:text-2xl">
+        {titulo}
+      </h2>
+      <p class="text-sm leading-relaxed text-muted sm:text-base">{descricao}</p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center lg:shrink-0">
+      <a
+        href={ctaHref}
+        class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-ink-on-brand transition hover:brightness-110"
+      >
+        {ctaLabel}
+      </a>
+      {mostrarWhatsApp && <BotaoWhatsApp variant="secondary" />}
+    </div>
+  </div>
+</section>
+
+--- Variação 3: <DestaquesLocais layout="horizontal" /> ---
+Marcação em src/components/DestaquesLocais.astro (L50-L95):
+
+<aside
+  aria-labelledby={headingId}
+  class:list={[
+    'flex w-full min-w-0 flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:p-5',
+    className,
+  ]}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+    <div class="space-y-1">
+      <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+        Parceiros locais
+      </span>
+      <h2 id={headingId} class="font-heading text-base font-bold text-text sm:text-lg">
+        {titulo}
+      </h2>
+    </div>
+    <a
+      href="/anuncie"
+      class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:text-sm"
+    >
+      Anunciar aqui
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+    {espacos.map((espaco) => (
+      <article class="flex min-w-0 flex-col gap-1.5 rounded-xl border border-dashed border-brand/35 bg-bg/80 p-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold tracking-wide text-brand uppercase">
+            {espaco.categoria}
+          </span>
+          <span class="rounded-full border border-accent/30 bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
+            Disponível
+          </span>
+        </div>
+        <h3 class="font-heading text-sm font-bold text-text">{espaco.titulo}</h3>
+        <p class="text-xs leading-relaxed text-muted">{espaco.descricao}</p>
+      </article>
+    ))}
+  </div>
+</aside>
+
+--- Variação 4: Aviso inline com link comercial (/anuncie) ---
+Exemplo em src/pages/combustivel.astro (L162-L166):
+
+<!-- Aviso de estimativa + link comercial -->
+<div class="rounded-2xl border border-border bg-surface/80 p-4 text-xs leading-relaxed text-muted">
+  <strong class="text-text">Aviso de estimativa:</strong> os cálculos de combustível, regra dos 70% e custo de viagem na RMC são referências simples para planejamento e podem variar conforme trânsito, ar-condicionado e calibragem. Tem posto, oficina ou auto center na região?{' '}
+  <a href="/anuncie" class="font-semibold text-brand hover:underline">Anuncie no portal</a>.
+</div>
+
+======================================================================
+4. HÁ SCRIPT/JSON CENTRAL CONTROLANDO ESSES BLOCOS?
+======================================================================
+
+NÃO para os blocos pós-resultado. Não existe nenhum arquivo .json em src/.
+
+Cenário atual:
+- src/data/banners.ts controla APENAS o banner de topo global (#ad-topo-global),
+  importado exclusivamente por src/layouts/Layout.astro (L9).
+- Os 8 <AdSlot formato="nativo"> têm rotulo, titulo e descricao escritos
+  manualmente em cada arquivo .astro.
+- O <InboundBanner> puxa apenas o CTA padrão (site.ctaPrincipal) e o WhatsApp
+  de src/data/site.ts.
+- O <DestaquesLocais> usa os 3 itens de src/data/cidades/{campinas,hortolandia,sumare}.ts
+  apenas nas páginas de cidade ([cidade]/index.astro e [cidade]/frete.astro); nas outras
+  38 páginas, usa espacosPadrao fixo dentro de src/components/DestaquesLocais.astro (L24-L40).

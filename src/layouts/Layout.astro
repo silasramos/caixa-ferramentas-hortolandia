@@ -7,6 +7,7 @@ import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
 import { getBannerTopo } from '../data/banners';
+import { inferirCategoriaPorRota } from '../data/ofertasRmc';
 import { getWhatsAppUrl, site } from '../data/site';
 
 interface Props {
@@ -40,6 +41,12 @@ const canonicalUrl = siteBase
 const ogImageUrl = siteBase ? new URL('/og-image.jpg', siteBase).toString() : '/og-image.jpg';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const bannerTopo = getBannerTopo(currentPath);
+const categoriaTopo = inferirCategoriaPorRota(currentPath);
+const bannerTopoCustomizado =
+  Boolean(bannerTopo.htmlCode?.trim()) ||
+  Boolean(bannerTopo.adsenseSlot?.trim()) ||
+  Boolean(bannerTopo.imagemUrl?.trim()) ||
+  bannerTopo.href !== '/anuncie';
 ---
 
 <!doctype html>
@@ -322,11 +329,12 @@ const bannerTopo = getBannerTopo(currentPath);
           <AdSlot
             id="ad-topo-global"
             formato="topo"
-            rotulo={bannerTopo.label}
-            titulo={bannerTopo.titulo}
-            descricao={bannerTopo.descricao}
-            ctaLabel={bannerTopo.cta}
-            ctaHref={bannerTopo.href}
+            categoria={categoriaTopo}
+            rotulo={bannerTopoCustomizado ? bannerTopo.label : undefined}
+            titulo={bannerTopoCustomizado ? bannerTopo.titulo : undefined}
+            descricao={bannerTopoCustomizado ? bannerTopo.descricao : undefined}
+            ctaLabel={bannerTopoCustomizado ? bannerTopo.cta : undefined}
+            ctaHref={bannerTopoCustomizado ? bannerTopo.href : undefined}
             imagemUrl={bannerTopo.imagemUrl}
             imagemAlt={bannerTopo.imagemAlt}
             adsenseSlot={bannerTopo.adsenseSlot}

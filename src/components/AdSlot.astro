@@ -1,4 +1,11 @@
 ---
+import {
+  getOfertaRmc,
+  getRelOferta,
+  isUrlExterna,
+  type CategoriaOferta,
+} from '../data/ofertasRmc';
+
 type FormatoAd =
   | 'topo'
   | 'top'
@@ -13,6 +20,7 @@ interface Props {
   id?: string;
   formato?: FormatoAd;
   variante?: FormatoAd;
+  categoria?: CategoriaOferta;
   rotulo?: string;
   titulo?: string;
   descricao?: string;
@@ -33,11 +41,12 @@ const {
   id,
   formato,
   variante,
+  categoria,
   rotulo,
   titulo,
   descricao,
-  ctaLabel = 'Anuncie aqui',
-  ctaHref = '/anuncie',
+  ctaLabel,
+  ctaHref,
   imagemUrl,
   imagemAlt,
   imagemWidth = 64,
@@ -53,16 +62,30 @@ const modo: FormatoAd = variante ?? formato ?? 'responsivo';
 const ehTopo = modo === 'topo' || modo === 'top';
 const ehNativo = modo === 'nativo' || modo === 'native' || modo === 'pos-resultado';
 
-const rotuloFinal = rotulo ?? (ehNativo ? 'Parceiro da RMC' : 'Publicidade');
-const tituloFinal = titulo ?? 'Espaço discreto para parceiro regional';
-const descricaoFinal =
-  descricao ??
-  'Divulgue sua empresa para moradores de Campinas, Hortolândia e Sumaré no momento do resultado.';
-const isExternalCta = /^https?:\/\//i.test(ctaHref);
+const oferta = getOfertaRmc(categoria, Astro.url.pathname);
+const adsenseSlotFinal = (adsenseSlot ?? oferta.adsenseSlot)?.trim() || '';
+
+const rotuloFinal = rotulo ?? oferta.selo;
+const tituloFinal = titulo ?? oferta.titulo;
+const descricaoFinal = descricao ?? oferta.descricao;
+const ctaLabelFinal = ctaLabel ?? oferta.botao;
+const ctaHrefFinal = ctaHref ?? oferta.url;
+const imagemUrlFinal = imagemUrl ?? oferta.imagemUrl;
+const imagemAltFinal = imagemAlt ?? oferta.imagemAlt ?? tituloFinal;
+
+const usaOfertaPadraoHref = ctaHref === undefined;
+const tipoEfetivo = usaOfertaPadraoHref ? oferta.tipo : undefined;
+const isExternalCta = isUrlExterna(ctaHrefFinal, tipoEfetivo);
+const relCta = getRelOferta(ctaHrefFinal, tipoEfetivo);
 
 const temHtmlCustom = Boolean(htmlCode && htmlCode.trim().length > 0);
-const temAdsense = Boolean(adsenseSlot && adsenseSlot.trim().length > 0);
-const temImagem = Boolean(imagemUrl && imagemUrl.trim().length > 0);
+const temAdsense = adsenseSlotFinal.length > 0;
+const temImagem = Boolean(imagemUrlFinal && imagemUrlFinal.trim().length > 0);
+
+const ariaLabelFinal =
+  temHtmlCustom || temAdsense || tipoEfetivo === 'afiliado'
+    ? 'Espaço publicitário'
+    : 'Recomendação do Guia da RMC';
 
 const classeTopo =
   'mx-auto w-full min-h-[50px] sm:min-h-[100px] md:min-h-[90px] md:max-w-[728px] xl:max-w-[970px] flex-row items-center justify-between gap-3 rounded-xl border border-dashed border-brand/40 bg-surface px-3.5 py-2.5 text-left md:px-6 md:py-3.5';
@@ -88,7 +111,7 @@ const classePorFormato: Record<FormatoAd, string> = {
 
 <aside
   id={id}
-  aria-label="Espaço publicitário"
+  aria-label={ariaLabelFinal}
   class:list={[
     'no-print flex w-full min-w-0 items-center print:hidden',
     classePorFormato[modo],
@@ -99,20 +122,20 @@ const classePorFormato: Record<FormatoAd, string> = {
     temHtmlCustom ? (
       <div class="flex w-full min-w-0 flex-col items-center justify-center gap-1.5">
         <span class="rounded border border-border bg-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-          {rotuloFinal}
+          {rotulo ?? 'Publicidade'}
         </span>
         <div class="w-full min-w-0 overflow-hidden text-center" set:html={htmlCode} />
       </div>
     ) : temAdsense ? (
       <div class="flex w-full min-w-0 flex-col items-center justify-center gap-1.5">
         <span class="rounded border border-border bg-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-          {rotuloFinal}
+          {rotulo ?? 'Publicidade'}
         </span>
         <ins
           class="adsbygoogle block w-full"
           style={ehTopo ? 'display:block;min-height:50px;' : 'display:block;min-height:250px;'}
           data-ad-client={adsenseClient || undefined}
-          data-ad-slot={adsenseSlot}
+          data-ad-slot={adsenseSlotFinal}
           data-ad-format={adsenseFormat ?? (ehTopo ? 'horizontal' : 'auto')}
           data-full-width-responsive="true"
         />
@@ -122,8 +145,8 @@ const classePorFormato: Record<FormatoAd, string> = {
         <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
           {temImagem && (
             <img
-              src={imagemUrl}
-              alt={imagemAlt ?? tituloFinal}
+              src={imagemUrlFinal}
+              alt={imagemAltFinal}
               width={imagemWidth}
               height={imagemHeight}
               loading="lazy"
@@ -141,12 +164,12 @@ const classePorFormato: Record<FormatoAd, string> = {
           </div>
         </div>
         <a
-          href={ctaHref}
+          href={ctaHrefFinal}
           target={isExternalCta ? '_blank' : undefined}
-          rel={isExternalCta ? 'noopener noreferrer' : undefined}
+          rel={relCta}
           class="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand sm:text-sm"
         >
-          {ctaLabel} &rarr;
+          {ctaLabelFinal} &rarr;
         </a>
       </>
     ) : ehTopo ? (
@@ -154,8 +177,8 @@ const classePorFormato: Record<FormatoAd, string> = {
         <div class="flex min-w-0 flex-1 items-center gap-3">
           {temImagem && (
             <img
-              src={imagemUrl}
-              alt={imagemAlt ?? (titulo ?? 'Anúncio')}
+              src={imagemUrlFinal}
+              alt={imagemAltFinal}
               width={imagemWidth}
               height={imagemHeight}
               loading="lazy"
@@ -169,22 +192,22 @@ const classePorFormato: Record<FormatoAd, string> = {
               </span>
               <slot>
                 <p class="min-w-0 text-xs leading-snug font-semibold text-text sm:truncate sm:text-sm">
-                  {titulo ?? 'Espaço publicitário disponível no topo do portal'}
+                  {tituloFinal}
                 </p>
               </slot>
             </div>
-            {descricao && (
-              <p class="hidden truncate text-xs text-muted md:block">{descricao}</p>
+            {descricaoFinal && (
+              <p class="hidden truncate text-xs text-muted md:block">{descricaoFinal}</p>
             )}
           </div>
         </div>
         <a
-          href={ctaHref}
+          href={ctaHrefFinal}
           target={isExternalCta ? '_blank' : undefined}
-          rel={isExternalCta ? 'noopener noreferrer' : undefined}
+          rel={relCta}
           class="inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand md:min-h-[40px]"
         >
-          {ctaLabel} &rarr;
+          {ctaLabelFinal} &rarr;
         </a>
       </>
     ) : (
@@ -194,8 +217,8 @@ const classePorFormato: Record<FormatoAd, string> = {
         </span>
         {temImagem && (
           <img
-            src={imagemUrl}
-            alt={imagemAlt ?? tituloFinal}
+            src={imagemUrlFinal}
+            alt={imagemAltFinal}
             width={imagemWidth}
             height={imagemHeight}
             loading="lazy"
@@ -203,17 +226,16 @@ const classePorFormato: Record<FormatoAd, string> = {
           />
         )}
         <slot>
-          <p class="text-xs leading-relaxed text-muted">
-            Espaço disponível para divulgador ou parceiro local
-          </p>
+          <p class="font-heading text-sm font-bold text-text">{tituloFinal}</p>
+          <p class="text-xs leading-relaxed text-muted">{descricaoFinal}</p>
         </slot>
         <a
-          href={ctaHref}
+          href={ctaHrefFinal}
           target={isExternalCta ? '_blank' : undefined}
-          rel={isExternalCta ? 'noopener noreferrer' : undefined}
+          rel={relCta}
           class="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
         >
-          {ctaLabel} &rarr;
+          {ctaLabelFinal} &rarr;
         </a>
       </>
     )
