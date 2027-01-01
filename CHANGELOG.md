@@ -108,3 +108,4 @@
 - 2027-01-01 — Removidas referências a "cupons" associadas ao Guia dos Descontos em `ofertasRmc.ts`, `CompartilharWhatsApp.astro`, `anuncie.astro` e nos 3 artigos de `/guias` que citavam o link.
 - 2027-01-01 — Maior destaque para `/guias`: adicionado link direto `Guias` no menu principal desktop e no topo do menu mobile (`Layout.astro`), badge `Guias práticos →` no hero e seção `#secao-guias` movida para cima de `Escolha pelo seu objetivo` na Home (`index.astro`).
 - 2027-01-01 — Adicionado banner destacado do Guia dos Descontos (`AdSlot` variante `destaque`, categoria contextual sem Melhor Envio) logo abaixo de `Ferramentas relacionadas` em `GuiaArtigo.astro`.
+- 2027-01-01 — Domínio oficial atualizado para `https://baseutil.com.br` (`astro.config.mjs`, `src/data/site.ts`, `public/robots.txt` e `public/sitemap.xml`) e instalado `@astrojs/sitemap` gerando `sitemap-index.xml` / `sitemap-0.xml` automaticamente.

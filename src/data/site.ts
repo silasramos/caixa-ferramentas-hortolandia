@@ -10,7 +10,7 @@ export const site = {
   dominioPrevisto: 'baseutil.com.br',
   descricao:
     'Ferramentas, calculadoras, simuladores e utilidades gratuitas no navegador para o dia a dia em todo o Brasil: currículo PDF, frete, churrasco, obra, finanças e MEI.',
-  url: 'https://caixa-ferramentas-hortolandia.somarsalis.workers.dev',
+  url: 'https://baseutil.com.br',
   contato: {
     whatsapp: '5519981933984',
     whatsappMensagem:
