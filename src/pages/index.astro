@@ -6,6 +6,12 @@ import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
+import {
+  maisUsadasHoje,
+  pacotesFluxo,
+  perfisHome,
+  tabelasProntas,
+} from '../data/homeConfig';
 
 const homeTitle = 'Caixa Brasil — Ferramentas e Calculadoras Gratuitas';
 const homeDescription =
@@ -96,6 +102,157 @@ const homeSchema = {
       formato="nativo"
       categoria="geral"
     />
+
+    <!-- Faixa 1: Atalhos por perfil -->
+    <section id="secao-perfis" aria-labelledby="titulo-perfis" class="space-y-4">
+      <div>
+        <h2 id="titulo-perfis" class="font-heading text-xl font-bold text-text sm:text-2xl">
+          Escolha pelo seu objetivo
+        </h2>
+        <p class="text-sm text-muted">
+          Atalhos rápidos para quem vende, reforma ou organiza a vida financeira
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          perfisHome.map((perfil) => (
+            <article class="flex flex-col justify-between gap-4 rounded-2xl border border-brand/35 bg-surface p-5">
+              <div class="space-y-2">
+                <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+                  {perfil.selo}
+                </span>
+                <h3 class="font-heading text-lg font-bold text-text">{perfil.titulo}</h3>
+                <p class="text-xs leading-relaxed text-muted">{perfil.descricao}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 border-t border-border/80 pt-3">
+                {perfil.atalhos.map((atalho) => (
+                  <a
+                    href={atalho.href}
+                    class="inline-flex min-h-[36px] items-center justify-center rounded-lg border border-border bg-bg px-2.5 py-1.5 text-center text-xs font-semibold text-text transition hover:border-brand/60 hover:text-brand"
+                  >
+                    {atalho.label}
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Faixa 2: Mais usadas hoje (config central + reordenação leve via localStorage) -->
+    <section id="secao-mais-usadas" aria-labelledby="titulo-mais-usadas" class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 id="titulo-mais-usadas" class="font-heading text-xl font-bold text-text sm:text-2xl">
+            Mais usadas hoje
+          </h2>
+          <p class="text-sm text-muted">
+            As utilidades favoritas em todo o Brasil para resolver rápido no celular
+          </p>
+        </div>
+        <a href="/calculadoras" class="text-xs font-semibold text-brand hover:underline">
+          Ver catálogo completo &rarr;
+        </a>
+      </div>
+
+      <div id="grid-mais-usadas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          maisUsadasHoje.map((item, idx) => (
+            <div data-mais-usada-rota={item.rota} data-ordem-padrao={String(idx)}>
+              <ToolCard
+                titulo={item.titulo}
+                dor={item.dor}
+                href={item.href}
+                categoria={item.categoria}
+                selo={item.selo}
+                cta={item.cta}
+                destaque={idx === 0}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Faixa 3: Pacotes prontos / fluxos rápidos -->
+    <section id="secao-fluxos" aria-labelledby="titulo-fluxos" class="space-y-4">
+      <div>
+        <h2 id="titulo-fluxos" class="font-heading text-xl font-bold text-text sm:text-2xl">
+          Pacotes prontos em sequência
+        </h2>
+        <p class="text-sm text-muted">
+          Combine 3 ferramentas na ordem certa para concluir uma tarefa inteira
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          pacotesFluxo.map((fluxo) => (
+            <article class="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-5">
+              <div class="space-y-2">
+                <span class="inline-flex text-[11px] font-semibold tracking-wider text-accent uppercase">
+                  {fluxo.selo}
+                </span>
+                <h3 class="font-heading text-lg font-bold text-text">{fluxo.titulo}</h3>
+                <p class="text-xs leading-relaxed text-muted">{fluxo.descricao}</p>
+                <ol class="space-y-1.5 pt-2">
+                  {fluxo.etapas.map((etapa) => (
+                    <li>
+                      <a
+                        href={etapa.href}
+                        class="flex items-center gap-2 rounded-lg border border-border/80 bg-bg px-3 py-2 text-xs font-medium text-text transition hover:border-brand/60 hover:text-brand"
+                      >
+                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-[11px] font-bold text-brand">
+                          {etapa.passo}
+                        </span>
+                        <span>{etapa.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <a
+                href={fluxo.ctaHref}
+                class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-bold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+              >
+                {fluxo.ctaLabel} &rarr;
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Tabelas prontas de consulta rápida -->
+    <section id="secao-tabelas" aria-labelledby="titulo-tabelas" class="space-y-4">
+      <div>
+        <h2 id="titulo-tabelas" class="font-heading text-xl font-bold text-text">
+          Tabelas prontas para consulta
+        </h2>
+        <p class="text-sm text-muted">
+          Resumo rápido de fórmulas, regras e checklists ligados às calculadoras
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {
+          tabelasProntas.map((tab) => (
+            <a
+              href={tab.href}
+              class="group flex flex-col justify-between gap-2 rounded-2xl border border-border bg-surface p-4 transition hover:border-brand/60 hover:bg-surface-hover"
+            >
+              <div class="space-y-1">
+                <span class="text-[11px] font-semibold text-brand uppercase">{tab.selo}</span>
+                <h3 class="font-heading text-sm font-bold text-text group-hover:text-brand">{tab.titulo}</h3>
+                <p class="text-xs leading-relaxed text-muted">{tab.descricao}</p>
+              </div>
+              <span class="text-xs font-semibold text-brand">Consultar tabela &rarr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
     <!-- Ferramentas principais organizadas em 4 grupos temáticos (máx. 3 cards/grupo, sem duplicação) -->
     <section id="secao-ferramentas" aria-labelledby="titulo-ferramentas" class="space-y-8">
@@ -402,6 +559,33 @@ const homeSchema = {
   const secaoCidades = document.getElementById('secao-cidades');
   const secaoFerramentas = document.getElementById('secao-ferramentas');
   const secaoComoFunciona = document.getElementById('secao-como-funciona');
+  const secaoPerfis = document.getElementById('secao-perfis');
+  const secaoMaisUsadas = document.getElementById('secao-mais-usadas');
+  const secaoFluxos = document.getElementById('secao-fluxos');
+  const secaoTabelas = document.getElementById('secao-tabelas');
+  const gridMaisUsadas = document.getElementById('grid-mais-usadas');
+
+  // Reordena "Mais usadas hoje" se houver histórico local de uso no navegador
+  try {
+    const brutoUso = localStorage.getItem('cb_uso_ferramentas');
+    if (brutoUso && gridMaisUsadas) {
+      const mapaUso = JSON.parse(brutoUso) as Record<string, number>;
+      const itens = Array.from(gridMaisUsadas.querySelectorAll<HTMLElement>('[data-mais-usada-rota]'));
+      const temUso = itens.some((el) => (mapaUso[el.dataset.maisUsadaRota || ''] || 0) > 0);
+      if (temUso) {
+        itens
+          .sort((a, b) => {
+            const ua = mapaUso[a.dataset.maisUsadaRota || ''] || 0;
+            const ub = mapaUso[b.dataset.maisUsadaRota || ''] || 0;
+            if (ub !== ua) return ub - ua;
+            return Number(a.dataset.ordemPadrao || 0) - Number(b.dataset.ordemPadrao || 0);
+          })
+          .forEach((el) => gridMaisUsadas.appendChild(el));
+      }
+    }
+  } catch {
+    // Mantém ordem padrão nacional
+  }
   const grupos = Array.from(document.querySelectorAll<HTMLElement>('[data-home-grupo]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-home-card]'));
 
@@ -436,6 +620,10 @@ const homeSchema = {
     secaoCidades?.classList.toggle('hidden', cidadesVisiveis === 0);
     secaoFerramentas?.classList.toggle('hidden', ferramentasVisiveis === 0);
     secaoComoFunciona?.classList.toggle('hidden', Boolean(termo));
+    secaoPerfis?.classList.toggle('hidden', Boolean(termo));
+    secaoMaisUsadas?.classList.toggle('hidden', Boolean(termo));
+    secaoFluxos?.classList.toggle('hidden', Boolean(termo));
+    secaoTabelas?.classList.toggle('hidden', Boolean(termo));
 
     const mostrarVazio = Boolean(termo) && cidadesVisiveis + ferramentasVisiveis === 0;
     if (avisoVazio) {

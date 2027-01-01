@@ -22,11 +22,22 @@ const faqPreco = [
       'Sim. Altere a taxa (%) conforme o canal de venda ou clique nos atalhos rápidos de taxa para ver imediatamente o preço sugerido para cada forma de recebimento.',
   },
 ];
+
+const exemplosPreco = [
+  {
+    titulo: 'Produto de R$ 60 • taxa 5% + margem 35%',
+    descricao: 'Com divisor 1 − 0,40 = 0,60, o preço ideal é R$ 100,00 (R$ 5 de taxa, R$ 60 de custo e R$ 35 de lucro líquido).',
+  },
+  {
+    titulo: 'Venda no cartão parcelado vs. Pix',
+    descricao: 'Aumente a taxa para simular o crédito parcelado e compare na hora quanto cobrar para manter o mesmo lucro do Pix.',
+  },
+];
 ---
 
 <Layout
-  title="Calculadora de Preço de Venda, Markup e Taxa de Maquininha"
-  description="Calcule o preço ideal de venda com custo do produto, embalagem, taxa de maquininha ou marketplace, imposto opcional e margem de lucro líquida em R$. Grátis no navegador."
+  title="Margem de Lucro, Preço de Venda e Taxa de Maquininha"
+  description="Calcule margem de lucro, preço de venda e taxa de maquininha ou marketplace usando markup divisor correto. Ferramenta grátis no navegador."
   largura="larga"
 >
   <ToolShell>
@@ -246,7 +257,7 @@ const faqPreco = [
         chamada="Achou útil? Mande esta calculadora gratuita para amigos empreendedores, lojistas e autônomos da região."
       />
 
-      <ToolFaq itens={faqPreco} />
+      <ToolFaq itens={faqPreco} exemplos={exemplosPreco} />
 
       <InboundBanner />
     </div>

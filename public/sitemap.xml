@@ -245,4 +245,19 @@
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/tabelas/regras-mei/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/tabelas/formulas-porcentagem/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/tabelas/checklist-mudanca/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

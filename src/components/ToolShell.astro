@@ -1,6 +1,7 @@
 ---
 import type { CategoriaOferta } from '../data/ofertasRmc';
 import DestaquesLocais from './DestaquesLocais.astro';
+import ProximosPassos from './ProximosPassos.astro';
 
 interface Props {
   destaquesTitulo?: string;
@@ -20,6 +21,9 @@ const {
   <div class="w-full min-w-0">
     <slot />
   </div>
+
+  <!-- Interligação interna por jornada -->
+  <ProximosPassos />
 
   <!-- Bloco único no rodapé da ferramenta -->
   <div class="no-print border-t border-border pt-6 print:hidden">

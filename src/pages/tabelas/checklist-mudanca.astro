@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
+import InboundBanner from '../../components/InboundBanner.astro';
+import { site } from '../../data/site';
+
+const pageTitle = 'Checklist de Mudança por Prazo (Tabela Pronta)';
+const pageDescription =
+  'Tabela pronta de checklist de mudança residencial: o que fazer 30 dias antes, 15 dias, 1 semana, no dia e depois da mudança, com atalhos para caixas e frete.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <article class="mx-auto max-w-4xl space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/mudanca"
+          class="inline-flex items-center gap-1 rounded-lg border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+        >
+          &larr; Abrir Checklist Interativo
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          Tabela pronta • Passo a passo
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Checklist de Mudança por Prazo
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Use esta tabela como roteiro rápido para não esquecer nada entre o planejamento, a embalagem e o dia do transporte. Para marcar itens salvos no celular e estimar caixas, abra o checklist interativo.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted">
+              <th class="py-3 pr-4 font-semibold">Prazo</th>
+              <th class="py-3 font-semibold">Tarefas essenciais</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/70 text-muted">
+            <tr>
+              <td class="py-3 pr-4 align-top font-semibold text-brand">30 dias antes</td>
+              <td class="py-3">Separe o que vai doar ou vender, faça inventário dos móveis grandes e solicite pelo menos 2 orçamentos de frete/mudança.</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 align-top font-semibold text-brand">15 dias antes</td>
+              <td class="py-3">Providencie caixas, fita adesiva larga e plástico bolha. Comece a embalar livros, itens fora de estação e objetos pouco usados.</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 align-top font-semibold text-brand">7 dias antes</td>
+              <td class="py-3">Solicite troca de endereço de internet, energia, água e gás. Confirme horário, regras de elevador/garagem no prédio e etiqueta em todas as caixas.</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 align-top font-semibold text-accent">1 dia antes</td>
+              <td class="py-3">Descongele e limpe a geladeira, separe uma mochila com documentos, remédios, carregadores e muda de roupa para a primeira noite.</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 align-top font-semibold text-accent">Dia da mudança</td>
+              <td class="py-3">Fotografe os medidores de luz/água antes de sair, confira o imóvel vazio e acompanhe a descarga conferindo itens frágeis.</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 align-top font-semibold text-text">Pós-mudança</td>
+              <td class="py-3">Atualize endereço em bancos, aplicativos de entrega e trabalho; desfaça primeiro cozinha, cama e banheiro.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-5">
+        <a href="/mudanca" class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
+          Marcar no Checklist Interativo &rarr;
+        </a>
+        <a href="/cubagem" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          Calcular Volume (m³)
+        </a>
+        <a href="/frete" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          Simular Frete
+        </a>
+      </div>
+    </section>
+
+    <CompartilharWhatsApp
+      tituloFerramenta="Checklist de Mudança por Prazo"
+      caminho="/tabelas/checklist-mudanca"
+      mensagem={`Checklist pronto de mudança residencial (30 dias antes até o pós-mudança) no ${site.nome}: ${site.url}/tabelas/checklist-mudanca`}
+    />
+
+    <InboundBanner categoria="frete_rotas" />
+  </article>
+</Layout>

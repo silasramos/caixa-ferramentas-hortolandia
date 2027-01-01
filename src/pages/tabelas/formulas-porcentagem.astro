@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
+import InboundBanner from '../../components/InboundBanner.astro';
+import { site } from '../../data/site';
+
+const pageTitle = 'Tabela de Fórmulas de Porcentagem (Com Exemplos Prontos)';
+const pageDescription =
+  'Tabela pronta com fórmulas exatas de porcentagem: desconto, aumento, variação percentual, regra de 3 e markup com exemplos resolvidos passo a passo.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <article class="mx-auto max-w-4xl space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/porcentagem"
+          class="inline-flex items-center gap-1 rounded-lg border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+        >
+          &larr; Abrir Calculadora de Porcentagem
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          Tabela pronta • Fórmulas exatas
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Fórmulas de Porcentagem e Exemplos Prontos
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Consulte a fórmula certa para cada cálculo do dia a dia — compras, descontos, reajustes, regra de 3 e precificação — sem precisar decorar.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[560px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted">
+              <th class="py-3 pr-4 font-semibold">O que você quer calcular</th>
+              <th class="py-3 pr-4 font-semibold">Fórmula</th>
+              <th class="py-3 font-semibold">Exemplo resolvido</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/70 text-muted">
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-text">X% de um valor</td>
+              <td class="py-3 pr-4 font-mono text-xs text-brand">Valor × (X ÷ 100)</td>
+              <td class="py-3">15% de R$ 200 = 200 × 0,15 = <strong class="text-text">R$ 30</strong></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-text">Desconto de X%</td>
+              <td class="py-3 pr-4 font-mono text-xs text-brand">Valor × (1 − X ÷ 100)</td>
+              <td class="py-3">R$ 200 com 15% OFF = 200 × 0,85 = <strong class="text-text">R$ 170</strong></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-text">Aumento de X%</td>
+              <td class="py-3 pr-4 font-mono text-xs text-brand">Valor × (1 + X ÷ 100)</td>
+              <td class="py-3">R$ 200 + 10% = 200 × 1,10 = <strong class="text-text">R$ 220</strong></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-text">Variação percentual</td>
+              <td class="py-3 pr-4 font-mono text-xs text-brand">((Final − Inicial) ÷ Inicial) × 100</td>
+              <td class="py-3">De 100 para 125 = (25 ÷ 100) × 100 = <strong class="text-accent">+25%</strong></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-text">Regra de 3 simples</td>
+              <td class="py-3 pr-4 font-mono text-xs text-brand">X = (B × C) ÷ A</td>
+              <td class="py-3">10 → 50; 25 → X = (50 × 25) ÷ 10 = <strong class="text-text">125</strong></td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-text">Preço com margem e taxa</td>
+              <td class="py-3 pr-4 font-mono text-xs text-brand">Custo ÷ (1 − (Taxas + Margem) ÷ 100)</td>
+              <td class="py-3">Custo R$ 60, taxa 5% + margem 35% = 60 ÷ 0,60 = <strong class="text-text">R$ 100</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <h2 class="font-heading text-lg font-bold text-text">Atenção: erro mais comum em vendas</h2>
+      <p class="text-xs leading-relaxed text-muted sm:text-sm">
+        Somar <strong class="text-text">+30%</strong> em cima do custo e depois dar <strong class="text-text">−30%</strong> de desconto não volta ao mesmo valor. Exemplo: R$ 100 + 30% = R$ 130; R$ 130 − 30% = <strong class="text-text">R$ 91</strong> (prejuízo de R$ 9).
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <a href="/porcentagem" class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
+          Calcular agora em Porcentagem &rarr;
+        </a>
+        <a href="/preco" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          Preço de Venda e Taxas
+        </a>
+        <a href="/promocao" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          Simulador de Promoção
+        </a>
+        <a href="/avista" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          À Vista vs. Parcelado
+        </a>
+      </div>
+    </section>
+
+    <CompartilharWhatsApp
+      tituloFerramenta="Tabela de Fórmulas de Porcentagem"
+      caminho="/tabelas/formulas-porcentagem"
+      mensagem={`Tabela pronta de fórmulas de porcentagem com exemplos resolvidos no ${site.nome}: ${site.url}/tabelas/formulas-porcentagem`}
+    />
+
+    <InboundBanner categoria="geral" />
+  </article>
+</Layout>

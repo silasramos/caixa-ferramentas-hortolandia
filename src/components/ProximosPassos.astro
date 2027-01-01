@@ -1,0 +1,60 @@
+---
+import { getJornadaPorRota, type JornadaItem } from '../data/homeConfig';
+
+interface Props {
+  titulo?: string;
+  itens?: JornadaItem[];
+  class?: string;
+}
+
+const {
+  titulo = 'Próximos passos recomendados',
+  itens,
+  class: className = '',
+} = Astro.props;
+
+const passos = itens && itens.length > 0 ? itens : getJornadaPorRota(Astro.url.pathname);
+const headingId = `jornada-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<nav
+  aria-labelledby={headingId}
+  class:list={[
+    'no-print space-y-3 rounded-2xl border border-border bg-surface/80 p-4 sm:p-5 print:hidden',
+    className,
+  ]}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 id={headingId} class="font-heading text-sm font-bold text-text sm:text-base">
+      {titulo}
+    </h2>
+    <a href="/calculadoras" class="text-xs font-semibold text-brand hover:underline">
+      Ver todas &rarr;
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+    {
+      passos.slice(0, 3).map((item) => (
+        <a
+          href={item.href}
+          class="group flex min-w-0 flex-col justify-between gap-1.5 rounded-xl border border-border bg-bg/90 p-3 transition hover:border-brand/60 hover:bg-surface-hover"
+        >
+          <div class="space-y-1">
+            {item.selo && (
+              <span class="inline-flex text-[10px] font-semibold tracking-wider text-brand uppercase">
+                {item.selo}
+              </span>
+            )}
+            <p class="font-heading text-xs font-bold text-text transition group-hover:text-brand sm:text-sm">
+              {item.titulo} &rarr;
+            </p>
+            <p class="text-[11px] leading-relaxed text-muted sm:text-xs">
+              {item.descricao}
+            </p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</nav>

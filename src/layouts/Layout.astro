@@ -460,6 +460,21 @@ const bannerTopoCustomizado =
           });
         }
       });
+
+      // Telemetria 100% local (localStorage) para ordenar "Mais usadas hoje" na Home
+      try {
+        const pathAtual = window.location.pathname.replace(/\/+$/, '') || '/';
+        const ignoradas = ['/', '/calculadoras', '/sobre', '/faq', '/privacidade', '/termos', '/anuncie', '/404'];
+        if (!ignoradas.includes(pathAtual) && !pathAtual.startsWith('/tabelas/')) {
+          const chaveUso = 'cb_uso_ferramentas';
+          const bruto = localStorage.getItem(chaveUso);
+          const mapa = bruto ? (JSON.parse(bruto) as Record<string, number>) : {};
+          mapa[pathAtual] = (mapa[pathAtual] || 0) + 1;
+          localStorage.setItem(chaveUso, JSON.stringify(mapa));
+        }
+      } catch {
+        // Ignora indisponibilidade de localStorage
+      }
     </script>
   </body>
 </html>

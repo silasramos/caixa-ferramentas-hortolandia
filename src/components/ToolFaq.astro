@@ -4,15 +4,24 @@ export interface FaqItem {
   resposta: string;
 }
 
+export interface ExemploPratico {
+  titulo: string;
+  descricao: string;
+}
+
 interface Props {
   titulo?: string;
   itens: FaqItem[];
+  exemplos?: ExemploPratico[];
+  tituloExemplos?: string;
   class?: string;
 }
 
 const {
   titulo = 'Perguntas frequentes',
   itens,
+  exemplos = [],
+  tituloExemplos = 'Exemplos práticos',
   class: className = '',
 } = Astro.props;
 
@@ -22,26 +31,46 @@ const headingId = `faq-${Math.random().toString(36).slice(2, 8)}`;
 <section
   aria-labelledby={headingId}
   class:list={[
-    'no-print space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6',
+    'no-print space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6',
     className,
   ]}
 >
-  <h2 id={headingId} class="font-heading text-lg font-bold text-text">
-    {titulo}
-  </h2>
+  {
+    exemplos.length > 0 && (
+      <div class="space-y-3 border-b border-border pb-5">
+        <h2 class="font-heading text-base font-bold text-text sm:text-lg">
+          {tituloExemplos}
+        </h2>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {exemplos.map((ex) => (
+            <div class="rounded-xl border border-border/80 bg-bg p-3.5">
+              <p class="font-heading text-xs font-bold text-brand sm:text-sm">{ex.titulo}</p>
+              <p class="mt-1 text-xs leading-relaxed text-muted">{ex.descricao}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   <div class="space-y-3">
-    {
-      itens.map((item) => (
-        <details class="rounded-xl border border-border/80 bg-bg p-4" open>
-          <summary class="cursor-pointer list-none font-heading text-sm font-bold text-text">
-            {item.pergunta}
-          </summary>
-          <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
-            {item.resposta}
-          </p>
-        </details>
-      ))
-    }
+    <h2 id={headingId} class="font-heading text-lg font-bold text-text">
+      {titulo}
+    </h2>
+
+    <div class="space-y-3">
+      {
+        itens.map((item) => (
+          <details class="rounded-xl border border-border/80 bg-bg p-4" open>
+            <summary class="cursor-pointer list-none font-heading text-sm font-bold text-text">
+              {item.pergunta}
+            </summary>
+            <p class="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+              {item.resposta}
+            </p>
+          </details>
+        ))
+      }
+    </div>
   </div>
 </section>

@@ -7,9 +7,9 @@ import ToolFaq from '../components/ToolFaq.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
 
-const churrascoTitulo = 'Calculadora de Churrasco e Lista';
+const churrascoTitulo = 'Calculadora de Churrasco por Pessoa e Lista WhatsApp';
 const churrascoDescricao =
-  'Calcule a quantidade certa de carne, linguiça, frango, carvão, gelo e bebidas por convidado e copie a lista no WhatsApp grátis e sem cadastro.';
+  'Calcule carne, linguiça, frango, carvão, gelo e bebidas por pessoa no churrasco e envie a lista pronta no WhatsApp grátis e sem cadastro.';
 
 const schemaChurrasco = {
   '@context': 'https://schema.org',
@@ -27,7 +27,7 @@ const faqChurrasco = [
   {
     pergunta: 'Como a calculadora divide carne, linguiça e frango para o churrasco?',
     resposta:
-      'Ela calcula o total por adulto e criança conforme a duração do churrasco e distribui automaticamente entre os cortes que você deixar marcados antes de ir ao açougue no Jardim Amanda, Jardim Rosolen ou Centro.',
+      'Ela calcula o total por adulto e criança conforme a duração do churrasco e distribui automaticamente entre os cortes que você deixar marcados antes de ir ao açougue.',
   },
   {
     pergunta: 'A lista já inclui carvão, gelo e bebidas?',
@@ -37,7 +37,18 @@ const faqChurrasco = [
   {
     pergunta: 'Posso mandar a lista pronta para o grupo da família?',
     resposta:
-      'Pode sim. Clique em "Copiar lista" dentro do resumo para colar no grupo do WhatsApp (útil para quem organiza confraternizações no Remanso Campineiro, Jardim Novo Ângulo e região).',
+      'Pode sim. Clique em "Copiar lista" ou no botão de compartilhar no WhatsApp logo abaixo para enviar a lista calculada direto no grupo.',
+  },
+];
+
+const exemplosChurrasco = [
+  {
+    titulo: '10 adultos • 4 horas',
+    descricao: 'Ideal para almoço de domingo em família: cerca de 4 a 5 kg de carnes variadas, 1 a 2 sacos de carvão e bebidas distribuídas entre quem consome cerveja e refrigerante.',
+  },
+  {
+    titulo: '20 adultos + 5 crianças • 6 horas',
+    descricao: 'Para festas longas, marque mais de um corte (bovina, linguiça e frango) e ative pão de alho para equilibrar o custo por pessoa.',
   },
 ];
 ---
@@ -242,11 +253,14 @@ const faqChurrasco = [
     />
 
     <CompartilharWhatsApp
-      tituloFerramenta="Calculadora de Churrasco"
+      tituloFerramenta="Calculadora de Churrasco por Pessoa"
       caminho="/churrasco"
+      resultadoId="churrasco-texto"
+      chamada="Envie sua lista de churrasco calculada direto para o grupo do WhatsApp."
+      textoGuiaDescontos="Precisa de grelha, cooler ou utensílios para o churrasco? Confira ofertas no"
     />
 
-    <ToolFaq itens={faqChurrasco} />
+    <ToolFaq itens={faqChurrasco} exemplos={exemplosChurrasco} />
 
     <InboundBanner />
   </div>

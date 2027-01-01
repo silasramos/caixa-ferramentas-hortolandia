@@ -1,0 +1,121 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
+import InboundBanner from '../../components/InboundBanner.astro';
+import { site } from '../../data/site';
+
+const pageTitle = 'Tabela de Regras do MEI e Limite Proporcional';
+const pageDescription =
+  'Consulta rápida das regras do MEI: fórmula do limite anual proporcional, checklist mensal do DAS, alerta de 20% e links diretos para calculadoras gratuitas.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <article class="mx-auto max-w-4xl space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/mei"
+          class="inline-flex items-center gap-1 rounded-lg border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+        >
+          &larr; Abrir Calculadora MEI
+        </a>
+        <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          Tabela pronta • Consulta rápida
+        </span>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Tabela de Regras do MEI (Guia Prático)
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Resumo objetivo para consultar quando abrir o MEI, acompanhar o limite proporcional de faturamento e não perder obrigações mensais. Sempre confirme valores vigentes (teto e DAS) nos canais oficiais do Governo Federal.
+      </p>
+    </section>
+
+    <section class="space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <h2 class="font-heading text-lg font-bold text-text">1. Regra do limite proporcional no ano de abertura</h2>
+      <p class="text-xs leading-relaxed text-muted sm:text-sm">
+        Se você abriu o CNPJ no decorrer do ano, o teto é proporcional ao número de meses ativos (incluindo o mês de abertura): <strong class="text-text">Teto anual ÷ 12 × meses ativos</strong>.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[420px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted">
+              <th class="py-2.5 pr-4 font-semibold">Meses ativos no ano</th>
+              <th class="py-2.5 pr-4 font-semibold">Fração do teto anual</th>
+              <th class="py-2.5 font-semibold">Percentual equivalente</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/70 text-text">
+            <tr><td class="py-2.5 pr-4">12 meses (ano cheio)</td><td class="py-2.5 pr-4">12 / 12</td><td class="py-2.5 font-semibold text-accent">100%</td></tr>
+            <tr><td class="py-2.5 pr-4">9 meses (abriu em abril)</td><td class="py-2.5 pr-4">9 / 12</td><td class="py-2.5 font-semibold">75%</td></tr>
+            <tr><td class="py-2.5 pr-4">6 meses (abriu em julho)</td><td class="py-2.5 pr-4">6 / 12</td><td class="py-2.5 font-semibold">50%</td></tr>
+            <tr><td class="py-2.5 pr-4">3 meses (abriu em outubro)</td><td class="py-2.5 pr-4">3 / 12</td><td class="py-2.5 font-semibold">25%</td></tr>
+            <tr><td class="py-2.5 pr-4">1 mês (abriu em dezembro)</td><td class="py-2.5 pr-4">1 / 12</td><td class="py-2.5 font-semibold">8,33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <h2 class="font-heading text-lg font-bold text-text">2. Faixas de atenção do faturamento</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[460px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-border text-muted">
+              <th class="py-2.5 pr-4 font-semibold">Situação</th>
+              <th class="py-2.5 font-semibold">O que fazer</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/70 text-muted">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-accent">Até 80% do limite</td>
+              <td class="py-2.5">Mantenha o controle mensal de faturamento e a reserva para pagamento do DAS.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-brand">Entre 80% e 100%</td>
+              <td class="py-2.5">Atenção redobrada: planeje os próximos meses e consulte um contador para evitar surpresas.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-text">Excedeu em até 20%</td>
+              <td class="py-2.5">Regra geral: desenquadramento para ME no início do ano-calendário seguinte com guia complementar.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-text">Excedeu em mais de 20%</td>
+              <td class="py-2.5">Desenquadramento retroativo ao início do ano-calendário — procure orientação contábil imediata.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <h2 class="font-heading text-lg font-bold text-text">3. Checklist mensal e anual do MEI</h2>
+      <ul class="space-y-2 text-xs leading-relaxed text-muted sm:text-sm">
+        <li>• Registrar todas as receitas mensais (com e sem emissão de nota fiscal) no Relatório Mensal de Receitas Brutas.</li>
+        <li>• Emitir e pagar a guia mensal DAS em dia para manter benefícios previdenciários ativos.</li>
+        <li>• Separar dinheiro pessoal do caixa da empresa e reservar o custo das taxas de maquininha.</li>
+        <li>• Enviar a Declaração Anual do Simples Nacional (DASN-SIMEI) dentro do prazo oficial.</li>
+      </ul>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <a href="/mei" class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110">
+          Simular na Calculadora MEI &rarr;
+        </a>
+        <a href="/preco" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          Preço de Venda e Taxas
+        </a>
+        <a href="/recibo" class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60">
+          Gerador de Recibo PDF
+        </a>
+      </div>
+    </section>
+
+    <CompartilharWhatsApp
+      tituloFerramenta="Tabela de Regras do MEI"
+      caminho="/tabelas/regras-mei"
+      mensagem={`Tabela rápida de regras e limite proporcional do MEI no ${site.nome}: ${site.url}/tabelas/regras-mei`}
+    />
+
+    <InboundBanner categoria="comercio_mei" />
+  </article>
+</Layout>

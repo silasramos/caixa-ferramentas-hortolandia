@@ -8,9 +8,9 @@ import InboundBanner from '../components/InboundBanner.astro';
 import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
 import { site } from '../data/site';
 
-const reciboTitulo = 'Gerador de Recibo em PDF Grátis';
+const reciboTitulo = 'Gerar Recibo Simples em PDF Grátis (1 ou 2 Vias)';
 const reciboDescricao =
-  'Gere recibo de pagamento ou prestação de serviço em 1 ou 2 vias grátis no navegador e salve em PDF no celular, sem precisar de cadastro ou aplicativo.';
+  'Gere recibo simples de pagamento ou prestação de serviço em 1 ou 2 vias grátis no navegador e salve em PDF no celular, sem cadastro.';
 
 const schemaRecibo = {
   '@context': 'https://schema.org',
@@ -45,6 +45,17 @@ const faqRecibo = [
     pergunta: 'É obrigatório colocar CPF ou CNPJ no recibo?',
     resposta:
       'O campo é opcional neste gerador, mas informar o CPF ou CNPJ do pagador e do recebedor ajuda a identificar corretamente quem pagou e quem recebeu em caso de conferência.',
+  },
+];
+
+const exemplosRecibo = [
+  {
+    titulo: 'Recibo de serviço autônomo (2 vias)',
+    descricao: 'Ideal para eletricista, diarista, freteiro ou técnico entregar uma via assinada ao cliente e guardar a segunda na mesma folha A4.',
+  },
+  {
+    titulo: 'Recibo de aluguel ou sinal',
+    descricao: 'Registre valor, referente (ex.: sinal de encomenda ou aluguel do mês), forma de pagamento e data com opção de PDF limpo.',
   },
 ];
 ---
@@ -413,12 +424,13 @@ const faqRecibo = [
       />
 
       <CompartilharWhatsApp
-        tituloFerramenta="Gerador de Recibo de Pagamento e Prestação de Serviço"
+        tituloFerramenta="Gerar Recibo Simples em PDF"
         caminho="/recibo"
-        chamada="Achou útil? Compartilhe este gerador gratuito de recibo em PDF com autônomos, clientes e grupos da região."
+        chamada="Achou útil? Compartilhe este gerador gratuito de recibo em PDF com autônomos e clientes."
+        textoGuiaDescontos="Precisa de impressora térmica, bloco ou materiais de escritório? Veja ofertas no"
       />
 
-      <ToolFaq itens={faqRecibo} />
+      <ToolFaq itens={faqRecibo} exemplos={exemplosRecibo} />
 
       <div class="no-print">
         <InboundBanner />
