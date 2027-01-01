@@ -5,7 +5,6 @@ import AdSlot from '../components/AdSlot.astro';
 import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
 
 interface FerramentaItem {
   titulo: string;
@@ -517,10 +516,9 @@ const faqCalculadoras = [
 
     <ToolFaq itens={faqCalculadoras} />
 
-    <!-- Bloco único comercial no rodapé -->
-    <section aria-label="Destaques comerciais e divulgação" class="space-y-5 border-t border-border pt-6">
+    <!-- Recomendações passivas no rodapé -->
+    <section aria-label="Ofertas e ferramentas recomendadas" class="space-y-5 border-t border-border pt-6">
       <DestaquesLocais layout="horizontal" />
-      <InboundBanner />
     </section>
   </div>
 </Layout>

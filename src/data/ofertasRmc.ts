@@ -1,6 +1,6 @@
 // NOTA DE COMPATIBILIDADE:
 // O nome do arquivo `src/data/ofertasRmc.ts` foi mantido propositalmente
-// para preservar todos os imports existentes após o rebranding para Caixa Brasil.
+// para preservar todos os imports existentes após o rebranding para Base Útil.
 
 export type CategoriaOferta =
   | 'comercio_mei'
@@ -76,7 +76,7 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
   geral: {
     id: 'oferta-geral',
     categoria: 'geral',
-    selo: 'Caixa Brasil • Curadoria de ofertas',
+    selo: 'Base Útil • Curadoria de ofertas',
     titulo: 'Achados diários da Shopee e Mercado Livre para o dia a dia no Brasil',
     descricao:
       'Acesse o Guia dos Descontos para conferir promoções selecionadas sem sair do seu orçamento.',
@@ -167,6 +167,14 @@ export function getOfertaRmc(categoria?: CategoriaOferta, pathname?: string): Of
   return ofertasPorCategoria[chave] ?? ofertasPorCategoria.geral;
 }
 
+export function getOfertaTopo(categoria?: CategoriaOferta, pathname?: string): OfertaRmc {
+  const principal = categoria ?? (pathname ? inferirCategoriaPorRota(pathname) : 'geral');
+  // Evita repetir a mesma oferta do banner pós-resultado ou do InboundBanner da página
+  const alternativa: CategoriaOferta =
+    principal === 'comercio_mei' ? 'financas_pessoais' : 'comercio_mei';
+  return ofertasPorCategoria[alternativa];
+}
+
 export function getOfertasDestaques(
   categoriaPrincipal?: CategoriaOferta,
   pathname?: string,
@@ -175,11 +183,15 @@ export function getOfertasDestaques(
   const principal =
     categoriaPrincipal ?? (pathname ? inferirCategoriaPorRota(pathname) : 'geral');
 
-  const ordenadas: CategoriaOferta[] = [
-    principal,
-    ...ordemCategoriasDestaques.filter((cat) => cat !== principal && cat !== 'geral'),
-    ...(principal === 'geral' ? [] : (['geral'] as CategoriaOferta[])),
-  ];
+  // Exclui a categoria principal para não repetir o banner já exibido na mesma página
+  const distintas = ordemCategoriasDestaques.filter((cat) => cat !== principal);
+  const ordenadas: CategoriaOferta[] =
+    principal === 'geral'
+      ? distintas
+      : [
+          ...distintas.filter((cat) => cat !== 'geral'),
+          'geral',
+        ];
 
   return ordenadas.slice(0, limite).map((cat) => ofertasPorCategoria[cat]);
 }

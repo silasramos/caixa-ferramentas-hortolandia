@@ -7,7 +7,7 @@ import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
 import { getBannerTopo } from '../data/banners';
-import { inferirCategoriaPorRota } from '../data/ofertasRmc';
+import { getOfertaTopo, inferirCategoriaPorRota } from '../data/ofertasRmc';
 import { site } from '../data/site';
 
 interface Props {
@@ -41,7 +41,7 @@ const canonicalUrl = siteBase
 const ogImageUrl = siteBase ? new URL('/og-image.jpg', siteBase).toString() : '/og-image.jpg';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const bannerTopo = getBannerTopo(currentPath);
-const categoriaTopo = inferirCategoriaPorRota(currentPath);
+const categoriaTopo = getOfertaTopo(inferirCategoriaPorRota(currentPath)).categoria;
 const bannerTopoCustomizado =
   Boolean(bannerTopo.htmlCode?.trim()) ||
   Boolean(bannerTopo.adsenseSlot?.trim()) ||

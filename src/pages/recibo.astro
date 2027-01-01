@@ -4,7 +4,6 @@ import ToolShell from '../components/ToolShell.astro';
 import AdSlot from '../components/AdSlot.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
 import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
 import { site } from '../data/site';
 
@@ -431,10 +430,6 @@ const exemplosRecibo = [
       />
 
       <ToolFaq itens={faqRecibo} exemplos={exemplosRecibo} />
-
-      <div class="no-print">
-        <InboundBanner />
-      </div>
     </div>
   </ToolShell>
 </Layout>

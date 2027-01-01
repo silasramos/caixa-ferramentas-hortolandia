@@ -5,7 +5,6 @@ import AdSlot from '../components/AdSlot.astro';
 import FreteCalculadora from '../components/FreteCalculadora.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
 import { site } from '../data/site';
 
 const freteTitulo = 'Calculadora de Frete e Distância';
@@ -92,8 +91,6 @@ const faqFrete = [
       />
 
       <ToolFaq itens={faqFrete} />
-
-      <InboundBanner categoria="frete_rotas" />
     </div>
   </ToolShell>
 </Layout>
