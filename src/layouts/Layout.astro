@@ -5,9 +5,8 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
-import AdSlot from '../components/AdSlot.astro';
+import ShopeeTopBanner from '../components/ShopeeTopBanner.astro';
 import { getBannerTopo } from '../data/banners';
-import { getOfertaTopo, inferirCategoriaPorRota } from '../data/ofertasRmc';
 import { site } from '../data/site';
 
 interface Props {
@@ -41,12 +40,6 @@ const canonicalUrl = siteBase
 const ogImageUrl = siteBase ? new URL('/og-image.jpg', siteBase).toString() : '/og-image.jpg';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const bannerTopo = getBannerTopo(currentPath);
-const categoriaTopo = getOfertaTopo(inferirCategoriaPorRota(currentPath)).categoria;
-const bannerTopoCustomizado =
-  Boolean(bannerTopo.htmlCode?.trim()) ||
-  Boolean(bannerTopo.adsenseSlot?.trim()) ||
-  Boolean(bannerTopo.imagemUrl?.trim()) ||
-  bannerTopo.href !== '/anuncie';
 ---
 
 <!doctype html>
@@ -303,20 +296,7 @@ const bannerTopoCustomizado =
     {
       !hideTopAd && bannerTopo.ativo && (
         <div class="no-print mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6">
-          <AdSlot
-            id="ad-topo-global"
-            formato="topo"
-            categoria={categoriaTopo}
-            rotulo={bannerTopoCustomizado ? bannerTopo.label : undefined}
-            titulo={bannerTopoCustomizado ? bannerTopo.titulo : undefined}
-            descricao={bannerTopoCustomizado ? bannerTopo.descricao : undefined}
-            ctaLabel={bannerTopoCustomizado ? bannerTopo.cta : undefined}
-            ctaHref={bannerTopoCustomizado ? bannerTopo.href : undefined}
-            imagemUrl={bannerTopo.imagemUrl}
-            imagemAlt={bannerTopo.imagemAlt}
-            adsenseSlot={bannerTopo.adsenseSlot}
-            htmlCode={bannerTopo.htmlCode}
-          />
+          <ShopeeTopBanner />
         </div>
       )
     }
