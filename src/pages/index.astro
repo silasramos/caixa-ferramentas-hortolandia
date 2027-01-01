@@ -44,7 +44,7 @@ const homeSchema = {
 ---
 
 <Layout title={homeTitle} description={homeDescription} schema={homeSchema}>
-  <div class="space-y-7 sm:space-y-10">
+  <div class="min-w-0 space-y-7 sm:space-y-10">
     <!-- Hero direto e utilitário -->
     <section class="space-y-3 sm:space-y-4">
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -56,12 +56,12 @@ const homeSchema = {
         </span>
       </div>
 
-      <h1 class="max-w-3xl font-heading text-2xl leading-tight font-bold text-text sm:text-3xl lg:text-4xl">
-        Base Útil — Ferramentas e Calculadoras Gratuitas para o Dia a Dia
+      <h1 class="max-w-4xl font-heading text-2xl leading-tight font-bold text-text sm:text-3xl lg:text-4xl">
+        Base Útil — Ferramentas e Calculadoras Gratuitas
       </h1>
 
       <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Sem cadastro, sem baixar aplicativo e direto no celular. Escolha uma categoria ou busque a ferramenta que precisa agora.
+        Sem cadastro e direto no navegador. Busque uma ferramenta ou escolha um atalho abaixo.
       </p>
     </section>
 
@@ -156,7 +156,7 @@ const homeSchema = {
         </a>
       </div>
 
-      <div id="grid-mais-usadas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div id="grid-mais-usadas" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {
           maisUsadasHoje.map((item, idx) => (
             <div data-mais-usada-rota={item.rota} data-ordem-padrao={String(idx)}>
