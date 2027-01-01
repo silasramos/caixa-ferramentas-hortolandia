@@ -35,6 +35,8 @@ export const bannersPorRota: Record<string, BannerTopoConfig> = {
   // Portal e catálogo
   '/': criarBannerPadrao('Base Útil (Início)', 'em todo o Brasil'),
   '/calculadoras': criarBannerPadrao('Todas as Ferramentas e Calculadoras'),
+  '/guias': criarBannerPadrao('Guias Práticos'),
+  '/sobre-metodologia': criarBannerPadrao('Metodologia e Fontes'),
 
   // Páginas regionais preservadas por compatibilidade
   '/campinas': criarBannerPadrao('Guia de Campinas', 'em Campinas (SP)'),

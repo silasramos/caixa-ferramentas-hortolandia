@@ -270,4 +270,44 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/como-precificar-produtos-margem-vs-markup/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/limite-anual-mei-como-acompanhar/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/frete-e-peso-cubado-transportadora/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/rescisao-ferias-e-13-como-conferir/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/piso-argamassa-e-tinta-como-calcular/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/guias/a-vista-com-desconto-ou-parcelado/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://caixa-ferramentas-hortolandia.somarsalis.workers.dev/sobre-metodologia/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

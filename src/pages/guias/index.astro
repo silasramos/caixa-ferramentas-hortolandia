@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categoriasGuias, guiasPraticos } from '../../data/guias';
+import { site } from '../../data/site';
+
+const pageTitle = 'Guias Práticos — Base Útil';
+const pageDescription =
+  'Guias curtos e práticos com passo a passo, tabelas de referência e links diretos para as calculadoras gratuitas do Base Útil.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <div class="space-y-8">
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+        >
+          &larr; Início
+        </a>
+        <a
+          href="/sobre-metodologia"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+        >
+          Como calculamos (metodologia) &rarr;
+        </a>
+      </div>
+
+      <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+        Guias Práticos do {site.nome}
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Explicações diretas, fórmulas e tabelas de referência para entender cada cálculo antes de tomar uma decisão.
+      </p>
+    </section>
+
+    <!-- Filtros por categoria -->
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar guias por categoria">
+      {
+        categoriasGuias.map((cat, idx) => (
+          <button
+            type="button"
+            data-guia-filtro={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'btn-guia-filtro rounded-full border px-3.5 py-1.5 text-xs font-semibold transition',
+              idx === 0
+                ? 'border-brand bg-brand/15 text-brand'
+                : 'border-border bg-surface text-muted hover:text-text',
+            ]}
+          >
+            {cat.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Lista de guias -->
+    <section class="grid grid-cols-1 gap-4 md:grid-cols-2" aria-label="Lista de guias práticos">
+      {
+        guiasPraticos.map((guia) => (
+          <a
+            href={`/guias/${guia.slug}`}
+            data-guia-card={guia.categoria}
+            class="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-5 transition hover:border-brand/60 hover:bg-surface-hover"
+          >
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
+                  {guia.selo}
+                </span>
+                <span class="text-[11px] text-muted">
+                  {guia.tempoLeitura} • {guia.dataAtualizacao}
+                </span>
+              </div>
+              <h2 class="font-heading text-lg font-bold text-text transition group-hover:text-brand">
+                {guia.titulo}
+              </h2>
+              <p class="text-xs leading-relaxed text-muted sm:text-sm">
+                {guia.resumo}
+              </p>
+            </div>
+            <div class="flex items-center justify-between border-t border-border/80 pt-3 text-xs font-semibold text-brand">
+              <span>Ler guia prático</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+        ))
+      }
+    </section>
+
+    <!-- Atalho para tabelas prontas -->
+    <section class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="font-heading text-base font-bold text-text">Tabelas rápidas para consulta</h2>
+          <p class="text-xs text-muted">Fórmulas de porcentagem, regras do MEI e checklist de mudança por prazo.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="/tabelas/regras-mei" class="rounded-lg border border-border bg-bg px-3 py-1.5 font-semibold text-text hover:border-brand/60">Regras MEI</a>
+          <a href="/tabelas/formulas-porcentagem" class="rounded-lg border border-border bg-bg px-3 py-1.5 font-semibold text-text hover:border-brand/60">Fórmulas %</a>
+          <a href="/tabelas/checklist-mudanca" class="rounded-lg border border-border bg-bg px-3 py-1.5 font-semibold text-text hover:border-brand/60">Mudança</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-guia-filtro'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-guia-card]'));
+
+  botoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.guiaFiltro || 'todos';
+      botoes.forEach((b) => {
+        const ativo = b === btn;
+        b.setAttribute('aria-pressed', String(ativo));
+        b.classList.toggle('border-brand', ativo);
+        b.classList.toggle('bg-brand/15', ativo);
+        b.classList.toggle('text-brand', ativo);
+        b.classList.toggle('border-border', !ativo);
+        b.classList.toggle('bg-surface', !ativo);
+        b.classList.toggle('text-muted', !ativo);
+      });
+      cards.forEach((c) => {
+        c.classList.toggle('hidden', cat !== 'todos' && c.dataset.guiaCard !== cat);
+      });
+    });
+  });
+</script>

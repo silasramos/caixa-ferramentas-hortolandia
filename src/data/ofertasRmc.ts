@@ -149,6 +149,8 @@ export const categoriasPorRota: Record<string, CategoriaOferta> = {
   // Geral
   '/': 'geral',
   '/calculadoras': 'geral',
+  '/guias': 'geral',
+  '/sobre-metodologia': 'geral',
   '/churrasco': 'geral',
   '/curriculo': 'geral',
   '/dias': 'geral',

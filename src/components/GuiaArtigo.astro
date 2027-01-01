@@ -1,0 +1,258 @@
+---
+import type { GuiaPratico } from '../data/guias';
+import ToolFaq from './ToolFaq.astro';
+import CompartilharWhatsApp from './CompartilharWhatsApp.astro';
+
+interface Props {
+  guia: GuiaPratico;
+}
+
+const { guia } = Astro.props;
+---
+
+<article class="mx-auto max-w-4xl space-y-8">
+  <!-- Cabeçalho -->
+  <section class="space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href="/guias"
+        class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+      >
+        &larr; Todos os guias
+      </a>
+      <span class="inline-flex items-center rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+        {guia.selo}
+      </span>
+      <span class="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
+        Leitura: {guia.tempoLeitura} • Atualizado em {guia.dataAtualizacao}
+      </span>
+    </div>
+
+    <h1 class="font-heading text-2xl leading-tight font-bold text-text sm:text-3xl lg:text-4xl">
+      {guia.titulo}
+    </h1>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+      {guia.resumo}
+    </p>
+
+    <!-- Aviso de cálculo informativo / no navegador -->
+    <div class="rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-xs leading-relaxed text-text sm:text-sm">
+      <strong class="text-accent">Aviso informativo:</strong> os exemplos deste guia têm finalidade educativa e de planejamento. Todas as calculadoras do Base Útil rodam <strong class="text-text">100% no seu navegador</strong>, sem cadastro, e permitem editar os parâmetros conforme sua realidade.{' '}
+      <a href="/sobre-metodologia" class="font-semibold text-brand underline-offset-2 hover:underline">
+        Ver metodologia &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Sumário rápido -->
+  <nav
+    aria-label="Sumário rápido"
+    class="rounded-2xl border border-border bg-surface p-4 sm:p-5"
+  >
+    <p class="text-xs font-bold tracking-wider text-brand uppercase">Sumário rápido</p>
+    <ul class="mt-2.5 flex flex-wrap gap-2 text-xs">
+      {
+        guia.sumario.map((item) => (
+          <li>
+            <a
+              href={`#${item.id}`}
+              class="inline-flex rounded-lg border border-border bg-bg px-3 py-1.5 text-text transition hover:border-brand/60 hover:text-brand"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      {guia.tabela && (
+        <li>
+          <a
+            href="#secao-tabela"
+            class="inline-flex rounded-lg border border-border bg-bg px-3 py-1.5 text-text transition hover:border-brand/60 hover:text-brand"
+          >
+            Tabela de referência
+          </a>
+        </li>
+      )}
+      <li>
+        <a
+          href="#secao-ferramentas"
+          class="inline-flex rounded-lg border border-border bg-bg px-3 py-1.5 text-text transition hover:border-brand/60 hover:text-brand"
+        >
+          Ferramentas relacionadas
+        </a>
+      </li>
+      <li>
+        <a
+          href="#secao-faq"
+          class="inline-flex rounded-lg border border-border bg-bg px-3 py-1.5 text-text transition hover:border-brand/60 hover:text-brand"
+        >
+          Dúvidas frequentes
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo completo em Markdown -->
+  <section class="guia-conteudo rounded-2xl border border-border bg-surface p-5 sm:p-8">
+    <slot />
+  </section>
+
+  <!-- Tabela de referência -->
+  {
+    guia.tabela && (
+      <section id="secao-tabela" class="space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <h2 class="font-heading text-xl font-bold text-text">{guia.tabela.titulo}</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[520px] border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-border text-muted">
+                {guia.tabela.colunas.map((col) => (
+                  <th class="py-2.5 pr-4 font-semibold">{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border/70 text-muted">
+              {guia.tabela.linhas.map((linha) => (
+                <tr>
+                  {linha.map((cel, i) => (
+                    <td class:list={['py-2.5 pr-4', i === 0 ? 'font-semibold text-text' : '']}>
+                      {cel}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Ferramentas relacionadas -->
+  <section id="secao-ferramentas" class="space-y-4">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="font-heading text-xl font-bold text-text">Ferramentas relacionadas</h2>
+      <a href="/calculadoras" class="text-xs font-semibold text-brand hover:underline">
+        Ver catálogo completo &rarr;
+      </a>
+    </div>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {
+        guia.ferramentasRelacionadas.map((fer) => (
+          <a
+            href={fer.href}
+            class="group flex flex-col justify-between gap-1.5 rounded-2xl border border-brand/35 bg-surface p-4 transition hover:border-brand hover:bg-surface-hover"
+          >
+            <p class="font-heading text-sm font-bold text-text group-hover:text-brand">
+              {fer.label} &rarr;
+            </p>
+            <p class="text-xs leading-relaxed text-muted">{fer.descricao}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div id="secao-faq">
+    <ToolFaq titulo="Dúvidas frequentes sobre este guia" itens={guia.faq} />
+  </div>
+
+  <CompartilharWhatsApp
+    tituloFerramenta={guia.titulo}
+    caminho={`/guias/${guia.slug}`}
+    chamada="Achou este guia prático útil? Compartilhe com quem precisa."
+  />
+</article>
+
+<style>
+  .guia-conteudo :global(h2) {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--color-text, #f3f4f6);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .guia-conteudo :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .guia-conteudo :global(h3) {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.075rem;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--color-text, #f3f4f6);
+    margin-top: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .guia-conteudo :global(p) {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--color-text, #f3f4f6) 84%, transparent);
+    margin-bottom: 1rem;
+  }
+
+  .guia-conteudo :global(ul),
+  .guia-conteudo :global(ol) {
+    margin: 0.75rem 0 1.25rem 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-text, #f3f4f6) 84%, transparent);
+  }
+
+  .guia-conteudo :global(ul) {
+    list-style-type: disc;
+  }
+
+  .guia-conteudo :global(ol) {
+    list-style-type: decimal;
+  }
+
+  .guia-conteudo :global(strong) {
+    color: var(--color-text, #f3f4f6);
+    font-weight: 600;
+  }
+
+  .guia-conteudo :global(a) {
+    color: var(--color-brand, #38bdf8);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+
+  .guia-conteudo :global(a:hover) {
+    opacity: 0.85;
+  }
+
+  .guia-conteudo :global(blockquote) {
+    margin: 1.25rem 0;
+    border-left: 3px solid var(--color-brand, #38bdf8);
+    background: var(--color-bg, #111315);
+    border-radius: 0 0.75rem 0.75rem 0;
+    padding: 0.875rem 1rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--color-muted, #9ca3af);
+  }
+
+  .guia-conteudo :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .guia-conteudo :global(code) {
+    background: var(--color-bg, #111315);
+    border: 1px solid var(--color-border, #2d333b);
+    border-radius: 0.375rem;
+    padding: 0.12rem 0.38rem;
+    font-size: 0.86em;
+    color: var(--color-accent, #22c55e);
+  }
+</style>

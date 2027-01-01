@@ -1,0 +1,49 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import GuiaArtigo from '../../components/GuiaArtigo.astro';
+import { guiasPraticos, type GuiaPratico } from '../../data/guias';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return guiasPraticos.map((guia) => ({
+    params: { slug: guia.slug },
+    props: { guia },
+  }));
+}
+
+interface Props {
+  guia: GuiaPratico;
+}
+
+const { guia } = Astro.props;
+const entry = await getEntry('guias', guia.slug);
+if (!entry) {
+  throw new Error(`Artigo Markdown não encontrado para o slug: ${guia.slug}`);
+}
+const { Content } = await render(entry);
+
+const schemaArtigo = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guia.titulo,
+  description: guia.metaDescription,
+  inLanguage: 'pt-BR',
+  publisher: {
+    '@type': 'Organization',
+    name: site.nome,
+    url: `${site.url}/`,
+  },
+  mainEntityOfPage: `${site.url}/guias/${guia.slug}/`,
+};
+---
+
+<Layout
+  title={guia.metaTitle}
+  description={guia.metaDescription}
+  schema={schemaArtigo}
+>
+  <GuiaArtigo guia={guia}>
+    <Content />
+  </GuiaArtigo>
+</Layout>

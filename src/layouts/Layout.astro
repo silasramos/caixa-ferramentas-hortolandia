@@ -251,6 +251,8 @@ const bannerTopo = getBannerTopo(currentPath);
             </summary>
             <div class="absolute top-full right-0 z-50 mt-2 w-52 rounded-2xl border border-border bg-surface p-2.5 shadow-xl">
               <div class="grid grid-cols-1 gap-0.5 text-sm">
+                <a href="/guias" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Guias Práticos</a>
+                <a href="/sobre-metodologia" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Metodologia</a>
                 <a href="/sobre" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Sobre o portal</a>
                 <a href="/faq" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Perguntas frequentes</a>
                 <a href="/privacidade" class="rounded-lg px-2.5 py-1.5 text-muted transition hover:bg-surface-hover hover:text-brand">Privacidade</a>
@@ -296,6 +298,8 @@ const bannerTopo = getBannerTopo(currentPath);
           <div class="space-y-1.5">
             <p class="text-[11px] font-bold tracking-wider text-muted uppercase">Institucional</p>
             <div class="flex flex-wrap gap-1.5 text-xs">
+              <a href="/guias" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Guias Práticos</a>
+              <a href="/sobre-metodologia" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Metodologia</a>
               <a href="/sobre" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Sobre</a>
               <a href="/faq" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">FAQ</a>
               <a href="/servicos" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Serviços Úteis</a>
@@ -379,6 +383,8 @@ const bannerTopo = getBannerTopo(currentPath);
           <div class="space-y-2.5">
             <p class="text-xs font-semibold tracking-wider text-text uppercase">Institucional</p>
             <ul class="space-y-1.5 text-xs">
+              <li><a href="/guias" class="text-muted transition hover:text-brand">Guias Práticos</a></li>
+              <li><a href="/sobre-metodologia" class="text-muted transition hover:text-brand">Metodologia</a></li>
               <li><a href="/sobre" class="text-muted transition hover:text-brand">Sobre</a></li>
               <li><a href="/faq" class="text-muted transition hover:text-brand">FAQ</a></li>
               <li><a href="/privacidade" class="text-muted transition hover:text-brand">Privacidade</a></li>
@@ -471,8 +477,8 @@ const bannerTopo = getBannerTopo(currentPath);
       // Telemetria 100% local (localStorage) para ordenar "Mais usadas hoje" na Home
       try {
         const pathAtual = window.location.pathname.replace(/\/+$/, '') || '/';
-        const ignoradas = ['/', '/calculadoras', '/sobre', '/faq', '/privacidade', '/termos', '/anuncie', '/404'];
-        if (!ignoradas.includes(pathAtual) && !pathAtual.startsWith('/tabelas/')) {
+        const ignoradas = ['/', '/calculadoras', '/guias', '/sobre-metodologia', '/sobre', '/faq', '/privacidade', '/termos', '/anuncie', '/404'];
+        if (!ignoradas.includes(pathAtual) && !pathAtual.startsWith('/tabelas/') && !pathAtual.startsWith('/guias/')) {
           const chaveUso = 'cb_uso_ferramentas';
           const bruto = localStorage.getItem(chaveUso);
           const mapa = bruto ? (JSON.parse(bruto) as Record<string, number>) : {};
