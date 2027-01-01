@@ -206,6 +206,16 @@ export const tabelasProntas: TabelaProntaLink[] = [
 ];
 
 export const jornadasPorRota: Record<string, JornadaItem[]> = {
+  '/pdf': [
+    { titulo: 'Gerador de QR Code Universal', descricao: 'Crie QR Codes para preços, links, Wi-Fi e contatos.', href: '/qrcode', selo: 'Novo' },
+    { titulo: 'Gerador de Recibo PDF', descricao: 'Emita comprovantes de pagamento em 1 ou 2 vias.', href: '/recibo' },
+    { titulo: 'Gerador de Orçamento PDF', descricao: 'Monte propostas com itens e total prontos.', href: '/orcamento' },
+  ],
+  '/qrcode': [
+    { titulo: 'Gerador de PDF Universal', descricao: 'Monte placas, tabelas de preços e comunicados em A4.', href: '/pdf', selo: 'Novo' },
+    { titulo: 'QR Code Pix', descricao: 'Gere Pix Copia e Cola e placa A4 com valor fixo.', href: '/pix' },
+    { titulo: 'Preço de Venda e Taxas', descricao: 'Calcule margem e taxas de maquininha antes de precificar.', href: '/preco' },
+  ],
   '/preco': [
     { titulo: 'Ponto de Equilíbrio', descricao: 'Descubra quantas vendas precisa fazer para cobrir os custos fixos.', href: '/equilibrio', selo: 'Próximo passo' },
     { titulo: 'Gerador de Recibo PDF', descricao: 'Emita o comprovante de pagamento em 1 ou 2 vias.', href: '/recibo' },

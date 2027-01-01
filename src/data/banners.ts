@@ -48,6 +48,8 @@ export const bannersPorRota: Record<string, BannerTopoConfig> = {
 
   // Trabalho e Documentos
   '/curriculo': criarBannerPadrao('Gerador de Currículo PDF'),
+  '/pdf': criarBannerPadrao('Gerador de PDF Universal'),
+  '/qrcode': criarBannerPadrao('Gerador de QR Code Universal'),
   '/recibo': criarBannerPadrao('Gerador de Recibo PDF'),
   '/orcamento': criarBannerPadrao('Gerador de Orçamento PDF'),
   '/contrato': criarBannerPadrao('Gerador de Contrato Simples'),

@@ -1,0 +1,769 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq, { type ExemploPratico } from '../components/ToolFaq.astro';
+import { site } from '../data/site';
+
+const qrTitulo = 'Gerador de QR Code Universal Grátis (PNG e PDF)';
+const qrDescricao =
+  'Crie QR Code grátis para qualquer uso: preços, links, WhatsApp, telefone, e-mail, SMS, endereço no mapa, Wi-Fi e cartão de contato. Baixe em PNG ou imprima em PDF.';
+
+const schemaQr = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: qrTitulo,
+  description: qrDescricao,
+  url: `${site.url}/qrcode/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
+
+const faqQr = [
+  {
+    pergunta: 'Este QR Code expira ou cobra alguma mensalidade?',
+    resposta:
+      'Não. O QR Code é estático e gerado 100% no seu navegador com o padrão internacional ISO/IEC 18004. Ele nunca expira e pode ser impresso em placas, etiquetas e cardápios.',
+  },
+  {
+    pergunta: 'Posso usar para etiqueta de preço, endereço, e-mail ou Wi-Fi?',
+    resposta:
+      'Sim. Basta escolher o tipo nas abas acima (Texto/Preço, Link, WhatsApp, Telefone, E-mail, SMS, Endereço/Mapa, Wi-Fi ou Contato vCard). No cartão impresso ou PNG você também pode adicionar título e legenda/preço visíveis.',
+  },
+  {
+    pergunta: 'Qual é o tamanho máximo de texto aceito no QR Code?',
+    resposta:
+      'Para garantir leitura rápida na câmera de qualquer celular, o gerador suporta até 360 bytes em UTF-8 (cerca de 360 caracteres comuns). Quanto mais curto o conteúdo, mais fácil e nítida fica a leitura.',
+  },
+];
+
+const exemplosQr: ExemploPratico[] = [
+  {
+    titulo: 'Etiqueta de preço ou vitrine',
+    descricao: 'Use a aba "Texto / Preço", cole o link do produto ou descrição, digite "R$ 49,90" no campo Legenda/Preço e baixe o cartão pronto em PNG ou imprima em A4.',
+  },
+  {
+    titulo: 'Wi-Fi para clientes ou visitas',
+    descricao: 'Escolha a aba "Wi-Fi", informe o nome da rede e a senha. Quem apontar a câmera do celular conecta automaticamente sem precisar digitar.',
+  },
+];
+---
+
+<Layout
+  title={qrTitulo}
+  description={qrDescricao}
+  largura="larga"
+  schema={schemaQr}
+>
+  <ToolShell>
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="no-print space-y-3 print:hidden">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/pdf"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Gerador de PDF Universal &rarr;
+          </a>
+          <a
+            href="/pix"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-text transition hover:border-brand/60"
+          >
+            QR Code Pix &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            Sem validade • 100% Gratuito
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Gerador de QR Code Universal
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Gere QR Code para qualquer coisa — preços, links, WhatsApp, telefone, e-mail, SMS, endereço, Wi-Fi ou cartão de contato — e baixe em PNG ou imprima em PDF.
+        </p>
+      </section>
+
+      <!-- Seletor de tipos -->
+      <section class="no-print flex flex-wrap gap-2 print:hidden" role="tablist" aria-label="Tipo de QR Code">
+        <button type="button" data-qr-tipo="texto" role="tab" aria-selected="true" class="qr-tab rounded-xl border border-brand bg-brand/15 px-3.5 py-2 text-xs font-bold text-brand transition">
+          Texto / Preço
+        </button>
+        <button type="button" data-qr-tipo="url" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          Link / Site
+        </button>
+        <button type="button" data-qr-tipo="whatsapp" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          WhatsApp
+        </button>
+        <button type="button" data-qr-tipo="telefone" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          Telefone
+        </button>
+        <button type="button" data-qr-tipo="email" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          E-mail
+        </button>
+        <button type="button" data-qr-tipo="sms" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          SMS
+        </button>
+        <button type="button" data-qr-tipo="endereco" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          Endereço / Mapa
+        </button>
+        <button type="button" data-qr-tipo="wifi" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          Wi-Fi
+        </button>
+        <button type="button" data-qr-tipo="vcard" role="tab" aria-selected="false" class="qr-tab rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-text">
+          Contato (vCard)
+        </button>
+      </section>
+
+      <!-- Formulário + Prévia -->
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <!-- Formulário -->
+        <div class="no-print min-w-0 space-y-5 lg:col-span-7 print:hidden">
+          <form class="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
+            <!-- TEXTO / PREÇO -->
+            <div data-painel="texto" class="space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Texto livre ou etiqueta de preço</h2>
+              <div>
+                <label for="qr-texto" class="mb-1 block text-xs font-medium text-muted">Conteúdo do QR Code</label>
+                <textarea
+                  id="qr-texto"
+                  rows="3"
+                  placeholder="Ex.: Camiseta Algodão P/M/G — R$ 49,90 no Pix ou código interno do produto"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                >Camiseta Básica — R$ 49,90</textarea>
+              </div>
+            </div>
+
+            <!-- URL -->
+            <div data-painel="url" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Link ou endereço de site</h2>
+              <div>
+                <label for="qr-url" class="mb-1 block text-xs font-medium text-muted">URL completa</label>
+                <input
+                  id="qr-url"
+                  type="url"
+                  placeholder="https://seusite.com.br"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- WHATSAPP -->
+            <div data-painel="whatsapp" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Conversa direta no WhatsApp</h2>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="qr-wa-num" class="mb-1 block text-xs font-medium text-muted">Número com DDD (só números)</label>
+                  <input
+                    id="qr-wa-num"
+                    type="tel"
+                    placeholder="11999999999"
+                    class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="qr-wa-ddi" class="mb-1 block text-xs font-medium text-muted">DDI (Brasil: 55)</label>
+                  <input
+                    id="qr-wa-ddi"
+                    type="text"
+                    value="55"
+                    maxlength="4"
+                    class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="qr-wa-msg" class="mb-1 block text-xs font-medium text-muted">Mensagem pronta (opcional)</label>
+                <textarea
+                  id="qr-wa-msg"
+                  rows="2"
+                  placeholder="Olá! Vi o QR Code e gostaria de mais informações."
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- TELEFONE -->
+            <div data-painel="telefone" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Ligação rápida (Telefone)</h2>
+              <div>
+                <label for="qr-tel" class="mb-1 block text-xs font-medium text-muted">Telefone com DDD</label>
+                <input
+                  id="qr-tel"
+                  type="tel"
+                  placeholder="+5511999999999"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div data-painel="email" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">E-mail pré-preenchido</h2>
+              <div>
+                <label for="qr-email-to" class="mb-1 block text-xs font-medium text-muted">E-mail de destino</label>
+                <input
+                  id="qr-email-to"
+                  type="email"
+                  placeholder="contato@empresa.com.br"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="qr-email-assunto" class="mb-1 block text-xs font-medium text-muted">Assunto (opcional)</label>
+                <input
+                  id="qr-email-assunto"
+                  type="text"
+                  placeholder="Orçamento / Dúvida"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="qr-email-corpo" class="mb-1 block text-xs font-medium text-muted">Mensagem (opcional)</label>
+                <textarea
+                  id="qr-email-corpo"
+                  rows="2"
+                  placeholder="Escreva a mensagem inicial..."
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- SMS -->
+            <div data-painel="sms" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Mensagem SMS</h2>
+              <div>
+                <label for="qr-sms-num" class="mb-1 block text-xs font-medium text-muted">Número com DDD</label>
+                <input
+                  id="qr-sms-num"
+                  type="tel"
+                  placeholder="11999999999"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="qr-sms-msg" class="mb-1 block text-xs font-medium text-muted">Texto do SMS (opcional)</label>
+                <textarea
+                  id="qr-sms-msg"
+                  rows="2"
+                  placeholder="Mensagem curta..."
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- ENDEREÇO / MAPA -->
+            <div data-painel="endereco" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Endereço ou rota no Mapa</h2>
+              <div>
+                <label for="qr-end-texto" class="mb-1 block text-xs font-medium text-muted">Endereço completo ou local</label>
+                <input
+                  id="qr-end-texto"
+                  type="text"
+                  placeholder="Ex.: Av. Paulista, 1000, São Paulo - SP"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <label class="flex cursor-pointer items-center gap-2.5 text-xs text-muted">
+                <input id="qr-end-maps" type="checkbox" checked class="h-4 w-4 rounded border-border accent-brand" />
+                <span>Abrir direto no Google Maps ao escanear</span>
+              </label>
+            </div>
+
+            <!-- WI-FI -->
+            <div data-painel="wifi" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Conectar ao Wi-Fi automaticamente</h2>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="qr-wifi-ssid" class="mb-1 block text-xs font-medium text-muted">Nome da rede (SSID)</label>
+                  <input
+                    id="qr-wifi-ssid"
+                    type="text"
+                    placeholder="Ex.: MinhaLoja_WiFi"
+                    class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="qr-wifi-seg" class="mb-1 block text-xs font-medium text-muted">Segurança</label>
+                  <select id="qr-wifi-seg" class="w-full rounded-xl border border-border bg-bg px-3 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+                    <option value="WPA">WPA / WPA2 / WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Sem senha (aberta)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="qr-wifi-senha" class="mb-1 block text-xs font-medium text-muted">Senha do Wi-Fi</label>
+                <input
+                  id="qr-wifi-senha"
+                  type="text"
+                  placeholder="Digite a senha da rede"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+              <label class="flex cursor-pointer items-center gap-2.5 text-xs text-muted">
+                <input id="qr-wifi-oculta" type="checkbox" class="h-4 w-4 rounded border-border accent-brand" />
+                <span>Rede oculta</span>
+              </label>
+            </div>
+
+            <!-- VCARD -->
+            <div data-painel="vcard" class="hidden space-y-3">
+              <h2 class="font-heading text-base font-bold text-text">Cartão de contato (vCard)</h2>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="qr-vc-nome" class="mb-1 block text-xs font-medium text-muted">Nome completo</label>
+                  <input id="qr-vc-nome" type="text" placeholder="Maria Silva" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+                </div>
+                <div>
+                  <label for="qr-vc-empresa" class="mb-1 block text-xs font-medium text-muted">Empresa (opcional)</label>
+                  <input id="qr-vc-empresa" type="text" placeholder="Silva Serviços" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+                </div>
+                <div>
+                  <label for="qr-vc-tel" class="mb-1 block text-xs font-medium text-muted">Telefone / WhatsApp</label>
+                  <input id="qr-vc-tel" type="tel" placeholder="+5511999999999" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+                </div>
+                <div>
+                  <label for="qr-vc-email" class="mb-1 block text-xs font-medium text-muted">E-mail (opcional)</label>
+                  <input id="qr-vc-email" type="email" placeholder="maria@email.com" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label for="qr-vc-end" class="mb-1 block text-xs font-medium text-muted">Endereço ou site (opcional)</label>
+                <input id="qr-vc-end" type="text" placeholder="São Paulo - SP" class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Personalização visual do cartão -->
+            <div class="space-y-3 border-t border-border pt-4">
+              <h3 class="font-heading text-sm font-bold text-text">Personalização da etiqueta / cartão</h3>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="qr-label-topo" class="mb-1 block text-xs font-medium text-muted">Título acima do QR (opcional)</label>
+                  <input id="qr-label-topo" type="text" value="Escaneie com a câmera" placeholder="Ex.: Wi-Fi Clientes" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-xs text-text focus:border-brand focus:outline-none" />
+                </div>
+                <div>
+                  <label for="qr-label-base" class="mb-1 block text-xs font-medium text-muted">Legenda / Preço abaixo (opcional)</label>
+                  <input id="qr-label-base" type="text" value="R$ 49,90" placeholder="Ex.: R$ 49,90" class="w-full rounded-xl border border-border bg-bg px-3 py-2 text-xs text-text focus:border-brand focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label for="qr-cor-fg" class="mb-1 block text-xs font-medium text-muted">Cor do QR</label>
+                  <input id="qr-cor-fg" type="color" value="#111827" class="h-[36px] w-full cursor-pointer rounded-xl border border-border bg-bg p-1" />
+                </div>
+                <div>
+                  <label for="qr-cor-bg" class="mb-1 block text-xs font-medium text-muted">Fundo</label>
+                  <input id="qr-cor-bg" type="color" value="#ffffff" class="h-[36px] w-full cursor-pointer rounded-xl border border-border bg-bg p-1" />
+                </div>
+                <div>
+                  <label for="qr-tamanho" class="mb-1 block text-xs font-medium text-muted">Tamanho PNG</label>
+                  <select id="qr-tamanho" class="h-[36px] w-full rounded-xl border border-border bg-bg px-2 text-xs text-text focus:border-brand focus:outline-none">
+                    <option value="512">512 px</option>
+                    <option value="1024" selected>1024 px</option>
+                    <option value="1536">1536 px</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- Payload codificado -->
+          <div class="rounded-2xl border border-border bg-surface p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-muted">Conteúdo codificado no QR Code</span>
+              <span id="qr-bytes" class="text-[11px] font-mono text-brand">0 / 360 bytes</span>
+            </div>
+            <pre id="qr-payload-preview" class="max-h-28 overflow-auto rounded-xl border border-border bg-bg p-3 font-mono text-[11px] leading-relaxed whitespace-pre-wrap break-all text-muted"></pre>
+          </div>
+        </div>
+
+        <!-- Prévia e downloads -->
+        <aside class="min-w-0 space-y-4 lg:sticky lg:top-6 lg:col-span-5">
+          <div id="qr-cartao-print" class="flex flex-col items-center gap-3 rounded-2xl border border-border bg-white p-6 text-center text-neutral-900 shadow-xl print:border print:border-neutral-300 print:shadow-none">
+            <p id="qr-card-topo" class="font-heading text-base font-bold text-neutral-900">
+              Escaneie com a câmera
+            </p>
+            <div class="rounded-xl border border-neutral-200 bg-white p-2">
+              <canvas id="qr-canvas" width="320" height="320" class="block h-auto w-full max-w-[260px]"></canvas>
+            </div>
+            <p id="qr-card-base" class="font-heading text-lg font-bold text-emerald-700">
+              R$ 49,90
+            </p>
+            <p class="text-[10px] text-neutral-400">
+              Gerado grátis em Base Útil • baseutil.com.br
+            </p>
+          </div>
+
+          <p id="qr-erro" role="alert" class="no-print hidden rounded-xl border border-[#f59e0b]/45 bg-[#f59e0b]/10 p-3 text-xs text-[#fde68a] print:hidden"></p>
+
+          <div class="no-print grid grid-cols-1 gap-2 sm:grid-cols-2 print:hidden">
+            <button
+              type="button"
+              id="qr-btn-png-card"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-ink-on-brand transition hover:brightness-110 sm:col-span-2 sm:text-sm"
+            >
+              Baixar cartão PNG
+            </button>
+            <button
+              type="button"
+              id="qr-btn-png-puro"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Baixar só o QR (PNG)
+            </button>
+            <button
+              type="button"
+              id="qr-btn-imprimir"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Imprimir / Salvar PDF
+            </button>
+            <button
+              type="button"
+              id="qr-btn-copiar"
+              class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-text transition hover:border-brand/60 sm:col-span-2"
+            >
+              Copiar conteúdo do QR
+            </button>
+          </div>
+          <p id="qr-feedback" role="status" class="no-print min-h-[1rem] text-center text-xs font-medium text-accent print:hidden"></p>
+        </aside>
+      </div>
+
+      <AdSlot id="ad-pos-qrcode" variante="destaque" categoria="comercio_mei" />
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Gerador de QR Code Universal Grátis"
+        caminho="/qrcode"
+        chamada="Achou útil? Mande este gerador gratuito de QR Code para lojas, amigos ou equipes."
+      />
+
+      <ToolFaq itens={faqQr} exemplos={exemplosQr} />
+    </div>
+  </ToolShell>
+</Layout>
+
+<style is:global>
+  @media print {
+    header,
+    footer,
+    .no-print {
+      display: none !important;
+    }
+
+    body,
+    main {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+
+    #qr-cartao-print {
+      max-width: 360px !important;
+      margin: 24px auto !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+
+<script>
+  import { gerarQrCode, type QrMatrix } from '../utils/qrcode';
+
+  type TipoQr =
+    | 'texto'
+    | 'url'
+    | 'whatsapp'
+    | 'telefone'
+    | 'email'
+    | 'sms'
+    | 'endereco'
+    | 'wifi'
+    | 'vcard';
+
+  let tipoAtual: TipoQr = 'texto';
+  let ultimaMatriz: QrMatrix | null = null;
+  let ultimoPayload = '';
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.qr-tab'));
+  const paineis = Array.from(document.querySelectorAll<HTMLElement>('[data-painel]'));
+
+  const canvasEl = document.getElementById('qr-canvas') as HTMLCanvasElement;
+  const ctx = canvasEl.getContext('2d')!;
+  const cardTopoEl = document.getElementById('qr-card-topo')!;
+  const cardBaseEl = document.getElementById('qr-card-base')!;
+  const cardPrintEl = document.getElementById('qr-cartao-print')!;
+  const labelTopoEl = document.getElementById('qr-label-topo') as HTMLInputElement;
+  const labelBaseEl = document.getElementById('qr-label-base') as HTMLInputElement;
+  const corFgEl = document.getElementById('qr-cor-fg') as HTMLInputElement;
+  const corBgEl = document.getElementById('qr-cor-bg') as HTMLInputElement;
+  const tamanhoEl = document.getElementById('qr-tamanho') as HTMLSelectElement;
+  const payloadEl = document.getElementById('qr-payload-preview')!;
+  const bytesEl = document.getElementById('qr-bytes')!;
+  const erroEl = document.getElementById('qr-erro')!;
+  const feedbackEl = document.getElementById('qr-feedback')!;
+
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null)?.value.trim() || '';
+  const chk = (id: string) => Boolean((document.getElementById(id) as HTMLInputElement | null)?.checked);
+
+  function escaparWifi(s: string): string {
+    return s.replace(/([\\;,:"])/g, '\\$1');
+  }
+
+  function montarPayload(): string {
+    switch (tipoAtual) {
+      case 'texto':
+        return val('qr-texto');
+      case 'url': {
+        const u = val('qr-url');
+        if (!u) return '';
+        return /^https?:\/\//i.test(u) ? u : `https://${u}`;
+      }
+      case 'whatsapp': {
+        const ddi = val('qr-wa-ddi').replace(/\D/g, '') || '55';
+        const num = val('qr-wa-num').replace(/\D/g, '');
+        if (!num) return '';
+        const msg = val('qr-wa-msg');
+        const base = `https://wa.me/${ddi}${num}`;
+        return msg ? `${base}?text=${encodeURIComponent(msg)}` : base;
+      }
+      case 'telefone': {
+        const t = val('qr-tel').replace(/[^\d+]/g, '');
+        return t ? `tel:${t}` : '';
+      }
+      case 'email': {
+        const to = val('qr-email-to');
+        if (!to) return '';
+        const params = new URLSearchParams();
+        const ass = val('qr-email-assunto');
+        const corpo = val('qr-email-corpo');
+        if (ass) params.set('subject', ass);
+        if (corpo) params.set('body', corpo);
+        const qs = params.toString();
+        return qs ? `mailto:${to}?${qs}` : `mailto:${to}`;
+      }
+      case 'sms': {
+        const num = val('qr-sms-num').replace(/[^\d+]/g, '');
+        if (!num) return '';
+        const msg = val('qr-sms-msg');
+        return msg ? `sms:${num}?body=${encodeURIComponent(msg)}` : `sms:${num}`;
+      }
+      case 'endereco': {
+        const end = val('qr-end-texto');
+        if (!end) return '';
+        return chk('qr-end-maps')
+          ? `https://maps.google.com/?q=${encodeURIComponent(end)}`
+          : end;
+      }
+      case 'wifi': {
+        const ssid = val('qr-wifi-ssid');
+        if (!ssid) return '';
+        const seg = val('qr-wifi-seg') || 'WPA';
+        const senha = val('qr-wifi-senha');
+        const oculta = chk('qr-wifi-oculta');
+        return `WIFI:T:${seg};S:${escaparWifi(ssid)};P:${seg === 'nopass' ? '' : escaparWifi(senha)};${oculta ? 'H:true;' : ''};`;
+      }
+      case 'vcard': {
+        const nome = val('qr-vc-nome');
+        const emp = val('qr-vc-empresa');
+        const tel = val('qr-vc-tel');
+        const email = val('qr-vc-email');
+        const end = val('qr-vc-end');
+        if (!nome && !tel && !email) return '';
+        const linhas = ['BEGIN:VCARD', 'VERSION:3.0'];
+        if (nome) linhas.push(`FN:${nome}`);
+        if (emp) linhas.push(`ORG:${emp}`);
+        if (tel) linhas.push(`TEL:${tel}`);
+        if (email) linhas.push(`EMAIL:${email}`);
+        if (end) linhas.push(`ADR:;;${end};;;;`);
+        linhas.push('END:VCARD');
+        return linhas.join('\n');
+      }
+    }
+  }
+
+  function desenharMatrizNoCanvas(
+    targetCtx: CanvasRenderingContext2D,
+    matriz: QrMatrix,
+    tamanho: number,
+    fg: string,
+    bg: string,
+    offsetX = 0,
+    offsetY = 0,
+  ) {
+    const quiet = 4;
+    const totalMod = matriz.size + quiet * 2;
+    const scale = tamanho / totalMod;
+
+    targetCtx.fillStyle = bg;
+    targetCtx.fillRect(offsetX, offsetY, tamanho, tamanho);
+
+    targetCtx.fillStyle = fg;
+    for (let r = 0; r < matriz.size; r++) {
+      for (let c = 0; c < matriz.size; c++) {
+        if (matriz.modules[r][c]) {
+          const x = offsetX + Math.floor((c + quiet) * scale);
+          const y = offsetY + Math.floor((r + quiet) * scale);
+          const w = Math.ceil((c + quiet + 1) * scale) - Math.floor((c + quiet) * scale);
+          const h = Math.ceil((r + quiet + 1) * scale) - Math.floor((r + quiet) * scale);
+          targetCtx.fillRect(x, y, w, h);
+        }
+      }
+    }
+  }
+
+  function atualizar() {
+    const topo = labelTopoEl.value.trim();
+    const base = labelBaseEl.value.trim();
+    const fg = corFgEl.value || '#111827';
+    const bg = corBgEl.value || '#ffffff';
+
+    cardTopoEl.textContent = topo;
+    cardTopoEl.classList.toggle('hidden', !topo);
+    cardBaseEl.textContent = base;
+    cardBaseEl.classList.toggle('hidden', !base);
+    cardPrintEl.style.backgroundColor = bg;
+
+    const payload = montarPayload();
+    ultimoPayload = payload;
+    payloadEl.textContent = payload || '(preencha os campos acima)';
+
+    const bytes = new TextEncoder().encode(payload).length;
+    bytesEl.textContent = `${bytes} / 360 bytes`;
+    bytesEl.classList.toggle('text-[#fde68a]', bytes > 360);
+    bytesEl.classList.toggle('text-brand', bytes <= 360);
+
+    if (!payload) {
+      ultimaMatriz = null;
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+      erroEl.textContent = 'Preencha os campos do tipo selecionado para gerar o QR Code.';
+      erroEl.classList.remove('hidden');
+      return;
+    }
+
+    if (bytes > 360) {
+      ultimaMatriz = null;
+      erroEl.textContent =
+        'O conteúdo passou de 360 bytes. Reduza um pouco o texto para caber no QR Code com boa leitura.';
+      erroEl.classList.remove('hidden');
+      return;
+    }
+
+    try {
+      const matriz = gerarQrCode(payload);
+      ultimaMatriz = matriz;
+      erroEl.classList.add('hidden');
+      desenharMatrizNoCanvas(ctx, matriz, canvasEl.width, fg, bg);
+    } catch {
+      ultimaMatriz = null;
+      erroEl.textContent = 'Não foi possível gerar o QR Code com esse conteúdo. Tente encurtar o texto.';
+      erroEl.classList.remove('hidden');
+    }
+  }
+
+  function baixarPng(comCartao: boolean) {
+    if (!ultimaMatriz) return;
+    const size = Number(tamanhoEl.value) || 1024;
+    const fg = corFgEl.value || '#111827';
+    const bg = corBgEl.value || '#ffffff';
+    const out = document.createElement('canvas');
+    const octx = out.getContext('2d')!;
+
+    if (!comCartao) {
+      out.width = size;
+      out.height = size;
+      desenharMatrizNoCanvas(octx, ultimaMatriz, size, fg, bg);
+    } else {
+      const topo = labelTopoEl.value.trim();
+      const base = labelBaseEl.value.trim();
+      const pad = Math.round(size * 0.08);
+      const topH = topo ? Math.round(size * 0.12) : 0;
+      const botH = base ? Math.round(size * 0.14) : Math.round(size * 0.05);
+      out.width = size + pad * 2;
+      out.height = size + pad * 2 + topH + botH;
+
+      octx.fillStyle = bg;
+      octx.fillRect(0, 0, out.width, out.height);
+
+      octx.textAlign = 'center';
+      if (topo) {
+        octx.fillStyle = fg;
+        octx.font = `bold ${Math.round(size * 0.055)}px sans-serif`;
+        octx.fillText(topo, out.width / 2, pad + Math.round(topH * 0.65));
+      }
+
+      desenharMatrizNoCanvas(octx, ultimaMatriz, size, fg, bg, pad, pad + topH);
+
+      if (base) {
+        octx.fillStyle = '#047857';
+        octx.font = `bold ${Math.round(size * 0.07)}px sans-serif`;
+        octx.fillText(base, out.width / 2, pad + topH + size + Math.round(botH * 0.65));
+      }
+    }
+
+    const link = document.createElement('a');
+    link.download = `qrcode-${tipoAtual}-${comCartao ? 'cartao' : 'puro'}.png`;
+    link.href = out.toDataURL('image/png');
+    link.click();
+    feedbackEl.textContent = 'PNG gerado e baixado!';
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const novo = tab.dataset.qrTipo as TipoQr;
+      tipoAtual = novo;
+
+      tabs.forEach((t) => {
+        const ativo = t === tab;
+        t.setAttribute('aria-selected', String(ativo));
+        t.classList.toggle('border-brand', ativo);
+        t.classList.toggle('bg-brand/15', ativo);
+        t.classList.toggle('text-brand', ativo);
+        t.classList.toggle('font-bold', ativo);
+        t.classList.toggle('border-border', !ativo);
+        t.classList.toggle('bg-surface', !ativo);
+        t.classList.toggle('text-muted', !ativo);
+        t.classList.toggle('font-semibold', !ativo);
+      });
+
+      paineis.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.painel !== novo);
+      });
+
+      atualizar();
+    });
+  });
+
+  document.querySelectorAll('input, textarea, select').forEach((el) => {
+    el.addEventListener('input', atualizar);
+    el.addEventListener('change', atualizar);
+  });
+
+  document.getElementById('qr-btn-png-card')?.addEventListener('click', () => baixarPng(true));
+  document.getElementById('qr-btn-png-puro')?.addEventListener('click', () => baixarPng(false));
+  document.getElementById('qr-btn-imprimir')?.addEventListener('click', () => window.print());
+  document.getElementById('qr-btn-copiar')?.addEventListener('click', async () => {
+    if (!ultimoPayload) return;
+    try {
+      await navigator.clipboard.writeText(ultimoPayload);
+      feedbackEl.textContent = 'Conteúdo do QR Code copiado!';
+    } catch {
+      feedbackEl.textContent = 'Selecione o texto acima e copie manualmente.';
+    }
+  });
+
+  atualizar();
+</script>

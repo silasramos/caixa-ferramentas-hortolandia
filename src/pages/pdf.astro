@@ -1,0 +1,1105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq, { type ExemploPratico } from '../components/ToolFaq.astro';
+import { site } from '../data/site';
+
+const pdfTitulo = 'Gerador de PDF Universal Grátis (A4 / A5)';
+const pdfDescricao =
+  'Crie qualquer documento em PDF direto no navegador: declarações, comunicados, listas, tabelas editáveis, avisos e assinaturas com prévia ao vivo. Sem cadastro.';
+
+const schemaPdf = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: pdfTitulo,
+  description: pdfDescricao,
+  url: `${site.url}/pdf/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'pt-BR',
+  isAccessibleForFree: true,
+};
+
+const faqPdf = [
+  {
+    pergunta: 'Como salvar o documento montado em PDF pelo celular ou computador?',
+    resposta:
+      'Monte os blocos abaixo, confira a prévia em folha branca e clique em "Salvar PDF / Imprimir". Na janela do aparelho, escolha "Salvar como PDF" (ative a opção "Gráficos de plano de fundo" se quiser preservar as cores das caixas e cabeçalho).',
+  },
+  {
+    pergunta: 'O que eu digito fica salvo se eu fechar a página?',
+    resposta:
+      'Sim. Seu rascunho é gravado automaticamente apenas na memória local do seu navegador (localStorage). Nenhum dado é enviado para servidores externos.',
+  },
+  {
+    pergunta: 'Posso montar tabelas de preços, listas e declarações assinadas?',
+    resposta:
+      'Sim. Adicione quantos blocos quiser: título de seção, parágrafo, lista, checklist, tabela editável, caixa de destaque, divisória e 1 ou 2 linhas de assinatura, podendo reordenar tudo com as setas.',
+  },
+];
+
+const exemplosPdf: ExemploPratico[] = [
+  {
+    titulo: 'Declaração ou aviso em 1 minuto',
+    descricao: 'Escolha um modelo pronto acima, troque os dados, ajuste a cor de destaque e gere um PDF A4 limpo pronto para imprimir ou enviar no WhatsApp.',
+  },
+  {
+    titulo: 'Tabela de preços ou ficha de produto',
+    descricao: 'Adicione um bloco de Tabela, escreva cada linha separando colunas com ";" (ex.: Produto; Qtd; Preço) e a folha monta as bordas e cabeçalho automaticamente.',
+  },
+];
+---
+
+<Layout
+  title={pdfTitulo}
+  description={pdfDescricao}
+  largura="larga"
+  schema={schemaPdf}
+>
+  <ToolShell>
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="no-print space-y-3 print:hidden">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/qrcode"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Gerador de QR Code Universal &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Gerador de PDF Universal Completo
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Monte qualquer documento profissional — declaração, comunicado, checklist, tabela de preços, ficha ou relatório — com blocos livres, prévia ao vivo e PDF limpo em A4 ou A5.
+        </p>
+      </section>
+
+      <!-- Barra de modelos rápidos -->
+      <section class="no-print space-y-2.5 rounded-2xl border border-border bg-surface p-4 print:hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-semibold tracking-wider text-brand uppercase">
+            Modelos prontos para começar rápido
+          </p>
+          <button
+            type="button"
+            id="pdf-btn-limpar"
+            class="rounded-lg border border-border bg-bg px-3 py-1 text-xs font-medium text-muted transition hover:border-red-400/60 hover:text-red-300"
+          >
+            Limpar tudo
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-modelo="declaracao" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+            Declaração
+          </button>
+          <button type="button" data-modelo="aviso" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+            Aviso / Comunicado
+          </button>
+          <button type="button" data-modelo="tabela" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+            Tabela de Preços
+          </button>
+          <button type="button" data-modelo="checklist" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+            Checklist
+          </button>
+          <button type="button" data-modelo="ficha" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">
+            Ficha / Resumo
+          </button>
+          <button type="button" data-modelo="branco" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted transition hover:border-brand/60 hover:text-text">
+            Em branco
+          </button>
+        </div>
+      </section>
+
+      <!-- Editor + Prévia ao vivo -->
+      <div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+        <!-- Editor -->
+        <div class="no-print min-w-0 space-y-5 xl:col-span-6 print:hidden">
+          <!-- Configurações gerais -->
+          <section class="space-y-4 rounded-2xl border border-border bg-surface p-5">
+            <h2 class="font-heading text-base font-bold text-text">
+              1. Cabeçalho e estilo da página
+            </h2>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="min-w-0 sm:col-span-2">
+                <label for="pdf-titulo" class="mb-1 block text-xs font-medium text-muted">
+                  Título principal do documento
+                </label>
+                <input
+                  id="pdf-titulo"
+                  type="text"
+                  placeholder="Ex.: Declaração de Prestação de Serviço"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+
+              <div class="min-w-0 sm:col-span-2">
+                <label for="pdf-subtitulo" class="mb-1 block text-xs font-medium text-muted">
+                  Subtítulo (opcional)
+                </label>
+                <input
+                  id="pdf-subtitulo"
+                  type="text"
+                  placeholder="Ex.: Documento informativo gerado em 2027"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+
+              <div class="min-w-0">
+                <label for="pdf-autor" class="mb-1 block text-xs font-medium text-muted">
+                  Nome / Empresa (cabeçalho)
+                </label>
+                <input
+                  id="pdf-autor"
+                  type="text"
+                  placeholder="Ex.: Minha Empresa LTDA"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+
+              <div class="min-w-0">
+                <label for="pdf-contato" class="mb-1 block text-xs font-medium text-muted">
+                  Contato / Cidade (opcional)
+                </label>
+                <input
+                  id="pdf-contato"
+                  type="text"
+                  placeholder="Ex.: (11) 99999-0000 • São Paulo - SP"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+
+              <div class="min-w-0">
+                <label for="pdf-data" class="mb-1 block text-xs font-medium text-muted">
+                  Data exibida
+                </label>
+                <input
+                  id="pdf-data"
+                  type="text"
+                  placeholder="Ex.: 01/01/2027"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+
+              <div class="min-w-0">
+                <label for="pdf-rodape" class="mb-1 block text-xs font-medium text-muted">
+                  Rodapé (opcional)
+                </label>
+                <input
+                  id="pdf-rodape"
+                  type="text"
+                  placeholder="Ex.: Obrigado pela preferência!"
+                  class="w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 border-t border-border/80 pt-3 sm:grid-cols-4">
+              <div class="min-w-0">
+                <label for="pdf-tamanho" class="mb-1 block text-xs font-medium text-muted">Papel</label>
+                <select id="pdf-tamanho" class="w-full rounded-xl border border-border bg-bg px-2.5 py-2 text-xs text-text focus:border-brand focus:outline-none">
+                  <option value="A4">A4</option>
+                  <option value="A5">A5</option>
+                </select>
+              </div>
+              <div class="min-w-0">
+                <label for="pdf-orientacao" class="mb-1 block text-xs font-medium text-muted">Orientação</label>
+                <select id="pdf-orientacao" class="w-full rounded-xl border border-border bg-bg px-2.5 py-2 text-xs text-text focus:border-brand focus:outline-none">
+                  <option value="portrait">Retrato</option>
+                  <option value="landscape">Paisagem</option>
+                </select>
+              </div>
+              <div class="min-w-0">
+                <label for="pdf-fonte" class="mb-1 block text-xs font-medium text-muted">Fonte</label>
+                <select id="pdf-fonte" class="w-full rounded-xl border border-border bg-bg px-2.5 py-2 text-xs text-text focus:border-brand focus:outline-none">
+                  <option value="sans">Moderna</option>
+                  <option value="serif">Clássica</option>
+                  <option value="mono">Monoespaçada</option>
+                </select>
+              </div>
+              <div class="min-w-0">
+                <label for="pdf-cor" class="mb-1 block text-xs font-medium text-muted">Cor</label>
+                <input
+                  id="pdf-cor"
+                  type="color"
+                  value="#0f4c81"
+                  class="h-[34px] w-full cursor-pointer rounded-xl border border-border bg-bg p-1"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] text-muted">Cores rápidas:</span>
+              <button type="button" data-cor="#0f4c81" class="h-6 w-6 rounded-full border border-white/20 bg-[#0f4c81]" aria-label="Azul corporativo"></button>
+              <button type="button" data-cor="#047857" class="h-6 w-6 rounded-full border border-white/20 bg-[#047857]" aria-label="Verde esmeralda"></button>
+              <button type="button" data-cor="#18181b" class="h-6 w-6 rounded-full border border-white/20 bg-[#18181b]" aria-label="Preto clássico"></button>
+              <button type="button" data-cor="#c2410c" class="h-6 w-6 rounded-full border border-white/20 bg-[#c2410c]" aria-label="Laranja destaque"></button>
+              <button type="button" data-cor="#7c2d12" class="h-6 w-6 rounded-full border border-white/20 bg-[#7c2d12]" aria-label="Vinho escuro"></button>
+            </div>
+          </section>
+
+          <!-- Blocos dinâmicos -->
+          <section class="space-y-4 rounded-2xl border border-border bg-surface p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-heading text-base font-bold text-text">
+                2. Conteúdo do documento
+              </h2>
+              <span id="pdf-qtd-blocos" class="text-xs text-muted">0 blocos</span>
+            </div>
+
+            <div id="pdf-blocos-lista" class="space-y-3"></div>
+
+            <div class="space-y-2 border-t border-border/80 pt-3">
+              <p class="text-xs font-semibold text-muted">+ Adicionar bloco:</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-add-bloco="titulo" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Título de seção</button>
+                <button type="button" data-add-bloco="paragrafo" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Parágrafo</button>
+                <button type="button" data-add-bloco="lista" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Lista</button>
+                <button type="button" data-add-bloco="checklist" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Checklist</button>
+                <button type="button" data-add-bloco="tabela" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Tabela</button>
+                <button type="button" data-add-bloco="destaque" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Destaque</button>
+                <button type="button" data-add-bloco="assinatura" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Assinatura</button>
+                <button type="button" data-add-bloco="divisoria" class="rounded-lg border border-border bg-bg px-3 py-1.5 text-xs font-medium text-text transition hover:border-brand/60">+ Divisória</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Prévia ao vivo e ações -->
+        <aside class="min-w-0 space-y-4 xl:sticky xl:top-6 xl:col-span-6">
+          <div class="no-print flex flex-wrap items-center gap-2 rounded-2xl border border-brand/35 bg-surface p-3.5 print:hidden">
+            <button
+              type="button"
+              id="pdf-btn-imprimir"
+              class="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-ink-on-brand transition hover:brightness-110"
+            >
+              Salvar PDF / Imprimir
+            </button>
+            <button
+              type="button"
+              id="pdf-btn-copiar"
+              class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+            >
+              Copiar texto
+            </button>
+          </div>
+          <p id="pdf-feedback" role="status" class="no-print min-h-[1rem] text-xs font-medium text-accent print:hidden"></p>
+
+          <!-- Folha branca imprimível -->
+          <div class="overflow-x-auto rounded-2xl border border-border bg-neutral-900/60 p-3 sm:p-4 print:overflow-visible print:border-0 print:bg-white print:p-0">
+            <article
+              id="pdf-folha-preview"
+              class="pdf-universal-sheet mx-auto bg-white text-neutral-900 shadow-2xl print:shadow-none"
+              style="--pdf-accent: #0f4c81;"
+            >
+              <div id="pdf-preview-conteudo"></div>
+            </article>
+          </div>
+        </aside>
+      </div>
+
+      <AdSlot id="ad-pos-pdf" variante="destaque" categoria="comercio_mei" />
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Gerador de PDF Universal Grátis"
+        caminho="/pdf"
+        chamada="Achou útil? Mande este gerador gratuito de PDF no navegador para amigos, equipe ou clientes."
+      />
+
+      <ToolFaq itens={faqPdf} exemplos={exemplosPdf} />
+    </div>
+  </ToolShell>
+</Layout>
+
+<style is:global>
+  .pdf-universal-sheet {
+    width: 100%;
+    max-width: 794px;
+    min-height: 560px;
+    padding: 36px 40px;
+    border-radius: 6px;
+    font-family: Inter, system-ui, sans-serif;
+    color: #171717;
+    line-height: 1.5;
+  }
+
+  .pdf-universal-sheet[data-fonte='serif'] {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .pdf-universal-sheet[data-fonte='mono'] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .pdf-universal-sheet[data-tamanho='A5'] {
+    max-width: 560px;
+    padding: 28px 30px;
+  }
+
+  .pdf-universal-sheet[data-orientacao='landscape'] {
+    max-width: 100%;
+  }
+
+  .pdf-u-header {
+    border-bottom: 3px solid var(--pdf-accent, #0f4c81);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .pdf-u-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--pdf-accent, #0f4c81);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .pdf-u-subtitle {
+    font-size: 13px;
+    color: #525252;
+    margin: 6px 0 0;
+  }
+
+  .pdf-u-meta {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #525252;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .pdf-u-h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--pdf-accent, #0f4c81);
+    margin: 18px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .pdf-u-p {
+    font-size: 13px;
+    color: #262626;
+    margin: 8px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .pdf-u-list {
+    margin: 8px 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #262626;
+  }
+
+  .pdf-u-list li {
+    margin-bottom: 4px;
+  }
+
+  .pdf-u-check {
+    list-style: none;
+    padding-left: 0;
+    margin: 8px 0;
+    font-size: 13px;
+    color: #262626;
+  }
+
+  .pdf-u-check li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .pdf-u-box {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid #404040;
+    border-radius: 2px;
+    display: inline-block;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .pdf-u-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+  }
+
+  .pdf-u-table th {
+    background: var(--pdf-accent, #0f4c81);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid var(--pdf-accent, #0f4c81);
+  }
+
+  .pdf-u-table td {
+    padding: 6px 10px;
+    border: 1px solid #d4d4d4;
+    color: #262626;
+  }
+
+  .pdf-u-table tbody tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  .pdf-u-callout {
+    border-left: 4px solid var(--pdf-accent, #0f4c81);
+    background: #f5f5f5;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: #262626;
+    white-space: pre-wrap;
+  }
+
+  .pdf-u-hr {
+    border: 0;
+    border-top: 1px solid #d4d4d4;
+    margin: 16px 0;
+  }
+
+  .pdf-u-sigs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  .pdf-u-sig {
+    text-align: center;
+    font-size: 12px;
+    color: #262626;
+    padding-top: 6px;
+    border-top: 1px solid #262626;
+  }
+
+  .pdf-u-sig small {
+    display: block;
+    font-size: 10.5px;
+    color: #525252;
+    margin-top: 2px;
+  }
+
+  .pdf-u-footer {
+    margin-top: 28px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 10.5px;
+    color: #737373;
+    text-align: center;
+  }
+
+  @media print {
+    header,
+    footer,
+    .no-print {
+      display: none !important;
+    }
+
+    body,
+    main {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+
+    .pdf-universal-sheet {
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+
+<script>
+  type TipoBloco =
+    | 'titulo'
+    | 'paragrafo'
+    | 'lista'
+    | 'checklist'
+    | 'tabela'
+    | 'destaque'
+    | 'assinatura'
+    | 'divisoria';
+
+  interface BlocoDoc {
+    id: string;
+    tipo: TipoBloco;
+    texto: string;
+    extra?: string;
+  }
+
+  interface DocState {
+    titulo: string;
+    subtitulo: string;
+    autor: string;
+    contato: string;
+    data: string;
+    rodape: string;
+    tamanho: 'A4' | 'A5';
+    orientacao: 'portrait' | 'landscape';
+    fonte: 'sans' | 'serif' | 'mono';
+    cor: string;
+    blocos: BlocoDoc[];
+  }
+
+  const STORAGE_KEY = 'bu_pdf_universal_v1';
+  const hojeBr = () => new Date().toLocaleDateString('pt-BR');
+  const novoId = () => `b_${Math.random().toString(36).slice(2, 9)}`;
+
+  const MODELOS: Record<string, () => DocState> = {
+    declaracao: () => ({
+      titulo: 'Declaração Simples',
+      subtitulo: 'Documento comprobatório entre as partes',
+      autor: '',
+      contato: '',
+      data: hojeBr(),
+      rodape: 'Documento simples emitido no navegador • Base Útil',
+      tamanho: 'A4',
+      orientacao: 'portrait',
+      fonte: 'serif',
+      cor: '#0f4c81',
+      blocos: [
+        {
+          id: novoId(),
+          tipo: 'paragrafo',
+          texto:
+            'Eu, [Nome Completo], portador(a) do CPF nº [000.000.000-00], declaro para os devidos fins que [descreva aqui o fato, atividade, residência ou pagamento].',
+        },
+        {
+          id: novoId(),
+          tipo: 'destaque',
+          texto: 'Por ser expressão da verdade, firmo a presente declaração.',
+        },
+        {
+          id: novoId(),
+          tipo: 'assinatura',
+          texto: 'Nome Completo do Declarante',
+          extra: 'CPF / RG',
+        },
+      ],
+    }),
+    aviso: () => ({
+      titulo: 'AVISO IMPORTANTE',
+      subtitulo: 'Comunicado aos clientes / moradores',
+      autor: 'Administração',
+      contato: '',
+      data: hojeBr(),
+      rodape: 'Agradecemos a compreensão.',
+      tamanho: 'A4',
+      orientacao: 'portrait',
+      fonte: 'sans',
+      cor: '#c2410c',
+      blocos: [
+        {
+          id: novoId(),
+          tipo: 'destaque',
+          texto: 'Informamos que no dia [DD/MM], das [00h] às [00h], haverá [motivo do aviso].',
+        },
+        { id: novoId(), tipo: 'titulo', texto: 'Orientações' },
+        {
+          id: novoId(),
+          tipo: 'lista',
+          texto: 'Planeje-se com antecedência.\nEm caso de dúvidas, procure a administração.\nO funcionamento volta ao normal logo após o término.',
+        },
+      ],
+    }),
+    tabela: () => ({
+      titulo: 'Tabela de Preços',
+      subtitulo: 'Valores sujeitos a alteração sem aviso prévio',
+      autor: 'Minha Loja',
+      contato: '(11) 99999-0000',
+      data: hojeBr(),
+      rodape: 'Consulte condições de pagamento.',
+      tamanho: 'A4',
+      orientacao: 'portrait',
+      fonte: 'sans',
+      cor: '#047857',
+      blocos: [
+        { id: novoId(), tipo: 'titulo', texto: 'Produtos e serviços' },
+        {
+          id: novoId(),
+          tipo: 'tabela',
+          texto:
+            'Item; Descrição; Valor\nProduto A; Unidade padrão; R$ 29,90\nProduto B; Embalagem especial; R$ 49,90\nServiço C; Atendimento básico; R$ 80,00',
+        },
+        {
+          id: novoId(),
+          tipo: 'destaque',
+          texto: 'Aceitamos Pix, dinheiro e cartão. Consulte condições de entrega.',
+        },
+      ],
+    }),
+    checklist: () => ({
+      titulo: 'Checklist de Tarefas',
+      subtitulo: 'Marque cada item conforme concluir',
+      autor: '',
+      contato: '',
+      data: hojeBr(),
+      rodape: 'Impresso para conferência rápida.',
+      tamanho: 'A4',
+      orientacao: 'portrait',
+      fonte: 'sans',
+      cor: '#0f4c81',
+      blocos: [
+        { id: novoId(), tipo: 'titulo', texto: 'Antes de começar' },
+        {
+          id: novoId(),
+          tipo: 'checklist',
+          texto:
+            'Separar documentos necessários\nConferir materiais e ferramentas\nConfirmar data e horário\nRevisar tudo ao finalizar',
+        },
+        { id: novoId(), tipo: 'divisoria', texto: '' },
+        {
+          id: novoId(),
+          tipo: 'assinatura',
+          texto: 'Responsável pela conferência',
+          extra: 'Data e assinatura',
+        },
+      ],
+    }),
+    ficha: () => ({
+      titulo: 'Ficha de Cadastro / Resumo',
+      subtitulo: 'Registro rápido para atendimento',
+      autor: '',
+      contato: '',
+      data: hojeBr(),
+      rodape: '',
+      tamanho: 'A4',
+      orientacao: 'portrait',
+      fonte: 'sans',
+      cor: '#18181b',
+      blocos: [
+        { id: novoId(), tipo: 'titulo', texto: 'Dados principais' },
+        {
+          id: novoId(),
+          tipo: 'tabela',
+          texto:
+            'Campo; Informação\nNome completo; \nTelefone / WhatsApp; \nE-mail; \nEndereço; ',
+        },
+        { id: novoId(), tipo: 'titulo', texto: 'Observações' },
+        { id: novoId(), tipo: 'paragrafo', texto: 'Espaço reservado para anotações complementares.' },
+        { id: novoId(), tipo: 'assinatura', texto: 'Cliente / Titular', extra: 'Atendente' },
+      ],
+    }),
+    branco: () => ({
+      titulo: 'Novo Documento',
+      subtitulo: '',
+      autor: '',
+      contato: '',
+      data: hojeBr(),
+      rodape: '',
+      tamanho: 'A4',
+      orientacao: 'portrait',
+      fonte: 'sans',
+      cor: '#0f4c81',
+      blocos: [
+        { id: novoId(), tipo: 'paragrafo', texto: 'Comece digitando o texto do seu documento aqui.' },
+      ],
+    }),
+  };
+
+  const LABEL_TIPO: Record<TipoBloco, string> = {
+    titulo: 'Título de seção',
+    paragrafo: 'Parágrafo',
+    lista: 'Lista (1 item por linha)',
+    checklist: 'Checklist (1 item por linha)',
+    tabela: 'Tabela (colunas separadas por ;)',
+    destaque: 'Caixa de destaque',
+    assinatura: 'Assinatura (1 ou 2 nomes)',
+    divisoria: 'Linha divisória',
+  };
+
+  const PLACEHOLDER_TIPO: Record<TipoBloco, string> = {
+    titulo: 'Ex.: Observações importantes',
+    paragrafo: 'Digite o texto livre aqui...',
+    lista: 'Item 1\nItem 2\nItem 3',
+    checklist: 'Tarefa 1\nTarefa 2\nTarefa 3',
+    tabela: 'Coluna 1; Coluna 2; Coluna 3\nDado A; Dado B; Dado C',
+    destaque: 'Mensagem em destaque para chamar atenção...',
+    assinatura: 'Nome da 1ª assinatura',
+    divisoria: '',
+  };
+
+  function carregarEstado(): DocState {
+    try {
+      const bruto = localStorage.getItem(STORAGE_KEY);
+      if (bruto) {
+        const parsed = JSON.parse(bruto) as DocState;
+        if (parsed && Array.isArray(parsed.blocos)) return parsed;
+      }
+    } catch {
+      // Fallback para modelo padrão
+    }
+    return MODELOS.declaracao();
+  }
+
+  let estado: DocState = carregarEstado();
+
+  const esc = (s: string) =>
+    s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const tituloEl = document.getElementById('pdf-titulo') as HTMLInputElement;
+  const subtituloEl = document.getElementById('pdf-subtitulo') as HTMLInputElement;
+  const autorEl = document.getElementById('pdf-autor') as HTMLInputElement;
+  const contatoEl = document.getElementById('pdf-contato') as HTMLInputElement;
+  const dataEl = document.getElementById('pdf-data') as HTMLInputElement;
+  const rodapeEl = document.getElementById('pdf-rodape') as HTMLInputElement;
+  const tamanhoEl = document.getElementById('pdf-tamanho') as HTMLSelectElement;
+  const orientacaoEl = document.getElementById('pdf-orientacao') as HTMLSelectElement;
+  const fonteEl = document.getElementById('pdf-fonte') as HTMLSelectElement;
+  const corEl = document.getElementById('pdf-cor') as HTMLInputElement;
+  const listaBlocosEl = document.getElementById('pdf-blocos-lista')!;
+  const qtdBlocosEl = document.getElementById('pdf-qtd-blocos')!;
+  const folhaEl = document.getElementById('pdf-folha-preview')!;
+  const previewConteudoEl = document.getElementById('pdf-preview-conteudo')!;
+  const feedbackEl = document.getElementById('pdf-feedback')!;
+
+  let pageStyleEl = document.getElementById('pdf-dynamic-page-style') as HTMLStyleElement | null;
+  if (!pageStyleEl) {
+    pageStyleEl = document.createElement('style');
+    pageStyleEl.id = 'pdf-dynamic-page-style';
+    document.head.appendChild(pageStyleEl);
+  }
+
+  function salvar() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    } catch {
+      // Ignora limite do navegador
+    }
+  }
+
+  function sincronizarCamposFixos() {
+    tituloEl.value = estado.titulo;
+    subtituloEl.value = estado.subtitulo;
+    autorEl.value = estado.autor;
+    contatoEl.value = estado.contato;
+    dataEl.value = estado.data;
+    rodapeEl.value = estado.rodape;
+    tamanhoEl.value = estado.tamanho;
+    orientacaoEl.value = estado.orientacao;
+    fonteEl.value = estado.fonte;
+    corEl.value = estado.cor;
+  }
+
+  function renderPreview() {
+    folhaEl.style.setProperty('--pdf-accent', estado.cor || '#0f4c81');
+    folhaEl.dataset.tamanho = estado.tamanho;
+    folhaEl.dataset.orientacao = estado.orientacao;
+    folhaEl.dataset.fonte = estado.fonte;
+
+    pageStyleEl!.textContent = `@media print { @page { size: ${estado.tamanho} ${estado.orientacao}; margin: 14mm; } }`;
+
+    const partes: string[] = [];
+    const meta = [estado.autor, estado.contato, estado.data].filter((x) => x && x.trim());
+    if (estado.titulo.trim() || estado.subtitulo.trim() || meta.length > 0) {
+      partes.push(
+        `<div class="pdf-u-header">` +
+          (estado.titulo.trim() ? `<p class="pdf-u-title">${esc(estado.titulo)}</p>` : '') +
+          (estado.subtitulo.trim() ? `<p class="pdf-u-subtitle">${esc(estado.subtitulo)}</p>` : '') +
+          (meta.length > 0
+            ? `<div class="pdf-u-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join('<span>•</span>')}</div>`
+            : '') +
+        `</div>`,
+      );
+    }
+
+    estado.blocos.forEach((b) => {
+      if (b.tipo === 'titulo') {
+        if (b.texto.trim()) partes.push(`<h3 class="pdf-u-h2">${esc(b.texto)}</h3>`);
+      } else if (b.tipo === 'paragrafo') {
+        if (b.texto.trim()) partes.push(`<p class="pdf-u-p">${esc(b.texto)}</p>`);
+      } else if (b.tipo === 'lista') {
+        const itens = b.texto.split('\n').map((l) => l.trim()).filter(Boolean);
+        if (itens.length > 0) {
+          partes.push(`<ul class="pdf-u-list">${itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`);
+        }
+      } else if (b.tipo === 'checklist') {
+        const itens = b.texto.split('\n').map((l) => l.trim()).filter(Boolean);
+        if (itens.length > 0) {
+          partes.push(
+            `<ul class="pdf-u-check">${itens
+              .map((i) => `<li><span class="pdf-u-box"></span><span>${esc(i)}</span></li>`)
+              .join('')}</ul>`,
+          );
+        }
+      } else if (b.tipo === 'tabela') {
+        const linhas = b.texto
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((l) => l.split(/[;|]/).map((c) => c.trim()));
+        if (linhas.length > 0) {
+          const maxCols = Math.max(...linhas.map((r) => r.length));
+          const [cab, ...corpo] = linhas;
+          const ths = Array.from({ length: maxCols }, (_, i) => `<th>${esc(cab[i] || '')}</th>`).join('');
+          const trs = corpo
+            .map(
+              (r) =>
+                `<tr>${Array.from({ length: maxCols }, (_, i) => `<td>${esc(r[i] || '')}</td>`).join('')}</tr>`,
+            )
+            .join('');
+          partes.push(`<table class="pdf-u-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`);
+        }
+      } else if (b.tipo === 'destaque') {
+        if (b.texto.trim()) partes.push(`<div class="pdf-u-callout">${esc(b.texto)}</div>`);
+      } else if (b.tipo === 'divisoria') {
+        partes.push('<hr class="pdf-u-hr" />');
+      } else if (b.tipo === 'assinatura') {
+        const sigs: string[] = [];
+        if (b.texto.trim()) sigs.push(`<div class="pdf-u-sig">${esc(b.texto)}</div>`);
+        if (b.extra && b.extra.trim()) sigs.push(`<div class="pdf-u-sig">${esc(b.extra)}</div>`);
+        if (sigs.length === 0) sigs.push('<div class="pdf-u-sig">Assinatura</div>');
+        partes.push(`<div class="pdf-u-sigs">${sigs.join('')}</div>`);
+      }
+    });
+
+    if (estado.rodape.trim()) {
+      partes.push(`<p class="pdf-u-footer">${esc(estado.rodape)}</p>`);
+    }
+
+    previewConteudoEl.innerHTML =
+      partes.join('') || '<p class="pdf-u-p" style="color:#737373">Adicione blocos para montar seu PDF.</p>';
+  }
+
+  function renderEditorBlocos() {
+    qtdBlocosEl.textContent = `${estado.blocos.length} ${estado.blocos.length === 1 ? 'bloco' : 'blocos'}`;
+    listaBlocosEl.innerHTML = '';
+
+    estado.blocos.forEach((bloco, idx) => {
+      const card = document.createElement('div');
+      card.className = 'space-y-2 rounded-xl border border-border bg-bg p-3';
+
+      const top = document.createElement('div');
+      top.className = 'flex items-center justify-between gap-2';
+      top.innerHTML = `
+        <span class="text-[11px] font-bold tracking-wider text-brand uppercase">${LABEL_TIPO[bloco.tipo]}</span>
+        <div class="flex items-center gap-1">
+          <button type="button" data-up="${idx}" ${idx === 0 ? 'disabled' : ''} class="rounded border border-border bg-surface px-2 py-0.5 text-xs text-muted hover:text-text disabled:opacity-30" aria-label="Mover para cima">&uarr;</button>
+          <button type="button" data-down="${idx}" ${idx === estado.blocos.length - 1 ? 'disabled' : ''} class="rounded border border-border bg-surface px-2 py-0.5 text-xs text-muted hover:text-text disabled:opacity-30" aria-label="Mover para baixo">&darr;</button>
+          <button type="button" data-del="${idx}" class="rounded border border-border bg-surface px-2 py-0.5 text-xs text-red-300 hover:border-red-400/60" aria-label="Remover bloco">Remover</button>
+        </div>
+      `;
+      card.appendChild(top);
+
+      if (bloco.tipo === 'titulo') {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = bloco.texto;
+        inp.placeholder = PLACEHOLDER_TIPO[bloco.tipo];
+        inp.className = 'w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none';
+        inp.addEventListener('input', () => {
+          estado.blocos[idx].texto = inp.value;
+          salvar();
+          renderPreview();
+        });
+        card.appendChild(inp);
+      } else if (bloco.tipo === 'assinatura') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 gap-2 sm:grid-cols-2';
+        const i1 = document.createElement('input');
+        i1.type = 'text';
+        i1.value = bloco.texto;
+        i1.placeholder = '1ª assinatura (ex.: Nome)';
+        i1.className = 'w-full rounded-lg border border-border bg-surface px-3 py-2 text-xs text-text focus:border-brand focus:outline-none';
+        i1.addEventListener('input', () => {
+          estado.blocos[idx].texto = i1.value;
+          salvar();
+          renderPreview();
+        });
+
+        const i2 = document.createElement('input');
+        i2.type = 'text';
+        i2.value = bloco.extra || '';
+        i2.placeholder = '2ª assinatura (opcional)';
+        i2.className = 'w-full rounded-lg border border-border bg-surface px-3 py-2 text-xs text-text focus:border-brand focus:outline-none';
+        i2.addEventListener('input', () => {
+          estado.blocos[idx].extra = i2.value;
+          salvar();
+          renderPreview();
+        });
+
+        grid.appendChild(i1);
+        grid.appendChild(i2);
+        card.appendChild(grid);
+      } else if (bloco.tipo !== 'divisoria') {
+        const ta = document.createElement('textarea');
+        ta.rows = bloco.tipo === 'tabela' ? 4 : 3;
+        ta.value = bloco.texto;
+        ta.placeholder = PLACEHOLDER_TIPO[bloco.tipo];
+        ta.className = 'w-full rounded-lg border border-border bg-surface px-3 py-2 text-xs leading-relaxed text-text focus:border-brand focus:outline-none';
+        ta.addEventListener('input', () => {
+          estado.blocos[idx].texto = ta.value;
+          salvar();
+          renderPreview();
+        });
+        card.appendChild(ta);
+      }
+
+      listaBlocosEl.appendChild(card);
+    });
+
+    listaBlocosEl.querySelectorAll<HTMLButtonElement>('[data-up]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.up);
+        if (i > 0) {
+          [estado.blocos[i - 1], estado.blocos[i]] = [estado.blocos[i], estado.blocos[i - 1]];
+          salvar();
+          renderEditorBlocos();
+          renderPreview();
+        }
+      });
+    });
+
+    listaBlocosEl.querySelectorAll<HTMLButtonElement>('[data-down]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.down);
+        if (i < estado.blocos.length - 1) {
+          [estado.blocos[i], estado.blocos[i + 1]] = [estado.blocos[i + 1], estado.blocos[i]];
+          salvar();
+          renderEditorBlocos();
+          renderPreview();
+        }
+      });
+    });
+
+    listaBlocosEl.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.del);
+        estado.blocos.splice(i, 1);
+        salvar();
+        renderEditorBlocos();
+        renderPreview();
+      });
+    });
+  }
+
+  const bindCampo = (el: HTMLInputElement | HTMLSelectElement, key: keyof DocState) => {
+    const handler = () => {
+      (estado[key] as string) = el.value;
+      salvar();
+      renderPreview();
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  };
+
+  bindCampo(tituloEl, 'titulo');
+  bindCampo(subtituloEl, 'subtitulo');
+  bindCampo(autorEl, 'autor');
+  bindCampo(contatoEl, 'contato');
+  bindCampo(dataEl, 'data');
+  bindCampo(rodapeEl, 'rodape');
+  bindCampo(tamanhoEl, 'tamanho');
+  bindCampo(orientacaoEl, 'orientacao');
+  bindCampo(fonteEl, 'fonte');
+  bindCampo(corEl, 'cor');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cor]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      estado.cor = btn.dataset.cor || '#0f4c81';
+      corEl.value = estado.cor;
+      salvar();
+      renderPreview();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-add-bloco]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tipo = btn.dataset.addBloco as TipoBloco;
+      const textoPadrao =
+        tipo === 'tabela'
+          ? 'Coluna 1; Coluna 2\nExemplo 1; Valor 1'
+          : tipo === 'divisoria'
+            ? ''
+            : '';
+      estado.blocos.push({ id: novoId(), tipo, texto: textoPadrao });
+      salvar();
+      renderEditorBlocos();
+      renderPreview();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-modelo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nome = btn.dataset.modelo || 'declaracao';
+      if (MODELOS[nome]) {
+        estado = MODELOS[nome]();
+        sincronizarCamposFixos();
+        salvar();
+        renderEditorBlocos();
+        renderPreview();
+        feedbackEl.textContent = 'Modelo carregado! Edite os campos como quiser.';
+      }
+    });
+  });
+
+  document.getElementById('pdf-btn-limpar')?.addEventListener('click', () => {
+    estado = MODELOS.branco();
+    sincronizarCamposFixos();
+    salvar();
+    renderEditorBlocos();
+    renderPreview();
+    feedbackEl.textContent = 'Documento limpo.';
+  });
+
+  document.getElementById('pdf-btn-imprimir')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  document.getElementById('pdf-btn-copiar')?.addEventListener('click', async () => {
+    const linhas: string[] = [];
+    if (estado.titulo) linhas.push(estado.titulo.toUpperCase());
+    if (estado.subtitulo) linhas.push(estado.subtitulo);
+    const meta = [estado.autor, estado.contato, estado.data].filter(Boolean).join(' • ');
+    if (meta) linhas.push(meta);
+    estado.blocos.forEach((b) => {
+      if (b.tipo === 'divisoria') linhas.push('---');
+      else if (b.texto.trim()) linhas.push(`\n${b.texto.trim()}`);
+      if (b.tipo === 'assinatura' && b.extra?.trim()) linhas.push(b.extra.trim());
+    });
+    if (estado.rodape) linhas.push(`\n${estado.rodape}`);
+    try {
+      await navigator.clipboard.writeText(linhas.join('\n'));
+      feedbackEl.textContent = 'Texto do documento copiado!';
+    } catch {
+      feedbackEl.textContent = 'Não foi possível copiar automaticamente.';
+    }
+  });
+
+  sincronizarCamposFixos();
+  renderEditorBlocos();
+  renderPreview();
+</script>

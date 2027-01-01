@@ -111,9 +111,11 @@ export const categoriasPorRota: Record<string, CategoriaOferta> = {
   '/equilibrio': 'comercio_mei',
   '/mei': 'comercio_mei',
   '/orcamento': 'comercio_mei',
+  '/pdf': 'comercio_mei',
   '/pix': 'comercio_mei',
   '/preco': 'comercio_mei',
   '/promocao': 'comercio_mei',
+  '/qrcode': 'comercio_mei',
   '/recibo': 'comercio_mei',
 
   // Frete e Rotas
