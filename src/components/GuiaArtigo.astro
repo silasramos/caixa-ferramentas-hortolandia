@@ -1,5 +1,7 @@
 ---
-import type { GuiaPratico } from '../data/guias';
+import type { CategoriaGuia, GuiaPratico } from '../data/guias';
+import type { CategoriaOferta } from '../data/ofertasRmc';
+import AdSlot from './AdSlot.astro';
 import ToolFaq from './ToolFaq.astro';
 import CompartilharWhatsApp from './CompartilharWhatsApp.astro';
 
@@ -8,6 +10,16 @@ interface Props {
 }
 
 const { guia } = Astro.props;
+
+const categoriaOfertaPorGuia: Record<CategoriaGuia, CategoriaOferta> = {
+  comercio: 'comercio_mei',
+  logistica: 'frete_rotas',
+  obra: 'casa_reforma',
+  financas: 'financas_pessoais',
+  trabalho: 'geral',
+  'dia-a-dia': 'geral',
+};
+const categoriaOferta = categoriaOfertaPorGuia[guia.categoria] ?? 'geral';
 ---
 
 <article class="mx-auto max-w-4xl space-y-8">
@@ -152,6 +164,14 @@ const { guia } = Astro.props;
       }
     </div>
   </section>
+
+  <!-- Banner destacado Guia dos Descontos -->
+  <AdSlot
+    id={`ad-guia-${guia.slug}`}
+    formato="nativo"
+    variante="destaque"
+    categoria={categoriaOferta}
+  />
 
   <!-- FAQ -->
   <div id="secao-faq">
