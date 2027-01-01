@@ -182,16 +182,16 @@ export function getOfertasDestaques(
 ): OfertaRmc[] {
   const principal =
     categoriaPrincipal ?? (pathname ? inferirCategoriaPorRota(pathname) : 'geral');
+  const topo = getOfertaTopo(principal, pathname).categoria;
 
-  // Exclui a categoria principal para não repetir o banner já exibido na mesma página
-  const distintas = ordemCategoriasDestaques.filter((cat) => cat !== principal);
+  // Exclui tanto a categoria do banner da página quanto a do banner de topo (5 categorias = 1 topo + 1 corpo + 3 cards distintos)
+  const distintas = ordemCategoriasDestaques.filter(
+    (cat) => cat !== principal && cat !== topo,
+  );
   const ordenadas: CategoriaOferta[] =
-    principal === 'geral'
-      ? distintas
-      : [
-          ...distintas.filter((cat) => cat !== 'geral'),
-          'geral',
-        ];
+    distintas.includes('geral')
+      ? [...distintas.filter((cat) => cat !== 'geral'), 'geral']
+      : distintas;
 
   return ordenadas.slice(0, limite).map((cat) => ofertasPorCategoria[cat]);
 }
