@@ -21,6 +21,8 @@ interface Props {
   formato?: FormatoAd;
   variante?: FormatoAd;
   categoria?: CategoriaOferta;
+  /** Ativa o visual destacado (gradiente, barra lateral 4px, brilho e botão sólido). */
+  destaque?: boolean;
   rotulo?: string;
   titulo?: string;
   descricao?: string;
@@ -42,6 +44,7 @@ const {
   formato,
   variante,
   categoria,
+  destaque,
   rotulo,
   titulo,
   descricao,
@@ -82,17 +85,40 @@ const temHtmlCustom = Boolean(htmlCode && htmlCode.trim().length > 0);
 const temAdsense = adsenseSlotFinal.length > 0;
 const temImagem = Boolean(imagemUrlFinal && imagemUrlFinal.trim().length > 0);
 
+const ehAfiliado = tipoEfetivo === 'afiliado';
+const usarDestaque =
+  !temHtmlCustom && !temAdsense && (destaque ?? (ehTopo || ehNativo || ehAfiliado));
+
 const ariaLabelFinal =
-  temHtmlCustom || temAdsense || tipoEfetivo === 'afiliado'
+  temHtmlCustom || temAdsense || ehAfiliado
     ? 'Espaço publicitário'
     : 'Recomendação do Base Útil';
 
-const classeTopo =
-  'mx-auto w-full min-h-[50px] sm:min-h-[100px] md:min-h-[90px] md:max-w-[728px] xl:max-w-[970px] flex-row items-center justify-between gap-3 rounded-xl border border-dashed border-brand/40 bg-surface px-3.5 py-2.5 text-left md:px-6 md:py-3.5';
+const estiloDestaqueBox = usarDestaque
+  ? ehAfiliado
+    ? 'border border-[rgba(245,158,11,0.45)] border-l-4 border-l-[#f59e0b] bg-[linear-gradient(135deg,#0f2136_0%,#19222d_55%,#261d12_100%)] shadow-[0_12px_30px_-14px_rgba(245,158,11,0.42),0_4px_14px_-6px_rgba(0,0,0,0.65)]'
+    : 'border border-[rgba(34,197,94,0.45)] border-l-4 border-l-[#22c55e] bg-[linear-gradient(135deg,#0f2136_0%,#142321_55%,#142b1f_100%)] shadow-[0_12px_30px_-14px_rgba(34,197,94,0.38),0_4px_14px_-6px_rgba(0,0,0,0.65)]'
+  : '';
+
+const classeSeloDestaque = ehAfiliado
+  ? 'inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/55 bg-[#f59e0b]/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#fde68a] uppercase'
+  : 'inline-flex items-center gap-1.5 rounded-full border border-[#22c55e]/55 bg-[#22c55e]/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#bbf7d0] uppercase';
+
+const classeDotSelo = ehAfiliado ? 'bg-[#facc15]' : 'bg-[#4ade80]';
+
+const classeCtaDestaque = ehAfiliado
+  ? 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#facc15] px-4 py-2 text-xs font-bold text-[#0f172a] shadow-[0_6px_18px_-8px_rgba(250,204,21,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fde047] sm:text-sm'
+  : 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#22c55e] px-4 py-2 text-xs font-bold text-[#0f172a] shadow-[0_6px_18px_-8px_rgba(34,197,94,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4ade80] sm:text-sm';
+
+const classeTopo = usarDestaque
+  ? `mx-auto w-full min-h-[58px] sm:min-h-[84px] md:min-h-[90px] md:max-w-[728px] xl:max-w-[970px] flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4 rounded-2xl px-4 py-3 text-left md:px-6 md:py-3.5 ${estiloDestaqueBox}`
+  : 'mx-auto w-full min-h-[50px] sm:min-h-[100px] md:min-h-[90px] md:max-w-[728px] xl:max-w-[970px] flex-row items-center justify-between gap-3 rounded-xl border border-dashed border-brand/40 bg-surface px-3.5 py-2.5 text-left md:px-6 md:py-3.5';
 
 const classeNativo = temAdsense
   ? 'w-full min-h-[250px] md:min-h-[280px] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-4 text-center sm:px-5'
-  : 'w-full min-h-[120px] sm:min-h-[136px] md:min-h-[144px] flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-4 text-left sm:flex-row sm:items-center sm:px-6 sm:py-5';
+  : usarDestaque
+    ? `w-full min-h-[120px] sm:min-h-[132px] flex-col items-stretch justify-between gap-3.5 rounded-2xl px-4 py-4 text-left sm:flex-row sm:items-center sm:px-6 sm:py-5 ${estiloDestaqueBox}`
+    : 'w-full min-h-[120px] sm:min-h-[136px] md:min-h-[144px] flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-surface/90 px-4 py-4 text-left sm:flex-row sm:items-center sm:px-6 sm:py-5';
 
 const classePorFormato: Record<FormatoAd, string> = {
   topo: classeTopo,
@@ -101,8 +127,9 @@ const classePorFormato: Record<FormatoAd, string> = {
     'mx-auto w-full min-h-[90px] md:max-w-[728px] flex-col justify-center gap-2 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-3 text-center',
   retangulo:
     'mx-auto w-full max-w-[336px] min-h-[250px] sm:min-h-[280px] flex-col justify-center gap-2.5 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-4 text-center',
-  responsivo:
-    'min-h-[120px] sm:min-h-[136px] flex-col justify-center gap-2 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-3 text-center',
+  responsivo: usarDestaque
+    ? `min-h-[120px] sm:min-h-[136px] flex-col justify-center gap-2.5 rounded-2xl px-4 py-4 text-center ${estiloDestaqueBox}`
+    : 'min-h-[120px] sm:min-h-[136px] flex-col justify-center gap-2 rounded-xl border border-dashed border-brand/40 bg-surface px-4 py-3 text-center',
   nativo: classeNativo,
   native: classeNativo,
   'pos-resultado': classeNativo,
@@ -154,12 +181,23 @@ const classePorFormato: Record<FormatoAd, string> = {
             />
           )}
           <div class="min-w-0 flex-1 space-y-1.5">
-            <span class="inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-brand uppercase">
+            <span
+              class={
+                usarDestaque
+                  ? classeSeloDestaque
+                  : 'inline-flex rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-brand uppercase'
+              }
+            >
+              {usarDestaque && <span class:list={['h-1.5 w-1.5 rounded-full', classeDotSelo]} aria-hidden="true" />}
               {rotuloFinal}
             </span>
             <slot>
-              <p class="font-heading text-sm font-bold text-text sm:text-base">{tituloFinal}</p>
-              <p class="text-xs leading-relaxed text-muted sm:text-sm">{descricaoFinal}</p>
+              <p class:list={['font-heading text-sm font-bold sm:text-base', usarDestaque ? 'text-white' : 'text-text']}>
+                {tituloFinal}
+              </p>
+              <p class:list={['text-xs leading-relaxed sm:text-sm', usarDestaque ? 'text-slate-300' : 'text-muted']}>
+                {descricaoFinal}
+              </p>
             </slot>
           </div>
         </div>
@@ -167,9 +205,17 @@ const classePorFormato: Record<FormatoAd, string> = {
           href={ctaHrefFinal}
           target={isExternalCta ? '_blank' : undefined}
           rel={relCta}
-          class="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand sm:text-sm"
+          class={
+            usarDestaque
+              ? `${classeCtaDestaque} min-h-[44px] w-full sm:w-auto`
+              : 'inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand sm:text-sm'
+          }
         >
-          {ctaLabelFinal} &rarr;
+          <span>{ctaLabelFinal}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12" />
+            <path d="m11 5 5 5-5 5" />
+          </svg>
         </a>
       </>
     ) : ehTopo ? (
@@ -186,18 +232,27 @@ const classePorFormato: Record<FormatoAd, string> = {
             />
           )}
           <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
-              <span class="shrink-0 rounded border border-border bg-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
+            <div class="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2.5">
+              <span
+                class={
+                  usarDestaque
+                    ? `${classeSeloDestaque} shrink-0`
+                    : 'shrink-0 rounded border border-border bg-bg px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase'
+                }
+              >
+                {usarDestaque && <span class:list={['h-1.5 w-1.5 rounded-full', classeDotSelo]} aria-hidden="true" />}
                 {rotuloFinal}
               </span>
               <slot>
-                <p class="min-w-0 text-xs leading-snug font-semibold text-text sm:truncate sm:text-sm">
+                <p class:list={['min-w-0 text-xs leading-snug font-bold sm:truncate sm:text-sm', usarDestaque ? 'text-white' : 'text-text']}>
                   {tituloFinal}
                 </p>
               </slot>
             </div>
             {descricaoFinal && (
-              <p class="hidden truncate text-xs text-muted md:block">{descricaoFinal}</p>
+              <p class:list={['hidden truncate text-xs md:block', usarDestaque ? 'text-slate-300' : 'text-muted']}>
+                {descricaoFinal}
+              </p>
             )}
           </div>
         </div>
@@ -205,14 +260,29 @@ const classePorFormato: Record<FormatoAd, string> = {
           href={ctaHrefFinal}
           target={isExternalCta ? '_blank' : undefined}
           rel={relCta}
-          class="inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand md:min-h-[40px]"
+          class={
+            usarDestaque
+              ? `${classeCtaDestaque} min-h-[40px] w-full sm:w-auto`
+              : 'inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand md:min-h-[40px]'
+          }
         >
-          {ctaLabelFinal} &rarr;
+          <span>{ctaLabelFinal}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12" />
+            <path d="m11 5 5 5-5 5" />
+          </svg>
         </a>
       </>
     ) : (
       <>
-        <span class="rounded border border-border bg-bg px-2 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
+        <span
+          class={
+            usarDestaque
+              ? classeSeloDestaque
+              : 'rounded border border-border bg-bg px-2 py-0.5 text-[10px] font-semibold tracking-wider text-muted uppercase'
+          }
+        >
+          {usarDestaque && <span class:list={['h-1.5 w-1.5 rounded-full', classeDotSelo]} aria-hidden="true" />}
           {rotuloFinal}
         </span>
         {temImagem && (
@@ -226,16 +296,28 @@ const classePorFormato: Record<FormatoAd, string> = {
           />
         )}
         <slot>
-          <p class="font-heading text-sm font-bold text-text">{tituloFinal}</p>
-          <p class="text-xs leading-relaxed text-muted">{descricaoFinal}</p>
+          <p class:list={['font-heading text-sm font-bold', usarDestaque ? 'text-white' : 'text-text']}>
+            {tituloFinal}
+          </p>
+          <p class:list={['text-xs leading-relaxed', usarDestaque ? 'text-slate-300' : 'text-muted']}>
+            {descricaoFinal}
+          </p>
         </slot>
         <a
           href={ctaHrefFinal}
           target={isExternalCta ? '_blank' : undefined}
           rel={relCta}
-          class="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand"
+          class={
+            usarDestaque
+              ? `${classeCtaDestaque} min-h-[40px]`
+              : 'inline-flex min-h-[38px] items-center justify-center rounded-lg border border-brand/40 bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-ink-on-brand'
+          }
         >
-          {ctaLabelFinal} &rarr;
+          <span>{ctaLabelFinal}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12" />
+            <path d="m11 5 5 5-5 5" />
+          </svg>
         </a>
       </>
     )

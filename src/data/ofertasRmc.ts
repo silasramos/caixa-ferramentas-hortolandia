@@ -32,9 +32,8 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
     id: 'oferta-comercio-mei',
     categoria: 'comercio_mei',
     selo: 'Aurora PDV MEI • Produto próprio',
-    titulo: 'Controle vendas, caixa e recibos do seu MEI com mais praticidade',
-    descricao:
-      'Conheça as soluções pensadas para pequenos negócios e use também nossas calculadoras gratuitas de preço, margem e MEI.',
+    titulo: 'Controle vendas, caixa e recibos do seu MEI',
+    descricao: 'Praticidade para pequenos negócios junto às nossas calculadoras gratuitas.',
     botao: 'Conhecer Aurora PDV MEI',
     // TODO: substituir pela URL externa oficial do Aurora PDV MEI quando publicada
     url: '/calculadoras?cat=comercio#catalogo',
@@ -76,11 +75,10 @@ export const ofertasPorCategoria: Record<CategoriaOferta, OfertaRmc> = {
   geral: {
     id: 'oferta-geral',
     categoria: 'geral',
-    selo: 'Base Útil • Curadoria de ofertas',
-    titulo: 'Achados diários da Shopee e Mercado Livre para o dia a dia no Brasil',
-    descricao:
-      'Acesse o Guia dos Descontos para conferir promoções selecionadas sem sair do seu orçamento.',
-    botao: 'Abrir Guia dos Descontos',
+    selo: 'Ofertas do dia • Base Útil',
+    titulo: 'Achados do dia na Shopee e Mercado Livre',
+    descricao: 'Cupons e promoções selecionadas no Guia dos Descontos para economizar hoje.',
+    botao: 'Ver ofertas agora',
     url: 'https://guiadosdescontos.com.br/',
     tipo: 'afiliado',
   },
