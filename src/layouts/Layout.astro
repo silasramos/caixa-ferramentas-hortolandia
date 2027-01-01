@@ -243,6 +243,19 @@ const bannerTopo = getBannerTopo(currentPath);
             </div>
           </details>
 
+          <a
+            href="/guias"
+            aria-current={currentPath === '/guias' || currentPath.startsWith('/guias/') ? 'page' : undefined}
+            class:list={[
+              'whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition',
+              currentPath === '/guias' || currentPath.startsWith('/guias/')
+                ? 'bg-brand/15 text-brand'
+                : 'text-muted hover:bg-surface-hover hover:text-text',
+            ]}
+          >
+            Guias
+          </a>
+
           <!-- Dropdown Institucional -->
           <details class="relative" data-nav-dropdown>
             <summary class="flex cursor-pointer list-none items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-surface-hover hover:text-text">
@@ -251,7 +264,6 @@ const bannerTopo = getBannerTopo(currentPath);
             </summary>
             <div class="absolute top-full right-0 z-50 mt-2 w-52 rounded-2xl border border-border bg-surface p-2.5 shadow-xl">
               <div class="grid grid-cols-1 gap-0.5 text-sm">
-                <a href="/guias" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Guias Práticos</a>
                 <a href="/sobre-metodologia" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Metodologia</a>
                 <a href="/sobre" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Sobre o portal</a>
                 <a href="/faq" class="rounded-lg px-2.5 py-1.5 text-text transition hover:bg-surface-hover hover:text-brand">Perguntas frequentes</a>
@@ -280,6 +292,7 @@ const bannerTopo = getBannerTopo(currentPath);
         <div class="space-y-4">
           <div class="flex flex-wrap gap-2">
             <a href="/" class="rounded-xl border border-border bg-bg px-3 py-2 text-xs font-semibold text-text">Início</a>
+            <a href="/guias" class="rounded-xl border border-accent/40 bg-accent/15 px-3 py-2 text-xs font-bold text-accent">Guias Práticos</a>
             <a href="/calculadoras" class="rounded-xl bg-brand px-3 py-2 text-xs font-bold text-ink-on-brand">Todas as ferramentas &rarr;</a>
           </div>
 
@@ -298,7 +311,6 @@ const bannerTopo = getBannerTopo(currentPath);
           <div class="space-y-1.5">
             <p class="text-[11px] font-bold tracking-wider text-muted uppercase">Institucional</p>
             <div class="flex flex-wrap gap-1.5 text-xs">
-              <a href="/guias" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Guias Práticos</a>
               <a href="/sobre-metodologia" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Metodologia</a>
               <a href="/sobre" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">Sobre</a>
               <a href="/faq" class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-muted">FAQ</a>
