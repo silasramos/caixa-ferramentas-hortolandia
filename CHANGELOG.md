@@ -92,3 +92,4 @@
 - 2027-01-01 — Favicons atualizados para a marca Base Útil: monograma `BU` sobre base verde (`#22C55E`) em `public/favicon.svg` e `public/favicon.ico` (32×32).
 - 2027-01-01 — Limpos últimos 2 termos `Caixa Brasil` em `src/data/ofertasRmc.ts` e eliminada repetição de ofertas na mesma página: `getOfertaTopo` alterna o banner de topo, `getOfertasDestaques` exclui a categoria principal da página e removido o `<InboundBanner />` duplicado nas 8 páginas que já exibem `<AdSlot formato="nativo">`.
 - 2027-01-01 — `getOfertasDestaques` em `src/data/ofertasRmc.ts` passa a excluir também a categoria do banner de topo (`1 topo + 1 banner + 3 cards = 5 categorias distintas por página`).
+- 2027-01-01 — Logo do cabeçalho em `src/layouts/Layout.astro` e ícone do PDF em `src/pages/obra.astro` atualizados para o monograma `BU` da Base Útil.
