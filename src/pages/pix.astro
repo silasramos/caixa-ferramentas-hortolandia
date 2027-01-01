@@ -120,8 +120,8 @@ const faqPix = [
                 id="pix-cidade"
                 type="text"
                 maxlength="15"
-                value="HORTOLANDIA"
-                placeholder="Ex.: HORTOLANDIA"
+                value="SAO PAULO"
+                placeholder="Ex.: SAO PAULO"
                 class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
               />
             </div>
@@ -363,7 +363,7 @@ const faqPix = [
 
   let ultimaMatriz: QrMatrix | null = null;
   let ultimoNome = 'RECEBEDOR';
-  let ultimaCidade = 'HORTOLANDIA';
+  let ultimaCidade = 'SAO PAULO';
   let ultimoValorTxt = 'Valor aberto';
 
   function criarSvgQr(matriz: QrMatrix): SVGSVGElement {
@@ -469,7 +469,7 @@ const faqPix = [
     }
 
     const nome = limparAscii(nomeEl.value, 25) || 'RECEBEDOR';
-    const cidade = limparAscii(cidadeEl.value, 15) || 'HORTOLANDIA';
+    const cidade = limparAscii(cidadeEl.value, 15) || 'SAO PAULO';
     const valorNum = Number(String(valorEl.value).replace(',', '.'));
     const txidLimpo = txidEl.value
       .normalize('NFD')

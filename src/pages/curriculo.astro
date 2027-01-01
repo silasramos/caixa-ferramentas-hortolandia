@@ -24,9 +24,9 @@ const schemaCurriculo = {
 
 const faqCurriculo = [
   {
-    pergunta: 'Este modelo serve para vagas em Hortolândia (Jardim Amanda, Rosolen, Centro e indústrias)?',
+    pergunta: 'Este modelo serve para vagas em qualquer cidade do Brasil?',
     resposta:
-      'Sim. Os modelos Clássico, Moderno e Minimalista ATS são aceitos tanto em comércios de bairros como Jardim Amanda, Jardim Rosolen, Remanso Campineiro e Jardim Novo Ângulo quanto em grandes empresas e portais de RH da região.',
+      'Sim. Os modelos Clássico, Moderno e Minimalista ATS são aceitos tanto em comércios locais quanto em grandes empresas e portais de RH de todo o Brasil.',
   },
   {
     pergunta: 'Consigo montar e salvar em PDF direto pelo celular?',
@@ -173,7 +173,7 @@ const faqCurriculo = [
                 id="cidade"
                 name="cidade"
                 type="text"
-                placeholder="Ex.: Jardim Amanda, Hortolândia - SP"
+                placeholder="Ex.: Centro, São Paulo - SP"
                 class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
               />
             </div>
@@ -287,7 +287,7 @@ const faqCurriculo = [
               id="formacao"
               name="formacao"
               rows="2"
-              placeholder="Ex.: Tecnólogo em Logística — FATEC (2023)&#10;Ensino Médio Completo — E.E. Hortolândia (2019)"
+              placeholder="Ex.: Tecnólogo em Logística — FATEC (2023)&#10;Ensino Médio Completo — E.E. Modelo (2019)"
               class="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
             ></textarea>
           </div>
@@ -465,7 +465,7 @@ const faqCurriculo = [
               Cargo ou Objetivo Profissional
             </p>
             <p id="prev-contato" class="mt-2 text-xs leading-relaxed text-neutral-600 sm:text-sm">
-              Hortolândia - SP
+              São Paulo - SP
             </p>
             <p id="prev-extra-links" class="mt-1 hidden text-xs text-neutral-600"></p>
           </header>
@@ -536,7 +536,7 @@ const faqCurriculo = [
               Seu Nome Completo
             </h2>
             <p id="prev-carta-contato" class="mt-1 text-xs text-neutral-600">
-              Hortolândia - SP
+              São Paulo - SP
             </p>
           </header>
 
@@ -708,7 +708,7 @@ const faqCurriculo = [
     corDestaque: '#0f4c81',
     nome: 'Carlos Eduardo Ferreira',
     objetivo: 'Analista / Líder de Logística',
-    cidade: 'Jardim Rosolen, Hortolândia - SP',
+    cidade: 'Centro, São Paulo - SP',
     infoExtra: 'Início imediato • CNH B',
     telefone: '(19) 99000-0000',
     email: 'carlos.ferreira@exemplo.com',
@@ -716,9 +716,9 @@ const faqCurriculo = [
     resumo:
       'Profissional com mais de 5 anos de experiência em logística, expedição e controle de estoque. Foco em redução de erros de separação, cumprimento de prazos e organização de equipe.',
     formacao:
-      'Tecnólogo em Logística — FATEC Sumaré (2022)\nEnsino Médio Completo — E.E. Jardim Rosolen (2017)',
+      'Tecnólogo em Logística — Faculdade Exemplo (2022)\nEnsino Médio Completo — Escola Estadual Modelo (2017)',
     cursos:
-      'Operador de Empilhadeira e NR-11 — SENAI Hortolândia (2023)\nExcel Intermediário e Controle de Estoque (2024)',
+      'Operador de Empilhadeira e NR-11 — Curso Técnico (2023)\nExcel Intermediário e Controle de Estoque (2024)',
     habilidades: 'Gestão de estoque, Conferência de NF-e, Excel intermediário, Sistema WMS/ERP, Liderança operacional',
     idiomas: 'Português (Nativo)\nInglês (Leitura técnica)',
     experiencias: [
@@ -727,7 +727,7 @@ const faqCurriculo = [
         empresa: 'Centro de Distribuição Modelo Ltda',
         periodo: '03/2022 — Atual',
         atividades:
-          'Conferência de cargas e notas fiscais, roteirização de entregas na região de Campinas e controle diário de inventário em sistema WMS.',
+          'Conferência de cargas e notas fiscais, roteirização de entregas e controle diário de inventário em sistema WMS.',
       },
       {
         cargo: 'Auxiliar de Almoxarifado',
@@ -741,7 +741,7 @@ const faqCurriculo = [
     cartaEmpresa: 'Vaga de Líder de Logística',
     cartaDestinatario: 'À equipe de Recrutamento e Seleção',
     cartaTexto:
-      'Apresento meu currículo com interesse em contribuir na área de Logística. Nos últimos 5 anos atuei diretamente com recebimento, conferência de notas fiscais, controle de inventário em sistema WMS e coordenação de rotinas de expedição na região de Hortolândia.\n\nTenho facilidade para organizar fluxos de trabalho, cumprir metas de prazo com segurança e colaborar com a equipe para reduzir falhas operacionais.\n\nAgradeço pela atenção e coloco-me à disposição para uma entrevista.',
+      'Apresento meu currículo com interesse em contribuir na área de Logística. Nos últimos 5 anos atuei diretamente com recebimento, conferência de notas fiscais, controle de inventário em sistema WMS e coordenação de rotinas de expedição.\n\nTenho facilidade para organizar fluxos de trabalho, cumprir metas de prazo com segurança e colaborar com a equipe para reduzir falhas operacionais.\n\nAgradeço pela atenção e coloco-me à disposição para uma entrevista.',
   });
 
   function carregarEstado(): CurriculoData {
@@ -971,7 +971,7 @@ const faqCurriculo = [
       .map((item) => item.trim())
       .filter(Boolean);
     const contatoTexto =
-      partesContato.length > 0 ? partesContato.join('  •  ') : 'Hortolândia - SP';
+      partesContato.length > 0 ? partesContato.join('  •  ') : 'São Paulo - SP';
     document.getElementById('prev-contato')!.textContent = contatoTexto;
 
     const extras = [dados.linkedin, dados.infoExtra].map((i) => i.trim()).filter(Boolean);
@@ -1069,7 +1069,7 @@ const faqCurriculo = [
         month: 'long',
         year: 'numeric',
       });
-      const cidadeCurta = dados.cidade.trim() || 'Hortolândia - SP';
+      const cidadeCurta = dados.cidade.trim() || 'São Paulo - SP';
       document.getElementById('prev-carta-data')!.textContent = `${cidadeCurta}, ${dataHoje}`;
 
       document.getElementById('prev-carta-destinatario')!.textContent =
