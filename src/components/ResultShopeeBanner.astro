@@ -1,5 +1,5 @@
 ---
-import { getShopeeResultBanner } from '../data/shopeeResultBanners';
+import { getShopeeResultBanner, normalizarRotaShopee } from '../data/shopeeResultBanners';
 
 interface Props {
   rota?: string;
@@ -8,6 +8,70 @@ interface Props {
 
 const { rota = Astro.url.pathname, class: className = '' } = Astro.props;
 const resultado = getShopeeResultBanner(rota);
+const rotaLimpa = normalizarRotaShopee(rota);
+
+function gerarMarqueeProdutos(
+  caminho: string,
+  categoria: string,
+  titulo: string,
+): string {
+  const tituloLimpo = titulo
+    .replace(/\s+na\s+shopee\s*$/i, '')
+    .replace(/\s*,\s*/g, ' • ')
+    .replace(/\s+e\s+/gi, ' • ')
+    .trim()
+    .toUpperCase();
+
+  // Destaques específicos para rotas de maior procura
+  if (caminho === '/tinta') {
+    return 'ROLOS DE PINTURA • PINCÉIS • FITA CREPE • BANDEJAS • LONA DE PROTEÇÃO • COMPRA GARANTIDA NA SHOPEE • ';
+  }
+  if (caminho === '/piso') {
+    return 'NIVELADORES DE PISO • ESPAÇADORES • DESEMPENADEIRA • ESPÁTULA • FERRAMENTAS PARA OBRA • NA SHOPEE • ';
+  }
+
+  const porCategoria: Record<string, string> = {
+    reforma_pintura:
+      'MATERIAIS DE REFORMA • PINTURA • FERRAMENTAS • CONSTRUÇÃO • ACABAMENTO • COMPRA GARANTIDA NA SHOPEE • ',
+    churrasco:
+      'CHURRASQUEIRA • CARVÃO • ESPETOS • GRELHA • FACA E TÁBUA • ACESSÓRIOS NA SHOPEE • ',
+    embalagens_mudanca:
+      'CAIXAS DE PAPELÃO • FITA ADESIVA • PLÁSTICO BOLHA • ETIQUETAS • ITENS DE MUDANÇA • NA SHOPEE • ',
+    comercio_lojista:
+      'MAQUININHA • BALANÇA DIGITAL • EMBALAGENS • ETIQUETAS TÉRMICAS • APOIO AO LOJISTA • NA SHOPEE • ',
+    papelaria_escritorio:
+      'PAPELARIA • IMPRESSORA • TINTA E TONER • PAPEL SULFITE • ESCRITÓRIO • NA SHOPEE • ',
+    financas_organizacao:
+      'LIVROS DE FINANÇAS • PLANNERS • CADERNOS • ORGANIZADORES • PLANEJAMENTO • NA SHOPEE • ',
+    automotivo_energia:
+      'ACESSÓRIOS AUTOMOTIVOS • CARREGADOR VEICULAR • SUPORTE CELULAR • ORGANIZAÇÃO • NA SHOPEE • ',
+  };
+
+  // Se o título da rota for bem personalizado (ex.: /imc, /lista-mercado, /pix, /rodovias), destaca exatamente ele
+  if (
+    tituloLimpo &&
+    categoria === 'geral'
+  ) {
+    return `${tituloLimpo} • ACHADOS SELECIONADOS • COMPRA GARANTIDA NA SHOPEE • `;
+  }
+
+  if (
+    tituloLimpo &&
+    !['utilidades na shopee', 'utilidades recomendadas'].includes(tituloLimpo.toLowerCase()) &&
+    ['/pix', '/promocao', '/qrcode', '/rodovias', '/imc', '/lista-mercado', '/dias', '/porcentagem'].includes(caminho)
+  ) {
+    return `${tituloLimpo} • OFERTAS E COMPRA GARANTIDA NA SHOPEE • `;
+  }
+
+  return (
+    porCategoria[categoria] ??
+    `${tituloLimpo || 'OFERTAS E UTILIDADES'} • COMPRA GARANTIDA NA SHOPEE • `
+  );
+}
+
+const textoMarquee = resultado
+  ? gerarMarqueeProdutos(rotaLimpa, resultado.config.fallbackCategory, resultado.config.title)
+  : '';
 ---
 
 {
@@ -17,29 +81,120 @@ const resultado = getShopeeResultBanner(rota);
       data-shopee-result-banner={resultado.config.fallbackCategory}
       data-shopee-fallback={resultado.usouFallback ? 'true' : 'false'}
       class:list={[
-        'no-print flex flex-col gap-3 rounded-2xl border border-border border-l-[3px] border-l-[#ee4d2d]/70 bg-surface/75 px-4 py-3.5 transition-colors hover:border-[#ee4d2d]/40 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4 print:hidden',
+        'shopee-result-banner no-print mx-auto w-full min-w-0 max-w-full overflow-hidden rounded-2xl print:hidden',
         className,
       ]}
     >
-      <div class="min-w-0 space-y-1">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#ee4d2d]/30 bg-[#ee4d2d]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#f9a594] uppercase">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#ee4d2d]" aria-hidden="true" />
-          {resultado.config.badge}
-        </span>
-        <p class="font-heading text-sm font-semibold text-text sm:text-[15px]">
-          {resultado.config.title}
-        </p>
+      <!-- Faixa letreiro / marquee contínuo destacando os produtos linkados -->
+      <div class="shopee-res-marquee-wrap">
+        <div class="shopee-res-marquee-track">
+          <span class="shopee-res-marquee-item">{textoMarquee}</span>
+          <span class="shopee-res-marquee-item" aria-hidden="true">{textoMarquee}</span>
+        </div>
       </div>
 
-      <a
-        href={resultado.config.url}
-        target="_blank"
-        rel="noopener noreferrer sponsored nofollow"
-        class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#ee4d2d]/45 bg-[#ee4d2d]/15 px-4 py-2 text-xs font-semibold text-[#ffd6ce] transition hover:bg-[#ee4d2d] hover:text-white sm:w-auto"
-      >
-        <span>{resultado.config.cta}</span>
-        <span aria-hidden="true">&rarr;</span>
-      </a>
+      <!-- Conteúdo principal + botão sólido laranja Shopee -->
+      <div class="flex flex-col items-stretch justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5 sm:py-4">
+        <div class="flex min-w-0 items-center gap-3">
+          <span
+            class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ee4d2d]/50 bg-[#ee4d2d]/20 text-[#ff7355] sm:flex"
+            aria-hidden="true"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </span>
+          <div class="min-w-0 space-y-1">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#ee4d2d]/55 bg-[#ee4d2d]/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#ffd3c7] uppercase">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#ff7355]" aria-hidden="true" />
+              {resultado.config.badge}
+            </span>
+            <p class="font-heading text-sm leading-snug font-bold text-white sm:text-[15px]">
+              {resultado.config.title}
+            </p>
+          </div>
+        </div>
+
+        <a
+          href={resultado.config.url}
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+          class="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#ee4d2d] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_-8px_rgba(238,77,45,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f05d40] sm:w-auto sm:text-sm"
+        >
+          <span>{resultado.config.cta}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12" />
+            <path d="m11 5 5 5-5 5" />
+          </svg>
+        </a>
+      </div>
     </aside>
   )
 }
+
+<style>
+  .shopee-result-banner {
+    border: 1px solid rgba(238, 77, 45, 0.5);
+    border-left: 4px solid #ee4d2d;
+    background: linear-gradient(135deg, #181316 0%, #271512 55%, #371811 100%);
+    box-shadow:
+      0 10px 26px -14px rgba(238, 77, 45, 0.45),
+      0 4px 12px -6px rgba(0, 0, 0, 0.65);
+  }
+
+  .shopee-res-marquee-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid rgba(238, 77, 45, 0.28);
+    background: rgba(238, 77, 45, 0.16);
+    padding: 0.28rem 0;
+  }
+
+  .shopee-res-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: shopee-res-marquee 24s linear infinite;
+  }
+
+  .shopee-result-banner:hover .shopee-res-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .shopee-res-marquee-item {
+    white-space: nowrap;
+    padding-right: 0.75rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: #ffd8ce;
+    text-transform: uppercase;
+  }
+
+  @keyframes shopee-res-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shopee-res-marquee-track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .shopee-res-marquee-item[aria-hidden='true'] {
+      display: none;
+    }
+
+    .shopee-res-marquee-item {
+      white-space: normal;
+      text-align: center;
+      padding: 0 0.75rem;
+    }
+  }
+</style>
