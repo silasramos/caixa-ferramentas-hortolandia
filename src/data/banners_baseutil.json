@@ -1,8 +1,8 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01 22:08",
+  "atualizadoEm": "2027-01-01 23:45",
   "fallback": {
-    "url": "https://shopee.com.br/search?keyword=organizacao%20utilidades%20casa%20escritorio",
+    "url": "https://s.shopee.com.br/6L7Fv6uqRi",
     "title": "Utilidades para Casa, Trabalho e Dia a Dia na Shopee",
     "badge": "Seleção fixa • Shopee",
     "cta": "Ver categoria na Shopee",
@@ -16,7 +16,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+      "url": "https://s.shopee.com.br/3g6UjdWjpT"
     },
     {
       "rota": "/avista",
@@ -25,7 +25,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/caixa-dagua",
@@ -34,7 +34,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Materiais de Reforma e Pintura na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+      "url": "https://s.shopee.com.br/BWcZfcGYI"
     },
     {
       "rota": "/campinas/frete",
@@ -43,7 +43,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/churrasco",
@@ -52,7 +52,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Churrasqueira, Carvão, Espetos e Acessórios na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=churrasqueira%20carvao%20espetos%20acessorios"
+      "url": "https://s.shopee.com.br/gStApUIrm"
     },
     {
       "rota": "/combustivel",
@@ -61,7 +61,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Acessórios Automotivos, Carregadores e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro"
+      "url": "https://s.shopee.com.br/8VBkVHUPfr"
     },
     {
       "rota": "/contrato",
@@ -70,7 +70,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+      "url": "https://s.shopee.com.br/6L7FvPIN8F"
     },
     {
       "rota": "/cubagem",
@@ -79,7 +79,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas"
+      "url": "https://s.shopee.com.br/40jL9GNYAa"
     },
     {
       "rota": "/curriculo",
@@ -88,7 +88,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+      "url": "https://s.shopee.com.br/6L7FvPIN8F"
     },
     {
       "rota": "/custo-carro",
@@ -97,7 +97,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Acessórios Automotivos, Carregadores e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro"
+      "url": "https://s.shopee.com.br/8VBkVHUPfr"
     },
     {
       "rota": "/decimo-terceiro",
@@ -106,7 +106,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/dias",
@@ -115,7 +115,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Agendas, Calendários e Organização de Mesa na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/30qnxWxicO"
     },
     {
       "rota": "/dividas",
@@ -124,7 +124,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/divisor",
@@ -133,7 +133,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades para Casa, Trabalho e Dia a Dia na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/energia",
@@ -142,7 +142,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Acessórios Automotivos, Carregadores e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro"
+      "url": "https://s.shopee.com.br/8VBkVHUPfr"
     },
     {
       "rota": "/equilibrio",
@@ -151,7 +151,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/3g6UjdWjpT"
     },
     {
       "rota": "/ferias",
@@ -160,7 +160,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/financiamento",
@@ -169,7 +169,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/frete",
@@ -178,7 +178,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas"
+      "url": "https://s.shopee.com.br/40jL9GNYAa"
     },
     {
       "rota": "/hora-extra",
@@ -187,7 +187,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/hortolandia/frete",
@@ -196,7 +196,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/imc",
@@ -205,7 +205,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Garrafas de Água, Balança Digital e Bem-Estar na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/40jL9TV5Me"
     },
     {
       "rota": "/juros-compostos",
@@ -214,7 +214,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/lista-mercado",
@@ -223,7 +223,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Organizadores de Despensa e Sacolas Retornáveis na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/3qPuxFC6Ms"
     },
     {
       "rota": "/medidas-obra",
@@ -232,7 +232,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Materiais de Reforma e Pintura na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+      "url": "https://s.shopee.com.br/BWcZfcGYI"
     },
     {
       "rota": "/mei",
@@ -241,7 +241,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+      "url": "https://s.shopee.com.br/3g6UjdWjpT"
     },
     {
       "rota": "/moradia",
@@ -250,7 +250,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/mudanca",
@@ -259,7 +259,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas"
+      "url": "https://s.shopee.com.br/40jL9GNYAa"
     },
     {
       "rota": "/obra",
@@ -268,7 +268,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Materiais de Reforma e Pintura na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+      "url": "https://s.shopee.com.br/BWcZfcGYI"
     },
     {
       "rota": "/orcamento",
@@ -277,7 +277,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+      "url": "https://s.shopee.com.br/6L7FvPIN8F"
     },
     {
       "rota": "/pdf",
@@ -286,7 +286,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+      "url": "https://s.shopee.com.br/6L7FvPIN8F"
     },
     {
       "rota": "/piso",
@@ -295,7 +295,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Niveladores, Espaçadores e Ferramentas para Piso na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=espacador%20nivelador%20piso%20desempenadeira%20rejunte"
+      "url": "https://s.shopee.com.br/20yGlxD8tg"
     },
     {
       "rota": "/pix",
@@ -304,7 +304,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Suporte de Pix, Display de Balcão e Maquininha na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/2gDxZFUqky"
     },
     {
       "rota": "/porcentagem",
@@ -313,7 +313,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Calculadoras de Mesa e Escritório na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/4LMBYN5I5Y"
     },
     {
       "rota": "/preco",
@@ -322,7 +322,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+      "url": "https://s.shopee.com.br/3g6UjdWjpT"
     },
     {
       "rota": "/promocao",
@@ -331,7 +331,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Etiquetas de Preço, Placas e Apoio ao Lojista na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/Lq2n5IyHg"
     },
     {
       "rota": "/qrcode",
@@ -340,7 +340,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Etiquetas Térmicas e Display de Acrílico na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/3BAEALXIpU"
     },
     {
       "rota": "/recibo",
@@ -349,7 +349,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+      "url": "https://s.shopee.com.br/6L7FvPIN8F"
     },
     {
       "rota": "/rescisao",
@@ -358,7 +358,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+      "url": "https://s.shopee.com.br/7fcdVAHKTc"
     },
     {
       "rota": "/rodovias",
@@ -367,7 +367,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Suporte Celular, Carregador Veicular e Viagem na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/3Vn4Z0ZI3l"
     },
     {
       "rota": "/servicos",
@@ -376,7 +376,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/sumare/frete",
@@ -385,7 +385,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/tabelas/checklist-mudanca",
@@ -394,7 +394,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/tabelas/formulas-porcentagem",
@@ -403,7 +403,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/tabelas/regras-mei",
@@ -412,7 +412,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": ""
+      "url": "https://s.shopee.com.br/6L7Fv6uqRi"
     },
     {
       "rota": "/taxas-marketplace",
@@ -421,7 +421,7 @@
       "badge": "Seleção fixa • Shopee",
       "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
       "cta": "Ver categoria na Shopee",
-      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+      "url": "https://s.shopee.com.br/3g6UjdWjpT"
     },
     {
       "rota": "/tinta",
