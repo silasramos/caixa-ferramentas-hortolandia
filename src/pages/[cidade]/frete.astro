@@ -4,6 +4,7 @@ import FreteCalculadora from '../../components/FreteCalculadora.astro';
 import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
 import DestaquesLocais from '../../components/DestaquesLocais.astro';
 import InboundBanner from '../../components/InboundBanner.astro';
+import ResultShopeeBanner from '../../components/ResultShopeeBanner.astro';
 import type { CidadeDados } from '../../data/cidades/hortolandia';
 import { campinas } from '../../data/cidades/campinas';
 import { hortolandia } from '../../data/cidades/hortolandia';
@@ -60,6 +61,8 @@ const pageDescription = `Calcule a distância aproximada entre bairros de ${cida
       tituloResumo={`Resumo em ${nomeLimpo}`}
       idPrefix={`frete-${cidadeDados.slug}`}
     />
+
+    <ResultShopeeBanner />
 
     <!-- Compartilhar no WhatsApp com o link da cidade -->
     <CompartilharWhatsApp

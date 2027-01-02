@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../../components/InboundBanner.astro';
+import ResultShopeeBanner from '../../components/ResultShopeeBanner.astro';
 import { site } from '../../data/site';
 
 const pageTitle = 'Tabela de Regras do MEI e Limite Proporcional';
@@ -115,6 +116,8 @@ const pageDescription =
       caminho="/tabelas/regras-mei"
       mensagem={`Tabela rápida de regras e limite proporcional do MEI no ${site.nome}: ${site.url}/tabelas/regras-mei`}
     />
+
+    <ResultShopeeBanner />
 
     <InboundBanner categoria="comercio_mei" />
   </article>

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../../components/InboundBanner.astro';
+import ResultShopeeBanner from '../../components/ResultShopeeBanner.astro';
 import { site } from '../../data/site';
 
 const pageTitle = 'Checklist de Mudança por Prazo (Tabela Pronta)';
@@ -88,6 +89,8 @@ const pageDescription =
       caminho="/tabelas/checklist-mudanca"
       mensagem={`Checklist pronto de mudança residencial (30 dias antes até o pós-mudança) no ${site.nome}: ${site.url}/tabelas/checklist-mudanca`}
     />
+
+    <ResultShopeeBanner />
 
     <InboundBanner categoria="frete_rotas" />
   </article>

@@ -71,20 +71,34 @@ def extract_page_title(file_path: Path) -> str:
 
 
 def scan_project_tool_routes() -> list[dict]:
-    """Encontra todas as páginas .astro em src/pages que usam ToolShell."""
+    """Encontra todas as páginas .astro em src/pages que usam ToolShell ou ResultShopeeBanner."""
     found: list[dict] = []
     if not PAGES_DIR.exists():
         return found
 
     for astro_file in sorted(PAGES_DIR.rglob("*.astro")):
         rel = astro_file.relative_to(PAGES_DIR).as_posix()
-        if "[" in rel or rel in {"404.astro", "index.astro"}:
+        if rel in {"404.astro", "index.astro"}:
             continue
         try:
             content = astro_file.read_text(encoding="utf-8")
         except Exception:
             continue
-        if "ToolShell" not in content:
+        if "ToolShell" not in content and "ResultShopeeBanner" not in content:
+            continue
+
+        if rel == "[cidade]/frete.astro":
+            for slug, label in [
+                ("campinas", "Campinas-SP"),
+                ("hortolandia", "Hortolândia-SP"),
+                ("sumare", "Sumaré-SP"),
+            ]:
+                found.append({
+                    "rota": f"/{slug}/frete",
+                    "nome": f"Calculadora de Frete em {label}",
+                })
+            continue
+        if "[" in rel:
             continue
 
         route = "/" + re.sub(r"(/index)?\.astro$", "", rel)

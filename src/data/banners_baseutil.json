@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizadoEm": "2027-01-01 22:03",
+  "atualizadoEm": "2027-01-01 22:08",
   "fallback": {
     "url": "https://shopee.com.br/search?keyword=organizacao%20utilidades%20casa%20escritorio",
     "title": "Utilidades para Casa, Trabalho e Dia a Dia na Shopee",
@@ -35,6 +35,15 @@
       "title": "Materiais de Reforma e Pintura na Shopee",
       "cta": "Ver categoria na Shopee",
       "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+    },
+    {
+      "rota": "/campinas/frete",
+      "nome": "Calculadora de Frete em Campinas-SP",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
     },
     {
       "rota": "/churrasco",
@@ -179,6 +188,15 @@
       "title": "Livros de Finanças, Planners e Organização na Shopee",
       "cta": "Ver categoria na Shopee",
       "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/hortolandia/frete",
+      "nome": "Calculadora de Frete em Hortolândia-SP",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
     },
     {
       "rota": "/imc",
@@ -348,6 +366,51 @@
       "fallbackCategory": "automotivo_energia",
       "badge": "Seleção fixa • Shopee",
       "title": "Suporte Celular, Carregador Veicular e Viagem na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/servicos",
+      "nome": "Telefones de Emergência e Serviços Úteis",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/sumare/frete",
+      "nome": "Calculadora de Frete em Sumaré-SP",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/tabelas/checklist-mudanca",
+      "nome": "Checklist de Mudança por Prazo",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/tabelas/formulas-porcentagem",
+      "nome": "Fórmulas de Porcentagem e Exemplos Prontos",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/tabelas/regras-mei",
+      "nome": "Tabela de Regras do MEI (Guia Prático)",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades recomendadas na Shopee",
       "cta": "Ver categoria na Shopee",
       "url": ""
     },

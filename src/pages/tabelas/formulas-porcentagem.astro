@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import CompartilharWhatsApp from '../../components/CompartilharWhatsApp.astro';
 import InboundBanner from '../../components/InboundBanner.astro';
+import ResultShopeeBanner from '../../components/ResultShopeeBanner.astro';
 import { site } from '../../data/site';
 
 const pageTitle = 'Tabela de Fórmulas de Porcentagem (Com Exemplos Prontos)';
@@ -104,6 +105,8 @@ const pageDescription =
       caminho="/tabelas/formulas-porcentagem"
       mensagem={`Tabela pronta de fórmulas de porcentagem com exemplos resolvidos no ${site.nome}: ${site.url}/tabelas/formulas-porcentagem`}
     />
+
+    <ResultShopeeBanner />
 
     <InboundBanner categoria="geral" />
   </article>

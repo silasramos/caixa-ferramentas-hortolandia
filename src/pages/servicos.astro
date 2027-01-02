@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import DestaquesLocais from '../components/DestaquesLocais.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import InboundBanner from '../components/InboundBanner.astro';
 
 interface CanalServico {
@@ -503,6 +504,8 @@ const faqServicos = [
       caminho="/servicos"
       chamada="Achou útil? Compartilhe estes telefones oficiais de emergência e utilidade pública."
     />
+
+    <ResultShopeeBanner />
 
     <ToolFaq itens={faqServicos} />
 
