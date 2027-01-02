@@ -116,3 +116,4 @@
 - 2027-01-01 — Criado painel local `ferramentas_banners/painel_banners.py` + `abrir_painel_banners.bat` (Python stdlib, `http://127.0.0.1:8765`), fonte editável `src/data/banners_baseutil.json` (40 rotas: 27 preenchidas, 13 pendentes) e ajustado `ResultShopeeBanner.astro` para ocultar automaticamente quando a URL estiver vazia.
 - 2027-01-01 — Painel de banners expandido de 40 para 47 rotas (incluindo `/campinas/frete`, `/hortolandia/frete`, `/sumare/frete`, `/servicos` e as 3 `/tabelas/*`), preservando os 27 links já preenchidos.
 - 2027-01-01 — Adicionado Google Tag Manager (`GTM-WH72HRTL`) globalmente no `<head>` (e `<noscript>` após `<body>`) em `src/layouts/Layout.astro`, sem duplicação de script.
+- 2027-01-01 — Adicionado Google Analytics 4 (`G-ZMJGVWD8D3` via `gtag.js`) no `<head>` de `src/layouts/Layout.astro`, reaproveitando o mesmo `window.dataLayer` do GTM.
