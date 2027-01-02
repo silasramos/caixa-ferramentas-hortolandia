@@ -1,3 +1,7 @@
+// ARQUIVO GERADO AUTOMATICAMENTE PELO PAINEL LOCAL:
+// ferramentas_banners/painel_banners.py
+// Fonte de verdade editável: src/data/banners_baseutil.json
+
 export type ShopeeFallbackCategory =
   | 'reforma_pintura'
   | 'churrasco'
@@ -16,120 +20,295 @@ export interface ShopeeResultBannerConfig {
   fallbackCategory: ShopeeFallbackCategory;
 }
 
-const bannerGrupos: Record<ShopeeFallbackCategory, ShopeeResultBannerConfig> = {
-  reforma_pintura: {
-    url: 'https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao',
-    title: 'Materiais de Reforma e Pintura na Shopee',
-    badge: 'Seleção fixa • Shopee',
-    cta: 'Ver categoria na Shopee',
-    fallbackCategory: 'reforma_pintura',
-  },
-  churrasco: {
-    url: 'https://shopee.com.br/search?keyword=churrasqueira%20carvao%20espetos%20acessorios',
-    title: 'Churrasqueira, Carvão, Espetos e Acessórios na Shopee',
-    badge: 'Seleção fixa • Shopee',
-    cta: 'Ver categoria na Shopee',
-    fallbackCategory: 'churrasco',
-  },
-  embalagens_mudanca: {
-    url: 'https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas',
-    title: 'Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee',
-    badge: 'Seleção fixa • Shopee',
-    cta: 'Ver categoria na Shopee',
-    fallbackCategory: 'embalagens_mudanca',
-  },
-  comercio_lojista: {
+export const shopeeResultBannerFallback: ShopeeResultBannerConfig = {
+  url: 'https://shopee.com.br/search?keyword=organizacao%20utilidades%20casa%20escritorio',
+  title: 'Utilidades para Casa, Trabalho e Dia a Dia na Shopee',
+  badge: 'Seleção fixa • Shopee',
+  cta: 'Ver categoria na Shopee',
+  fallbackCategory: 'geral',
+};
+
+export const shopeeResultBannersPorRota: Record<string, ShopeeResultBannerConfig> = {
+  '/atacado': {
     url: 'https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista',
     title: 'Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee',
     badge: 'Seleção fixa • Shopee',
     cta: 'Ver categoria na Shopee',
     fallbackCategory: 'comercio_lojista',
   },
-  papelaria_escritorio: {
-    url: 'https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite',
-    title: 'Papelaria, Impressora, Tinta e Escritório na Shopee',
-    badge: 'Seleção fixa • Shopee',
-    cta: 'Ver categoria na Shopee',
-    fallbackCategory: 'papelaria_escritorio',
-  },
-  financas_organizacao: {
-    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+  '/avista': {
+    url: '',
     title: 'Livros de Finanças, Planners e Organização na Shopee',
     badge: 'Seleção fixa • Shopee',
     cta: 'Ver categoria na Shopee',
     fallbackCategory: 'financas_organizacao',
   },
-  automotivo_energia: {
+  '/caixa-dagua': {
+    url: 'https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao',
+    title: 'Materiais de Reforma e Pintura na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'reforma_pintura',
+  },
+  '/churrasco': {
+    url: 'https://shopee.com.br/search?keyword=churrasqueira%20carvao%20espetos%20acessorios',
+    title: 'Churrasqueira, Carvão, Espetos e Acessórios na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'churrasco',
+  },
+  '/combustivel': {
     url: 'https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro',
     title: 'Acessórios Automotivos, Carregadores e Organização na Shopee',
     badge: 'Seleção fixa • Shopee',
     cta: 'Ver categoria na Shopee',
     fallbackCategory: 'automotivo_energia',
   },
-  geral: {
-    url: 'https://shopee.com.br/search?keyword=organizacao%20utilidades%20casa%20escritorio',
+  '/contrato': {
+    url: 'https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite',
+    title: 'Papelaria, Impressora, Tinta e Escritório na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'papelaria_escritorio',
+  },
+  '/cubagem': {
+    url: 'https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas',
+    title: 'Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'embalagens_mudanca',
+  },
+  '/curriculo': {
+    url: 'https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite',
+    title: 'Papelaria, Impressora, Tinta e Escritório na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'papelaria_escritorio',
+  },
+  '/custo-carro': {
+    url: 'https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro',
+    title: 'Acessórios Automotivos, Carregadores e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'automotivo_energia',
+  },
+  '/decimo-terceiro': {
+    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/dias': {
+    url: '',
+    title: 'Agendas, Calendários e Organização de Mesa na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'geral',
+  },
+  '/dividas': {
+    url: '',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/divisor': {
+    url: '',
     title: 'Utilidades para Casa, Trabalho e Dia a Dia na Shopee',
     badge: 'Seleção fixa • Shopee',
     cta: 'Ver categoria na Shopee',
     fallbackCategory: 'geral',
   },
-};
-
-export const shopeeResultBannerFallback: ShopeeResultBannerConfig = bannerGrupos.geral;
-
-/**
- * Mapeamento por rota (normalizada sem barra final) para URLs fixas/perenes de busca na Shopee.
- * Não utiliza links promocionais temporários.
- */
-export const shopeeResultBannersPorRota: Record<string, ShopeeResultBannerConfig> = {
-  // Reforma, pintura e construção
-  '/tinta': {
-    ...bannerGrupos.reforma_pintura,
-    url: 'https://shopee.com.br/search?keyword=rolo%20pintura%20tinta%20fita%20crepe%20pincel',
-    title: 'Rolos, Pincéis, Fita Crepe e Acessórios de Pintura na Shopee',
+  '/energia': {
+    url: 'https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro',
+    title: 'Acessórios Automotivos, Carregadores e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'automotivo_energia',
+  },
+  '/equilibrio': {
+    url: '',
+    title: 'Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'comercio_lojista',
+  },
+  '/ferias': {
+    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/financiamento': {
+    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/frete': {
+    url: 'https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas',
+    title: 'Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'embalagens_mudanca',
+  },
+  '/hora-extra': {
+    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/imc': {
+    url: '',
+    title: 'Garrafas de Água, Balança Digital e Bem-Estar na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'geral',
+  },
+  '/juros-compostos': {
+    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/lista-mercado': {
+    url: '',
+    title: 'Organizadores de Despensa e Sacolas Retornáveis na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'geral',
+  },
+  '/medidas-obra': {
+    url: 'https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao',
+    title: 'Materiais de Reforma e Pintura na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'reforma_pintura',
+  },
+  '/mei': {
+    url: 'https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista',
+    title: 'Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'comercio_lojista',
+  },
+  '/moradia': {
+    url: '',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/mudanca': {
+    url: 'https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas',
+    title: 'Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'embalagens_mudanca',
+  },
+  '/obra': {
+    url: 'https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao',
+    title: 'Materiais de Reforma e Pintura na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'reforma_pintura',
+  },
+  '/orcamento': {
+    url: 'https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite',
+    title: 'Papelaria, Impressora, Tinta e Escritório na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'papelaria_escritorio',
+  },
+  '/pdf': {
+    url: 'https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite',
+    title: 'Papelaria, Impressora, Tinta e Escritório na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'papelaria_escritorio',
   },
   '/piso': {
-    ...bannerGrupos.reforma_pintura,
     url: 'https://shopee.com.br/search?keyword=espacador%20nivelador%20piso%20desempenadeira%20rejunte',
     title: 'Niveladores, Espaçadores e Ferramentas para Piso na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'reforma_pintura',
   },
-  '/obra': bannerGrupos.reforma_pintura,
-  '/medidas-obra': bannerGrupos.reforma_pintura,
-  '/caixa-dagua': bannerGrupos.reforma_pintura,
-
-  // Churrasco
-  '/churrasco': bannerGrupos.churrasco,
-
-  // Frete, cubagem e mudança
-  '/frete': bannerGrupos.embalagens_mudanca,
-  '/cubagem': bannerGrupos.embalagens_mudanca,
-  '/mudanca': bannerGrupos.embalagens_mudanca,
-
-  // MEI, vendas e loja
-  '/mei': bannerGrupos.comercio_lojista,
-  '/preco': bannerGrupos.comercio_lojista,
-  '/atacado': bannerGrupos.comercio_lojista,
-  '/taxas-marketplace': bannerGrupos.comercio_lojista,
-
-  // Papelaria e documentos
-  '/curriculo': bannerGrupos.papelaria_escritorio,
-  '/recibo': bannerGrupos.papelaria_escritorio,
-  '/contrato': bannerGrupos.papelaria_escritorio,
-  '/orcamento': bannerGrupos.papelaria_escritorio,
-  '/pdf': bannerGrupos.papelaria_escritorio,
-
-  // Finanças, CLT e planejamento
-  '/decimo-terceiro': bannerGrupos.financas_organizacao,
-  '/ferias': bannerGrupos.financas_organizacao,
-  '/rescisao': bannerGrupos.financas_organizacao,
-  '/hora-extra': bannerGrupos.financas_organizacao,
-  '/financiamento': bannerGrupos.financas_organizacao,
-  '/juros-compostos': bannerGrupos.financas_organizacao,
-
-  // Energia e automotivo
-  '/energia': bannerGrupos.automotivo_energia,
-  '/combustivel': bannerGrupos.automotivo_energia,
-  '/custo-carro': bannerGrupos.automotivo_energia,
+  '/pix': {
+    url: '',
+    title: 'Suporte de Pix, Display de Balcão e Maquininha na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'comercio_lojista',
+  },
+  '/porcentagem': {
+    url: '',
+    title: 'Calculadoras de Mesa e Escritório na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'geral',
+  },
+  '/preco': {
+    url: 'https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista',
+    title: 'Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'comercio_lojista',
+  },
+  '/promocao': {
+    url: '',
+    title: 'Etiquetas de Preço, Placas e Apoio ao Lojista na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'comercio_lojista',
+  },
+  '/qrcode': {
+    url: '',
+    title: 'Etiquetas Térmicas e Display de Acrílico na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'papelaria_escritorio',
+  },
+  '/recibo': {
+    url: 'https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite',
+    title: 'Papelaria, Impressora, Tinta e Escritório na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'papelaria_escritorio',
+  },
+  '/rescisao': {
+    url: 'https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao',
+    title: 'Livros de Finanças, Planners e Organização na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'financas_organizacao',
+  },
+  '/rodovias': {
+    url: '',
+    title: 'Suporte Celular, Carregador Veicular e Viagem na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'automotivo_energia',
+  },
+  '/taxas-marketplace': {
+    url: 'https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista',
+    title: 'Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'comercio_lojista',
+  },
+  '/tinta': {
+    url: 'https://shopee.com.br/search?keyword=rolo%20pintura%20tinta%20fita%20crepe%20pincel',
+    title: 'Rolos, Pincéis, Fita Crepe e Acessórios de Pintura na Shopee',
+    badge: 'Seleção fixa • Shopee',
+    cta: 'Ver categoria na Shopee',
+    fallbackCategory: 'reforma_pintura',
+  },
 };
 
 export function normalizarRotaShopee(pathname: string): string {
@@ -140,11 +319,13 @@ export function normalizarRotaShopee(pathname: string): string {
 export function getShopeeResultBanner(pathname: string): {
   config: ShopeeResultBannerConfig;
   usouFallback: boolean;
-} {
+} | null {
   const rota = normalizarRotaShopee(pathname);
-  const especifico = shopeeResultBannersPorRota[rota];
-  if (especifico) {
+  if (Object.prototype.hasOwnProperty.call(shopeeResultBannersPorRota, rota)) {
+    const especifico = shopeeResultBannersPorRota[rota];
+    if (!especifico.url.trim()) return null;
     return { config: especifico, usouFallback: false };
   }
+  if (!shopeeResultBannerFallback.url.trim()) return null;
   return { config: shopeeResultBannerFallback, usouFallback: true };
 }

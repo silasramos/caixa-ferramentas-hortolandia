@@ -1,0 +1,373 @@
+{
+  "versao": 1,
+  "atualizadoEm": "2027-01-01 22:03",
+  "fallback": {
+    "url": "https://shopee.com.br/search?keyword=organizacao%20utilidades%20casa%20escritorio",
+    "title": "Utilidades para Casa, Trabalho e Dia a Dia na Shopee",
+    "badge": "Seleção fixa • Shopee",
+    "cta": "Ver categoria na Shopee",
+    "fallbackCategory": "geral"
+  },
+  "banners": [
+    {
+      "rota": "/atacado",
+      "nome": "Comparador de Embalagens e Atacado",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+    },
+    {
+      "rota": "/avista",
+      "nome": "À Vista com Desconto vs. Parcelado",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/caixa-dagua",
+      "nome": "Calculadora de Caixa d'Água",
+      "fallbackCategory": "reforma_pintura",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Materiais de Reforma e Pintura na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+    },
+    {
+      "rota": "/churrasco",
+      "nome": "Calculadora de Churrasco",
+      "fallbackCategory": "churrasco",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Churrasqueira, Carvão, Espetos e Acessórios na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=churrasqueira%20carvao%20espetos%20acessorios"
+    },
+    {
+      "rota": "/combustivel",
+      "nome": "Álcool ou Gasolina + Custo do Trajeto",
+      "fallbackCategory": "automotivo_energia",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Acessórios Automotivos, Carregadores e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro"
+    },
+    {
+      "rota": "/contrato",
+      "nome": "Gerador de Contrato Simples",
+      "fallbackCategory": "papelaria_escritorio",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+    },
+    {
+      "rota": "/cubagem",
+      "nome": "Peso Cubado e Volume de Carga (m³)",
+      "fallbackCategory": "embalagens_mudanca",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas"
+    },
+    {
+      "rota": "/curriculo",
+      "nome": "Gerador de Currículo Profissional PDF",
+      "fallbackCategory": "papelaria_escritorio",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+    },
+    {
+      "rota": "/custo-carro",
+      "nome": "Calculadora de Custo do Carro por Km",
+      "fallbackCategory": "automotivo_energia",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Acessórios Automotivos, Carregadores e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro"
+    },
+    {
+      "rota": "/decimo-terceiro",
+      "nome": "Calculadora de 13º Salário",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/dias",
+      "nome": "Contador de Dias e Prazos",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Agendas, Calendários e Organização de Mesa na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/dividas",
+      "nome": "Planejador de Quitação de Dívidas",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/divisor",
+      "nome": "Divisor de Conta com Gorjeta",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Utilidades para Casa, Trabalho e Dia a Dia na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/energia",
+      "nome": "Conta de Luz por Aparelho (kWh)",
+      "fallbackCategory": "automotivo_energia",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Acessórios Automotivos, Carregadores e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=acessorios%20automotivos%20carregadores%20organizacao%20carro"
+    },
+    {
+      "rota": "/equilibrio",
+      "nome": "Calculadora de Ponto de Equilíbrio",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/ferias",
+      "nome": "Calculadora de Férias e Abono",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/financiamento",
+      "nome": "Simulador de Financiamento (Price)",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/frete",
+      "nome": "Calculadora de Frete e Peso Cúbico",
+      "fallbackCategory": "embalagens_mudanca",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas"
+    },
+    {
+      "rota": "/hora-extra",
+      "nome": "Hora Extra e 13º (Bruto)",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/imc",
+      "nome": "Calculadora de IMC e Água Diária",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Garrafas de Água, Balança Digital e Bem-Estar na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/juros-compostos",
+      "nome": "Juros Compostos e Reserva",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/lista-mercado",
+      "nome": "Lista de Compras de Mercado",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Organizadores de Despensa e Sacolas Retornáveis na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/medidas-obra",
+      "nome": "Estimador de Tinta, Rodapé e Medidas",
+      "fallbackCategory": "reforma_pintura",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Materiais de Reforma e Pintura na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+    },
+    {
+      "rota": "/mei",
+      "nome": "Calculadora MEI e Limite Anual",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+    },
+    {
+      "rota": "/moradia",
+      "nome": "Aluguel vs. Financiamento",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/mudanca",
+      "nome": "Checklist de Mudança + Caixas",
+      "fallbackCategory": "embalagens_mudanca",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Caixas, Fita Adesiva, Plástico Bolha e Etiquetas na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=caixas%20papelao%20fita%20adesiva%20plastico%20bolha%20etiquetas"
+    },
+    {
+      "rota": "/obra",
+      "nome": "Calculadora de Obra Completa e Custos",
+      "fallbackCategory": "reforma_pintura",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Materiais de Reforma e Pintura na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=materiais%20de%20reforma%20pintura%20construcao"
+    },
+    {
+      "rota": "/orcamento",
+      "nome": "Gerador de Orçamento Simples PDF",
+      "fallbackCategory": "papelaria_escritorio",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+    },
+    {
+      "rota": "/pdf",
+      "nome": "Gerador de PDF Universal",
+      "fallbackCategory": "papelaria_escritorio",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+    },
+    {
+      "rota": "/piso",
+      "nome": "Calculadora de Piso, Azulejo e Argamassa",
+      "fallbackCategory": "reforma_pintura",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Niveladores, Espaçadores e Ferramentas para Piso na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=espacador%20nivelador%20piso%20desempenadeira%20rejunte"
+    },
+    {
+      "rota": "/pix",
+      "nome": "Gerador de Pix Copia e Cola",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Suporte de Pix, Display de Balcão e Maquininha na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/porcentagem",
+      "nome": "Calculadora de Porcentagem e Regra de 3",
+      "fallbackCategory": "geral",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Calculadoras de Mesa e Escritório na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/preco",
+      "nome": "Preço de Venda e Taxa de Maquininha",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+    },
+    {
+      "rota": "/promocao",
+      "nome": "Simulador de Promoção (Leve X Pague Y)",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Etiquetas de Preço, Placas e Apoio ao Lojista na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/qrcode",
+      "nome": "Gerador de QR Code Universal",
+      "fallbackCategory": "papelaria_escritorio",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Etiquetas Térmicas e Display de Acrílico na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/recibo",
+      "nome": "Gerador de Recibo PDF",
+      "fallbackCategory": "papelaria_escritorio",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Papelaria, Impressora, Tinta e Escritório na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=papelaria%20escritorio%20impressora%20tinta%20sulfite"
+    },
+    {
+      "rota": "/rescisao",
+      "nome": "Calculadora de Rescisão CLT",
+      "fallbackCategory": "financas_organizacao",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Livros de Finanças, Planners e Organização na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=livros%20financas%20pessoais%20planner%20organizacao"
+    },
+    {
+      "rota": "/rodovias",
+      "nome": "Guia de Rodovias (SP)",
+      "fallbackCategory": "automotivo_energia",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Suporte Celular, Carregador Veicular e Viagem na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": ""
+    },
+    {
+      "rota": "/taxas-marketplace",
+      "nome": "Calculadora de Taxas de Marketplace e Maquininha",
+      "fallbackCategory": "comercio_lojista",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Maquininha, Embalagens, Balança e Apoio ao Lojista na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=maquininha%20balanca%20digital%20embalagens%20lojista"
+    },
+    {
+      "rota": "/tinta",
+      "nome": "Calculadora de Tinta por m² e Demãos",
+      "fallbackCategory": "reforma_pintura",
+      "badge": "Seleção fixa • Shopee",
+      "title": "Rolos, Pincéis, Fita Crepe e Acessórios de Pintura na Shopee",
+      "cta": "Ver categoria na Shopee",
+      "url": "https://shopee.com.br/search?keyword=rolo%20pintura%20tinta%20fita%20crepe%20pincel"
+    }
+  ]
+}

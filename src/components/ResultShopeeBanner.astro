@@ -7,35 +7,39 @@ interface Props {
 }
 
 const { rota = Astro.url.pathname, class: className = '' } = Astro.props;
-const { config, usouFallback } = getShopeeResultBanner(rota);
+const resultado = getShopeeResultBanner(rota);
 ---
 
-<aside
-  aria-label="Sugestão de categoria na Shopee"
-  data-shopee-result-banner={config.fallbackCategory}
-  data-shopee-fallback={usouFallback ? 'true' : 'false'}
-  class:list={[
-    'no-print flex flex-col gap-3 rounded-2xl border border-border border-l-[3px] border-l-[#ee4d2d]/70 bg-surface/75 px-4 py-3.5 transition-colors hover:border-[#ee4d2d]/40 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4 print:hidden',
-    className,
-  ]}
->
-  <div class="min-w-0 space-y-1">
-    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#ee4d2d]/30 bg-[#ee4d2d]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#f9a594] uppercase">
-      <span class="h-1.5 w-1.5 rounded-full bg-[#ee4d2d]" aria-hidden="true" />
-      {config.badge}
-    </span>
-    <p class="font-heading text-sm font-semibold text-text sm:text-[15px]">
-      {config.title}
-    </p>
-  </div>
+{
+  resultado && (
+    <aside
+      aria-label="Sugestão de categoria na Shopee"
+      data-shopee-result-banner={resultado.config.fallbackCategory}
+      data-shopee-fallback={resultado.usouFallback ? 'true' : 'false'}
+      class:list={[
+        'no-print flex flex-col gap-3 rounded-2xl border border-border border-l-[3px] border-l-[#ee4d2d]/70 bg-surface/75 px-4 py-3.5 transition-colors hover:border-[#ee4d2d]/40 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4 print:hidden',
+        className,
+      ]}
+    >
+      <div class="min-w-0 space-y-1">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#ee4d2d]/30 bg-[#ee4d2d]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#f9a594] uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#ee4d2d]" aria-hidden="true" />
+          {resultado.config.badge}
+        </span>
+        <p class="font-heading text-sm font-semibold text-text sm:text-[15px]">
+          {resultado.config.title}
+        </p>
+      </div>
 
-  <a
-    href={config.url}
-    target="_blank"
-    rel="noopener noreferrer sponsored nofollow"
-    class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#ee4d2d]/45 bg-[#ee4d2d]/15 px-4 py-2 text-xs font-semibold text-[#ffd6ce] transition hover:bg-[#ee4d2d] hover:text-white sm:w-auto"
-  >
-    <span>{config.cta}</span>
-    <span aria-hidden="true">&rarr;</span>
-  </a>
-</aside>
+      <a
+        href={resultado.config.url}
+        target="_blank"
+        rel="noopener noreferrer sponsored nofollow"
+        class="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#ee4d2d]/45 bg-[#ee4d2d]/15 px-4 py-2 text-xs font-semibold text-[#ffd6ce] transition hover:bg-[#ee4d2d] hover:text-white sm:w-auto"
+      >
+        <span>{resultado.config.cta}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+  )
+}
