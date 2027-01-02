@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqAtacado = [
   {
@@ -185,6 +185,8 @@ const faqAtacado = [
         </div>
       </section>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Comparador de Embalagens e Atacado"
         caminho="/atacado"
@@ -193,7 +195,6 @@ const faqAtacado = [
 
       <ToolFaq itens={faqAtacado} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

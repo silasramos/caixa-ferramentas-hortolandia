@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
-import AdSlot from '../components/AdSlot.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import { site } from '../data/site';
@@ -227,12 +227,7 @@ const faqSchema = {
         </p>
       </aside>
 
-      <AdSlot
-        id="ad-tinta"
-        formato="nativo"
-        variante="destaque"
-        categoria="casa_reforma"
-      />
+      <ResultShopeeBanner />
 
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Tinta por m² e Demãos"

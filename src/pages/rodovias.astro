@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 interface RodoviaInfo {
   sigla: string;
@@ -196,6 +196,8 @@ const faqRodovias = [
         </div>
       </section>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Guia de Rodovias (SP)"
         caminho="/rodovias"
@@ -204,7 +206,6 @@ const faqRodovias = [
 
       <ToolFaq itens={faqRodovias} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

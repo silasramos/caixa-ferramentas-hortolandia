@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqPreco = [
   {
@@ -251,6 +251,8 @@ const exemplosPreco = [
         </aside>
       </div>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Preço de Venda e Taxa de Maquininha"
         caminho="/preco"
@@ -259,7 +261,6 @@ const exemplosPreco = [
 
       <ToolFaq itens={faqPreco} exemplos={exemplosPreco} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

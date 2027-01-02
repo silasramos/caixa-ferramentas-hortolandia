@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqPorcentagem = [
   {
@@ -140,6 +140,8 @@ const faqPorcentagem = [
         <strong class="text-text">Aviso de estimativa:</strong> os resultados de porcentagem, acréscimo, desconto e regra de 3 são cálculos auxiliares para conferência rápida (com arredondamento de até 2 casas decimais). Confira valores finais diretamente no cupom, contrato ou orçamento.
       </div>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Porcentagem e Regra de 3"
         caminho="/porcentagem"
@@ -148,7 +150,6 @@ const faqPorcentagem = [
 
       <ToolFaq itens={faqPorcentagem} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

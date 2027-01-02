@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
-import AdSlot from '../components/AdSlot.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import { site } from '../data/site';
@@ -342,11 +342,7 @@ const faqMudanca = [
         </div>
       </section>
 
-      <AdSlot
-        id="ad-pos-mudanca"
-        formato="nativo"
-        categoria="frete_rotas"
-      />
+      <ResultShopeeBanner />
 
       <CompartilharWhatsApp
         tituloFerramenta="Checklist de Mudança e Estimador de Caixas"

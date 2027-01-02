@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
 
 const cidadesRmc = [
@@ -389,6 +389,8 @@ const faqOrcamento = [
         </article>
       </section>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Gerador de Orçamento Simples em PDF"
         caminho="/orcamento"
@@ -398,7 +400,6 @@ const faqOrcamento = [
       <ToolFaq itens={faqOrcamento} />
 
       <div class="no-print">
-        <InboundBanner />
       </div>
     </div>
   </ToolShell>

@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
 
 const cidadesRmc = [
@@ -304,6 +304,8 @@ const faqContrato = [
         </article>
       </section>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Gerador de Contrato Simples"
         caminho="/contrato"
@@ -313,7 +315,6 @@ const faqContrato = [
       <ToolFaq itens={faqContrato} />
 
       <div class="no-print">
-        <InboundBanner />
       </div>
     </div>
   </ToolShell>

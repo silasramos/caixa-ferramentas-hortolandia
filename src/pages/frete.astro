@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import AdSlot from '../components/AdSlot.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import FreteEncomendaCalculadora from '../components/FreteEncomendaCalculadora.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq, { type ExemploPratico } from '../components/ToolFaq.astro';
@@ -93,6 +94,8 @@ const exemplosFrete: ExemploPratico[] = [
         variante="destaque"
         categoria="frete_logistica"
       />
+
+      <ResultShopeeBanner />
 
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Frete e Peso Cúbico para Encomendas"

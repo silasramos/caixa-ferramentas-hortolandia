@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
-import AdSlot from '../components/AdSlot.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
@@ -416,11 +416,7 @@ const exemplosRecibo = [
         </div>
       </section>
 
-      <AdSlot
-        id="ad-pos-recibo"
-        formato="nativo"
-        categoria="comercio_mei"
-      />
+      <ResultShopeeBanner />
 
       <CompartilharWhatsApp
         tituloFerramenta="Gerar Recibo Simples em PDF"

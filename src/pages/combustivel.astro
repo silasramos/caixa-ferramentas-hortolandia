@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqCombustivel = [
   {
@@ -167,6 +167,8 @@ const faqCombustivel = [
         <strong class="text-text">Aviso de estimativa:</strong> os cálculos de combustível, regra dos 70% e custo de viagem são referências simples para planejamento e podem variar conforme trânsito, ar-condicionado e calibragem.
       </div>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Álcool ou Gasolina"
         caminho="/combustivel"
@@ -175,7 +177,6 @@ const faqCombustivel = [
 
       <ToolFaq itens={faqCombustivel} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqCubagem = [
   {
@@ -226,6 +226,8 @@ const faqCubagem = [
         </div>
       </section>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Peso Cubado e Volume de Carga"
         caminho="/cubagem"
@@ -234,7 +236,6 @@ const faqCubagem = [
 
       <ToolFaq itens={faqCubagem} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

@@ -117,3 +117,4 @@
 - 2027-01-01 — Painel de banners expandido de 40 para 47 rotas (incluindo `/campinas/frete`, `/hortolandia/frete`, `/sumare/frete`, `/servicos` e as 3 `/tabelas/*`), preservando os 27 links já preenchidos.
 - 2027-01-01 — Adicionado Google Tag Manager (`GTM-WH72HRTL`) globalmente no `<head>` (e `<noscript>` após `<body>`) em `src/layouts/Layout.astro`, sem duplicação de script.
 - 2027-01-01 — Adicionado Google Analytics 4 (`G-ZMJGVWD8D3` via `gtag.js`) no `<head>` de `src/layouts/Layout.astro`, reaproveitando o mesmo `window.dataLayer` do GTM.
+- 2027-01-02 — Reordenados banners nas 40 páginas de ferramentas (`ToolShell.astro`): `ResultShopeeBanner` movido para logo abaixo do resultado (antes do FAQ/guia), removidos `AdSlot`/`InboundBanner` duplicados e grade tripla `DestaquesLocais` do rodapé substituída por 1 único card `AdSlot` do Guia dos Descontos abaixo do FAQ e de `GuiasRelacionados` (mantendo Melhor Envio exclusivo em `/frete`).

@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqCarro = [
   {
@@ -245,6 +245,8 @@ const faqCarro = [
         </aside>
       </div>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Custo do Carro por Km"
         caminho="/custo-carro"
@@ -253,7 +255,6 @@ const faqCarro = [
 
       <ToolFaq itens={faqCarro} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqPix = [
   {
@@ -294,6 +294,8 @@ const faqPix = [
       </section>
 
       <div class="no-print space-y-8 print:hidden">
+        <ResultShopeeBanner />
+
         <CompartilharWhatsApp
           tituloFerramenta="Gerador de Pix Copia e Cola e QR Code"
           caminho="/pix"
@@ -302,7 +304,6 @@ const faqPix = [
 
         <ToolFaq itens={faqPix} />
 
-        <InboundBanner />
       </div>
     </div>
   </ToolShell>

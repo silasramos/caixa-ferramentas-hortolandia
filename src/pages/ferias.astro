@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqFerias = [
   {
@@ -187,6 +187,8 @@ const faqFerias = [
         </aside>
       </div>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de Férias e Abono Pecuniário"
         caminho="/ferias"
@@ -195,7 +197,6 @@ const faqFerias = [
 
       <ToolFaq itens={faqFerias} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

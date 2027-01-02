@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import InboundBanner from '../components/InboundBanner.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 
 const faqMedidas = [
   {
@@ -328,6 +328,8 @@ const faqMedidas = [
         </div>
       </section>
 
+      <ResultShopeeBanner />
+
       <CompartilharWhatsApp
         tituloFerramenta="Conversor e Estimador de Tinta e Rodapé"
         caminho="/medidas-obra"
@@ -336,7 +338,6 @@ const faqMedidas = [
 
       <ToolFaq itens={faqMedidas} />
 
-      <InboundBanner />
     </div>
   </ToolShell>
 </Layout>

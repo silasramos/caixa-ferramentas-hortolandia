@@ -1,9 +1,8 @@
 ---
 import type { CategoriaOferta } from '../data/ofertasRmc';
-import DestaquesLocais from './DestaquesLocais.astro';
+import AdSlot from './AdSlot.astro';
 import GuiasRelacionados from './GuiasRelacionados.astro';
 import ProximosPassos from './ProximosPassos.astro';
-import ResultShopeeBanner from './ResultShopeeBanner.astro';
 
 interface Props {
   destaquesTitulo?: string;
@@ -12,10 +11,17 @@ interface Props {
 }
 
 const {
-  destaquesTitulo,
   categoria,
   class: className = '',
 } = Astro.props;
+
+// Garante que Melhor Envio (frete_logistica) fique exclusivo no banner de /frete
+const categoriaRodape: CategoriaOferta | undefined =
+  categoria === 'frete_logistica'
+    ? 'geral'
+    : Astro.url.pathname.replace(/\/+$/, '') === '/frete'
+      ? 'geral'
+      : categoria;
 ---
 
 <div class:list={['mx-auto w-full min-w-0 max-w-5xl space-y-8 print:max-w-none', className]}>
@@ -24,17 +30,19 @@ const {
     <slot />
   </div>
 
-  <!-- Sugestão perene da Shopee ligada à categoria da calculadora -->
-  <ResultShopeeBanner />
-
   <!-- Entenda o cálculo / Guias relacionados -->
   <GuiasRelacionados />
 
   <!-- Interligação interna por jornada -->
   <ProximosPassos />
 
-  <!-- Bloco único no rodapé da ferramenta -->
+  <!-- Bloco único do Guia dos Descontos (abaixo do FAQ e do guia, sem duplicação) -->
   <div class="no-print border-t border-border pt-6 print:hidden">
-    <DestaquesLocais titulo={destaquesTitulo} categoria={categoria} layout="horizontal" />
+    <AdSlot
+      id="ad-rodape-guia-descontos"
+      formato="nativo"
+      variante="destaque"
+      categoria={categoriaRodape}
+    />
   </div>
 </div>

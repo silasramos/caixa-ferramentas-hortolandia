@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolShell from '../components/ToolShell.astro';
-import AdSlot from '../components/AdSlot.astro';
+import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import { site } from '../data/site';
@@ -224,12 +224,7 @@ const faqSchema = {
         </div>
       </aside>
 
-      <AdSlot
-        id="ad-decimo-terceiro"
-        formato="nativo"
-        variante="destaque"
-        categoria="financas_pessoais"
-      />
+      <ResultShopeeBanner />
 
       <CompartilharWhatsApp
         tituloFerramenta="Calculadora de 13º Salário"
