@@ -4,14 +4,7 @@ import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
-import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
-
-const cidadesRmc = [
-  'Hortolândia',
-  'Campinas',
-  'Sumaré',
-  ...outrasCidadesRmc.map((c) => c.nome),
-].map((nome) => `${nome} - SP`);
+import CidadeBrasilDatalist from '../components/CidadeBrasilDatalist.astro';
 
 const faqContrato = [
   {
@@ -214,19 +207,15 @@ const faqContrato = [
             <label for="cont-cidade" class="mb-1.5 block text-sm font-medium text-text">
               Cidade / UF (Foro)
             </label>
-            <select
-              id="cont-cidade"
-              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-            >
-              {cidadesRmc.map((c) => <option value={c}>{c}</option>)}
-              <option value="__outra__">Outra cidade</option>
-            </select>
             <input
-              id="cont-cidade-outra"
+              id="cont-cidade"
               type="text"
-              placeholder="Digite cidade e UF"
-              class="mt-2 hidden w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+              list="lista-cidades-brasil"
+              autocomplete="off"
+              placeholder="Digite sua cidade (ex.: Belo Horizonte - MG)"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
             />
+            <CidadeBrasilDatalist />
           </div>
 
           <div>
@@ -387,7 +376,7 @@ const faqContrato = [
     objeto: '',
     valor: '',
     prazo: '',
-    cidade: 'Hortolândia - SP',
+    cidade: 'São Paulo - SP',
     cidadeOutra: '',
     data: hojeIso(),
   });
@@ -401,10 +390,10 @@ const faqContrato = [
           parte2: 'Camila Aparecida Souza',
           parte2Doc: '555.666.777-88',
           objeto:
-            'Imóvel residencial localizado na Rua das Palmeiras, nº 120, Jardim Amanda I, Hortolândia-SP, composto por 2 dormitórios, sala, cozinha, banheiro e garagem',
+            'Imóvel residencial localizado na Rua das Palmeiras, nº 120, Centro, São Paulo - SP, composto por 2 dormitórios, sala, cozinha, banheiro e garagem',
           valor: '1400',
           prazo: '12 meses',
-          cidade: 'Hortolândia - SP',
+          cidade: 'São Paulo - SP',
           cidadeOutra: '',
           data: hojeIso(),
         }
@@ -418,7 +407,7 @@ const faqContrato = [
             'Pintura interna completa de sala comercial (aprox. 60 m²), incluindo lixamento, massa corrida e aplicação de 2 demãos de tinta acrílica',
           valor: '1850',
           prazo: '5 dias úteis',
-          cidade: 'Campinas - SP',
+          cidade: 'Belo Horizonte - MG',
           cidadeOutra: '',
           data: hojeIso(),
         };
@@ -442,8 +431,6 @@ const faqContrato = [
   let estado: ContratoState = carregar();
 
   const radiosTipo = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="tipoContrato"]'));
-  const cidadeEl = document.getElementById('cont-cidade') as HTMLSelectElement;
-  const cidadeOutraEl = document.getElementById('cont-cidade-outra') as HTMLInputElement;
 
   const campos: Array<[keyof Omit<ContratoState, 'tipo'>, string]> = [
     ['parte1', 'cont-parte1'],
@@ -454,7 +441,6 @@ const faqContrato = [
     ['valor', 'cont-valor'],
     ['prazo', 'cont-prazo'],
     ['cidade', 'cont-cidade'],
-    ['cidadeOutra', 'cont-cidade-outra'],
     ['data', 'cont-data'],
   ];
 
@@ -483,6 +469,9 @@ const faqContrato = [
   }
 
   function preencherInputs() {
+    if (estado.cidade === '__outra__') {
+      estado.cidade = estado.cidadeOutra.trim() || '';
+    }
     radiosTipo.forEach((r) => {
       r.checked = r.value === estado.tipo;
     });
@@ -494,7 +483,6 @@ const faqContrato = [
         | null;
       if (el) el.value = String(estado[chave]);
     }
-    cidadeOutraEl.classList.toggle('hidden', estado.cidade !== '__outra__');
     atualizarLabels();
   }
 
@@ -524,10 +512,7 @@ const faqContrato = [
     ass2Papel: string;
   } {
     const aluguel = estado.tipo === 'aluguel';
-    const cidadeFinal =
-      estado.cidade === '__outra__'
-        ? estado.cidadeOutra.trim() || 'Cidade - UF'
-        : estado.cidade;
+    const cidadeFinal = estado.cidade.trim() || 'Cidade - UF';
 
     const p1 = estado.parte1.trim() || (aluguel ? '[Nome do Locador]' : '[Nome do Contratante]');
     const p1Doc = estado.parte1Doc.trim() || '[CPF/CNPJ]';
@@ -624,9 +609,6 @@ const faqContrato = [
     const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
     el.addEventListener(evt, () => {
       (estado[chave] as string) = el.value;
-      if (chave === 'cidade') {
-        cidadeOutraEl.classList.toggle('hidden', cidadeEl.value !== '__outra__');
-      }
       salvar();
       atualizarPrevia();
     });

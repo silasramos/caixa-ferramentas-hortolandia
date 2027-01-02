@@ -4,14 +4,7 @@ import ToolShell from '../components/ToolShell.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
 import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
-import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
-
-const cidadesRmc = [
-  'Hortolândia',
-  'Campinas',
-  'Sumaré',
-  ...outrasCidadesRmc.map((c) => c.nome),
-].map((nome) => `${nome} - SP`);
+import CidadeBrasilDatalist from '../components/CidadeBrasilDatalist.astro';
 
 const faqOrcamento = [
   {
@@ -128,27 +121,23 @@ const faqOrcamento = [
               <input
                 id="orc-prestador-tel"
                 type="text"
-                placeholder="(19) 99000-0000"
+                placeholder="(11) 99000-0000"
                 class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
               />
             </div>
             <div>
               <label for="orc-cidade" class="mb-1.5 block text-sm font-medium text-text">
-                Cidade / UF
+                Cidade / UF (todo o Brasil)
               </label>
-              <select
-                id="orc-cidade"
-                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-              >
-                {cidadesRmc.map((c) => <option value={c}>{c}</option>)}
-                <option value="__outra__">Outra cidade</option>
-              </select>
               <input
-                id="orc-cidade-outra"
+                id="orc-cidade"
                 type="text"
-                placeholder="Digite cidade e UF"
-                class="mt-2 hidden w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text focus:border-brand focus:outline-none"
+                list="lista-cidades-brasil"
+                autocomplete="off"
+                placeholder="Digite sua cidade (ex.: Curitiba - PR)"
+                class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
               />
+              <CidadeBrasilDatalist />
             </div>
           </div>
         </div>
@@ -474,7 +463,7 @@ const faqOrcamento = [
     prestador: '',
     prestadorDoc: '',
     prestadorTel: '',
-    cidade: 'Hortolândia - SP',
+    cidade: 'São Paulo - SP',
     cidadeOutra: '',
     cliente: '',
     clienteContato: '',
@@ -490,11 +479,11 @@ const faqOrcamento = [
   const estadoExemplo = (): OrcState => ({
     prestador: 'Almeida Elétrica & Manutenção',
     prestadorDoc: '42.123.456/0001-80',
-    prestadorTel: '(19) 99000-0000',
-    cidade: 'Hortolândia - SP',
+    prestadorTel: '(11) 99000-0000',
+    cidade: 'São Paulo - SP',
     cidadeOutra: '',
     cliente: 'Marcos Vinícius Pereira',
-    clienteContato: 'Jardim Rosolen • (19) 98000-0000',
+    clienteContato: 'Centro • (11) 98000-0000',
     numero: '028/2026',
     desconto: '20',
     validade: '15 dias',
@@ -537,7 +526,6 @@ const faqOrcamento = [
     ['prestadorDoc', 'orc-prestador-doc'],
     ['prestadorTel', 'orc-prestador-tel'],
     ['cidade', 'orc-cidade'],
-    ['cidadeOutra', 'orc-cidade-outra'],
     ['cliente', 'orc-cliente'],
     ['clienteContato', 'orc-cliente-contato'],
     ['numero', 'orc-numero'],
@@ -548,8 +536,6 @@ const faqOrcamento = [
     ['obs', 'orc-obs'],
   ];
 
-  const cidadeEl = document.getElementById('orc-cidade') as HTMLSelectElement;
-  const cidadeOutraEl = document.getElementById('orc-cidade-outra') as HTMLInputElement;
   const listaItensEl = document.getElementById('lista-itens-orc')!;
 
   function salvar() {
@@ -561,6 +547,9 @@ const faqOrcamento = [
   }
 
   function preencherInputs() {
+    if (estado.cidade === '__outra__') {
+      estado.cidade = estado.cidadeOutra.trim() || '';
+    }
     for (const [chave, id] of camposIds) {
       const el = document.getElementById(id) as
         | HTMLInputElement
@@ -569,7 +558,6 @@ const faqOrcamento = [
         | null;
       if (el) el.value = String(estado[chave]);
     }
-    cidadeOutraEl.classList.toggle('hidden', estado.cidade !== '__outra__');
   }
 
   function renderItensForm() {
@@ -673,10 +661,7 @@ const faqOrcamento = [
   }
 
   function atualizarPrevia() {
-    const cidadeFinal =
-      estado.cidade === '__outra__'
-        ? estado.cidadeOutra.trim() || 'Cidade - UF'
-        : estado.cidade;
+    const cidadeFinal = estado.cidade.trim() || 'Cidade - UF';
 
     document.getElementById('prev-orc-prestador')!.textContent =
       estado.prestador.trim() || 'Sua Empresa / Prestador';
@@ -786,9 +771,6 @@ const faqOrcamento = [
     const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
     el.addEventListener(evt, () => {
       (estado[chave] as string) = el.value;
-      if (chave === 'cidade') {
-        cidadeOutraEl.classList.toggle('hidden', cidadeEl.value !== '__outra__');
-      }
       salvar();
       atualizarPrevia();
     });

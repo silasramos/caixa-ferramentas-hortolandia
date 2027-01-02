@@ -4,7 +4,7 @@ import ToolShell from '../components/ToolShell.astro';
 import ResultShopeeBanner from '../components/ResultShopeeBanner.astro';
 import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
 import ToolFaq from '../components/ToolFaq.astro';
-import { outrasCidadesRmc } from '../data/cidades/outras-cidades';
+import CidadeBrasilDatalist from '../components/CidadeBrasilDatalist.astro';
 import { site } from '../data/site';
 
 const reciboTitulo = 'Gerar Recibo Simples em PDF Grátis (1 ou 2 Vias)';
@@ -22,12 +22,6 @@ const schemaRecibo = {
   inLanguage: 'pt-BR',
   isAccessibleForFree: true,
 };
-
-const cidadesPrincipais = ['Hortolândia', 'Campinas', 'Sumaré'];
-const cidadesRmc = [
-  ...cidadesPrincipais,
-  ...outrasCidadesRmc.map((c) => c.nome),
-].map((nome) => `${nome} - SP`);
 
 const faqRecibo = [
   {
@@ -240,25 +234,20 @@ const exemplosRecibo = [
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <label for="cidadeRmc" class="mb-1.5 block text-sm font-medium text-text">
-              Cidade / UF
+              Cidade / UF (todo o Brasil)
             </label>
-            <select
-              id="cidadeRmc"
-              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
-            >
-              {
-                cidadesRmc.map((cidade) => (
-                  <option value={cidade}>{cidade}</option>
-                ))
-              }
-              <option value="__outra__">Outra cidade</option>
-            </select>
             <input
-              id="cidadeOutra"
+              id="cidadeRmc"
               type="text"
-              placeholder="Digite a cidade e UF"
-              class="mt-2 hidden w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
+              list="lista-cidades-brasil"
+              autocomplete="off"
+              placeholder="Digite sua cidade (ex.: São Paulo - SP)"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted/60 focus:border-brand focus:outline-none"
             />
+            <p class="mt-1 text-[11px] text-muted">
+              Sugestão automática com todas as cidades do Brasil (IBGE).
+            </p>
+            <CidadeBrasilDatalist />
           </div>
 
           <div>
@@ -505,7 +494,7 @@ const exemplosRecibo = [
     recebedorNome: '',
     recebedorDoc: '',
     referente: '',
-    cidadeRmc: 'Hortolândia - SP',
+    cidadeRmc: 'São Paulo - SP',
     cidadeOutra: '',
     dataRecibo: hojeIso(),
     vias: '1',
@@ -520,7 +509,7 @@ const exemplosRecibo = [
     recebedorNome: 'João Carlos Almeida — Serviços Elétricos',
     recebedorDoc: '98.765.432/0001-10',
     referente: 'Prestação de serviço de manutenção elétrica residencial e substituição de disjuntores',
-    cidadeRmc: 'Hortolândia - SP',
+    cidadeRmc: 'São Paulo - SP',
     cidadeOutra: '',
     dataRecibo: hojeIso(),
     vias: '2',
@@ -644,12 +633,9 @@ const exemplosRecibo = [
     'recebedorDoc',
     'referente',
     'cidadeRmc',
-    'cidadeOutra',
     'dataRecibo',
   ] as const;
 
-  const cidadeRmcEl = document.getElementById('cidadeRmc') as HTMLSelectElement;
-  const cidadeOutraEl = document.getElementById('cidadeOutra') as HTMLInputElement;
   const radiosVias = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="vias"]'));
 
   function salvarLocal() {
@@ -661,6 +647,9 @@ const exemplosRecibo = [
   }
 
   function preencherInputs() {
+    if (estado.cidadeRmc === '__outra__') {
+      estado.cidadeRmc = estado.cidadeOutra.trim() || '';
+    }
     for (const id of idsTexto) {
       const el = document.getElementById(id) as
         | HTMLInputElement
@@ -669,17 +658,13 @@ const exemplosRecibo = [
         | null;
       if (el) el.value = estado[id];
     }
-    cidadeOutraEl.classList.toggle('hidden', estado.cidadeRmc !== '__outra__');
     radiosVias.forEach((radio) => {
       radio.checked = radio.value === estado.vias;
     });
   }
 
   function obterCidadeFinal(): string {
-    if (estado.cidadeRmc === '__outra__') {
-      return estado.cidadeOutra.trim() || 'Cidade - UF';
-    }
-    return estado.cidadeRmc || 'Hortolândia - SP';
+    return estado.cidadeRmc.trim() || 'Cidade - UF';
   }
 
   function gerarTextoRecibo(): {
@@ -764,9 +749,6 @@ const exemplosRecibo = [
     const evento = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
     el.addEventListener(evento, () => {
       estado[id] = el.value as never;
-      if (id === 'cidadeRmc') {
-        cidadeOutraEl.classList.toggle('hidden', cidadeRmcEl.value !== '__outra__');
-      }
       salvarLocal();
       atualizarPrevia();
     });

@@ -1,0 +1,147 @@
+---
+/**
+ * Autocomplete nacional gratuito com os 5.570 municípios do Brasil (API oficial do IBGE).
+ * Pré-popula as 27 capitais no HTML para resposta imediata e carrega a lista completa
+ * com cache em localStorage (30 dias). Funciona também offline com digitação livre.
+ */
+interface Props {
+  id?: string;
+}
+
+const { id = 'lista-cidades-brasil' } = Astro.props;
+
+const capitaisIniciais = [
+  'Aracaju - SE',
+  'Belém - PA',
+  'Belo Horizonte - MG',
+  'Boa Vista - RR',
+  'Brasília - DF',
+  'Campo Grande - MS',
+  'Cuiabá - MT',
+  'Curitiba - PR',
+  'Florianópolis - SC',
+  'Fortaleza - CE',
+  'Goiânia - GO',
+  'João Pessoa - PB',
+  'Macapá - AP',
+  'Maceió - AL',
+  'Manaus - AM',
+  'Natal - RN',
+  'Palmas - TO',
+  'Porto Alegre - RS',
+  'Porto Velho - RO',
+  'Recife - PE',
+  'Rio Branco - AC',
+  'Rio de Janeiro - RJ',
+  'Salvador - BA',
+  'São Luís - MA',
+  'São Paulo - SP',
+  'Teresina - PI',
+  'Vitória - ES',
+];
+---
+
+<datalist id={id} data-cidades-brasil>
+  {capitaisIniciais.map((cidade) => <option value={cidade} />)}
+</datalist>
+
+<script>
+  const CACHE_KEY = 'bu_municipios_br_v1';
+  const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  const IBGE_URL =
+    'https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome';
+
+  function preencherDatalists(lista: string[]) {
+    if (!lista.length) return;
+    const datalists = document.querySelectorAll<HTMLDataListElement>(
+      'datalist[data-cidades-brasil]',
+    );
+    datalists.forEach((dl) => {
+      if (dl.dataset.ibgeCarregado === '1') return;
+      const frag = document.createDocumentFragment();
+      for (const nome of lista) {
+        const opt = document.createElement('option');
+        opt.value = nome;
+        frag.appendChild(opt);
+      }
+      dl.textContent = '';
+      dl.appendChild(frag);
+      dl.dataset.ibgeCarregado = '1';
+    });
+  }
+
+  async function carregarMunicipiosBrasil() {
+    try {
+      const bruto = localStorage.getItem(CACHE_KEY);
+      if (bruto) {
+        const cache = JSON.parse(bruto) as { ts?: number; lista?: string[] };
+        if (
+          Array.isArray(cache.lista) &&
+          cache.lista.length > 5000 &&
+          typeof cache.ts === 'number' &&
+          Date.now() - cache.ts < CACHE_TTL_MS
+        ) {
+          preencherDatalists(cache.lista);
+          return;
+        }
+      }
+    } catch {
+      // ignora erro de leitura do localStorage
+    }
+
+    try {
+      const resp = await fetch(IBGE_URL);
+      if (!resp.ok) return;
+      const dados = (await resp.json()) as Array<{
+        nome?: string;
+        microrregiao?: { mesorregiao?: { UF?: { sigla?: string } } };
+        'regiao-imediata'?: { 'regiao-intermediaria'?: { UF?: { sigla?: string } } };
+      }>;
+      if (!Array.isArray(dados)) return;
+
+      const lista: string[] = [];
+      for (const m of dados) {
+        const nome = (m.nome || '').trim();
+        const uf =
+          m.microrregiao?.mesorregiao?.UF?.sigla ||
+          m['regiao-imediata']?.['regiao-intermediaria']?.UF?.sigla ||
+          '';
+        if (nome && uf) {
+          lista.push(`${nome} - ${uf}`);
+        }
+      }
+
+      if (lista.length > 1000) {
+        preencherDatalists(lista);
+        try {
+          localStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({ ts: Date.now(), lista }),
+          );
+        } catch {
+          // quota cheia ou modo privado: segue funcionando em memória
+        }
+      }
+    } catch {
+      // mantém capitais pré-carregadas e digitação livre se offline
+    }
+  }
+
+  // Dispara apenas quando o usuário focar um campo vinculado (economiza banda no 4G)
+  let iniciado = false;
+  const disparar = () => {
+    if (iniciado) return;
+    iniciado = true;
+    void carregarMunicipiosBrasil();
+  };
+
+  document.querySelectorAll<HTMLInputElement>('input[list]').forEach((input) => {
+    const targetId = input.getAttribute('list');
+    if (!targetId) return;
+    const dl = document.getElementById(targetId);
+    if (dl && dl.hasAttribute('data-cidades-brasil')) {
+      input.addEventListener('focus', disparar, { once: true });
+      input.addEventListener('input', disparar, { once: true });
+    }
+  });
+</script>
