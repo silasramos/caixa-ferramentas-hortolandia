@@ -110,3 +110,4 @@
 - 2027-01-01 — Adicionado banner destacado do Guia dos Descontos (`AdSlot` variante `destaque`, categoria contextual sem Melhor Envio) logo abaixo de `Ferramentas relacionadas` em `GuiaArtigo.astro`.
 - 2027-01-01 — Domínio oficial atualizado para `https://baseutil.com.br` (`astro.config.mjs`, `src/data/site.ts`, `public/robots.txt` e `public/sitemap.xml`) e instalado `@astrojs/sitemap` gerando `sitemap-index.xml` / `sitemap-0.xml` automaticamente.
 - 2027-01-01 — Regenerado `public/og-image.jpg` (1200×630) com a marca `Base Útil` (`baseutil.com.br`) e atualizadas referências de domínio em `BRIEFING.md` e `ESTRUTURA.md`.
+- 2027-01-01 — Movido banner `ad-home-parceiro` (Guia dos Descontos) na Home (`index.astro`) para entre `Mais usadas hoje` e `Pacotes prontos em sequência` com espaçamento vertical `my-8 sm:my-10`.
