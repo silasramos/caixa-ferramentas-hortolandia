@@ -65,7 +65,7 @@ export const guiasPraticos: GuiaPratico[] = [
     tempoLeitura: '9 min',
     dataAtualizacao: DATA_REVISAO_TABELAS,
     destaqueHome: true,
-    rotasFerramentas: ['/preco', '/equilibrio', '/promocao', '/atacado', '/pix', '/qrcode', '/orcamento', '/contrato', '/pdf'],
+    rotasFerramentas: ['/preco', '/taxas-marketplace', '/equilibrio', '/promocao', '/atacado', '/pix', '/qrcode', '/orcamento', '/contrato', '/pdf'],
     sumario: [
       { id: 'margem-vs-markup', label: 'Margem vs. markup' },
       { id: 'custos-invisiveis', label: 'Custos invisíveis' },
@@ -269,7 +269,7 @@ export const guiasPraticos: GuiaPratico[] = [
       'Um roteiro prático e em português claro para o trabalhador CLT revisar o próprio holerite, o recibo de férias, as parcelas do 13º e o Termo de Rescisão (TRCT) sem depender apenas do número final.',
     tempoLeitura: '9 min',
     dataAtualizacao: DATA_REVISAO_TABELAS,
-    rotasFerramentas: ['/rescisao', '/ferias', '/hora-extra', '/curriculo'],
+    rotasFerramentas: ['/rescisao', '/ferias', '/decimo-terceiro', '/hora-extra', '/curriculo'],
     sumario: [
       { id: 'verbas-rescisao', label: 'Verbas da rescisão' },
       { id: 'aviso-e-fgts', label: 'Aviso prévio e FGTS' },
@@ -337,7 +337,7 @@ export const guiasPraticos: GuiaPratico[] = [
       'Evite parar a reforma no meio por falta de material ou ficar com caixas encalhadas no quintal: aprenda a medir cômodos, descontar vãos de portas e janelas e dimensionar cada etapa do acabamento.',
     tempoLeitura: '8 min',
     dataAtualizacao: DATA_REVISAO_TABELAS,
-    rotasFerramentas: ['/obra', '/piso', '/medidas-obra', '/caixa-dagua', '/energia'],
+    rotasFerramentas: ['/obra', '/piso', '/tinta', '/medidas-obra', '/caixa-dagua', '/energia'],
     sumario: [
       { id: 'medicao-area', label: 'Como medir certo' },
       { id: 'margem-perda', label: 'Margem de perda' },

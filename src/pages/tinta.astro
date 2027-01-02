@@ -1,0 +1,403 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import { site } from '../data/site';
+
+const pageTitle = 'Calculadora de Tinta por m² e Demãos';
+const pageDescription =
+  'Calcule quantos litros, latas de 18 L e galões de 3,6 L de tinta você precisa por m², demãos, desconto de portas/janelas e margem de perda.';
+
+const faqTinta = [
+  {
+    pergunta: 'Quantos m² rende um galão de 3,6 L ou uma lata de 18 L?',
+    resposta:
+      'Em média, tintas acrílicas padrão rendem cerca de 10 m² por litro por demão (≈ 36 m²/demão no galão de 3,6 L e ≈ 180 m²/demão na lata de 18 L). Como cada marca e textura varia bastante, ajuste o rendimento informado no rótulo da embalagem.',
+  },
+  {
+    pergunta: 'Quantas demãos devo planejar?',
+    resposta:
+      'Para repintura em cor próxima, 2 demãos costumam ser suficientes. Quando há mudança de cor escura para clara ou parede nova recém-rebocada, planeje 3 demãos (e aplique selador acrílico ou fundo preparador antes).',
+  },
+  {
+    pergunta: 'Devo acrescentar margem de perda na pintura?',
+    resposta:
+      'Sim. Uma reserva de 10% cobre absorção irregular da parede, recortes com pincel e pequena perda no rolo ou bandeja — além de deixar um pouco do mesmo lote para retoques futuros.',
+  },
+];
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calculadora de Tinta por m² e Demãos — Base Útil',
+  url: `${site.url}/tinta/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'pt-BR',
+  description: pageDescription,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqTinta.map((item) => ({
+    '@type': 'Question',
+    name: item.pergunta,
+    acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+  })),
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  schema={[webAppSchema, faqSchema]}
+>
+  <ToolShell categoria="casa_reforma">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/obra"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Obra Completa &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • No navegador
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Tinta por m² e Demãos
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Calcule exatamente quantos litros, <strong class="text-text">latas de 18 L</strong>, <strong class="text-text">galões de 3,6 L</strong> e <strong class="text-text">quartos de 0,9 L</strong> comprar — descontando portas e janelas e somando margem de segurança.
+        </p>
+      </section>
+
+      <!-- Formulário -->
+      <form class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-heading text-lg font-bold text-text">1. Área e especificações da pintura</h2>
+          <div class="flex gap-1.5 rounded-xl border border-border bg-bg p-1 text-xs">
+            <button
+              type="button"
+              data-modo-tinta="area"
+              class="btn-modo rounded-lg bg-brand px-3 py-1.5 font-bold text-ink-on-brand transition"
+            >
+              Já sei a área (m²)
+            </button>
+            <button
+              type="button"
+              data-modo-tinta="comodo"
+              class="btn-modo rounded-lg px-3 py-1.5 font-semibold text-muted transition hover:text-text"
+            >
+              Medir cômodo
+            </button>
+          </div>
+        </div>
+
+        <!-- Modo Área direta -->
+        <div id="bloco-modo-area" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="t-area-direta" class="mb-1.5 block text-sm font-medium text-text">
+              Área bruta para pintar (m²)
+            </label>
+            <input
+              id="t-area-direta"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              value="50"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+          <div class="flex items-end">
+            <p class="text-xs leading-relaxed text-muted">
+              Dica: some a largura de todas as paredes e multiplique pela altura (pé-direito). Portas e janelas são descontadas abaixo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Modo Cômodo -->
+        <div id="bloco-modo-comodo" class="hidden grid-cols-1 gap-4 sm:grid-cols-4">
+          <div>
+            <label for="t-comp" class="mb-1.5 block text-sm font-medium text-text">Comprimento (m)</label>
+            <input id="t-comp" type="number" inputmode="decimal" min="0" step="0.1" value="4" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="t-larg" class="mb-1.5 block text-sm font-medium text-text">Largura (m)</label>
+            <input id="t-larg" type="number" inputmode="decimal" min="0" step="0.1" value="3" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="t-alt" class="mb-1.5 block text-sm font-medium text-text">Altura / pé-direito (m)</label>
+            <input id="t-alt" type="number" inputmode="decimal" min="0" step="0.1" value="2.7" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <label class="flex cursor-pointer items-center gap-2 pt-2 text-sm text-text sm:pt-7">
+            <input id="t-teto" type="checkbox" class="h-4 w-4 rounded border-border bg-bg accent-brand" />
+            <span>Incluir teto</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 border-t border-border/80 pt-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div>
+            <label for="t-portas" class="mb-1.5 block text-sm font-medium text-text">Portas (~1,68 m²)</label>
+            <input id="t-portas" type="number" min="0" step="1" value="1" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="t-janelas" class="mb-1.5 block text-sm font-medium text-text">Janelas (~1,50 m²)</label>
+            <input id="t-janelas" type="number" min="0" step="1" value="1" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="t-demaos" class="mb-1.5 block text-sm font-medium text-text">Nº de demãos</label>
+            <select id="t-demaos" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none">
+              <option value="1">1 demão</option>
+              <option value="2" selected>2 demãos (padrão)</option>
+              <option value="3">3 demãos (troca de cor)</option>
+              <option value="4">4 demãos</option>
+            </select>
+          </div>
+          <div>
+            <label for="t-rendimento" class="mb-1.5 block text-sm font-medium text-text">Rendimento (m²/L)</label>
+            <input id="t-rendimento" type="number" inputmode="decimal" min="1" step="0.5" value="10" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+          <div>
+            <label for="t-perda" class="mb-1.5 block text-sm font-medium text-text">Margem perda (%)</label>
+            <input id="t-perda" type="number" inputmode="decimal" min="0" max="50" step="1" value="10" class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none" />
+          </div>
+        </div>
+
+        <label class="flex cursor-pointer items-center gap-2.5 text-sm text-text">
+          <input id="t-selador" type="checkbox" class="h-4 w-4 rounded border-border bg-bg accent-brand" />
+          <span>Parede nova/reboco: incluir estimativa de 1 demão de selador acrílico (~8 m²/L)</span>
+        </label>
+      </form>
+
+      <!-- Resultado -->
+      <aside id="resultado-tinta" class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <span class="text-xs font-semibold tracking-wider text-brand uppercase">2. Quantidade estimada de tinta</span>
+          <button
+            type="button"
+            id="btn-copiar-tinta-calc"
+            class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+          >
+            Copiar resumo
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Área líquida</p>
+            <p id="res-t-area-liq" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            <p id="res-t-desconto" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+            <p class="text-xs text-muted">Tinta necessária (c/ perda)</p>
+            <p id="res-t-litros" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+            <p id="res-t-area-total" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+
+          <div class="rounded-xl border border-brand/35 bg-brand/10 p-4 sm:col-span-2">
+            <p class="text-xs text-muted">Sugestão de embalagens comerciais</p>
+            <p id="res-t-embalagens" class="mt-1 font-heading text-base font-bold text-brand sm:text-lg">—</p>
+            <p id="res-t-sobra" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+        </div>
+
+        <div id="res-t-selador-box" class="hidden rounded-xl border border-border/80 bg-bg p-4 text-xs text-muted">
+          Selador acrílico estimado (1 demão, ~8 m²/L): <strong id="res-t-selador" class="text-text">—</strong>
+        </div>
+
+        <p class="text-xs leading-relaxed text-muted">
+          <strong class="text-text">Complemente sua obra:</strong> calcule <a href="/piso" class="font-semibold text-brand hover:underline">Piso e Argamassa</a>, rodapé e conversor em <a href="/medidas-obra" class="font-semibold text-brand hover:underline">Tinta, Rodapé e Medidas</a> ou o orçamento inteiro na <a href="/obra" class="font-semibold text-brand hover:underline">Calculadora de Obra Completa</a>.
+        </p>
+      </aside>
+
+      <AdSlot
+        id="ad-tinta"
+        formato="nativo"
+        variante="destaque"
+        categoria="casa_reforma"
+      />
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Tinta por m² e Demãos"
+        caminho="/tinta"
+        resultadoId="resultado-tinta"
+        chamada="Envie a lista de tinta direto para o pintor ou loja de materiais."
+      />
+
+      <ToolFaq titulo="Dúvidas frequentes sobre cálculo de tinta" itens={faqTinta} />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  let modo: 'area' | 'comodo' = 'area';
+  const btnModos = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-modo'));
+  const blocoArea = document.getElementById('bloco-modo-area');
+  const blocoComodo = document.getElementById('bloco-modo-comodo');
+
+  const areaDiretaEl = document.getElementById('t-area-direta') as HTMLInputElement | null;
+  const compEl = document.getElementById('t-comp') as HTMLInputElement | null;
+  const largEl = document.getElementById('t-larg') as HTMLInputElement | null;
+  const altEl = document.getElementById('t-alt') as HTMLInputElement | null;
+  const tetoEl = document.getElementById('t-teto') as HTMLInputElement | null;
+  const portasEl = document.getElementById('t-portas') as HTMLInputElement | null;
+  const janelasEl = document.getElementById('t-janelas') as HTMLInputElement | null;
+  const demaosEl = document.getElementById('t-demaos') as HTMLSelectElement | null;
+  const rendEl = document.getElementById('t-rendimento') as HTMLInputElement | null;
+  const perdaEl = document.getElementById('t-perda') as HTMLInputElement | null;
+  const seladorEl = document.getElementById('t-selador') as HTMLInputElement | null;
+  const btnCopiar = document.getElementById('btn-copiar-tinta-calc') as HTMLButtonElement | null;
+
+  function sugerirEmbalagens(litros: number): { texto: string; totalLitros: number } {
+    if (litros <= 0) return { texto: 'Informe uma área válida', totalLitros: 0 };
+    let restante = litros;
+    const latas18 = Math.floor(restante / 18);
+    restante -= latas18 * 18;
+
+    let galoes36 = 0;
+    let quartos09 = 0;
+
+    if (restante > 10.8) {
+      return {
+        texto: `${latas18 + 1} lata(s) de 18 L`,
+        totalLitros: (latas18 + 1) * 18,
+      };
+    }
+
+    galoes36 = Math.floor(restante / 3.6);
+    restante -= galoes36 * 3.6;
+
+    if (restante > 1.8) {
+      galoes36 += 1;
+      restante = 0;
+    } else if (restante > 0.05) {
+      quartos09 = Math.ceil(restante / 0.9);
+    }
+
+    const partes: string[] = [];
+    if (latas18 > 0) partes.push(`${latas18} lata(s) de 18 L`);
+    if (galoes36 > 0) partes.push(`${galoes36} galão(ões) de 3,6 L`);
+    if (quartos09 > 0) partes.push(`${quartos09} quarto(s) de 0,9 L`);
+    const total = latas18 * 18 + galoes36 * 3.6 + quartos09 * 0.9;
+    return { texto: partes.join(' + '), totalLitros: total };
+  }
+
+  let ultimoResumo = '';
+
+  function atualizar() {
+    let areaBruta = 0;
+    if (modo === 'area') {
+      areaBruta = Math.max(0, Number(areaDiretaEl?.value) || 0);
+    } else {
+      const c = Math.max(0, Number(compEl?.value) || 0);
+      const l = Math.max(0, Number(largEl?.value) || 0);
+      const a = Math.max(0, Number(altEl?.value) || 0);
+      areaBruta = 2 * (c + l) * a + (tetoEl?.checked ? c * l : 0);
+    }
+
+    const portas = Math.max(0, Math.round(Number(portasEl?.value) || 0));
+    const janelas = Math.max(0, Math.round(Number(janelasEl?.value) || 0));
+    const desconto = portas * 1.68 + janelas * 1.5;
+    const areaLiq = Math.max(0, areaBruta - desconto);
+
+    const demaos = Math.max(1, Number(demaosEl?.value) || 2);
+    const rendimento = Math.max(1, Number(rendEl?.value) || 10);
+    const perdaPct = Math.max(0, Number(perdaEl?.value) || 0);
+
+    const areaTotalDemaos = areaLiq * demaos;
+    const litrosNecessarios = (areaTotalDemaos / rendimento) * (1 + perdaPct / 100);
+    const emb = sugerirEmbalagens(litrosNecessarios);
+    const sobra = Math.max(0, emb.totalLitros - litrosNecessarios);
+
+    const setTxt = (id: string, txt: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+
+    setTxt('res-t-area-liq', `${areaLiq.toFixed(1).replace('.', ',')} m²`);
+    setTxt('res-t-desconto', `Bruta ${areaBruta.toFixed(1).replace('.', ',')} m² − ${desconto.toFixed(1).replace('.', ',')} m² vãos`);
+    setTxt('res-t-litros', `${litrosNecessarios.toFixed(1).replace('.', ',')} L`);
+    setTxt('res-t-area-total', `${areaTotalDemaos.toFixed(0)} m² totais (${demaos} demãos)`);
+    setTxt('res-t-embalagens', emb.texto);
+    setTxt(
+      'res-t-sobra',
+      emb.totalLitros > 0
+        ? `Total comprado: ${emb.totalLitros.toFixed(1).replace('.', ',')} L (sobra útil ≈ ${sobra.toFixed(1).replace('.', ',')} L)`
+        : '—',
+    );
+
+    const selBox = document.getElementById('res-t-selador-box');
+    const usarSelador = Boolean(seladorEl?.checked);
+    selBox?.classList.toggle('hidden', !usarSelador);
+    if (usarSelador) {
+      const lSel = (areaLiq / 8) * (1 + perdaPct / 100);
+      const embSel = sugerirEmbalagens(lSel);
+      setTxt('res-t-selador', `${lSel.toFixed(1).replace('.', ',')} L (${embSel.texto})`);
+    }
+
+    ultimoResumo = [
+      'Cálculo de Tinta (Base Útil)',
+      `Área líquida: ${areaLiq.toFixed(1).replace('.', ',')} m² (${demaos} demãos | +${perdaPct}% perda)`,
+      `Tinta necessária: ${litrosNecessarios.toFixed(1).replace('.', ',')} L (rendimento ${rendimento} m²/L)`,
+      `Sugestão de compra: ${emb.texto}`,
+      usarSelador ? `Selador acrílico (1 demão): ${((areaLiq / 8) * (1 + perdaPct / 100)).toFixed(1).replace('.', ',')} L` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  btnModos.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modo = btn.dataset.modoTinta === 'comodo' ? 'comodo' : 'area';
+      btnModos.forEach((b) => {
+        const ativo = b === btn;
+        b.classList.toggle('bg-brand', ativo);
+        b.classList.toggle('text-ink-on-brand', ativo);
+        b.classList.toggle('font-bold', ativo);
+        b.classList.toggle('text-muted', !ativo);
+        b.classList.toggle('font-semibold', !ativo);
+      });
+      blocoArea?.classList.toggle('hidden', modo !== 'area');
+      blocoComodo?.classList.toggle('hidden', modo !== 'comodo');
+      blocoComodo?.classList.toggle('grid', modo === 'comodo');
+      atualizar();
+    });
+  });
+
+  [areaDiretaEl, compEl, largEl, altEl, tetoEl, portasEl, janelasEl, demaosEl, rendEl, perdaEl, seladorEl].forEach((el) => {
+    el?.addEventListener('input', atualizar);
+    el?.addEventListener('change', atualizar);
+  });
+
+  btnCopiar?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(ultimoResumo);
+      const old = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        if (btnCopiar) btnCopiar.textContent = old;
+      }, 2000);
+    } catch {
+      btnCopiar.textContent = 'Selecione e copie';
+    }
+  });
+
+  atualizar();
+</script>

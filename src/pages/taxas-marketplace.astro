@@ -1,0 +1,375 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CompartilharWhatsApp from '../components/CompartilharWhatsApp.astro';
+import ToolFaq from '../components/ToolFaq.astro';
+import { site } from '../data/site';
+
+const pageTitle = 'Calculadora de Taxas de Marketplace e Maquininha';
+const pageDescription =
+  'Descubra quanto sobra líquido após comissão de marketplace, taxa fixa por pedido, maquininha de cartão, frete subsidiado e imposto. Grátis no navegador.';
+
+const faqTaxas = [
+  {
+    pergunta: 'Como saber exatamente quanto vou receber por venda na plataforma?',
+    resposta:
+      'Subtraia do preço de venda a comissão percentual multiplicada pelo preço, a taxa fixa por pedido (quando houver), o frete pago pelo vendedor e o imposto variável. A calculadora mostra esse valor líquido na hora.',
+  },
+  {
+    pergunta: 'Os atalhos de Shopee, Mercado Livre e maquininha são taxas oficiais?',
+    resposta:
+      'Não. Os botões de atalho servem apenas como ponto de partida com médias usuais de mercado. Como cada categoria, plano, antecipação ou faixa de preço tem tarifas próprias, edite os campos com as taxas exatas do seu painel.',
+  },
+  {
+    pergunta: 'Qual a diferença entre esta ferramenta e a Calculadora de Preço de Venda?',
+    resposta:
+      'Aqui você parte do preço já anunciado e vê exatamente quanto cai líquido na sua conta (com comparativo contra Pix). Já em /preco você parte do custo do produto e descobre o preço ideal para atingir a margem desejada.',
+  },
+];
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calculadora de Taxas de Marketplace e Maquininha — Base Útil',
+  url: `${site.url}/taxas-marketplace/`,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'pt-BR',
+  description: pageDescription,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqTaxas.map((item) => ({
+    '@type': 'Question',
+    name: item.pergunta,
+    acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+  })),
+};
+
+const presets = [
+  { label: 'Pix (0%)', pct: 0, fixa: 0 },
+  { label: 'Débito (~1,4%)', pct: 1.4, fixa: 0 },
+  { label: 'Crédito 1x (~3,5%)', pct: 3.5, fixa: 0 },
+  { label: 'Crédito 12x (~14,5%)', pct: 14.5, fixa: 0 },
+  { label: 'Marketplace A (~16% + R$ 6)', pct: 16, fixa: 6 },
+  { label: 'Marketplace B (~20% + R$ 4)', pct: 20, fixa: 4 },
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  schema={[webAppSchema, faqSchema]}
+>
+  <ToolShell categoria="comercio_mei">
+    <div class="space-y-8">
+      <!-- Cabeçalho -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-muted transition hover:text-text"
+          >
+            &larr; Início
+          </a>
+          <a
+            href="/preco"
+            class="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-brand transition hover:border-brand/60"
+          >
+            Ir para Preço de Venda &rarr;
+          </a>
+          <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+            100% Gratuito • Editável
+          </span>
+        </div>
+
+        <h1 class="font-heading text-2xl font-bold text-text sm:text-3xl">
+          Calculadora de Taxas de Marketplace e Maquininha
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Informe o preço anunciado e veja quanto realmente cai líquido na sua conta depois de comissão percentual, taxa fixa por pedido, frete pago pelo vendedor e imposto.
+        </p>
+      </section>
+
+      <!-- Formulário -->
+      <form class="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6" onsubmit="return false;">
+        <div class="space-y-2.5">
+          <h2 class="font-heading text-lg font-bold text-text">1. Atalhos rápidos (valores ilustrativos)</h2>
+          <div class="flex flex-wrap gap-2">
+            {
+              presets.map((p) => (
+                <button
+                  type="button"
+                  data-preset-pct={String(p.pct)}
+                  data-preset-fixa={String(p.fixa)}
+                  class="btn-preset rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-semibold text-text transition hover:border-brand/60 hover:text-brand"
+                >
+                  {p.label}
+                </button>
+              ))
+            }
+          </div>
+          <p class="text-[11px] text-muted">
+            Os atalhos preenchem médias ilustrativas — sempre ajuste para a taxa exata do seu contrato ou plano.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 border-t border-border/80 pt-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <label for="mkt-preco" class="mb-1.5 block text-sm font-medium text-text">
+              Preço de venda anunciado (R$)
+            </label>
+            <input
+              id="mkt-preco"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              value="120"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="mkt-pct" class="mb-1.5 block text-sm font-medium text-text">
+              Comissão / taxa cartão (%)
+            </label>
+            <input
+              id="mkt-pct"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="90"
+              step="0.1"
+              value="16"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="mkt-fixa" class="mb-1.5 block text-sm font-medium text-text">
+              Taxa fixa por pedido (R$)
+            </label>
+            <input
+              id="mkt-fixa"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.5"
+              value="6"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="mkt-frete" class="mb-1.5 block text-sm font-medium text-text">
+              Frete / subsídio vendedor (R$)
+            </label>
+            <input
+              id="mkt-frete"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              value="0"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="mkt-imposto" class="mb-1.5 block text-sm font-medium text-text">
+              Imposto sobre venda (%)
+            </label>
+            <input
+              id="mkt-imposto"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="50"
+              step="0.1"
+              value="0"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+            <p class="mt-1 text-[11px] text-muted">Para MEI, normalmente 0% no variável.</p>
+          </div>
+
+          <div>
+            <label for="mkt-custo" class="mb-1.5 block text-sm font-medium text-text">
+              Custo do produto + embalagem (R$)
+            </label>
+            <input
+              id="mkt-custo"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              value="55"
+              class="w-full min-w-0 rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text focus:border-brand focus:outline-none"
+            />
+            <p class="mt-1 text-[11px] text-muted">Opcional: calcula seu lucro líquido real.</p>
+          </div>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <aside id="resultado-mkt" class="space-y-5 rounded-2xl border border-brand/35 bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+          <span class="text-xs font-semibold tracking-wider text-brand uppercase">2. Valor líquido a receber</span>
+          <button
+            type="button"
+            id="btn-copiar-mkt"
+            class="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-border bg-bg px-4 py-2 text-xs font-semibold text-text transition hover:border-brand/60"
+          >
+            Copiar resumo
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-accent/35 bg-accent/10 p-4">
+            <p class="text-xs text-muted">Líquido na sua conta</p>
+            <p id="res-mkt-liquido" class="mt-1 font-heading text-xl font-bold text-accent">—</p>
+            <p id="res-mkt-liquido-pct" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Total em taxas + frete</p>
+            <p id="res-mkt-taxas" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            <p id="res-mkt-taxas-pct" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+
+          <div class="rounded-xl border border-brand/35 bg-brand/10 p-4">
+            <p class="text-xs text-muted">Lucro líquido estimado</p>
+            <p id="res-mkt-lucro" class="mt-1 font-heading text-xl font-bold text-brand">—</p>
+            <p id="res-mkt-margem" class="mt-0.5 text-[11px] text-muted">—</p>
+          </div>
+
+          <div class="rounded-xl border border-border bg-bg p-4">
+            <p class="text-xs text-muted">Para receber o preço cheio</p>
+            <p id="res-mkt-repassar" class="mt-1 font-heading text-xl font-bold text-text">—</p>
+            <p class="mt-0.5 text-[11px] text-muted">Repassando taxas ao comprador</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-border/80 bg-bg p-4 text-xs leading-relaxed text-muted">
+          <p id="res-mkt-detalhe">—</p>
+          <p class="mt-2 border-t border-border/70 pt-2">
+            Precisa controlar entradas do mês e faturamento anual? Veja também a <a href="/mei" class="font-semibold text-brand hover:underline">Calculadora MEI</a> e o <a href="/preco" class="font-semibold text-brand hover:underline">Preço de Venda</a>.
+          </p>
+        </div>
+      </aside>
+
+      <AdSlot
+        id="ad-taxas-marketplace"
+        formato="nativo"
+        variante="destaque"
+        categoria="comercio_mei"
+      />
+
+      <CompartilharWhatsApp
+        tituloFerramenta="Calculadora de Taxas de Marketplace e Maquininha"
+        caminho="/taxas-marketplace"
+        resultadoId="resultado-mkt"
+        chamada="Envie este resumo para seu sócio ou guarde no WhatsApp."
+      />
+
+      <ToolFaq titulo="Dúvidas frequentes sobre taxas e comissões" itens={faqTaxas} />
+    </div>
+  </ToolShell>
+</Layout>
+
+<script>
+  const precoEl = document.getElementById('mkt-preco') as HTMLInputElement | null;
+  const pctEl = document.getElementById('mkt-pct') as HTMLInputElement | null;
+  const fixaEl = document.getElementById('mkt-fixa') as HTMLInputElement | null;
+  const freteEl = document.getElementById('mkt-frete') as HTMLInputElement | null;
+  const impEl = document.getElementById('mkt-imposto') as HTMLInputElement | null;
+  const custoEl = document.getElementById('mkt-custo') as HTMLInputElement | null;
+  const btnCopiar = document.getElementById('btn-copiar-mkt') as HTMLButtonElement | null;
+  const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.btn-preset'));
+
+  const brl = (v: number) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  let ultimoResumo = '';
+
+  function atualizar() {
+    const preco = Math.max(0, Number(precoEl?.value) || 0);
+    const pct = Math.min(95, Math.max(0, Number(pctEl?.value) || 0));
+    const fixa = Math.max(0, Number(fixaEl?.value) || 0);
+    const frete = Math.max(0, Number(freteEl?.value) || 0);
+    const imp = Math.min(50, Math.max(0, Number(impEl?.value) || 0));
+    const custo = Math.max(0, Number(custoEl?.value) || 0);
+
+    const valorComissao = preco * (pct / 100);
+    const valorImposto = preco * (imp / 100);
+    const totalDescontos = valorComissao + fixa + frete + valorImposto;
+    const liquido = preco - totalDescontos;
+    const lucro = liquido - custo;
+
+    const taxaEfetivaPct = preco > 0 ? (totalDescontos / preco) * 100 : 0;
+    const liquidoPct = preco > 0 ? (liquido / preco) * 100 : 0;
+    const margemPct = preco > 0 ? (lucro / preco) * 100 : 0;
+
+    const divisor = 1 - (pct + imp) / 100;
+    const precoRepassar = divisor > 0.05 ? (preco + fixa + frete) / divisor : 0;
+
+    const setTxt = (id: string, txt: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+
+    setTxt('res-mkt-liquido', brl(liquido));
+    setTxt('res-mkt-liquido-pct', `${liquidoPct.toFixed(1).replace('.', ',')}% do preço anunciado`);
+    setTxt('res-mkt-taxas', brl(totalDescontos));
+    setTxt('res-mkt-taxas-pct', `Taxa efetiva: ${taxaEfetivaPct.toFixed(1).replace('.', ',')}%`);
+    setTxt('res-mkt-lucro', brl(lucro));
+    setTxt('res-mkt-margem', `Margem líquida real: ${margemPct.toFixed(1).replace('.', ',')}%`);
+    setTxt('res-mkt-repassar', precoRepassar > 0 ? brl(precoRepassar) : 'Inválido');
+    setTxt(
+      'res-mkt-detalhe',
+      `Comissão (${pct}%): ${brl(valorComissao)} • Taxa fixa: ${brl(fixa)} • Frete: ${brl(frete)} • Imposto (${imp}%): ${brl(valorImposto)} • Custo produto: ${brl(custo)}.`,
+    );
+
+    ultimoResumo = [
+      'Taxas de Marketplace / Maquininha (Base Útil)',
+      `Preço anunciado: ${brl(preco)}`,
+      `Comissão (${pct}%): ${brl(valorComissao)} | Fixa: ${brl(fixa)} | Frete: ${brl(frete)} | Imposto (${imp}%): ${brl(valorImposto)}`,
+      `Total descontado: ${brl(totalDescontos)} (${taxaEfetivaPct.toFixed(1).replace('.', ',')}%)`,
+      `Líquido a receber: ${brl(liquido)}`,
+      `Custo produto/embalagem: ${brl(custo)}`,
+      `Lucro líquido estimado: ${brl(lucro)} (${margemPct.toFixed(1).replace('.', ',')}%)`,
+    ].join('\n');
+  }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (pctEl) pctEl.value = btn.dataset.presetPct || '0';
+      if (fixaEl) fixaEl.value = btn.dataset.presetFixa || '0';
+      atualizar();
+    });
+  });
+
+  [precoEl, pctEl, fixaEl, freteEl, impEl, custoEl].forEach((el) => {
+    el?.addEventListener('input', atualizar);
+    el?.addEventListener('change', atualizar);
+  });
+
+  btnCopiar?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(ultimoResumo);
+      const old = btnCopiar.textContent;
+      btnCopiar.textContent = 'Resumo copiado!';
+      setTimeout(() => {
+        if (btnCopiar) btnCopiar.textContent = old;
+      }, 2000);
+    } catch {
+      btnCopiar.textContent = 'Selecione e copie';
+    }
+  });
+
+  atualizar();
+</script>

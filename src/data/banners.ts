@@ -57,12 +57,14 @@ export const bannersPorRota: Record<string, BannerTopoConfig> = {
   '/contrato': criarBannerPadrao('Gerador de Contrato Simples'),
   '/rescisao': criarBannerPadrao('Calculadora de Rescisão CLT'),
   '/ferias': criarBannerPadrao('Calculadora de Férias e Abono'),
+  '/decimo-terceiro': criarBannerPadrao('Calculadora de 13º Salário'),
   '/hora-extra': criarBannerPadrao('Calculadora de Hora Extra e 13º'),
 
   // Obra, Casa e Transporte
   '/frete': criarBannerPadrao('Calculadora de Frete e Distância'),
   '/obra': criarBannerPadrao('Calculadora de Obra Completa'),
   '/piso': criarBannerPadrao('Calculadora de Piso e Argamassa'),
+  '/tinta': criarBannerPadrao('Calculadora de Tinta por m² e Demãos'),
   '/caixa-dagua': criarBannerPadrao("Calculadora de Caixa d'Água"),
   '/medidas-obra': criarBannerPadrao('Estimador de Tinta e Rodapé'),
   '/energia': criarBannerPadrao('Calculadora de Conta de Luz (kWh)'),
@@ -72,6 +74,7 @@ export const bannersPorRota: Record<string, BannerTopoConfig> = {
   // Comércio e Finanças
   '/mei': criarBannerPadrao('Calculadora MEI e Limite Anual'),
   '/preco': criarBannerPadrao('Calculadora de Preço de Venda'),
+  '/taxas-marketplace': criarBannerPadrao('Calculadora de Taxas de Marketplace e Maquininha'),
   '/promocao': criarBannerPadrao('Simulador de Promoção e Leve X Pague Y'),
   '/equilibrio': criarBannerPadrao('Calculadora de Ponto de Equilíbrio'),
   '/atacado': criarBannerPadrao('Comparador de Embalagens e Atacado'),

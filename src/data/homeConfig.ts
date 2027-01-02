@@ -237,9 +237,24 @@ export const jornadasPorRota: Record<string, JornadaItem[]> = {
     { titulo: 'Juros Compostos', descricao: 'Projete quanto rende guardar parte do valor recebido.', href: '/juros-compostos' },
   ],
   '/hora-extra': [
+    { titulo: 'Calculadora de 13º Salário', descricao: 'Simule 1ª e 2ª parcelas com estimativa de descontos.', href: '/decimo-terceiro', selo: 'Novo' },
     { titulo: 'Calculadora de Férias', descricao: 'Calcule férias de 20/30 dias com 1/3 constitucional.', href: '/ferias' },
     { titulo: 'Rescisão Trabalhista', descricao: 'Simule saldo de salário, aviso e FGTS estimado.', href: '/rescisao' },
-    { titulo: 'Gerador de Currículo PDF', descricao: 'Monte um currículo limpo pronto para enviar.', href: '/curriculo' },
+  ],
+  '/decimo-terceiro': [
+    { titulo: 'Hora Extra e 13º', descricao: 'Confira quanto vale cada hora extra de 50% e 100%.', href: '/hora-extra', selo: 'Complementar' },
+    { titulo: 'Calculadora de Férias', descricao: 'Simule férias de 20/30 dias com 1/3 e abono.', href: '/ferias' },
+    { titulo: 'Quitação de Dívidas', descricao: 'Planeje como usar o 13º para eliminar juros altos.', href: '/dividas' },
+  ],
+  '/taxas-marketplace': [
+    { titulo: 'Preço de Venda e Taxas', descricao: 'Descubra o preço ideal a partir do custo e da margem.', href: '/preco', selo: 'Próximo passo' },
+    { titulo: 'Calculadora MEI', descricao: 'Acompanhe seu limite anual e reserva do DAS.', href: '/mei' },
+    { titulo: 'Gerador de Pix', descricao: 'Receba sem taxas usando Pix Copia e Cola ou QR Code.', href: '/pix' },
+  ],
+  '/tinta': [
+    { titulo: 'Tinta, Rodapé e Medidas', descricao: 'Estime rodapé linear e converta cm, m, m² e m³.', href: '/medidas-obra', selo: 'Complementar' },
+    { titulo: 'Piso e Argamassa', descricao: 'Calcule caixas, perda %, argamassa e rejunte.', href: '/piso' },
+    { titulo: 'Obra Completa', descricao: 'Monte a planilha geral de 9 etapas em PDF.', href: '/obra' },
   ],
   '/orcamento': [
     { titulo: 'Gerador de Recibo PDF', descricao: 'Emita o recibo assim que o cliente aprovar e pagar.', href: '/recibo', selo: 'Fechar venda' },
@@ -394,7 +409,7 @@ export const jornadasPorRota: Record<string, JornadaItem[]> = {
 };
 
 export const jornadaPadrao: JornadaItem[] = [
-  { titulo: 'Central de Calculadoras', descricao: 'Explore todas as 36 ferramentas gratuitas.', href: '/calculadoras' },
+  { titulo: 'Central de Calculadoras', descricao: 'Explore todas as 41 ferramentas gratuitas.', href: '/calculadoras' },
   { titulo: 'Gerador de Recibo PDF', descricao: 'Emita comprovantes em 1 ou 2 vias no navegador.', href: '/recibo' },
   { titulo: 'Fórmulas de Porcentagem', descricao: 'Tabela pronta para consultas rápidas.', href: '/tabelas/formulas-porcentagem' },
 ];

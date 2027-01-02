@@ -114,6 +114,7 @@ export const categoriasPorRota: Record<string, CategoriaOferta> = {
   '/pdf': 'comercio_mei',
   '/pix': 'comercio_mei',
   '/preco': 'comercio_mei',
+  '/taxas-marketplace': 'comercio_mei',
   '/promocao': 'comercio_mei',
   '/qrcode': 'comercio_mei',
   '/recibo': 'comercio_mei',
@@ -134,11 +135,13 @@ export const categoriasPorRota: Record<string, CategoriaOferta> = {
   '/medidas-obra': 'casa_reforma',
   '/obra': 'casa_reforma',
   '/piso': 'casa_reforma',
+  '/tinta': 'casa_reforma',
 
   // Finanças Pessoais
   '/avista': 'financas_pessoais',
   '/custo-carro': 'financas_pessoais',
   '/dividas': 'financas_pessoais',
+  '/decimo-terceiro': 'financas_pessoais',
   '/ferias': 'financas_pessoais',
   '/financiamento': 'financas_pessoais',
   '/hora-extra': 'financas_pessoais',
