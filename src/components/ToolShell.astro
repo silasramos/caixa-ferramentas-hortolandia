@@ -3,6 +3,7 @@ import type { CategoriaOferta } from '../data/ofertasRmc';
 import DestaquesLocais from './DestaquesLocais.astro';
 import GuiasRelacionados from './GuiasRelacionados.astro';
 import ProximosPassos from './ProximosPassos.astro';
+import ResultShopeeBanner from './ResultShopeeBanner.astro';
 
 interface Props {
   destaquesTitulo?: string;
@@ -22,6 +23,9 @@ const {
   <div class="w-full min-w-0">
     <slot />
   </div>
+
+  <!-- Sugestão perene da Shopee ligada à categoria da calculadora -->
+  <ResultShopeeBanner />
 
   <!-- Entenda o cálculo / Guias relacionados -->
   <GuiasRelacionados />
