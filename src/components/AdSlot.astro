@@ -70,7 +70,12 @@ const ehNativo = modo === 'nativo' || modo === 'native' || modo === 'pos-resulta
 const oferta = getOfertaRmc(categoria, Astro.url.pathname);
 const adsenseSlotFinal = (adsenseSlot ?? oferta.adsenseSlot)?.trim() || '';
 
-const rotuloFinal = rotulo ?? oferta.selo;
+const rotuloBase = rotulo ?? oferta.selo;
+const ehAfiliadoRotulo = (ctaHref === undefined ? oferta.tipo : undefined) === 'afiliado';
+const rotuloFinal =
+  ehAfiliadoRotulo && !/#publi/i.test(rotuloBase)
+    ? `#Publi • ${rotuloBase}`
+    : rotuloBase;
 const tituloFinal = titulo ?? oferta.titulo;
 const descricaoFinal = descricao ?? oferta.descricao;
 const ctaLabelFinal = ctaLabel ?? oferta.botao;

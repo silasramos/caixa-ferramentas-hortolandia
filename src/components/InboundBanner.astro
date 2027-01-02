@@ -33,7 +33,12 @@ const {
 } = Astro.props;
 
 const oferta = getOfertaRmc(categoria, Astro.url.pathname);
-const seloFinal = selo ?? oferta.selo;
+const seloBase = selo ?? oferta.selo;
+const ehAfiliadoSelo = (ctaHref === undefined ? oferta.tipo : undefined) === 'afiliado';
+const seloFinal =
+  ehAfiliadoSelo && !/#publi/i.test(seloBase)
+    ? `#Publi • ${seloBase}`
+    : seloBase;
 const tituloFinal = titulo ?? oferta.titulo;
 const descricaoFinal = descricao ?? oferta.descricao;
 const ctaLabelFinal = ctaLabel ?? oferta.botao;
